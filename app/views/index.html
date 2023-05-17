@@ -12,8 +12,35 @@
     <h1 class="govuk-heading-xl">
       {{ serviceName }}
     </h1>
+    <p>Use this service to report water pollution, misuse of water or dangers caused by water in the UK. This includes:</p>
 
-    {% include "govuk-prototype-kit/includes/homepage-bottom.njk" %}
+<ul class="govuk-list govuk-list--bullet">
+  <li>flooding</li>
+  <li>dirty or polluted water</li>
+  <li>unusual or unpleasant smells</li>
+  <li>poaching or illegal fishing</li>
+</ul>
+<p>You do not have to give any personal details.</p>
+
+<div class="govuk-inset-text">
+You cannot use this service to report flytipping - <a href="https://www.gov.uk/report-flytipping">report flytipping to your local council</a>.</div>
+
+{{ govukButton({
+  text: "Start now",
+  href: "incident-type.html",
+  isStartButton: true
+}) }}
+
+<h2 class="govuk-heading-m">If you cannot report online</h2>
+<p>If you cannot use the online service you can call the Environment Agency.</p>
+<ul class="govuk-list">
+  <li>Environment Agency incident hotline</li>
+  <li>Telephone: 020 7946 0101</li>
+  <li>24 hours</li>
+</ul>
+<p class="govuk-body">
+  <a class="govuk-link" href="#">Find out about call charges</a>
+</p>
   </div>
 </div>
 
