@@ -1,0 +1,105 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="imminence" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-source",
+            name: "other-source",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set blockHtml %}
+          {{ govukInput({
+            id: "drain-block",
+            name: "drain-block",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of what is stopping the drainage"
+            }
+          }) }}
+          {% endset -%}
+
+        {{ govukCheckboxes({
+          name: "flood-cause",
+          fieldset: {
+            legend: {
+              text: "Why do you think there's a risk of flooding here?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "high-water",
+            text: "The water level is unusually high"
+          },
+          {
+            value: "blocked-river",
+            text: "The river or watercourse is blocked"
+          },
+            {
+              value: "banks",
+              text: "The banks of river or watercourse have been damaged"
+            },
+            {
+              value: "blocked-drain",
+              text: "Something is blocking water draining normally",
+              conditional: {
+                  html: blockHtml
+                  }
+            },
+            {
+              value: "too-much",
+              text: "Just too much water, for example heavy rainfall"
+            },
+            {
+              value: "other",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            },
+            {
+              value: "do-not-know",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

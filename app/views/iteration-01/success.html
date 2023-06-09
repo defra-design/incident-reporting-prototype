@@ -1,0 +1,30 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Confirmation page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {{ govukPanel({
+        titleText: "Thank you",
+        html: "We've got your report"
+      }) }}
+
+      {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
+{{ govukInsetText({
+  text: "Do not contact the Environment Agency call centre to check on your issue. We cannot give updates on individual reports and it may delay us handling other emergencies."
+}) }}
+      <!-- <p>
+        <a href="#">What did you think of this service?</a> (takes 30 seconds)
+      </p> -->
+
+
+    </div>
+  </div>
+
+{% endblock %}

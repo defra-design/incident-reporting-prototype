@@ -19,14 +19,14 @@
       <h1 class="govuk-heading-l">
         Where is the {{ data['incident-type']}}?
       </h1>
-      <form class="form" action="/location-answer" method="post">
+      <form class="form" action="success" method="post">
       {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
       {{ govukTextarea({
         name: "more-detail",
         id: "more-detail",
         label: {
-          text: "Give any detail about the location that would help us investigate the problem",
+          text: "Give any detail about where the issue is that would help us investigate",
           classes: "govuk-label--m",
           isPageHeading: true
         },

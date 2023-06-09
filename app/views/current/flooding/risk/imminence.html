@@ -17,15 +17,15 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="number-of-anglers" method="post">
+      <form class="form" action="../flood-danger" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
           {% set otherHtml %}
           {{ govukInput({
-            id: "other-equipment",
-            name: "other-equipment",
+            id: "other-imminence",
+            name: "other-imminence",
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
@@ -35,30 +35,37 @@
           {% endset -%}
 
         {{ govukCheckboxes({
-          name: "fish-equipment",
+          name: "flood-cause",
           fieldset: {
             legend: {
-              text: "Are they catching any of the following type of fish?",
+              text: "How soon do you think a flood could happen?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
-          {
-            value: "salmon",
-            text: "Salmon"
-          },
             {
-              value: "lamprey",
-              text: "Lamprey eel"
+              value: "imminence-4hours",
+              text: "Within the next 6 hours"
             },
             {
-              value: "seatrout",
-              text: "Sea trout"
+              value: "imminence-day",
+              text: "Within the next day"
             },
             {
-              value: "other",
-              text: "Other type of fish or you do not know the type"
+              value: "imminence-week",
+              text: "Within the week"
+            },
+            {
+              value: "imminence-event",
+              text: "At a certain time, for example if there's a high tide or heavy rainfall forecast",
+              conditional: {
+                  html: otherHtml
+                  }
+            },
+            {
+              value: "do-not-know",
+              text: "You do not know"
             }
           ]
         }) }}

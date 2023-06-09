@@ -16,32 +16,32 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="/incident-type-answer" method="post">
+      <form class="form" action="incident-type-answer" method="post">
         {{ govukRadios({
           name: "incident-type",
           fieldset: {
             legend: {
-              text: "What type of incident do you want to report?",
+              text: "What type of environmental problem do you want to report?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
             {
-              value: "flooding",
-              text: "Flooding"
-            },
-            {
-              value: "water-pollution",
+              value: "water pollution",
               text: "Water pollution"
             },
             {
               value: "smell",
-              text: "Smell"
+              text: "Unusual or unpleasant smell"
             },
             {
-              value: "illegal-fishing",
+              value: "fishing",
               text: "Illegal fishing"
+            },
+            {
+              value: "flooding or risk of flood",
+              text: "Flooding or risk of a flood"
             },
             {
               value: "other",

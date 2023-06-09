@@ -17,15 +17,15 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="activity" method="post">
+      <form class="form" action="../flood-danger" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
           {% set otherHtml %}
           {{ govukInput({
-            id: "other-activity",
-            name: "other-activity",
+            id: "other-cause",
+            name: "other-cause",
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
@@ -34,41 +34,61 @@
           }) }}
           {% endset -%}
 
+          {% set blockHtml %}
+          {{ govukInput({
+            id: "drain-block",
+            name: "drain-block",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of what is stopping the drainage"
+            }
+          }) }}
+          {% endset -%}
+
         {{ govukCheckboxes({
-          name: "fish-illegality",
+          name: "flood-cause",
           fieldset: {
             legend: {
-              text: "Why do you think the fishing is illegal?",
+              text: "What do you think is causing the flood?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
           {
-            value: "location",
-            text: "Fishing is not allowed at this location"
+            value: "blocked-river",
+            text: "The river or watercourse is blocked"
           },
             {
-              value: "equipment",
-              text: "The type of equipment being used"
+              value: "banks",
+              text: "The banks of river or watercourse have been damaged"
             },
             {
-              value: "licence",
-              text: "Fishing without a licence"
+              value: "blocked-drain",
+              text: "Something is stopping water draining normally, for example a blocked drain",
+              conditional: {
+                  html: blockHtml
+                  }
             },
             {
-              value: "type-of-fish",
-              text: "The type of fish being taken"
+              value: "too-much",
+              text: "Just too much water, for example from heavy rainfall"
             },
             {
               value: "other",
-              text: "Another reason",
+              text: "Something else",
               conditional: {
                   html: otherHtml
                   }
+            },
+            {
+              value: "do-not-know",
+              text: "You do not know"
             }
           ]
         }) }}
+
 
         {{ govukButton({
           text: "Continue"

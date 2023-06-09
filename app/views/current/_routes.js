@@ -1,0 +1,96 @@
+//
+// For guidance on how to create routes see:
+// https://prototype-kit.service.gov.uk/docs/create-routes
+//
+const express = require('express')
+const router = express.Router()
+
+router.post('/incident-type-answer', function (req, res) {
+
+  var incidenttype = req.session.data['incident-type']
+
+  if (incidenttype == "other"){
+    res.redirect('something-else')
+  }
+  else if (incidenttype == "flooding or risk of flood"){
+      res.redirect('flooding/flood-risk')
+  }
+  else {
+    res.redirect(incidenttype+'/location')
+  }
+})
+
+
+// Fishing
+
+router.post('/fishing-activity-answer', function (req, res) {
+
+  var whyillegal = req.session.data['fish-illegality']
+
+  if (whyillegal.includes("equipment")){
+      res.redirect("fishing/equipment")
+  } else {
+      res.redirect("fishing/type-of-fish")
+  }
+})
+
+// Flooding
+
+router.post('/flood-risk-answer', function (req, res) {
+
+  var risk = req.session.data['flood-or-risk']
+
+  res.redirect("flooding/"+risk+"/source")
+
+})
+
+// optional - exit loop to check for flood before reporting
+
+router.post('/flood-check-answer', function (req, res) {
+
+  var check = req.session.data['flood-check']
+
+  if (check == "no"){
+    res.redirect('flooding/check-for-flood')
+  }
+  else {
+    res.redirect('flooding/flood-risk')
+  }
+})
+
+// optional - exit loop to whether in EA remit
+
+router.post('/flood-source-answer', function (req, res) {
+
+    var source = req.session.data['flood-source']
+    var risk = req.session.data['flood-or-risk']
+
+    if (source.includes("major-river")){
+        res.redirect('flooding/'+risk+'/name-of-river')
+    }
+    else if (source.includes("utilities") || source.includes("minor-river")){
+        res.redirect('/contact-local-council')
+    }
+    else
+    {
+    res.redirect("flooding/"+risk+"/location")
+    }
+  })
+
+
+router.post('/anonymous-answer', function (req, res) {
+
+  // Make a variable and give it the value from 'how-many-balls'
+  var anonymous = req.session.data['anonymous']
+
+  if (anonymous == "no"){
+    // Send user to next page
+    res.redirect('success')
+  }
+  else {
+    res.redirect('personal-details')
+  }
+})
+
+
+module.exports = router
