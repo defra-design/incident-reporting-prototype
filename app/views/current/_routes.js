@@ -26,9 +26,25 @@ router.post('/incident-type-answer', function (req, res) {
 router.post('/fishing-activity-answer', function (req, res) {
 
   var whyillegal = req.session.data['fish-illegality']
+  var fishtaken = req.session.data['fish-taken']
 
-  if (whyillegal.includes("equipment")){
+  if (fishtaken == 'no'){
+    res.redirect('fishing/number-of-anglers')
+  }
+
+  else if (whyillegal.includes("equipment")){
       res.redirect("fishing/equipment")
+  } else {
+      res.redirect("fishing/type-of-fish")
+  }
+})
+
+router.post('/fish-type-answer', function (req, res) {
+
+  var fishtype = req.session.data['fish-type']
+
+  if (fishtype.includes("salmon")){
+      res.redirect("fishing/number-of-fish")
   } else {
       res.redirect("fishing/type-of-fish")
   }
