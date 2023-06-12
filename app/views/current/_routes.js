@@ -45,8 +45,9 @@ router.post('/fish-type-answer', function (req, res) {
 
   if (fishtype.includes("salmon")){
       res.redirect("fishing/number-of-fish")
-  } else {
-      res.redirect("fishing/type-of-fish")
+  }
+  else {
+      res.redirect("fishing/number-of-anglers")
   }
 })
 
