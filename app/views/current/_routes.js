@@ -86,7 +86,7 @@ router.post('/flood-source-answer', function (req, res) {
         res.redirect('flooding/'+risk+'/name-of-river')
     }
     else if (source.includes("utilities") || source.includes("minor-river")){
-        res.redirect('../contact-local-council')
+        res.redirect('contact-local-council')
     }
     else
     {
