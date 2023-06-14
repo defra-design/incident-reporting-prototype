@@ -17,7 +17,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="type-of-fish" method="post">
+      <form class="form" action="caughtorkilled" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -38,7 +38,7 @@
           name: "fish-equipment",
           fieldset: {
             legend: {
-              text: "Are they using any of the following to catch fish?",
+              text: "Are they using any of the following equipment?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

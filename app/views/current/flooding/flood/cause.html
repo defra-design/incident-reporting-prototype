@@ -46,51 +46,55 @@
           }) }}
           {% endset -%}
 
-        {{ govukCheckboxes({
-          name: "flood-cause",
-          fieldset: {
-            legend: {
-              text: "What do you think is causing the flood?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
-            }
-          },
-          items: [
-          {
-            value: "blocked-river",
-            text: "The river or watercourse is blocked"
-          },
-            {
-              value: "banks",
-              text: "The banks of river or watercourse have been damaged"
+          {{ govukCheckboxes({
+            name: "flood-cause",
+            fieldset: {
+              legend: {
+                text: "What do you think has caused the flood?",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
             },
+            items: [
             {
-              value: "blocked-drain",
-              text: "Something is stopping water draining normally, for example a blocked drain",
-              conditional: {
-                  html: blockHtml
-                  }
+              value: "high-water",
+              text: "The water level is unusually high"
             },
-            {
-              value: "too-much",
-              text: "Just too much water, for example from heavy rainfall"
-            },
-            {
-              value: "other",
-              text: "Something else",
-              conditional: {
-                  html: otherHtml
-                  }
-            },
-            {
-              divider: "or"
-            },
-            {
-              value: "do-not-know",
-              text: "You do not know"
-            }
-          ]
-        }) }}
+              {
+                value: "banks-damage",
+                text: "Damage to the banks of river or watercourse"
+              },
+              {
+                value: "defence-damage",
+                text: "Damage to flood defences"
+              },
+              {
+                value: "blocked-river",
+                text: "The river or watercourse is blocked"
+              },
+              {
+                value: "blocked-drain",
+                text: "A drain is blocked",
+                conditional: {
+                    html: blockHtml
+                    }
+              },
+              {
+                value: "other",
+                text: "Something else",
+                conditional: {
+                    html: otherHtml
+                    }
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "do-not-know",
+                text: "You do not know"
+              }
+            ]
+          }) }}
 
 
         {{ govukButton({

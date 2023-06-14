@@ -57,27 +57,31 @@
           },
           items: [
           {
+            value: "recurring",
+            text: "It's flooded here before"
+          },
+          {
             value: "high-water",
             text: "The water level is unusually high"
           },
-          {
-            value: "blocked-river",
-            text: "The river or watercourse is blocked"
-          },
             {
-              value: "banks",
-              text: "The banks of river or watercourse have been damaged"
+              value: "banks-damage",
+              text: "Damage to the banks of river or watercourse"
+            },
+            {
+              value: "defence-damage",
+              text: "Damage to flood defences"
+            },
+            {
+              value: "blocked-river",
+              text: "The river or watercourse is blocked"
             },
             {
               value: "blocked-drain",
-              text: "Something is blocking water draining normally",
+              text: "A drain is blocked",
               conditional: {
                   html: blockHtml
                   }
-            },
-            {
-              value: "too-much",
-              text: "Just too much water, for example heavy rainfall"
             },
             {
               value: "other",

@@ -23,18 +23,25 @@ router.post('/incident-type-answer', function (req, res) {
 
 // Fishing
 
-router.post('/fishing-activity-answer', function (req, res) {
+router.post('/fishing-reason-answer', function (req, res) {
 
   var whyillegal = req.session.data['fish-illegality']
+
+  if (whyillegal.includes("equipment")){
+      res.redirect("fishing/equipment")
+  } else {
+      res.redirect("fishing/caughtorkilled")
+  }
+})
+
+router.post('/caughtorkilled-answer', function (req, res) {
+
   var fishtaken = req.session.data['fish-taken']
 
   if (fishtaken == 'no'){
     res.redirect('fishing/number-of-anglers')
   }
-
-  else if (whyillegal.includes("equipment")){
-      res.redirect("fishing/equipment")
-  } else {
+  else {
       res.redirect("fishing/type-of-fish")
   }
 })
@@ -94,6 +101,21 @@ router.post('/flood-source-answer', function (req, res) {
     }
   })
 
+// smells
+
+router.post('/smell-source-answer', function (req, res) {
+
+  var source = req.session.data['smell-source']
+
+  if (source == 'no'){
+    res.redirect('smells/smell-description')
+  }
+  else {
+      res.redirect("smells/smell-strength")
+  }
+})
+
+// Contact details
 
 router.post('/anonymous-answer', function (req, res) {
 
