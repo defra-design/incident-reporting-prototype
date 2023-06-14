@@ -1,0 +1,94 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="recurring" method="post">
+      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+      {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
+
+      {% set otherHtml %}
+      {{ govukDateInput({
+        id: "date-of-incident",
+        namePrefix: "date-of-incident",
+        fieldset: {
+          legend: {
+            text: "Date the last time the smell was there (as near as possible)",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        hint: {
+          text: "For example, 27 3 2023"
+        }
+      }) }}
+      {% endset -%}
+
+      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "current",
+        fieldset: {
+          legend: {
+            text: "When did you last notice the smell?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "If it's happened more than once, give the most recent time."
+        },
+        items: [
+          {
+            value: "today",
+            text: "Today"
+          },
+          {
+            value: "yesterday",
+            text: "Yesterday"
+          },
+          {
+            value: "thisweek",
+            text: "In the last week"
+          },
+          {
+            value: "date",
+            text: "Before then",
+            conditional: {
+                html: otherHtml
+                }
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "dunno",
+            text: "You do not know"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
