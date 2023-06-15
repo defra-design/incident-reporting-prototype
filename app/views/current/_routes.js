@@ -12,8 +12,11 @@ router.post('/incident-type-answer', function (req, res) {
   if (incidenttype == "other"){
     res.redirect('something-else')
   }
-  else if (incidenttype == "flooding or risk of flood"){
+  else if (incidenttype == "flooding"){
       res.redirect('flooding/flood-risk')
+  }
+  else if (incidenttype == "waterquality"){
+      res.redirect('waterquality/watertype')
   }
   else {
     res.redirect(incidenttype+'/location')
@@ -113,7 +116,7 @@ router.post('/flood-source-answer', function (req, res) {
     }
   })
 
-// smells
+// SMELLS
 
 router.post('/smell-source-answer', function (req, res) {
 
@@ -124,6 +127,21 @@ router.post('/smell-source-answer', function (req, res) {
   }
   else {
       res.redirect("smells/smell-strength")
+  }
+})
+
+
+// Water waterquality
+
+router.post('/aquaticlife-answer', function (req, res) {
+
+  var deadfish = req.session.data['deadfish']
+
+  if (deadfish == 'no'){
+    res.redirect('anonymous')
+  }
+  else {
+      res.redirect("waterquality/impact/aquaticlife02")
   }
 })
 

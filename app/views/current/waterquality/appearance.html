@@ -16,55 +16,74 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="when" method="post">
+      <form class="form" action="source" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
           {% set otherHtml %}
           {{ govukInput({
-            id: "other-smell-description",
-            name: "other-smell-description",
+            id: "other-appearance",
+            name: "other-appearance",
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details"
+              text: "Describe the appearance"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set objectsHtml %}
+          {{ govukInput({
+            id: "waterquality-objects",
+            name: "waterquality-objects",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Describe the appearance"
             }
           }) }}
           {% endset -%}
 
         {{ govukCheckboxes({
-          name: "smell-description",
+          name: "waterquality-appearance",
           fieldset: {
             legend: {
-              text:  "Would you describe the smell as any of the following?",
+              text:  "What can you see in the water?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            html: "This can help us locate where the smell may be coming from."
+            html: "Choose as many as you want - this can help us identify what's in the water and decide how best to deal with it."
           },
           items: [
           {
-            value: "sewage",
-            text: "Sewage"
+            value: "cloudy",
+            text: "Cloudy or grey water"
           },
             {
-              value: "refuse",
-              text: "Rubbish or refuse"
+              value: "rainbow",
+              text: "A 'rainbow' film"
             },
             {
-              value: "burning",
-              text: "Burning or smoke"
+              value: "streaked",
+              text: "White or brown streaks"
             },
             {
-              value: "chemical",
-              text: "Chemical, petrol or oil"
+              value: "scum",
+              text: "A foam or scum on top"
             },
             {
-              value: "rural",
-              text: "Agricultural smell, for example from muck spreading"
+              value: "slimy",
+              text: "Slime around plants or stones in the water or along the banks"
+            },
+            {
+              value: "littered",
+              text: "Recognisable waste or objects, for example toilet paper or containers",
+              conditional: {
+                  html: objectsHtml
+                  }
             },
             {
               value: "other",
@@ -72,13 +91,6 @@
               conditional: {
                   html: otherHtml
                   }
-            },
-            {
-              divider: "or"
-            },
-            {
-              value: "do-not-know",
-              text: "You're not sure"
             }
           ]
         }) }}
