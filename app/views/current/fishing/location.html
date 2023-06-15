@@ -35,29 +35,13 @@
 
       {{ govukInput({
         label: {
-          text: "Postcode (optional)"
+          text: "Nearest postcode (optional)"
         },
         classes: "govuk-input--width-10",
         id: "width-10",
         name: "postcode"
       }) }}
 
-      {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-
-      {{ govukCheckboxes({
-        name: "home-address",
-        fieldset: {
-          legend: {
-            text: ""
-          }
-        },
-        items: [
-          {
-            value: "yes",
-            text: "This is my home postcode"
-          }
-        ]
-      }) }}
       {{ govukButton({
         text: "Continue"
       }) }}
