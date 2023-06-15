@@ -42,6 +42,18 @@ router.post('/caughtorkilled-answer', function (req, res) {
     res.redirect('fishing/number-of-anglers')
   }
   else {
+      res.redirect("fishing/current")
+  }
+})
+
+router.post('/current-answer', function (req, res) {
+
+  var ongoing = req.session.data['ongoing']
+
+  if (ongoing == 'yes'){
+    res.redirect('fishing/otherInfo')
+  }
+  else {
       res.redirect("fishing/type-of-fish")
   }
 })
