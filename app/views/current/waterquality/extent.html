@@ -15,32 +15,18 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
+      <h1 class="govuk-heading-l">
+        How far across the {{ data['pollution-watertype']}} does the pollution stretch?
+      </h1>
       <form class="form" action="extent02" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
-          {% set otherHtml %}
-          {{ govukInput({
-            id: "other-waterquality-appearance",
-            name: "other-waterquality-appearance",
-            spellcheck: false,
-            classes: "govuk-!-width-two-third",
-            label: {
-              text: "Give details"
-            }
-          }) }}
-          {% endset -%}
-
         {{ govukRadios({
-          name: "waterquality-appearance",
-          fieldset: {
-            legend: {
-              text:  "How far across the width of the watercourse can you see the pollution?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
-            }
+          name: "pollution-width",
+          hint: {
+            text: "Measure from where you saw the pollution to the opposite side of the water."
           },
           items: [
           {
@@ -49,15 +35,15 @@
           },
             {
               value: "half",
-              text: "Halfway across or more"
+              text: "Halfway or more across but not touching the opposite side"
             },
             {
               value: "oneside",
-              text: "Less than half"
+              text: "Less than halfway across"
             },
             {
               value: "onebank",
-              text: "It's along one bank or in this location only"
+              text: "It's only along this bank"
             },
             {
               divider: "or"

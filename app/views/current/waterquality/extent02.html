@@ -16,31 +16,35 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
+      <h1 class="govuk-heading-l">
+        How far along the {{ data['pollution-watertype']}} does the pollution stretch?
+      </h1>
+
       <form class="form" action="impact/aquaticlife" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
         {{ govukRadios({
           name: "waterquality-appearance",
-          fieldset: {
-            legend: {
-              text:  "How far approximately does the pollution stretch?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
-            }
+          hint: {
+            text: "This means how far along the side of the water you're on can you still see the pollution."
           },
           items: [
           {
             value: "500m",
-            text: "500 metres or more (about 6 minutes walk)"
+            text: "500 metres or more"
           },
             {
               value: "100m",
-              text: "More than 100 metres (a couple of minutes walk)"
+              text: "100 to 500 metres"
             },
             {
-              value: "less",
-              text: "Less than 100 metres (you can see where it begins and ends from one spot or without moving too much)"
+              value: "less-than-100",
+              text: "Less than 100 metres"
+            },
+            {
+              value: "small",
+              text: "A few metres (you can see where it begins and ends from one place)"
             },
             {
               divider: "or"
