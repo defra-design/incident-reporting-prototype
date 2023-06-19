@@ -19,15 +19,85 @@
       <form class="form" action="anonymous-answer" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 
-        {{ govukRadios({
-          classes: "govuk-radios--inline",
-          name: "anonymous",
+        {% set emailHtml %}
+        {{ govukInput({
+          id: "contact-by-email",
+          name: "contact-by-email",
+          type: "email",
+          autocomplete: "email",
+          spellcheck: false,
+          classes: "govuk-!-width-two-thirds",
+          label: {
+            text: "Email address"
+          }
+        }) }}
+        {% endset -%}
+
+        {% set phoneHtml %}
+        {{ govukInput({
+          id: "contact-by-phone",
+          name: "contact-by-phone",
+          type: "tel",
+          autocomplete: "tel",
+          classes: "govuk-!-width-two-thirds",
+          label: {
+            text: "Phone number"
+          }
+        }) }}
+        {% endset -%}
+
+        {% set detailsHtml %}
+        {{ govukInput({
+          label: {
+            text: "Full name",
+            classes: "govuk-label--m"
+          },
+          id: "full-name",
+          name: "full-name",
+          autocomplete: "name",
+          spellcheck: false
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "contact",
           fieldset: {
             legend: {
-              text: "Would you like to leave your contact details?",
+              text: "Contact details",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          hint: {
+            text: "Leave your email, phone number or both."
+          },
+          items: [
+            {
+              value: "email",
+              text: "Email",
+              conditional: {
+                html: emailHtml
+              }
+            },
+            {
+              value: "phone",
+              text: "Phone",
+              conditional: {
+                html: phoneHtml
+              }
+            }
+          ]
+        }) }}
+
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "updates",
+          fieldset: {
+            legend: {
+              text: "Would you like to get updates on your report?",
               isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
+              classes: "govuk-fieldset__legend--m"
             }
           },
           hint: {
@@ -36,7 +106,38 @@
           items: [
             {
               value: "yes",
-              text: "Yes"
+              text: "Yes",
+              conditional: {
+                html: updatesHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No (you can still check for updates online if needed)"
+            }
+          ]
+        }) }}
+
+
+        {% endset -%}
+
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "anonymous",
+          fieldset: {
+            legend: {
+              text: "Would you like to give your name and contact details?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                html: detailsHtml
+              }
             },
             {
               value: "no",
