@@ -52,8 +52,7 @@
         {% set detailsHtml %}
         {{ govukInput({
           label: {
-            text: "Full name",
-            classes: "govuk-label--m"
+            text: "Your name"
           },
           id: "full-name",
           name: "full-name",
@@ -65,8 +64,7 @@
           name: "contact",
           fieldset: {
             legend: {
-              text: "Contact details",
-              classes: "govuk-fieldset__legend--m"
+              text: "Contact details"
             }
           },
           hint: {
@@ -95,13 +93,8 @@
           name: "updates",
           fieldset: {
             legend: {
-              text: "Would you like to get updates on your report?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--m"
+              text: "Would you like to get updates on this issue?"
             }
-          },
-          hint: {
-            text: "We will only contact you if we need more help to solve the problem."
           },
           items: [
             {
@@ -126,7 +119,7 @@
           name: "anonymous",
           fieldset: {
             legend: {
-              text: "Would you like to give your name and contact details?",
+              text: "Can we contact you if we need more information?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

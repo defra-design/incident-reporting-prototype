@@ -21,26 +21,27 @@
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
           {{ govukRadios({
-            classes: "govuk-radios--inline",
+            classes: "govuk-radios",
             name: "noticeable",
             fieldset: {
               legend: {
-                text: "When the smell is there, can you smell it all the time?",
+                text: "How noticeable is the smell?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
             },
-            hint: {
-              text: "Answer no if it comes and goes, or you have to make an effort to smell it."
-            },
             items: [
               {
-                value: "yes",
-                text: "Yes"
+                value: "allthetime",
+                text: "You can smell it all the time, when breathing normally"
+              },
+              {
+                value: "faint",
+                text: "You notice it if you breathe deeply"
               },
               {
                 value: "no",
-                text: "No"
+                text: "It is very faint, you only notice it occasionally or if you try"
               }
             ]
           }) }}

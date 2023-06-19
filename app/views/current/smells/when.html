@@ -16,7 +16,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="recurring" method="post">
+      <form class="form" action="smell-strength" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
       {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
 
@@ -26,14 +26,28 @@
         namePrefix: "date-of-incident",
         fieldset: {
           legend: {
-            text: "Date the last time the smell was there (as near as possible)",
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--m"
+            text: "Date you noticed smell"
           }
-        },
-        hint: {
-          text: "For example, 27 3 2023"
         }
+      }) }}
+      {{ govukInput({
+        label: {
+          text: "Approximate time (optional)"
+        },
+        classes: "govuk-input--width-5",
+        id: "time",
+        name: "time"
+      }) }}
+      {% endset -%}
+
+      {% set timeHtml %}
+      {{ govukInput({
+        label: {
+          text: "Approximate time (optional)"
+        },
+        classes: "govuk-input--width-5",
+        id: "time",
+        name: "time"
       }) }}
       {% endset -%}
 
@@ -55,15 +69,24 @@
         items: [
           {
             value: "today",
-            text: "Today"
+            text: "Today",
+            conditional: {
+                html: timeHtml
+                }
           },
           {
             value: "yesterday",
-            text: "Yesterday"
+            text: "Yesterday",
+            conditional: {
+                html: timeHtml
+                }
           },
           {
             value: "thisweek",
-            text: "In the last week"
+            text: "In the last week",
+            conditional: {
+                html: otherHtml
+                }
           },
           {
             value: "date",
@@ -77,7 +100,7 @@
           },
           {
             value: "dunno",
-            text: "You do not know"
+            text: "You cannot remember"
           }
         ]
       }) }}
