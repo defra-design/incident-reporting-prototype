@@ -17,7 +17,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="../../anonymous" method="post">
+      <form class="form" action="../otherInfo" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
@@ -46,10 +46,6 @@
               text: "When answering, consider the effeects on yourself and anyone you live with."
             },
             items: [
-              {
-                value: "eyes",
-                text: "Watering eyes"
-              },
               {
                 value: "sick",
                 text: "Sickness or nausea"

@@ -25,23 +25,34 @@
             name: "noticeable",
             fieldset: {
               legend: {
-                text: "How noticeable is the smell?",
+                text: "How noticeable is the smell when it's there?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
             },
             items: [
               {
-                value: "allthetime",
-                text: "You can smell it all the time, when breathing normally"
+                value: "strong",
+                text: "You can smell it all the time when breathing normally"
+              },
+              {
+                value: "persistent",
+                text: "You notice it if you breathe in deeply"
               },
               {
                 value: "faint",
-                text: "You notice it if you breathe deeply"
+                text: "It is quite faint"
               },
               {
-                value: "no",
-                text: "It is very faint, you only notice it occasionally or if you try"
+                value: "veryfaint",
+                text: "It is very faint, you can only notice it if you try"
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "do-not-know",
+                text: "You cannot remember"
               }
             ]
           }) }}
