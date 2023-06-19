@@ -13,7 +13,7 @@ router.post('/incident-type-answer', function (req, res) {
     res.redirect('something-else')
   }
   else if (incidenttype == "flooding"){
-      res.redirect('flooding/flood-risk')
+      res.redirect('flooding/check-for-flood')
   }
   else if (incidenttype == "waterquality"){
       res.redirect('waterquality/watertype')
@@ -90,7 +90,7 @@ router.post('/flood-check-answer', function (req, res) {
   var check = req.session.data['flood-check']
 
   if (check == "no"){
-    res.redirect('flooding/check-for-flood')
+    res.redirect('flooding/flood-check')
   }
   else {
     res.redirect('flooding/flood-risk')
@@ -104,10 +104,7 @@ router.post('/flood-source-answer', function (req, res) {
     var source = req.session.data['flood-source']
     var risk = req.session.data['flood-or-risk']
 
-    if (source.includes("major-river")){
-        res.redirect('flooding/'+risk+'/name-of-river')
-    }
-    else if (source.includes("utilities") || source.includes("minor-river")){
+    if (source.includes("utilities") || source.includes("minor-river")){
         res.redirect('contact-local-council')
     }
     else
@@ -154,6 +151,18 @@ router.post('/anonymous-answer', function (req, res) {
 
   if (anonymous == "no"){
     // Send user to next page
+    res.redirect('updates')
+  }
+  else {
+    res.redirect('success')
+  }
+})
+
+router.post('/contact-answer', function (req, res) {
+
+  var anonymous = req.session.data['anonymous']
+
+  if (anonymous == "no"){
     res.redirect('success')
   }
   else {

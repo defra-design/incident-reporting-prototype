@@ -25,13 +25,8 @@
       {{ govukTextarea({
         name: "location-detail",
         id: "location-detail",
-        label: {
-          text: "Give any detail about the location that would help us locate the issue, such as nearby towns or landmarks",
-          classes: "govuk-label--m",
-          isPageHeading: true
-        },
         hint: {
-          text: "Do not include personal information, like someone's name."
+          text: "Give as much detail about the location a you can, such as nearby towns or landmarks."
         }
       }) }}
       {% from "govuk/components/input/macro.njk" import govukInput %}

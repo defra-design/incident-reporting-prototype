@@ -34,6 +34,18 @@
           }) }}
           {% endset -%}
 
+          {% set rivernameHtml %}
+          {{ govukInput({
+            id: "river-name",
+            name: "river-name",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Name of river (if known)"
+            }
+          }) }}
+          {% endset -%}
+
         {{ govukCheckboxes({
           name: "flood-source",
           fieldset: {
@@ -46,7 +58,10 @@
           items: [
           {
             value: "major-river",
-            text: "Major river"
+            text: "Major river",
+            conditional: {
+                html: rivernameHtml
+                }
           },
             {
               value: "minor-river",

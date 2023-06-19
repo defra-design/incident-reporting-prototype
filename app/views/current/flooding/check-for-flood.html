@@ -16,12 +16,12 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="/flood-check-answer" method="post">
+      <form class="form" action="../flood-check-answer" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
         {{ govukRadios({
-          classes: "govuk-radios--inline",
+          classes: "govuk-radios",
           name: "flood-check",
           fieldset: {
             legend: {
@@ -36,11 +36,11 @@
           items: [
             {
               value: "yes",
-              text: "Yes"
+              text: "Yes, this is a new report"
             },
             {
               value: "no",
-              text: "No"
+              text: "No, you have not checked"
             }
           ]
         }) }}
