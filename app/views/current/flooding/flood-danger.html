@@ -17,7 +17,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="../anonymous" method="post">
+      <form class="form" action="../evidence" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -38,7 +38,7 @@
           name: "flood-cause",
           fieldset: {
             legend: {
-              text: "What do you think may be at risk from flooding?",
+              text: "What properties are flooded or at risk from flooding?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

@@ -13,7 +13,7 @@ router.post('/incident-type-answer', function (req, res) {
     res.redirect('something-else')
   }
   else if (incidenttype == "flooding"){
-      res.redirect('flooding/flood-risk')
+      res.redirect('flooding/check-for-flood')
   }
   else if (incidenttype == "waterquality"){
       res.redirect('waterquality/watertype')
