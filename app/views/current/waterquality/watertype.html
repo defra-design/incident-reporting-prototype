@@ -74,7 +74,7 @@
           name: "pollution-watertype",
           fieldset: {
             legend: {
-              text: "In what kind of water course or feature have you seen pollution?",
+              text: "In what kind of water feature have you seen pollution?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -89,16 +89,9 @@
           },
             {
               value: "lake",
-              text: "A lake",
+              text: "A lake or resrvoir",
               conditional: {
                   html: lakenameHtml
-                  }
-            },
-            {
-              value: "reservoir",
-              text: "A reservoir",
-              conditional: {
-                  html: reservoirnameHtml
                   }
             },
             {
