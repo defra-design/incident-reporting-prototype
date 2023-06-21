@@ -90,7 +90,7 @@ router.post('/flood-check-answer', function (req, res) {
   var check = req.session.data['flood-check']
 
   if (check == "no"){
-    res.redirect('flooding/flood-check')
+    res.redirect('flooding/flood-risk')
   }
   else {
     res.redirect('flooding/flood-risk')
