@@ -13,7 +13,7 @@ router.post('/incident-type-answer', function (req, res) {
     res.redirect('something-else')
   }
   else if (incidenttype == "flooding"){
-      res.redirect('flooding/check-for-flood')
+      res.redirect('flooding/flood-risk')
   }
   else if (incidenttype == "waterquality"){
       res.redirect('waterquality/watertype')
@@ -104,7 +104,7 @@ router.post('/flood-source-answer', function (req, res) {
     var source = req.session.data['flood-source']
     var risk = req.session.data['flood-or-risk']
 
-    if (source.includes("utilities") || source.includes("minor-river")){
+    if (source.includes("utilities") || source.includes("minor-river") || source.includes("surface")){
         res.redirect('contact-local-council')
     }
     else

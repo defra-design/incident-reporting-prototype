@@ -22,6 +22,18 @@
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
+          {% set businessHtml %}
+          {{ govukInput({
+            id: "business-danger",
+            name: "business-danger",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details"
+            }
+          }) }}
+          {% endset -%}
+
           {% set otherHtml %}
           {{ govukInput({
             id: "other-danger",
@@ -58,7 +70,10 @@
             },
             {
               value: "commercial",
-              text: "Commercial or public buildings, for example shops or businesses"
+              text: "Commercial or public buildings, for example shops or businesses",
+              conditional: {
+                  html: otherHtml
+                  }
             },
             {
               value: "infrastructure",
