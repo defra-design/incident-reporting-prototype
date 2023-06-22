@@ -26,14 +26,35 @@
         namePrefix: "date-of-incident",
         fieldset: {
           legend: {
-            text: "Date you saw the incident (as near as possible)",
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--m"
+            text: "Date",
+            classes: "govuk-fieldset__legend--s"
           }
         },
         hint: {
           text: "For example, 27 3 2023"
         }
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Approximate time (optional)",
+          classes: "govuk-fieldset__legend--s"
+        },
+        classes: "govuk-input--width-5",
+        id: "time",
+        name: "time"
+      }) }}
+      {% endset -%}
+
+      {% set timeHtml %}
+      {{ govukInput({
+        label: {
+          text: "Approximate time (optional)",
+          classes: "govuk-fieldset__legend--s"
+        },
+        classes: "govuk-input--width-5",
+        id: "time",
+        name: "time"
       }) }}
       {% endset -%}
 
@@ -44,26 +65,35 @@
         name: "current",
         fieldset: {
           legend: {
-            text: "When did you see this happen?",
+            text: "When did this happen?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
         hint: {
-          text: "If you've seen it happen more than once here, give the most recent time."
+          text: "Give the most recent time if it's happened more than once."
         },
         items: [
           {
             value: "today",
-            text: "Today"
+            text: "Today",
+            conditional: {
+                html: timeHtml
+                }
           },
           {
             value: "yesterday",
-            text: "Yesterday"
+            text: "Yesterday",
+            conditional: {
+                html: timeHtml
+                }
           },
           {
             value: "thisweek",
-            text: "In the last week"
+            text: "In the last week",
+            conditional: {
+                html: otherHtml
+                }
           },
           {
             value: "date",

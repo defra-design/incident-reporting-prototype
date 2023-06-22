@@ -45,7 +45,7 @@ router.post('/caughtorkilled-answer', function (req, res) {
     res.redirect('fishing/number-of-anglers')
   }
   else {
-      res.redirect("fishing/current")
+      res.redirect("fishing/type-of-fish")
   }
 })
 
@@ -57,7 +57,7 @@ router.post('/current-answer', function (req, res) {
     res.redirect('fishing/otherInfo')
   }
   else {
-      res.redirect("fishing/type-of-fish")
+      res.redirect("fishing/when")
   }
 })
 

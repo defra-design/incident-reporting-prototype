@@ -16,7 +16,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="when" method="post">
+      <form class="form" action="current" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
@@ -25,7 +25,7 @@
           name: "anglers-number",
           fieldset: {
             legend: {
-              text: "Have you seen more than one person involved in illegal fishing here?",
+              text: "Is there more than one person involved?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
