@@ -16,9 +16,6 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <h1 class="govuk-heading-l">
-        Where can you notice the smell?
-      </h1>
       <form class="form" action="smell-source" method="post">
       {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
@@ -26,7 +23,7 @@
         name: "more-detail",
         id: "more-detail",
         label: {
-          text: "Give any detail about the area affected by the smell that would help us investigate",
+          text: "Where have you noticed the smell?",
           classes: "govuk-label--m",
           isPageHeading: true
         }
