@@ -24,22 +24,26 @@
           name: "flood-or-risk",
           fieldset: {
             legend: {
-              text: "Are you reporting a flood, or a risk of a flood?",
+              text: "What do you want to report?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            html: "For example, a blockage to a river which will cause a flood if not removed would be a risk of a flood."
+            html: "."
           },
           items: [
             {
               value: "flood",
-              text: "A flood"
+              text: "Flooding happening now"
             },
             {
               value: "risk",
-              text: "A risk of a flood"
+              text: "Something at risk of flooding"
+            },
+            {
+              value: "past",
+              text: "Historic flooding, that's now ended"
             }
           ]
         }) }}

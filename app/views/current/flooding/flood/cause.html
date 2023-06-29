@@ -41,7 +41,31 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details of what you think is stopping the drainage"
+              text: "Give details - include whether it's a domestic or public drain and what's blocking it"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set defenceHtml %}
+          {{ govukInput({
+            id: "defences-more",
+            name: "defences-more",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set riverblockHtml %}
+          {{ govukInput({
+            id: "river-block",
+            name: "river-block",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of the blockage, for example if it's a tree"
             }
           }) }}
           {% endset -%}
@@ -66,18 +90,21 @@
               },
               {
                 value: "defence-damage",
-                text: "Problem with flood defences",
+                text: "Problem with flood defences or water management systems, for example a sluice gate",
                 conditional: {
                     html: defenceHtml
                     }
               },
               {
                 value: "blocked-river",
-                text: "The river or watercourse is blocked"
+                text: "Something is blocking the river or watercourse",
+                conditional: {
+                    html: riverblockHtml
+                    }
               },
               {
                 value: "blocked-drain",
-                text: "A drain is blocked",
+                text: "A blocked drain",
                 conditional: {
                     html: blockHtml
                     }

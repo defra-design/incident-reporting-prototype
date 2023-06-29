@@ -19,7 +19,7 @@
       <h1 class="govuk-heading-l">
         Where is the {{ data['incident-type']}}?
       </h1>
-      <form class="form" action="success" method="post">
+      <form class="form" action="outcomes/success" method="post">
       {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
       {{ govukTextarea({

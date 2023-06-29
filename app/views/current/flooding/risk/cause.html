@@ -22,18 +22,6 @@
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
-        {% set defenceHtml %}
-        {{ govukInput({
-          id: "defences-more",
-          name: "defences-more",
-          spellcheck: false,
-          classes: "govuk-!-width-two-third",
-          label: {
-            text: "Give details"
-          }
-        }) }}
-        {% endset -%}
-
         {% set otherHtml %}
           {{ govukInput({
             id: "other-source",
@@ -53,7 +41,31 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details - include whether it's a domestic or public drain"
+              text: "Give details - include whether it's a domestic or public drain and what's blocking it"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set defenceHtml %}
+          {{ govukInput({
+            id: "defenceMore",
+            name: "defenceMore",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set riverblockHtml %}
+          {{ govukInput({
+            id: "river-block",
+            name: "river-block",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of the blockage, for example if it's a tree"
             }
           }) }}
           {% endset -%}
@@ -82,14 +94,17 @@
             },
             {
               value: "defence-damage",
-              text: "Problem with flood defences",
+              text: "Problem with flood defences or water management systems, for example a sluice gate",
               conditional: {
                   html: defenceHtml
                   }
             },
             {
               value: "blocked-river",
-              text: "A blockage in the river or watercourse"
+              text: "Something is blocking the river or watercourse",
+              conditional: {
+                  html: riverblockHtml
+                  }
             },
             {
               value: "blocked-drain",
