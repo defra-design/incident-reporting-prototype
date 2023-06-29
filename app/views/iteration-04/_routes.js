@@ -1,0 +1,174 @@
+//
+// For guidance on how to create routes see:
+// https://prototype-kit.service.gov.uk/docs/create-routes
+//
+const express = require('express')
+const router = express.Router()
+
+router.post('/incident-type-answer', function (req, res) {
+
+  var incidenttype = req.session.data['incident-type']
+
+  if (incidenttype == "other"){
+    res.redirect('something-else')
+  }
+  else if (incidenttype == "flooding"){
+      res.redirect('flooding/check-for-flood')
+  }
+  else if (incidenttype == "waterquality"){
+      res.redirect('waterquality/watertype')
+  }
+  else {
+    res.redirect(incidenttype+'/location')
+  }
+})
+
+
+// Fishing
+
+router.post('/fishing-reason-answer', function (req, res) {
+
+  var whyillegal = req.session.data['fish-illegality']
+
+  if (whyillegal.includes("equipment")){
+      res.redirect("fishing/equipment")
+  } else {
+      res.redirect("fishing/caughtorkilled")
+  }
+})
+
+router.post('/caughtorkilled-answer', function (req, res) {
+
+  var fishtaken = req.session.data['fish-taken']
+
+  if (fishtaken == 'no'){
+    res.redirect('fishing/number-of-anglers')
+  }
+  else {
+      res.redirect("fishing/type-of-fish")
+  }
+})
+
+router.post('/current-answer', function (req, res) {
+
+  var ongoing = req.session.data['ongoing']
+
+  if (ongoing == 'yes'){
+    res.redirect('fishing/otherInfo')
+  }
+  else {
+      res.redirect("fishing/when")
+  }
+})
+
+router.post('/fish-type-answer', function (req, res) {
+
+  var fishtype = req.session.data['fish-type']
+
+  if (fishtype.includes("salmon")){
+      res.redirect("fishing/number-of-fish")
+  }
+  else {
+      res.redirect("fishing/number-of-anglers")
+  }
+})
+
+// Flooding
+
+router.post('/flood-risk-answer', function (req, res) {
+
+  var risk = req.session.data['flood-or-risk']
+
+  res.redirect("flooding/"+risk+"/source")
+
+})
+
+// optional - exit loop to check for flood before reporting
+
+router.post('/flood-check-answer', function (req, res) {
+
+  var check = req.session.data['flood-check']
+
+  if (check == "no"){
+    res.redirect('flooding/flood-risk')
+  }
+  else {
+    res.redirect('flooding/flood-risk')
+  }
+})
+
+// optional - exit loop to whether in EA remit
+
+router.post('/flood-source-answer', function (req, res) {
+
+    var source = req.session.data['flood-source']
+    var risk = req.session.data['flood-or-risk']
+
+    if (source.includes("utilities") || source.includes("minor-river") || source.includes("surface")){
+        res.redirect('contact-local-council')
+    }
+    else
+    {
+    res.redirect("flooding/"+risk+"/location")
+    }
+  })
+
+// SMELLS
+
+router.post('/smell-source-answer', function (req, res) {
+
+  var source = req.session.data['smell-source']
+
+  if (source == 'no'){
+    res.redirect('smells/smell-description')
+  }
+  else {
+      res.redirect("smells/smell-strength")
+  }
+})
+
+
+// Water waterquality
+
+router.post('/aquaticlife-answer', function (req, res) {
+
+  var deadfish = req.session.data['deadfish']
+
+  if (deadfish == 'no'){
+    res.redirect('anonymous')
+  }
+  else {
+      res.redirect("waterquality/impact/aquaticlife02")
+  }
+})
+
+// Contact details
+
+router.post('/anonymous-answer', function (req, res) {
+
+  // Make a variable and give it the value from 'how-many-balls'
+  var anonymous = req.session.data['anonymous']
+
+  if (anonymous == "no"){
+    // Send user to next page
+    res.redirect('updates')
+  }
+  else {
+    res.redirect('success')
+  }
+})
+
+router.post('/contact-answer', function (req, res) {
+
+  var anonymous = req.session.data['anonymous']
+
+  if (anonymous == "no"){
+    res.redirect('success')
+  }
+  else {
+    res.redirect('personal-details')
+  }
+})
+
+
+module.exports = router

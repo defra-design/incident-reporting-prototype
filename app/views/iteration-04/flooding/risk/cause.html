@@ -1,0 +1,127 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="imminence" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set defenceHtml %}
+        {{ govukInput({
+          id: "defences-more",
+          name: "defences-more",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give details"
+          }
+        }) }}
+        {% endset -%}
+
+        {% set otherHtml %}
+          {{ govukInput({
+            id: "other-source",
+            name: "other-source",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set blockHtml %}
+          {{ govukInput({
+            id: "drain-block",
+            name: "drain-block",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of what exactly is blocked, including whether it's a domestic drain"
+            }
+          }) }}
+          {% endset -%}
+
+        {{ govukCheckboxes({
+          name: "flood-cause",
+          fieldset: {
+            legend: {
+              text: "Why do you think there's a risk of flooding here?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "recurring",
+            text: "It's flooded here before"
+          },
+          {
+            value: "high-water",
+            text: "The water level is unusually high"
+          },
+            {
+              value: "banks-damage",
+              text: "Damage to the banks of river or watercourse"
+            },
+            {
+              value: "defence-damage",
+              text: "Problem with flood defences",
+              conditional: {
+                  html: defenceHtml
+                  }
+            },
+            {
+              value: "blocked-river",
+              text: "A blockage in the river or watercourse"
+            },
+            {
+              value: "blocked-drain",
+              text: "A blocked drain",
+              conditional: {
+                  html: blockHtml
+                  }
+            },
+            {
+              value: "other",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "do-not-know",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

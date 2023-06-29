@@ -10,6 +10,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 router.use('/iteration-01', require('./views/iteration-01/_routes'));
 router.use('/iteration-02', require('./views/iteration-02/_routes'));
 router.use('/iteration-03', require('./views/iteration-03/_routes'));
+router.use('/iteration-04', require('./views/iteration-04/_routes'));
 // current sprint, remember to add older sprint when adding a new folder!
 
 router.use('/current', require('./views/current/_routes'));
