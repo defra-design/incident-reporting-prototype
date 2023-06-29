@@ -53,7 +53,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details of what is stopping the drainage"
+              text: "Give details of what exactly is blocked, including whether it's a domestic drain"
             }
           }) }}
           {% endset -%}
@@ -89,11 +89,11 @@
             },
             {
               value: "blocked-river",
-              text: "The river or watercourse is blocked"
+              text: "A blockage in the river or watercourse"
             },
             {
               value: "blocked-drain",
-              text: "A drain is blocked",
+              text: "A blocked drain",
               conditional: {
                   html: blockHtml
                   }
