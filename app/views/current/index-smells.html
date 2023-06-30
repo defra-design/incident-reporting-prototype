@@ -1,0 +1,53 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report a smell
+    </h1>
+    <p>Use this service to report persistent or unpleasant smells that affect where you live or your daily life.</p>
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p>You will need at least the following information:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>a description and a pinpoint on a map (if possible) where you noticed the smell</li>
+      <li>dates and approximate times of when you have noticed the smell</li>
+      <li>a description of how the smell affects you and your daily life</li>
+    </ul>
+
+<p>You do not have to give your personal details if you do not want to.</p>
+
+{{ govukButton({
+  text: "Start now",
+  href: "smells/location.html",
+  isStartButton: true
+}) }}
+<h2 class="govuk-heading-l">Other environmental issues or reporting by phone</h2>
+<p>You can report the following issues to the Environment Agency over the phone, including:</p>
+  <ul class="govuk-list govuk-list--bullet">
+<li>damage to major rivers or river banks</li>
+<li>dead fish</li>
+<li><a href="index-flood">flooding or risk of flooding from main rivers or the sea</a></li>
+<li>people taking water illegally from the environment</li>
+<li>incidents at waste sites</li>
+<li>pollution</li>
+<li>changes in river levels or flow</li>
+</ul>
+<div class="govuk-inset-text">
+<ul class="govuk-list">
+  <li>Environment Agency incident hotline</li>
+  <li>Telephone: 020 7946 0101</li>
+  <li>24 hours</li>
+</ul>
+</div>
+
+  </div>
+</div>
+
+{% endblock %}
