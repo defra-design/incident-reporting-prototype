@@ -38,7 +38,7 @@
           name: "fish-equipment",
           fieldset: {
             legend: {
-              text: "Are they using any of the following equipment?",
+              text: "Are they using any of the following to catch or kill fish?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -55,6 +55,14 @@
             {
               value: "explosives",
               text: "Explosives"
+            },
+            {
+              value: "fireams",
+              text: "Spears, crossbows or firearms"
+            },
+            {
+              value: "poisons",
+              text: "Poison or chemicals"
             },
             {
               value: "other",
@@ -79,7 +87,11 @@
         }) }}
 
       </form>
-
+      {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+      {{ govukWarningText({
+        text: "Dial 999 if anyone is in immediate danger.",
+        iconFallbackText: "Warning"
+      }) }}
     </div>
   </div>
 
