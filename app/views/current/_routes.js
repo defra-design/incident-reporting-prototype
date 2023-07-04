@@ -174,4 +174,45 @@ router.post('/contact-answer', function (req, res) {
 })
 
 
+
+
+
+// Location
+
+router.post('/location-do-you-know', function (req, res) {
+
+  var check = req.session.data['location-check']
+
+  if (check == "no"){
+    res.redirect('location/location-mapping')
+  }
+  else {
+    res.redirect('location/location-address')
+  }
+})
+
+router.post('/location-mapping', function (req, res) {
+
+  var check = req.session.data['location-mapping']
+
+  if (check == "no"){
+    res.redirect('location/location-description')
+  }
+  else {
+    res.redirect('location/location-address')
+  }
+})
+
+router.post('/location-mapping-check', function (req, res) {
+
+  var check = req.session.data['location-mapping-check']
+
+  if (check == "no"){
+    res.redirect('location/location-description')
+  }
+  else {
+    res.redirect('location/location-end')
+  }
+})
+
 module.exports = router
