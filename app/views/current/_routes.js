@@ -203,6 +203,19 @@ router.post('/location-mapping', function (req, res) {
   }
 })
 
+router.post('/location-mapping-pinpoint', function (req, res) {
+
+  var check = req.session.data['location-mapping-pinpoint']
+
+  if (check == "no"){
+    res.redirect('location/location-end')
+  }
+  else {
+    res.redirect('location/location-mapping-option')
+  }
+})
+
+
 router.post('/location-mapping-check', function (req, res) {
 
   var check = req.session.data['location-mapping-check']

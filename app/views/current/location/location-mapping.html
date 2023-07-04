@@ -5,29 +5,10 @@
 {% endblock %}
 
 {% block content %}
-      <!-- this is for the map using shapes -->
-      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/leaflet@1/dist/leaflet.css">
-      <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/leaflet@1/dist/leaflet-src.js"></script>
-      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/leaflet-control-geocoder@2/dist/Control.Geocoder.css">
-      <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/leaflet-control-geocoder@2/dist/Control.Geocoder.js"></script>
-<!-- this is for the map using shapes -->
-<style>
-  body {
-  display: flex;
-  flex-direction: column;
-}
-
-#mapId {
-  min-height:600px; width: 100%; height: 100%;
-}
-
-</style>
 
   <div class="govuk-grid-row">
     
     <div class="govuk-grid-column-two-thirds">
-
-      
 
       <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
         <h1 class="govuk-fieldset__heading">
@@ -55,94 +36,43 @@
       
         <textarea class="govuk-textarea" id="more-detail" name="more-detail" rows="5" aria-describedby="more-detail-hint"></textarea>
       </div> 
-    </div>
 
-    <div style="clear: both;"></div>
 
-    <div class="govuk-grid-column-full">
-      <div class="govuk-form-group">
-        <fieldset class="govuk-fieldset" aria-describedby="contact-hint">
-          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-            <h1 class="govuk-fieldset__heading">
-              Do you want to pin point this on a map?
-            </h1>
-          </legend>
-          <div id="contact-hint" class="govuk-hint">
-            Select one option.
-          </div>
-          <div class="govuk-radios" data-module="govuk-radios">
-            <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="contact-2" name="contact" type="radio" value="phone" data-aria-controls="conditional-contact-2">
-              <label class="govuk-label govuk-radios__label" for="contact-2">
-                Yes
-              </label>
-            </div>
-            <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-contact-2">
-              
-            <!-- this is for the map using shapes -->
-              <div id="mapId"></div>
-            
-              
-            </div>
-            <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="contact-3" name="contact" type="radio" value="text" data-aria-controls="conditional-contact-3">
-              <label class="govuk-label govuk-radios__label" for="contact-3">
-                No
-              </label>
-            </div>
-          </div>
-        </fieldset>
-      </div>      
-      
-      {{ govukButton({
-        text: "Continue",
-        href: "location-end.html",
-        isStartButton: false
+    <form class="form" action="../location-mapping-pinpoint" method="post">
+
+      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+    
+      {{ govukRadios({
+        classes: "govuk-radios--inline",
+        name: "location-mapping-pinpoint",
+        fieldset: {
+          legend: {
+            text: "Do you want to pin point this on a map?",
+            isPageHeading: false,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
       }) }}
-
-      
-
-
-
-
+    
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    
+    </form>
 
     </div>
+
   </div>
 
-
-
-<!-- this is for the map using shapes -->
-<script>
-  'use strict';
-
-var myMap = L.map('mapId', { zoomControl: false })
-	.setView([-23.9608, -46.3331], 13);
-
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
-}).addTo(myMap);
-
-var marker = L.marker([-23.9608, -46.3331])
-  .addTo(myMap)
-  .bindPopup('<b>Santos - SP</b>')
-  .openPopup();
-
-L.Control.geocoder({
-  defaultMarkGeocode: false,
-  placeholder: "Search address..."
-}).on('markgeocode', function(e) {
-    var bbox = e.geocode.bbox;
-    var poly = L.polygon([
-      bbox.getSouthEast(),
-      bbox.getNorthEast(),
-      bbox.getNorthWest(),
-      bbox.getSouthWest()
-    ]).addTo(myMap);
-    myMap.fitBounds(poly.getBounds());
-  })
-  .addTo(myMap);
-
-</script>
 
 {% endblock %}

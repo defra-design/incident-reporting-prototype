@@ -5,19 +5,13 @@
 {% endblock %}
 
 {% block content %}
-<!-- Include leaflet -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-<!-- Include geosearch -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet-geosearch@3.0.6/dist/geosearch.css">
-<script src="https://unpkg.com/leaflet-geosearch@3.0.6/dist/geosearch.umd.js"></script>
-
+      <!-- this is for the map using shapes -->
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/leaflet@1/dist/leaflet.css">
+      <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/leaflet@1/dist/leaflet-src.js"></script>
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/leaflet-control-geocoder@2/dist/Control.Geocoder.css">
+      <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/leaflet-control-geocoder@2/dist/Control.Geocoder.js"></script>
 <!-- this is for the map using shapes -->
 <style>
-  body {
-  display: flex;
-  flex-direction: column;
-}
 
 #mapId {
   min-height:600px; width: 100%; height: 100%;
@@ -33,74 +27,29 @@
 
       <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
         <h1 class="govuk-fieldset__heading">
-          Where is the flood?
+          Pinpoint the map
         </h1>
         <div id="location-hint" class="govuk-hint">
-          Town, city, postcode or river in England
+          Leaving this in if wanted?
         </div>
       </legend>
 
-      <div class="govuk-form-group">
-        <input class="govuk-input" id="address-line-1" name="address-line-1" type="text" autocomplete="address-line1">
-      </div>
-
-      <div class="govuk-form-group">
-          <label class="govuk-label" for="sort-code">
-            Where exactly is flooded?
-          </label>
-        
-        
-        <div id="more-detail-hint" class="govuk-hint">
-          Give any detail that would help us locate the issue, such as nearby towns or landmarks.
-        </div>
-      
-      
-        <textarea class="govuk-textarea" id="more-detail" name="more-detail" rows="5" aria-describedby="more-detail-hint"></textarea>
-      </div> 
-    </div>
-
-    <div style="clear: both;"></div>
-
-    <div class="govuk-grid-column-full">
-      <div class="govuk-form-group">
-        <fieldset class="govuk-fieldset" aria-describedby="contact-hint">
-          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-            <h1 class="govuk-fieldset__heading">
-              Do you want to pin point this on a map?
-            </h1>
-          </legend>
-          <div id="contact-hint" class="govuk-hint">
-            Select one option.
-          </div>
-          <div class="govuk-radios" data-module="govuk-radios">
-            <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="contact-2" name="contact" type="radio" value="phone" data-aria-controls="conditional-contact-2">
-              <label class="govuk-label govuk-radios__label" for="contact-2">
-                Yes
-              </label>
-            </div>
-            <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-contact-2">
-              
-            <!-- Map div -->
- <div id="map" style="min-height:600px; width: 100%; height: 100%;"></div>
+            <!-- this is for the map using shapes -->
+              <div id="mapId"></div>
             
+          <br><br><br>
+
+              {{ govukButton({
+                text: "Continue",
+                href: "location-end.html",
+                isStartButton: false
+              }) }}
               
-            </div>
-            <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="contact-3" name="contact" type="radio" value="text" data-aria-controls="conditional-contact-3">
-              <label class="govuk-label govuk-radios__label" for="contact-3">
-                No
-              </label>
-            </div>
+
           </div>
-        </fieldset>
       </div>      
       
-      {{ govukButton({
-        text: "Continue",
-        href: "location-end.html",
-        isStartButton: false
-      }) }}
+
 
       
 
@@ -115,15 +64,31 @@
 
 <!-- this is for the map using shapes -->
 <script>
-  const map = L.map('map').setView([52.370, 4.904], 100);
-L.tileLayer('//{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  'use strict';
 
-const search = new GeoSearch.GeoSearchControl({
-  provider: new GeoSearch.OpenStreetMapProvider(),
-  style: 'bar'
-});
+var myMap = L.map('mapId', { zoomControl: false })
+	.setView([51.5072, -0.1276], 13);
+  
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
+}).addTo(myMap);
 
-map.addControl(search);
+L.Control.geocoder({
+  defaultMarkGeocode: false,
+  placeholder: "Search address..."
+}).on('markgeocode', function(e) {
+    var bbox = e.geocode.bbox;
+    var poly = L.polygon([
+      bbox.getSouthEast(),
+      bbox.getNorthEast(),
+      bbox.getNorthWest(),
+      bbox.getSouthWest()
+    ]).addTo(myMap);
+    myMap.fitBounds(poly.getBounds());
+  })
+  .addTo(myMap);
+
 </script>
 
 {% endblock %}
