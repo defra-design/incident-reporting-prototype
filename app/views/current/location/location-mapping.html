@@ -7,16 +7,13 @@
 {% block content %}
 
   <div class="govuk-grid-row">
-    
+
     <div class="govuk-grid-column-two-thirds">
 
       <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
         <h1 class="govuk-fieldset__heading">
-          Where is the flood?
+          What is the nearest town, village or landmark to the flood?
         </h1>
-        <div id="location-hint" class="govuk-hint">
-          Town, city, postcode or river in England
-        </div>
       </legend>
 
       <div class="govuk-form-group">
@@ -25,29 +22,29 @@
 
       <div class="govuk-form-group">
           <label class="govuk-label" for="sort-code">
-            Where exactly is flooded?
+            Can you give any more details on the location?
           </label>
-        
-        
+
+
         <div id="more-detail-hint" class="govuk-hint">
-          Give any detail that would help us locate the issue, such as nearby towns or landmarks.
+          For example, which side of the river it's on, or distance and direction from the nearest town.
         </div>
-      
-      
+
+
         <textarea class="govuk-textarea" id="more-detail" name="more-detail" rows="5" aria-describedby="more-detail-hint"></textarea>
-      </div> 
+      </div>
 
 
     <form class="form" action="../location-mapping-pinpoint" method="post">
 
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
-    
+
       {{ govukRadios({
         classes: "govuk-radios--inline",
         name: "location-mapping-pinpoint",
         fieldset: {
           legend: {
-            text: "Do you want to pin point this on a map?",
+            text: "Could you pinpoint this on a map?",
             isPageHeading: false,
             classes: "govuk-fieldset__legend--l"
           }
@@ -63,11 +60,11 @@
           }
         ]
       }) }}
-    
+
       {{ govukButton({
         text: "Continue"
       }) }}
-    
+
     </form>
 
     </div>

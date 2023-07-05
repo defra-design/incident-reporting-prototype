@@ -20,23 +20,23 @@
 </style>
 
   <div class="govuk-grid-row">
-    
+
     <div class="govuk-grid-column-two-thirds">
 
-      
+
 
       <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
         <h1 class="govuk-fieldset__heading">
-          Pinpoint the map
+          Can you pinpoint the location on the below map?
         </h1>
         <div id="location-hint" class="govuk-hint">
-          Leaving this in if wanted?
+          Double tap or click to place a pin - when you're happy with the location, press continue.
         </div>
       </legend>
 
             <!-- this is for the map using shapes -->
               <div id="mapId"></div>
-            
+
           <br><br><br>
 
               {{ govukButton({
@@ -44,14 +44,14 @@
                 href: "location-end.html",
                 isStartButton: false
               }) }}
-              
+
 
           </div>
-      </div>      
-      
+      </div>
 
 
-      
+
+
 
 
 
@@ -68,7 +68,7 @@
 
 var myMap = L.map('mapId', { zoomControl: false })
 	.setView([51.5072, -0.1276], 13);
-  
+
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'

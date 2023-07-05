@@ -16,7 +16,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      
+
 
       <form class="form" action="../location-do-you-know" method="post">
 
@@ -27,13 +27,13 @@
           name: "location-check",
           fieldset: {
             legend: {
-              text: "Do you know the address?",
+              text: "Do you have an address for where this is happening?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            html: "We may already know about the flooding. <a href='https://www.gov.uk/check-flooding'>Check for flooding</a> before you report."
+            html: "<a href='https://www.gov.uk/check-flooding'>Check for flooding</a> before you report."
           },
           items: [
             {
@@ -50,13 +50,13 @@
         {{ govukButton({
           text: "Continue"
         }) }}
-        
+
       </form>
 
 
 
 
-      
+
     </div>
   </div>
 
