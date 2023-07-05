@@ -65,6 +65,10 @@
               text: "Poison or chemicals"
             },
             {
+              value: "electrical",
+              text: "Electric 'stun' devices"
+            },
+            {
               value: "other",
               text: "Something else",
               conditional: {
@@ -89,7 +93,7 @@
       </form>
       {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
       {{ govukWarningText({
-        text: "Dial 999 if anyone is in immediate danger.",
+        text: "Dial 999 if you think anyone is in immediate danger.",
         iconFallbackText: "Warning"
       }) }}
     </div>
