@@ -36,12 +36,12 @@
 
           {% set blockHtml %}
           {{ govukInput({
-            id: "drain-block",
-            name: "drain-block",
+            id: "block",
+            name: "block",
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details of the blocked drain, include whether it's a domestic or public drain"
+              text: "Describe what's causing the blockage, for example if it's a tree"
             }
           }) }}
           {% endset -%}
@@ -53,7 +53,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details of the problem with the flood defences"
+              text: "Give details of the problem with the flood defences or water management"
             }
           }) }}
           {% endset -%}
@@ -96,15 +96,8 @@
                     }
               },
               {
-                value: "blocked-river",
-                text: "Something is blocking the river or watercourse",
-                conditional: {
-                    html: riverblockHtml
-                    }
-              },
-              {
-                value: "blocked-drain",
-                text: "A blocked drain",
+                value: "blockage",
+                text: "There's something blocking the normal flow of water",
                 conditional: {
                     html: blockHtml
                     }
