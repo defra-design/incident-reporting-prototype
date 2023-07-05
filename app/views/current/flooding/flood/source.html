@@ -16,87 +16,12 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-
+      <h1 class="govuk-heading-l">
+        Where do you think the water is coming from?
+      </h1>
       <form class="form" action="../../flood-source-answer" method="post">
 
-        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-        {% from "govuk/components/input/macro.njk" import govukInput %}
-
-          {% set otherHtml %}
-          {{ govukInput({
-            id: "other-source",
-            name: "other-source",
-            spellcheck: false,
-            classes: "govuk-!-width-two-third",
-            label: {
-              text: "Give details"
-            }
-          }) }}
-          {% endset -%}
-
-          {% set rivernameHtml %}
-          {{ govukInput({
-            id: "river-name",
-            name: "river-name",
-            spellcheck: false,
-            classes: "govuk-!-width-one-third",
-            label: {
-              text: "Name of river (if known)"
-            }
-          }) }}
-          {% endset -%}
-
-        {{ govukCheckboxes({
-          name: "flood-source",
-          fieldset: {
-            legend: {
-              text: "Where has the floodwater come from?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
-            }
-          },
-          items: [
-          {
-            value: "major-river",
-            text: "A river",
-            conditional: {
-                html: rivernameHtml
-                }
-          },
-            {
-              value: "surface",
-              text: "Surface water, for example heavy rainfall that has not drained away"
-            },
-            {
-              value: "drains",
-              text: "Overflowing drains"
-            },
-            {
-              value: "utilities",
-              text: "Burst water pipes or 'mains'"
-            },
-            {
-              value: "sea",
-              text: "The sea"
-            },
-            {
-              value: "other",
-              text: "Something else",
-              conditional: {
-                  html: otherHtml
-                  }
-            },
-            {
-              divider: "or"
-            },
-            {
-              value: "do-not-know",
-              text: "You do not know"
-            }
-          ]
-        }) }}
-
-
+          {% include "../common-includes/source-list.html" %}
         {{ govukButton({
           text: "Continue"
         }) }}
