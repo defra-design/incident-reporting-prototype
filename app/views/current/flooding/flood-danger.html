@@ -17,7 +17,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="../evidence" method="post">
+      <form class="form" action="flood-appearance" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -50,7 +50,7 @@
           name: "flood-cause",
           fieldset: {
             legend: {
-              text: "What properties are already flooded or at risk from further flooding?",
+              text: "?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -58,11 +58,11 @@
           items: [
           {
             value: "home",
-            text: "Your home, including any attachments such as a garage"
+            text: "Your home or parts of it, including your garage if attached"
           },
             {
               value: "garden",
-              text: "Other property you own, for example your garden or detached outbuildings"
+              text: "Other property you own, for example your garden, sheds or a detached garage"
             },
             {
               value: "otherresidential",
