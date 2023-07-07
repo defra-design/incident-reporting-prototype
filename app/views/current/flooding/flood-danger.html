@@ -41,16 +41,16 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details"
+              text: "Give details of what's at risk from the flooding"
             }
           }) }}
           {% endset -%}
 
         {{ govukCheckboxes({
-          name: "flood-cause",
+          name: "flood-danger",
           fieldset: {
             legend: {
-              text: "?",
+              text: "What is flooded or at risk of flooding?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

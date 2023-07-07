@@ -54,7 +54,7 @@ router.post('/fishing-current-answer', function (req, res) {
   var ongoing = req.session.data['ongoing']
 
   if (ongoing == 'yes'){
-      res.redirect('fishing/otherInfo')
+      res.redirect('fishing/reportreason')
   }
   else {
       res.redirect("fishing/when")
@@ -107,7 +107,7 @@ router.post('/flood-source-answer', function (req, res) {
     var source = req.session.data['flood-source']
     var risk = req.session.data['flood-or-risk']
 
-    if (source.includes("utilities") || source.includes("minor-river") || source.includes("surface")){
+    if (source.includes("utilities") || source.includes("minor-river") || source.includes("drains")){
         res.redirect('outcomes/contact-local-council')
     }
     else
@@ -126,12 +126,12 @@ router.post('/smell-source-answer', function (req, res) {
     res.redirect('smells/smell-description')
   }
   else {
-      res.redirect("smells/smell-strength")
+    res.redirect("smells/smell-strength")
   }
 })
 
 
-// Water waterquality
+// Water quality
 
 router.post('/aquaticlife-answer', function (req, res) {
 
@@ -141,7 +141,7 @@ router.post('/aquaticlife-answer', function (req, res) {
     res.redirect('anonymous')
   }
   else {
-      res.redirect("waterquality/impact/aquaticlife02")
+    res.redirect("waterquality/impact/aquaticlife02")
   }
 })
 
