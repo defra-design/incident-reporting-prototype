@@ -16,7 +16,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="recurring" method="post">
+      <form class="form" action="current" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
       {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
 
@@ -43,7 +43,7 @@
       {% set timeHtml %}
       {{ govukInput({
         label: {
-          text: "Approximate time (optional)"
+          text: "Approximate time"
         },
         classes: "govuk-input--width-5",
         id: "time",
@@ -58,13 +58,13 @@
         name: "current",
         fieldset: {
           legend: {
-            text: "When did you last notice the smell?",
+            text: "When did the smell start?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
         hint: {
-          text: "If it's happened more than once, give the most recent time."
+          text: "If the smell has happened more than once, give the most recent occasion"
         },
         items: [
           {

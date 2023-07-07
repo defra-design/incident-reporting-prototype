@@ -16,7 +16,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="clothes" method="post">
+      <form class="form" action="smell-source" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
@@ -25,7 +25,7 @@
             name: "noticeable",
             fieldset: {
               legend: {
-                text: "How noticeable is the smell when it's there?",
+                text: "How strong is the smell?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
@@ -33,7 +33,7 @@
             items: [
               {
                 value: "strong",
-                text: "You can smell it all the time when breathing normally"
+                text: "You can smell it when breathing normally"
               },
               {
                 value: "persistent",

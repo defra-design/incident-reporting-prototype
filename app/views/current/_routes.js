@@ -49,12 +49,12 @@ router.post('/caughtorkilled-answer', function (req, res) {
   }
 })
 
-router.post('/current-answer', function (req, res) {
+router.post('/fishing-current-answer', function (req, res) {
 
   var ongoing = req.session.data['ongoing']
 
   if (ongoing == 'yes'){
-    res.redirect('fishing/otherInfo')
+      res.redirect('fishing/otherInfo')
   }
   else {
       res.redirect("fishing/when")
