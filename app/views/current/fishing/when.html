@@ -16,7 +16,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="otherInfo" method="post">
+      <form class="form" action="reportreason" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
       {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
 
@@ -62,7 +62,7 @@
         name: "current",
         fieldset: {
           legend: {
-            text: "When did this happen?",
+            text: "When did you see this happen?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
