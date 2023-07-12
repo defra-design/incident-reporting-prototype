@@ -138,7 +138,7 @@ router.post('/aquaticlife-answer', function (req, res) {
   var deadfish = req.session.data['deadfish']
 
   if (deadfish == 'no'){
-    res.redirect('anonymous')
+    res.redirect('evidence')
   }
   else {
     res.redirect("waterquality/impact/aquaticlife02")
