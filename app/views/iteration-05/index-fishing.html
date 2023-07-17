@@ -1,0 +1,70 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report someone fishing illegally
+    </h1>
+    <p>Use this service to report people you suspect of fishing illegally.</p>
+
+      <p>This includes:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+  <li>fishing out of season</li>
+  <li>fishing without a licence</li>
+  <li>using illegal equipment such as nets</li>
+  <li>taking fish they are not supposed to</li>
+</ul>
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{{ govukWarningText({
+  text: "Dial 999 (or 101 if not currently in progress) if people are using explosives, firearms or other dangerous weapons to catch fish.",
+  iconFallbackText: "Warning"
+}) }}
+
+<h2 class="govuk-heading-m">Before you start</h2>
+
+<p>You'll need at least the following information:</p>
+<ul class="govuk-list govuk-list--bullet">
+    <li>why you think the fishing is illegal</li>
+  <li>the location of where you saw the illegal fishing, including being able to pinpoint it on a map if possible</li>
+  <li>the date and approximate time you saw it happen</li>
+</ul>
+<p>You do not have to give your personal details.</p>
+
+<p>You can <a href="#">search recent reports</a> to see if we are already aware of the incident.</p>
+
+{{ govukButton({
+  text: "Start now",
+  href: "fishing/location.html",
+  isStartButton: true
+}) }}
+
+
+<h2 class="govuk-heading-l">Other environmental issues or reporting by phone</h2>
+<p>You can report the following issues to the Environment Agency over the phone, including:</p>
+  <ul class="govuk-list govuk-list--bullet">
+<li>damage to major rivers or river banks</li>
+<li>dead fish</li>
+<li><a href="index-flood">flooding or risk of flooding from main rivers or the sea</a></li>
+<li>people taking water illegally from the environment</li>
+<li>incidents at waste sites</li>
+<li>pollution</li>
+<li>changes in river levels or flow</li>
+</ul>
+<div class="govuk-inset-text">
+<ul class="govuk-list">
+  <li>Environment Agency incident hotline</li>
+  <li>Telephone: 020 7946 0101</li>
+  <li>24 hours</li>
+</ul>
+</div>
+
+  </div>
+</div>
+
+{% endblock %}
