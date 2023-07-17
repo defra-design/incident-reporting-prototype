@@ -16,7 +16,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="outcomes/success" method="post">
+      <form class="form" action="anonymous-answer" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -88,7 +88,7 @@
           ]
         }) }}
 
-<!--        {{ govukRadios({
+        {{ govukRadios({
           classes: "govuk-radios",
           name: "updates",
           fieldset: {
@@ -109,7 +109,7 @@
               text: "No (you can still check for updates online if needed)"
             }
           ]
-        }) }} -->
+        }) }}
 
 
         {% endset -%}
