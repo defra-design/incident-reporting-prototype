@@ -1,0 +1,82 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Confirmation page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+<!-- Include leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<!-- Include geosearch -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet-geosearch@3.0.6/dist/geosearch.css">
+<script src="https://unpkg.com/leaflet-geosearch@3.0.6/dist/geosearch.umd.js"></script>
+<!-- this is for the map using shapes -->
+
+<!-- this is for the map using shapes -->
+
+
+  <div class="govuk-grid-row">
+
+    <div class="govuk-grid-column-two-thirds">
+
+
+
+      <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+        <h1 class="govuk-fieldset__heading">
+          Can you pinpoint the location on the map?
+        </h1>
+        <div id="location-hint" class="govuk-hint">
+          Double tap or click to place a pin - when you're happy with the location, press continue.
+        </div>
+      </legend>
+
+                       <!-- Map div -->
+ <div id="map" style= min-height:600px; width: 100%; height: 100%;"></div>
+
+          <br><br><br>
+
+              {{ govukButton({
+                text: "Continue",
+                href: "when.html",
+                isStartButton: false
+              }) }}
+
+
+          </div>
+      </div>
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+
+
+<!-- this is for the map using shapes -->
+<script>
+  const map = L.map('map').setView([51.5072, -0.1276], 100);
+L.tileLayer('//{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+const search = new GeoSearch.GeoSearchControl({
+  provider: new GeoSearch.OpenStreetMapProvider(),
+  style: 'bar'
+});
+
+map.addControl(search);
+</script>
+
+{% endblock %}

@@ -228,4 +228,44 @@ router.post('/location-mapping-check', function (req, res) {
   }
 })
 
+// mapping for incidents
+
+router.post('/location-mapping-pinpoint-waterquality', function (req, res) {
+
+  var check = req.session.data['location-mapping-pinpoint-waterquality']
+
+  if (check == "no"){
+    res.redirect('waterquality/when')
+  }
+  else {
+    res.redirect('waterquality/location-map')
+  }
+})
+
+
+router.post('/location-mapping-pinpoint-fishing', function (req, res) {
+
+  var check = req.session.data['location-mapping-pinpoint-fishing']
+
+  if (check == "no"){
+    res.redirect('fishing/current')
+  }
+  else {
+    res.redirect('fishing/location-map')
+  }
+})
+
+
+router.post('/location-mapping-check', function (req, res) {
+
+  var check = req.session.data['location-mapping-check']
+
+  if (check == "no"){
+    res.redirect('location/location-description')
+  }
+  else {
+    res.redirect('location/location-end')
+  }
+})
+
 module.exports = router
