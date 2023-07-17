@@ -9,34 +9,28 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-        <h1 class="govuk-fieldset__heading">
-          We detected
-        </h1>
-      </legend>
 
-      
 
         <div>
           <iframe width="800" height="400" frameborder="0" src="https://www.bing.com/maps/embed?h=400&w=800&cp=53.77387727505394~-1.687774658203125&lvl=11&typ=d&sty=r&src=SHELL&FORM=MBEDV8" scrolling="no">
           </iframe>
-          
+
      </div>
-        
-   
+
+
 
         <br><br>
       <form class="form" action="../location-mapping-check" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
-      
+
         {{ govukRadios({
           classes: "govuk-radios--inline",
           name: "location-mapping-check",
           fieldset: {
             legend: {
-              text: "Is this correct?",
-              isPageHeading: false,
+              text: "Is this the correct location?",
+              isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
@@ -51,16 +45,16 @@
             }
           ]
         }) }}
-      
+
         {{ govukButton({
           text: "Continue"
         }) }}
-      
+
       </form>
 
     </div>
-      
-  
+
+
     </div>
   </div>
 
