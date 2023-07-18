@@ -230,6 +230,7 @@ router.post('/location-mapping-check', function (req, res) {
 
 // mapping for incidents
 
+//water quality
 router.post('/location-mapping-pinpoint-waterquality', function (req, res) {
 
   var check = req.session.data['location-mapping-pinpoint-waterquality']
@@ -242,7 +243,7 @@ router.post('/location-mapping-pinpoint-waterquality', function (req, res) {
   }
 })
 
-
+//illegal fishing
 router.post('/location-mapping-pinpoint-fishing', function (req, res) {
 
   var check = req.session.data['location-mapping-pinpoint-fishing']
@@ -255,17 +256,42 @@ router.post('/location-mapping-pinpoint-fishing', function (req, res) {
   }
 })
 
+//smells
+router.post('/location-do-you-know-smells', function (req, res) {
 
-router.post('/location-mapping-check', function (req, res) {
-
-  var check = req.session.data['location-mapping-check']
+  var check = req.session.data['location-check-smells']
 
   if (check == "no"){
-    res.redirect('location/location-description')
+    res.redirect('smells/location-mapping')
   }
   else {
-    res.redirect('location/location-end')
+    res.redirect('smells/location-address')
   }
 })
+
+router.post('/location-mapping-smells', function (req, res) {
+
+  var check = req.session.data['location-mapping-smells']
+
+  if (check == "no"){
+    res.redirect('smells/location-description')
+  }
+  else {
+    res.redirect('smells/location-address')
+  }
+})
+
+router.post('/location-mapping-pinpoint-smells', function (req, res) {
+
+  var check = req.session.data['location-mapping-pinpoint-smells']
+
+  if (check == "no"){
+    res.redirect('smells/when')
+  }
+  else {
+    res.redirect('smells/location-mapping-option')
+  }
+})
+
 
 module.exports = router
