@@ -16,51 +16,43 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <h1 class="govuk-heading-l">
-        Where exactly do you think the flood will happen?
-      </h1>
-      <form class="form" action="cause" method="post">
-      {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
-      {{ govukTextarea({
-        name: "location-detail",
-        id: "location-detail",
-        hint: {
-          text: "Give as much detail about the location as you can, such as nearby towns or landmarks."
-        }
-      }) }}
-      {% from "govuk/components/input/macro.njk" import govukInput %}
 
-      {{ govukInput({
-        label: {
-          text: "Postcode (optional)"
-        },
-        classes: "govuk-input--width-10",
-        id: "width-10",
-        name: "postcode"
-      }) }}
+      <form class="form" action="../../location-do-you-know-flood-risk" method="post">
 
-      {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
-      {{ govukCheckboxes({
-        name: "home-address",
-        fieldset: {
-          legend: {
-            text: ""
-          }
-        },
-        items: [
-          {
-            value: "yes",
-            text: "This is my home postcode"
-          }
-        ]
-      }) }}
-      {{ govukButton({
-        text: "Continue"
-      }) }}
+        {{ govukRadios({
+          classes: "govuk-radios--inline",
+          name: "location-check-flood-risk",
+          fieldset: {
+            legend: {
+              text: "Do you have an address for where this will happen?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
 
       </form>
+
+
+
+
 
     </div>
   </div>

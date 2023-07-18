@@ -293,5 +293,115 @@ router.post('/location-mapping-pinpoint-smells', function (req, res) {
   }
 })
 
+//flood
+router.post('/location-do-you-know-flood', function (req, res) {
+
+  var check = req.session.data['location-check-flood']
+
+  if (check == "no"){
+    res.redirect('flooding/flood/location-mapping')
+  }
+  else {
+    res.redirect('flooding/flood/location-address')
+  }
+})
+
+router.post('/location-mapping-flood', function (req, res) {
+
+  var check = req.session.data['location-mapping-flood']
+
+  if (check == "no"){
+    res.redirect('flooding/flood/location-description')
+  }
+  else {
+    res.redirect('flooding/flood/location-address')
+  }
+})
+
+router.post('/location-mapping-pinpoint-flood', function (req, res) {
+
+  var check = req.session.data['location-mapping-pinpoint-flood']
+
+  if (check == "no"){
+    res.redirect('flooding/flood/when')
+  }
+  else {
+    res.redirect('flooding/flood/location-mapping-option')
+  }
+})
+
+//flood-risk
+router.post('/location-do-you-know-flood-risk', function (req, res) {
+
+  var check = req.session.data['location-check-flood-risk']
+
+  if (check == "no"){
+    res.redirect('flooding/risk/location-mapping')
+  }
+  else {
+    res.redirect('flooding/risk/location-address')
+  }
+})
+
+router.post('/location-mapping-flood-risk', function (req, res) {
+
+  var check = req.session.data['location-mapping-flood-risk']
+
+  if (check == "no"){
+    res.redirect('flooding/risk/location-description')
+  }
+  else {
+    res.redirect('flooding/risk/location-address')
+  }
+})
+
+router.post('/location-mapping-pinpoint-flood-risk', function (req, res) {
+
+  var check = req.session.data['location-mapping-pinpoint-flood-risk']
+
+  if (check == "no"){
+    res.redirect('flooding/risk/cause')
+  }
+  else {
+    res.redirect('flooding/risk/location-mapping-option')
+  }
+})
+
+//flood-common (not used yet)
+router.post('/location-do-you-know-flood-common', function (req, res) {
+
+  var check = req.session.data['location-check-flood-common']
+
+  if (check == "no"){
+    res.redirect('flooding/common-includes/location-mapping')
+  }
+  else {
+    res.redirect('flooding/common-includes/location-address')
+  }
+})
+
+router.post('/location-mapping-flood-common', function (req, res) {
+
+  var check = req.session.data['location-mapping-flood-common']
+
+  if (check == "no"){
+    res.redirect('flooding/common-includes/location-description')
+  }
+  else {
+    res.redirect('flooding/common-includes/location-address')
+  }
+})
+
+router.post('/location-mapping-pinpoint-flood-common', function (req, res) {
+
+  var check = req.session.data['location-mapping-pinpoint-flood-common']
+
+  if (check == "no"){
+    res.redirect('flooding/common-includes/cause')
+  }
+  else {
+    res.redirect('flooding/common-includes/location-mapping-option')
+  }
+})
 
 module.exports = router
