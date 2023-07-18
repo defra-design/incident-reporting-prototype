@@ -1,7 +1,14 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Confirmation page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
 {% endblock %}
 
 {% block content %}
@@ -12,7 +19,7 @@
 
       <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
         <h1 class="govuk-fieldset__heading">
-          What is the nearest town, village or landmark to the flood?
+          What's the nearest town or village to the potential flooding?
         </h1>
       </legend>
 
@@ -22,13 +29,13 @@
 
       <div class="govuk-form-group">
           <label class="govuk-label" for="sort-code">
-            Can you give any more details on the location?
+            Can you give more details?
           </label>
 
 
-        <div id="more-detail-hint" class="govuk-hint">
-          For example, which side of the river it's on, or distance and direction from the nearest town.
-        </div>
+          <div id="more-detail-hint" class="govuk-hint">
+            For example a nearby address or postcode, or a description of how far it is from the nearest town or local landmark.
+          </div>
 
 
         <textarea class="govuk-textarea" id="more-detail" name="more-detail" rows="5" aria-describedby="more-detail-hint"></textarea>
