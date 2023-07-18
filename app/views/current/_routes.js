@@ -133,6 +133,19 @@ router.post('/smell-source-answer', function (req, res) {
 
 // Water quality
 
+router.post('/pollution-source-answer', function (req, res) {
+
+    var source = req.session.data['pollution-watertype']
+
+    if (source.includes("sea")){
+        res.redirect('waterquality/extent-sea')
+    }
+    else
+    {
+    res.redirect("waterquality/extent")
+    }
+  })
+
 router.post('/aquaticlife-answer', function (req, res) {
 
   var deadfish = req.session.data['deadfish']

@@ -1,0 +1,60 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        How far along the coast does the pollution stretch?
+      </h1>
+      <form class="form" action="extent-sea-02" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukRadios({
+          name: "pollution-width",
+          items: [
+            {
+              value: "500m",
+              text: "At least 500m - you cannot see where it ends from one place"
+            },
+            {
+              value: "200m",
+              text: "Between 200m and 500m - you can see where it ends if you're around the middle of it"
+            },
+            {
+              value: "100m",
+              text: "Less than 200m - you can see where it starts and ends"
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "dunno",
+              text: "You're not sure"
+            }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

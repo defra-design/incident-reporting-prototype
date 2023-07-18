@@ -19,23 +19,25 @@
 
       <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
         <h1 class="govuk-fieldset__heading">
-          What is the nearest town, village or landmark to the flood?
+          Where is the pollution?
         </h1>
       </legend>
-
+      <div id="location-hint" class="govuk-hint">
+        For example a town, or name of a beach.
+      </div>
       <div class="govuk-form-group">
         <input class="govuk-input" id="address-line-1" name="address-line-1" type="text" autocomplete="address-line1">
       </div>
 
       <div class="govuk-form-group">
-          <label class="govuk-label" for="sort-code">
-            Can you give any more details on the location?
+          <label class="govuk-label--m" for="sort-code">
+            Can you give more details?
           </label>
 
 
-        <div id="more-detail-hint" class="govuk-hint">
-          For example, which side of the river it's on, or distance and direction from the nearest town.
-        </div>
+          <div id="more-detail-hint" class="govuk-hint">
+            For example a nearby address or postcode, or how far it is from an identifiable landmark or natural feature.
+          </div>
 
 
         <textarea class="govuk-textarea" id="more-detail" name="more-detail" rows="5" aria-describedby="more-detail-hint"></textarea>
@@ -53,7 +55,7 @@
           legend: {
             text: "Could you pinpoint this on a map?",
             isPageHeading: false,
-            classes: "govuk-fieldset__legend--l"
+            classes: "govuk-fieldset__legend--m"
           }
         },
         items: [
