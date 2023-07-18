@@ -27,18 +27,7 @@
           name: "leave-area-details",
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Give details of where and when this happened"
-          }
-        }) }}
-        {% endset -%}
-
-        {% set leavehomeHtml %}
-        {{ govukTextarea({
-          id: "leave-home-details",
-          name: "leave-home-details",
-          classes: "govuk-!-width-two-third",
-          label: {
-            text: "Give details of when you had to leave your home"
+            text: "What happened?"
           }
         }) }}
         {% endset -%}
@@ -50,7 +39,7 @@
           spellcheck: false,
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Give details"
+            text: "What happened?"
           }
         }) }}
         {% endset -%}
@@ -59,10 +48,13 @@
             name: "leave",
             fieldset: {
               legend: {
-                text: "Has the smell meant you have had to do any of the following?",
+                text: "Did the smell make you do any of the following?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
+            },
+            hint: {
+              text: "If the smell has happened more than once, answer only about the most recent occasion."
             },
             items: [
             {
@@ -78,13 +70,6 @@
                 text: "Leave the area of the smell",
                 conditional: {
                     html: leaveareaHtml
-                    }
-              },
-              {
-                value: "leave-home",
-                text: "Leave your home",
-                conditional: {
-                    html: leavehomeHtml
                     }
               },
               {

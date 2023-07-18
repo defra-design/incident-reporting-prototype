@@ -28,7 +28,7 @@
           spellcheck: false,
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Give details"
+            text: "What happened?"
           }
         }) }}
         {% endset -%}
@@ -38,10 +38,13 @@
             name: "distinct",
             fieldset: {
               legend: {
-              text: "Has the smell stopped you from doing any of the following?",
+              text: "Did the smell stop you from doing any of the following?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
               }
+            },
+            hint: {
+              text: "If the smell has happened more than once, answer about the most recent occasion."
             },
             items: [
             {
