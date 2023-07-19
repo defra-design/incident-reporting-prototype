@@ -179,10 +179,10 @@ router.post('/contact-answer', function (req, res) {
   var anonymous = req.session.data['anonymous']
 
   if (anonymous == "no"){
-    res.redirect('outcomes/success')
+    res.redirect('volunteer-media')
   }
   else {
-    res.redirect('personal-details')
+    res.redirect('outcomes/success')
   }
 })
 
