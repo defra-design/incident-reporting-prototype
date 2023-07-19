@@ -10,44 +10,27 @@
     <h1 class="govuk-heading-xl">
       Report water pollution
     </h1>
-    <p>Use this service to report suspected pollution in the sea, rivers and other water courses or feature. This includes dead or distressed fish you suspect are caused by pollution.</p>
+    <p>Use this service to report pollution in the sea or main rivers.</p>
 
     <h2 class="govuk-heading-m">Before you start</h2>
 
-    <p>You will need at least the following information:</p>
+    <p>You'll need:</p>
     <ul class="govuk-list govuk-list--bullet">
-      <li>a description of where you saw the pollution, including being able to pinpoint it on a map if needed</li>
-      <li>a description of what you can see in or on the water</li>
-      <li>an estimate of the extent of the pollution, for example how far up or down river it may stretch</li>
+      <li>a description of where you saw the pollution</li>
+      <li>to estimate how far the pollution stretches, for example how far up or down river it may stretch</li>
     </ul>
 
 <p>You do not have to give your personal details.</p>
 
-<p>You can <a href="#">search recent reports</a> to see if we are already aware of the incident.</p>
+<p>You can <a href="#">search recent reports</a> to see if the pollution has already been reported.</p>
 
 {{ govukButton({
   text: "Start now",
   href: "waterquality/watertype.html",
   isStartButton: true
 }) }}
-<h2 class="govuk-heading-l">Other environmental issues or reporting by phone</h2>
-<p>You can report the following issues to the Environment Agency over the phone, including:</p>
-  <ul class="govuk-list govuk-list--bullet">
-<li>damage to major rivers or river banks</li>
-<li>dead fish</li>
-<li><a href="index-flood">flooding or risk of flooding from main rivers or the sea</a></li>
-<li>people taking water illegally from the environment</li>
-<li>incidents at waste sites</li>
-<li>pollution</li>
-<li>changes in river levels or flow</li>
-</ul>
-<div class="govuk-inset-text">
-<ul class="govuk-list">
-  <li>Environment Agency incident hotline</li>
-  <li>Telephone: 020 7946 0101</li>
-  <li>24 hours</li>
-</ul>
-</div>
+
+{% include "./includes/index-alternative-content.html" %}
 
   </div>
 </div>
