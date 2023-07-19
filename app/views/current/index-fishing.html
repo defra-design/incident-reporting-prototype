@@ -10,15 +10,15 @@
     <h1 class="govuk-heading-xl">
       Report someone fishing illegally
     </h1>
-    <p>Use this service to report people you suspect of fishing illegally.</p>
+    <p>Use this service to report people you suspect of catching fish when they're not supposed to be.</p>
 
       <p>This includes:</p>
 
 <ul class="govuk-list govuk-list--bullet">
   <li>fishing out of season</li>
   <li>fishing without a licence</li>
-  <li>using illegal equipment such as nets</li>
-  <li>taking fish they are not supposed to</li>
+  <li>using illegal equipment such as fixed lines or nets to catch fish</li>
+  <li>catching protected types of fish and not returning them to the water</li>
 </ul>
 {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
 {{ govukWarningText({
@@ -36,7 +36,7 @@
 </ul>
 <p>You do not have to give your personal details.</p>
 
-<p>You can <a href="#">search recent reports</a> to see if we are already aware of the incident.</p>
+<p>You can <a href="#">search recent reports</a> to see if the illegal fishing has already been reported.</p>
 
 {{ govukButton({
   text: "Start now",
