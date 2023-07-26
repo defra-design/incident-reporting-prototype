@@ -19,7 +19,7 @@
       <fieldset class="govuk-fieldset">
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
           <h1 class="govuk-fieldset__heading">
-            What's the address?
+            What's your home address?
           </h1>
         </legend>
         <div class="govuk-form-group">
@@ -53,22 +53,6 @@
           <input class="govuk-input govuk-input--width-10" id="address-postcode" name="address-postcode" type="text" autocomplete="postal-code">
         </div>
       </fieldset>
-
-      <div class="govuk-form-group">
-        <fieldset class="govuk-fieldset">
-        <div class="govuk-checkboxes" data-module="govuk-checkboxes">
-            <div class="govuk-checkboxes__item">
-              <input class="govuk-checkboxes__input" id="home-address" name="home-address" type="checkbox" value="yes">
-              <label class="govuk-label govuk-checkboxes__label" for="home-address">
-              This is my home
-            </label>
-           </div>
-        </div>
-
-      </fieldset>
-
-
-      </div>
 
       {{ govukButton({
         text: "Continue",
