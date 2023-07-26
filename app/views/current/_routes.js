@@ -19,7 +19,7 @@ router.post('/incident-type-answer', function (req, res) {
       res.redirect('waterquality/watertype')
   }
   else if (incidenttype == "fishing"){
-      res.redirect('waterquality/location')
+      res.redirect('fishing/location')
   }
   else if (incidenttype == "smells"){
       res.redirect('smells/location')
