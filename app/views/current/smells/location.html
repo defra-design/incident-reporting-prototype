@@ -18,13 +18,14 @@
 
 
 
-      <form class="form" action="../location-do-you-know-smells" method="post">
-
+      <form class="form" action="../location-home-or-away" method="post">
+        <!-- default incidentType in case skips the first page -->
+        <input type="hidden" id="incidentType" name="incidentType" value="smells">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
         {{ govukRadios({
           classes: "govuk-radios--inline",
-          name: "location-check-smells",
+          name: "location-home-or-away",
           fieldset: {
             legend: {
               text: "Is the smell affecting you at home?",

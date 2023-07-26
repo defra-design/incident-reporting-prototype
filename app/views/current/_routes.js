@@ -18,6 +18,12 @@ router.post('/incident-type-answer', function (req, res) {
   else if (incidenttype == "waterquality"){
       res.redirect('waterquality/watertype')
   }
+  else if (incidenttype == "fishing"){
+      res.redirect('waterquality/location')
+  }
+  else if (incidenttype == "smells"){
+      res.redirect('smells/location')
+  }
   else {
     res.redirect(incidenttype+'/location')
   }
@@ -192,6 +198,53 @@ router.post('/contact-answer', function (req, res) {
 
 // Location
 
+router.post('/location-home-or-away', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var risk = req.session.data['flood-or-risk']
+  var check = req.session.data['location-home-or-away']
+  if (incidenttype == "flooding"){
+    if (check == "no"){
+      res.redirect(incidenttype+'/'+risk+'/location-map-or-desc')
+    }
+    else {
+      res.redirect(incidenttype+'/'+risk+'/location-address')
+    }
+  }
+  else {
+    if (check == "no"){
+      res.redirect(incidenttype+'/location-map-or-desc')
+    }
+    else {
+      res.redirect(incidenttype+'/location-address')
+    }
+  }
+})
+
+router.post('/location-map-or-desc', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var risk = req.session.data['flood-or-risk']
+  var check = req.session.data['location-map-or-desc']
+
+  if (incidenttype == "flooding"){
+    if (check == "map"){
+      res.redirect(incidenttype+'/'+risk+'/location-mapping-option')
+    }
+    else {
+      res.redirect(incidenttype+'/'+risk+'/location-desc-option')
+    }
+  }
+  else {
+    if (check == "map"){
+      res.redirect(incidenttype+'/location-mapping-option')
+    }
+    else {
+      res.redirect(incidenttype+'/location-desc-option')
+    }
+  }
+})
+
 router.post('/location-do-you-know', function (req, res) {
 
   var check = req.session.data['location-check']
@@ -201,6 +254,20 @@ router.post('/location-do-you-know', function (req, res) {
   }
   else {
     res.redirect('location/location-address')
+  }
+})
+
+router.post('/location-home-or-away', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var risk = req.session.data['flood-or-risk']
+  var check = req.session.data['location-home-or-away']
+
+  if (check == "no"){
+    res.redirect(incidenttype+'/'+risk+'/location-map-or-desc')
+  }
+  else {
+    res.redirect(incidenttype+'/'+risk+'/location-address')
   }
 })
 
