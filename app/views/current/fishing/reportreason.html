@@ -18,7 +18,8 @@
 
 
       <form class="form" action="../fishing-reason-answer" method="post">
-
+        <!-- default incidentType in case skips the first page -->
+        <input type="hidden" id="incidentType" name="incidentType" value="fishing">
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
@@ -46,7 +47,7 @@
           items: [
           {
             value: "location",
-            text: "Fishing is not allowed here"
+            text: "Fishing is not allowed at this location"
           },
             {
               value: "equipment",

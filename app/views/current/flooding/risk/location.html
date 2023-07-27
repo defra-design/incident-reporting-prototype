@@ -18,16 +18,16 @@
 
 
 
-      <form class="form" action="../../location-do-you-know-flood-risk" method="post">
+      <form class="form" action="../../location-home-or-away" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
         {{ govukRadios({
           classes: "govuk-radios--inline",
-          name: "location-check-flood-risk",
+          name: "location-home-or-away",
           fieldset: {
             legend: {
-              text: "Is your home at risk of flooding?",
+              text: "Is there a risk of your home being flooded?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

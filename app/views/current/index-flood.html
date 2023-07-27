@@ -2,6 +2,8 @@
 
 {% set pageName="Home" %}
 
+{% set incidentType="flooding" %}
+
 {% block content %}
 
 <div class="govuk-grid-row">
@@ -14,14 +16,14 @@
 
       <p>Risks of flooding include things like:</p>
 <ul class="govuk-list govuk-list--bullet">
-  <li>significant blockages in the water, such as fallen trees or vehicles</li>
-  <li>damage to river banks</li>
-  <li>problems with flood defences or water management systems (such as sluice gates, dams or weirs)</li>
+  <li>blockages in the water, such as fallen trees or vehicles</li>
+  <li>damage to river banks or flood defences</li>
+  <li>problems with water management systems (such as sluice gates, dams or weirs)</li>
   <li>unusual changes in river levels or flow</li>
 </ul>
 {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
 {{ govukWarningText({
-  text: "Dial 999 if anyone is in immediate danger from flooding.",
+  text: "Dial 999 if you or anyone else is in danger.",
   iconFallbackText: "Warning"
 }) }}
 

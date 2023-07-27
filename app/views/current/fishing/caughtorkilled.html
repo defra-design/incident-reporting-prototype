@@ -17,11 +17,10 @@
     <div class="govuk-grid-column-two-thirds">
 
       <form class="form" action="../caughtorkilled-answer" method="post">
-
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
         {{ govukRadios({
-          classes: "govuk-radios--inline",
+          classes: "govuk-radios",
           name: "fish-taken",
           fieldset: {
             legend: {
@@ -31,7 +30,7 @@
             }
           },
           hint: {
-            text: "This means fish being caught without the intention to return them to the water unharmed."
+            text: "This means you think people are not planning to release the fish they've caught back into the water."
           },
           items: [
             {
@@ -41,6 +40,10 @@
             {
               value: "no",
               text: "No"
+            },
+            {
+              value: "dunno",
+              text: "You're not sure"
             }
           ]
         }) }}
