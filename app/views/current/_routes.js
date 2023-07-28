@@ -200,10 +200,9 @@ router.post('/contact-answer', function (req, res) {
 
 router.post('/location-home-or-away', function (req, res) {
 
-  var incidenttype = req.session.data['incidenttype']
+  var incidenttype = req.session.data['incidentType']
   var risk = req.session.data['flood-or-risk']
   var check = req.session.data['location-home-or-away']
-
   if (incidenttype == "flooding"){
     if (check == "no"){
       res.redirect(incidenttype+'/'+risk+'/location-map-or-desc')
@@ -224,7 +223,7 @@ router.post('/location-home-or-away', function (req, res) {
 
 router.post('/location-map-or-desc', function (req, res) {
 
-  var incidenttype = req.session.data['incidenttype']
+  var incidenttype = req.session.data['incidentType']
   var risk = req.session.data['flood-or-risk']
   var check = req.session.data['location-map-or-desc']
 
