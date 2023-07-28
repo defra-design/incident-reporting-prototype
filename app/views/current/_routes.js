@@ -239,6 +239,9 @@ router.post('/location-map-or-desc', function (req, res) {
     if (check == "map"){
       res.redirect(incidenttype+'/location-mapping-option')
     }
+    else if (check == "address"){
+      res.redirect(incidenttype+'/location-address-option')
+    }
     else {
       res.redirect(incidenttype+'/location-desc-option')
     }
