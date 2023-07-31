@@ -118,7 +118,7 @@ router.post('/flood-source-answer', function (req, res) {
     }
     else
     {
-    res.redirect("flooding/"+risk+"/location")
+    res.redirect("flooding/"+risk+"/location-map-or-desc")
     }
   })
 
@@ -230,6 +230,9 @@ router.post('/location-map-or-desc', function (req, res) {
   if (incidenttype == "flooding"){
     if (check == "map"){
       res.redirect(incidenttype+'/'+risk+'/location-mapping-option')
+    }
+    else if (check == "address"){
+      res.redirect(incidenttype+'/'+risk+'/location-address-option')
     }
     else {
       res.redirect(incidenttype+'/'+risk+'/location-desc-option')
