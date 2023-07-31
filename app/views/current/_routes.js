@@ -22,7 +22,7 @@ router.post('/incident-type-answer', function (req, res) {
       res.redirect('fishing/location')
   }
   else if (incidenttype == "smells"){
-      res.redirect('smells/location')
+      res.redirect('smells/location-map-or-desc')
   }
   else {
     res.redirect(incidenttype+'/location')

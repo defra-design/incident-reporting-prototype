@@ -27,15 +27,19 @@
         name: "location-map-or-desc",
         fieldset: {
           legend: {
-            text: "How would you prefer to tell us where you experienced the smell?",
+            text: "How do you want to tell us where you're experiencing the smell?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
         items: [
           {
+            value: "address",
+            text: "Give an address"
+          },
+          {
             value: "map",
-            text: "Mark the location using an online map"
+            text: "Mark the location on an online map"
           },
           {
             value: "desc",
