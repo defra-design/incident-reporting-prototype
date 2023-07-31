@@ -15,15 +15,15 @@
 </style>
 
 <div class="govuk-grid-row">
-  
+
 
     <div class="govuk-grid-row" style=" padding: 5%; background-color: 	#1d70b8; color: white!important;">
       <div class="govuk-grid-column-two-thirds">
-  
+
         <h1 class="govuk-heading-xl whitelettering">Scenarios <span class="govuk-heading-s whitelettering">The researcher will advise which of these to click on when you are ready to begin.</span></h1>
-  
+
         <div class="govuk-form-group" id="user-selections">
-          
+
           <fieldset class="govuk-fieldset">
             <p id="error-message" class="govuk-error-message" style="display: none;">
                Choose a scenario to continue.
@@ -43,61 +43,61 @@
                     Report water pollution
                   </label>
                 </div>
-  
+
                 <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="scen2" name="choose-account" type="radio" value="scen2">
                   <label class="govuk-label govuk-radios__label whitelettering" for="scen2">
                     Report a smell
                   </label>
                 </div>
-  
+
                 <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="scen3" name="choose-account" type="radio" value="scen3">
                   <label class="govuk-label govuk-radios__label whitelettering" for="scen3">
                     Report someone fishing illegally
                   </label>
                 </div>
-  
+
                 <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="scen4" name="choose-account" type="radio" value="scen4">
                   <label class="govuk-label govuk-radios__label whitelettering" for="scen4">
                     Report flooding or a risk of flooding
                   </label>
                 </div>
-  
-                <!--<div class="govuk-radios__item">
-                  <input class="govuk-radios__input" id="scen5" name="choose-account" type="radio" value="scen5">
-                  <label class="govuk-label govuk-radios__label whitelettering" for="scen5">
-                    Location tagging - area
-                </div>
 
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen5" name="choose-scenario5" type="radio" value="scen5">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen5">
+                    Alternative multi-page guidance as a "single" startpoint
+                </div>
+              <!--
                 <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="scen6" name="choose-account" type="radio" value="scen6">
                   <label class="govuk-label govuk-radios__label whitelettering" for="scen6">
                     Location tagging - pin
-                </div>   
-              -->             
-  
+                </div>
+              -->
+
               </form>
-              
+
             </div>
-        
+
           </fieldset>
         </div>
-  
+
         <a href="#" onclick="myFunction()" id="ogdLinks" class="govuk-button" role="button" draggable="false" data-module="govuk-button">Continue</a>
-      
-  
-      
+
+
+
     </div>
-  
-  
-  
+
+
+
     <script>
-       // this is where we bodge routing  
+       // this is where we bodge routing
       function myFunction(eventArgs)
       {
-          
+
           {
 
             if(scen0.checked==true)
@@ -105,32 +105,32 @@
 
             if(scen1.checked==true)
             ogdLinks.href = "index-waterquality";
-  
+
             if(scen2.checked==true)
             ogdLinks.href = "index-smells";
-  
+
             if(scen3.checked==true)
             ogdLinks.href = "index-fishing";
-  
+
             if(scen4.checked==true)
             ogdLinks.href = "index-flood";
-  
+
             if(scen5.checked==true)
-            ogdLinks.href = "location/index";
+            ogdLinks.href = "./content-v2";
 
             if(scen6.checked==true)
             ogdLinks.href = "location/location-mapping-pin";
-  
-          } 
-  
-            
-        
-     
+
+          }
+
+
+
+
       }
-  
+
   </script>
-  
-  
+
+
           </div>
 
 {% endblock %}

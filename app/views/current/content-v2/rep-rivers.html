@@ -1,0 +1,122 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Mainstream guide example
+{% endblock %}
+
+{% block header %}
+  <!-- Blank header with no service name for this page -->
+  {{ govukHeader() }}
+{% endblock %}
+
+{% block beforeContent %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Home",
+        href: "#"
+      },
+      {
+        text: "Section",
+        href: "#"
+      },
+      {
+        text: "Subsection"
+      }
+    ]
+  }) }}
+
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        Report a problem in your environment
+      </h1>
+
+      {% include "./includes/sub-nav.html" %}
+
+    </div>
+
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds govuk-prototype-kit-common-templates-mainstream-guide-body">
+
+      <h2 class="govuk-heading-m">
+        Report a problem with a main river, the sea or on the coast
+      </h2>
+
+      <p>You can report the following issues to the Environment Agency online:</p>
+
+  <ul class="govuk-list govuk-list--bullet">
+    <li>water pollution in main rivers or the sea</li>
+    <li>blockages to main rivers</li>
+    <li>damage to river banks or flood defences</li>
+    <li>problems with water management systems (such as sluices or weirs)</li>
+    <li>people catching or taking fish illegally</li>
+    <li>localised flooding from rivers or the sea</li>
+  </ul>
+  <form class="form" action="./water/feature" method="post">
+    <!-- default incidentType in case skips the first page -->
+    <input type="hidden" id="incidentType" name="incidentType" value="content-v2/water">
+  {{ govukButton({
+    text: "Start now",
+    isStartButton: true
+  }) }}
+  </form>
+
+ <h2 class="govuk-heading-m">Other ways to report problems</h2>
+ <p>If you cannot report your problem online you can phone the Environment Agency incident hotline.</p>
+  <div class="govuk-inset-text">
+  <ul class="govuk-list">
+    <li>Environment Agency incident hotline</li>
+    <li>Telephone: 020 7946 0101</li>
+    <li>24 hours</li>
+  </ul>
+  </div>
+  <h2 class="govuk-heading-l">Other incidents</h2>
+  <p>You should report other issues to your local council or the police. This includes if you want to:</p>
+  <ul class="govuk-list govuk-list--bullet">
+  <li><a href="/report-dangerous-building-structure">report a nearby dangerous building or structure</a></li>
+  <li>
+  <a href="/report-flood-cause">report flooding from smaller rivers or water courses</a></li>
+  <li><a href="/report-flytipping">report fly-tipping</a></li>
+  <li><a href="/report-litter">report littering</a> or <a href="/report-syringes">discarded syringes</a></li>
+  <li><a href="/report-noise-pollution-to-council">report noise or anti-social behaviour</a></li>
+  </ul>
+
+      <nav class="govuk-prototype-kit-common-templates-pagination" role="navigation" aria-label="Pagination">
+
+      {{ govukPagination({
+        previous: {
+          labelText: "Page 1 title",
+          href: "#"
+        },
+        next: {
+          labelText: "Page 3 title",
+          href: "#"
+        }
+      }) }}
+
+      <p>
+        <a href="#">
+          View a printable version of the whole guide
+        </a>
+      </p>
+
+    </div>
+</div>
+
+
+
+
+
+    </div>
+  </div>
+
+{% endblock %}

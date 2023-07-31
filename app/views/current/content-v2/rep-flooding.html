@@ -1,0 +1,106 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Mainstream guide example
+{% endblock %}
+
+{% block header %}
+  <!-- Blank header with no service name for this page -->
+  {{ govukHeader() }}
+{% endblock %}
+
+{% block beforeContent %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Home",
+        href: "#"
+      },
+      {
+        text: "Section",
+        href: "#"
+      },
+      {
+        text: "Subsection"
+      }
+    ]
+  }) }}
+
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        Report a problem in your environment
+      </h1>
+
+      {% include "./includes/sub-nav.html" %}
+
+    </div>
+
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds govuk-prototype-kit-common-templates-mainstream-guide-body">
+
+      <h2 class="govuk-heading-l">
+        Report flooding from a main river or the sea
+      </h2>
+
+      <p>Report flooding from main rivers or the sea to the Environment Agency online.</p>
+      {{ govukButton({
+        text: "Start now",
+        href: "/water/feature.html",
+        isStartButton: true
+      }) }}
+<h2 class="govuk-heading-m">Other ways to report a flood</h2>
+ <p>If you cannot report online you can phone the Environment Agency incident hotline.</p>
+  <div class="govuk-inset-text">
+  <ul class="govuk-list">
+    <li>Environment Agency incident hotline</li>
+    <li>Telephone: 020 7946 0101</li>
+    <li>24 hours</li>
+  </ul>
+  </div>
+  <h2 class="govuk-heading-l">Other sources of flooding</h2>
+  <p>Report the following issues directly to your council or utilities company:</p>
+  <ul class="govuk-list govuk-list--bullet">
+  <li><a href="/report-flooding-burst-water-mains">burst water mains</a></li>
+  <a href="/report-flood-cause">flooding from streams, smaller rivers or other water courses</a></li>
+  <li><a href="/report-flytipping">fly-tipping in water courses or canals</a></li>
+  </ul>
+
+      <nav class="govuk-prototype-kit-common-templates-pagination" role="navigation" aria-label="Pagination">
+
+      {{ govukPagination({
+        previous: {
+          labelText: "Page 1 title",
+          href: "#"
+        },
+        next: {
+          labelText: "Page 3 title",
+          href: "#"
+        }
+      }) }}
+
+      <p>
+        <a href="#">
+          View a printable version of the whole guide
+        </a>
+      </p>
+
+    </div>
+</div>
+
+
+
+
+
+    </div>
+  </div>
+
+{% endblock %}
