@@ -1,0 +1,58 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+
+    <div class="govuk-grid-column-two-thirds">
+
+    <form class="form" action="../location-map-or-desc" method="post">
+      <!-- default incidentType in case skips the first page -->
+      <input type="hidden" id="incidentType" name="incidentType" value="smells">
+      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "location-map-or-desc",
+        fieldset: {
+          legend: {
+            text: "How would you prefer to tell us where you experienced the smell?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "map",
+            text: "Mark the location using an online map"
+          },
+          {
+            value: "desc",
+            text: "Describe the location"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}
