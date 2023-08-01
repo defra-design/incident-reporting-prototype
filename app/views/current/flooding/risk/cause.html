@@ -29,7 +29,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details of what you think may cause flooding"
+              text: "Give details of the problem"
             }
           }) }}
           {% endset -%}
@@ -62,7 +62,7 @@
           name: "flood-cause",
           fieldset: {
             legend: {
-              text: "Why do you think there's a risk of flooding here?",
+              text: "Why do you think there's a risk of flooding?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -73,8 +73,11 @@
             text: "It's flooded here before"
           },
           {
-            value: "high-water",
-            text: "The water level is unusually high"
+            value: "blockage",
+            text: "There's something blocking the normal flow of water, for example a fallen tree",
+            conditional: {
+                html: blockHtml
+                }
           },
             {
               value: "banks-damage",
@@ -88,11 +91,8 @@
                   }
             },
             {
-              value: "blockage",
-              text: "There's something blocking the normal flow of water, for example a fallen tree",
-              conditional: {
-                  html: blockHtml
-                  }
+              value: "high-water",
+              text: "The water level is unusually high"
             },
             {
               value: "other",

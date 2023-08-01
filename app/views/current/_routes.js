@@ -193,8 +193,33 @@ router.post('/contact-answer', function (req, res) {
 })
 
 
+// Universal
 
+router.post('/previously-reported', function (req, res) {
 
+  var incidenttype = req.session.data['incidentType']
+  var check = req.session.data['reported']
+
+  if (check == "no"){
+    res.redirect(incidenttype+'/recurring')
+  }
+  else {
+    res.redirect(incidenttype+'/when')
+  }
+})
+
+router.post('/recurring-answer', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var check = req.session.data['recurring']
+
+  if (check == "no"){
+    res.redirect(incidenttype+'/when')
+  }
+  else {
+    res.redirect(incidenttype+'/past')
+  }
+})
 
 // Location
 
