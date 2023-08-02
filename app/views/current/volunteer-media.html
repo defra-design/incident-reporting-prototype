@@ -21,17 +21,7 @@
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {% set emailHtml %}
-        {{ govukInput({
-          id: "contact-by-email",
-          name: "contact-by-email",
-          type: "email",
-          autocomplete: "email",
-          spellcheck: false,
-          classes: "govuk-!-width-one-third",
-          label: {
-            text: "Email address"
-          }
-        }) }}
+        <p>We'll send instructions for how to send media to the contact details you left earlier.</p>
         {% endset -%}
 
         {% set phoneHtml %}
@@ -48,26 +38,12 @@
         {% endset -%}
 
         {% set contactHtml %}
-        {{ govukInput({
-          id: "contact-by-email",
-          name: "contact-by-email",
-          type: "email",
-          autocomplete: "email",
-          spellcheck: false,
-          classes: "govuk-!-width-two-thirds",
-          label: {
-            text: "Enter your email address",
-            classes: "govuk-label--m"
-          },
-          hint: {
-            text: "We'll use this to send you instructions on how to share these with us, after you submit your report."
-          }
-        }) }}
+        <p>We'll send instructions for how to share these with us to <strong>{{ data['contact-by-email']}}</strong> after you send your report.</p>
         {% endset -%}
 
         {{ govukRadios({
           classes: "govuk-radios",
-          name: "anonymous",
+          name: "media",
           fieldset: {
             legend: {
               text: "Do you want to send us any images or videos of the problem?",

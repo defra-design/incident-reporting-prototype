@@ -194,13 +194,13 @@ router.post('/anonymous-answer', function (req, res) {
 
 router.post('/contact-answer', function (req, res) {
 
-  var anonymous = req.session.data['anonymous']
+  var emailaddress = req.session.data['contact-by-email']
 
-  if (anonymous == "no"){
+  if (emailaddress){
     res.redirect('volunteer-media')
   }
   else {
-    res.redirect('outcomes/success')
+    res.redirect('volunteer-media-contact')
   }
 })
 
