@@ -16,27 +16,26 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="smell-strength" method="post">
+      <form class="form" action="../recurring-answer" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
-      {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
 
       {{ govukRadios({
         classes: "govuk-radios",
-        name: "smell-recurring",
+        name: "recurring",
         fieldset: {
           legend: {
-            text: "Have you noticed the same smell here before?",
+            text: "Has the same smell bothered you before now?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
         items: [
           {
-            value: "recurring",
+            value: "yes",
             text: "Yes, it happens regularly"
           },
           {
-            value: "occasionally",
+            value: "yes",
             text: "Yes, now and then"
           },
           {
