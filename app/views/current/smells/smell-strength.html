@@ -16,7 +16,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="smell-source" method="post">
+      <form class="form" action="impact/daily-life" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
@@ -25,13 +25,13 @@
             name: "noticeable",
             fieldset: {
               legend: {
-                text: "How strong is the smell?",
+                text: "How strong is the smell this time?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
             },
             hint: {
-              text: "If the same smell has happened more than once, think about how strong it was on the most recent occasion."
+              text: "If the same smell has happened more than once, think only about how strong it is on this occasion."
             },
             items: [
               {
@@ -55,7 +55,7 @@
               },
               {
                 value: "do-not-know",
-                text: "You cannot remember"
+                text: "You do not know"
               }
             ]
           }) }}

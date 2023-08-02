@@ -16,40 +16,44 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="daily-life" method="post">
+      <form class="form" action="impact/daily-life" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
           {{ govukRadios({
             classes: "govuk-radios",
-            name: "distinct",
+            name: "noticeable",
             fieldset: {
               legend: {
-                text: "Can you recognise the smell on things like your clothes or hair?",
+                text: "How strong was the smell this time?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
             },
-            hint: {
-              text: "If the smell has happened more than once, think only about the most recent occasion."
-            },
             items: [
               {
-                value: "yes",
-                text: "Yes"
+                value: "strong",
+                text: "You could smell it when breathing normally"
               },
               {
-                value: "no",
-                text: "No"
+                value: "persistent",
+                text: "You noticed it if you breathe in deeply"
+              },
+              {
+                value: "faint",
+                text: "It was quite faint"
+              },
+              {
+                value: "veryfaint",
+                text: "It was very faint, you could only notice it if you tried"
               },
               {
                 divider: "or"
               },
               {
                 value: "do-not-know",
-                text: "You do not know"
+                text: "You cannot remember"
               }
-
             ]
           }) }}
 

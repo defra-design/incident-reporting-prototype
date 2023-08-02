@@ -132,6 +132,18 @@ router.post('/smell-source-answer', function (req, res) {
     res.redirect('smells/smell-description')
   }
   else {
+    res.redirect("smells/reported")
+  }
+})
+
+router.post('/current-answer', function (req, res) {
+
+  var source = req.session.data['current']
+
+  if (source == 'no'){
+    res.redirect('smells/smell-strength-gone')
+  }
+  else {
     res.redirect("smells/smell-strength")
   }
 })
