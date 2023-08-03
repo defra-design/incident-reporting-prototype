@@ -33,11 +33,9 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
       <h1 class="govuk-heading-xl">
         Report a problem in your environment
       </h1>
-
     </div>
 
   </div>
@@ -46,24 +44,33 @@
     <div class="govuk-grid-column-two-thirds govuk-prototype-kit-common-templates-mainstream-guide-body">
       {% include "./includes/sub-nav.html" %}
       <h2 class="govuk-heading-l">
-        Overview
+          Report a nuisance smell from a waste site or waste disposal
       </h2>
 
-      <p>Report the following issues to the Environment Agency:</p>
+      <p>Use this service to report unpleasant or persistent smells from sites and activities regulated by the Environment Agency.
+        This includes waste sites as well as waste disposal and storage.</p>
 
-  <ul class="govuk-list govuk-list--bullet">
-    <li><a href='rivers'>problems with large rivers, including water pollution, blockages, dead fish or illegal fishing</a></li>
-    <li><a href='smells'>persistent smells from industry, agriculture or waste sites</a></li>
-    <li>flooding from rivers or the sea</li>
-    <li>blockages or damage to major rivers or river banks</li>
-    <li>people taking water illegally from the environment</li>
-    <li>large scale, illegal disposal of waste</li>
-  </ul>
+      <h2 class="govuk-heading-m">Before you start</h2>
+
+      <p>You'll need:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>an address or description of where you noticed the smell</li>
+        <li>the dates and approximate time you noticed the smell</li>
+      </ul>
+
+  <p>You do not have to give your personal details.</p>
 
   <div class="govuk-inset-text">
-  <a href="https://www.gov.uk/report-flytipping">Report fly-tipping to your local council</a>.
+  Do not use this service to report nuisance smells from your neighbours or domestic rubbish. <a href="https://www.gov.uk/guidance/nuisance-smells-how-councils-deal-with-complaints">Report this to your local council's environmental health department</a>.
 </div>
 
+  {{ govukButton({
+    text: "Start now",
+    href: "../smells/location-map-or-desc",
+    isStartButton: true
+  }) }}
+<h2 class="govuk-heading-m">Other ways to report</h2>
+ <p>If you cannot report the smell online, call the Environment Agency incident hotline.</p>
   <div class="govuk-inset-text">
   <ul class="govuk-list">
     <li>Environment Agency incident hotline</li>
@@ -71,19 +78,6 @@
     <li>24 hours</li>
   </ul>
   </div>
-  <h2 class="govuk-heading-l">Other incidents</h2>
-  <p>Report the following issues directly to your council or utilities company:</p>
-  <ul class="govuk-list govuk-list--bullet">
-  <li><a href="/report-flooding-burst-water-mains">burst water mains</a></li>
-  <li><a href="/report-dangerous-building-structure">dangerous buildings or structures</a></li>
-  <li><a href="/report-syringes">discarded syringes</a></li>
-  <li>
-  <a href="/report-flood-cause">flooding from streams, smaller rivers or other water courses</a></li>
-  <li><a href="/report-flytipping">fly-tipping</a></li>
-  <li><a href="/report-litter">a litter problem</a></li>
-  <li><a href="/report-noise-pollution-to-council">noise</a></li>
-  <li><a href="/report-pest-problem">pest nuisances</a></li>
-  </ul>
 
       <nav class="govuk-prototype-kit-common-templates-pagination" role="navigation" aria-label="Pagination">
 
