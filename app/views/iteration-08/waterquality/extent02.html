@@ -1,0 +1,67 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        How far along the {{ data['pollution-watertype']}} does the pollution stretch?
+      </h1>
+
+      <form class="form" action="impact/aquaticlife" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+        {{ govukRadios({
+          name: "waterquality-appearance",
+          hint: {
+            text: "Estimate how far along the side of the water you're on you can see the pollution."
+          },
+          items: [
+          {
+            value: "less-than-100",
+            text: "Less than 50 metres"
+          },
+          {
+            value: "500m",
+            text: "50 to 500 metres"
+          },
+          {
+            value: "1km",
+            text: "500 metres to 1km"
+          },
+            {
+              value: "morethan1km",
+              text: "More than 1km"
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "dunno",
+              text: "You're not sure"
+            }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

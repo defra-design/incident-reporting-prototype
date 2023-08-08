@@ -1,0 +1,52 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report someone fishing illegally
+    </h1>
+    <p>Use this service to report people you suspect of catching fish when they're not supposed to be.</p>
+
+      <p>This includes:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+  <li>fishing out of season</li>
+  <li>fishing without a licence</li>
+  <li>using illegal equipment such as fixed lines or nets to catch fish</li>
+  <li>catching protected types of fish and not returning them to the water</li>
+</ul>
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{{ govukWarningText({
+  text: "Dial 999 (or 101 if not currently in progress) if people are using explosives, firearms or other dangerous weapons to catch fish.",
+  iconFallbackText: "Warning"
+}) }}
+
+<h2 class="govuk-heading-m">Before you start</h2>
+
+<p>You'll need:</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>to say why you think the fishing is illegal</li>
+  <li>a description of where you saw the fishing taking place</li>
+  <li>the date and approximate time you saw it happen</li>
+</ul>
+<p>You do not have to give your personal details.</p>
+
+<p>You can <a href="#">search recent reports</a> to see if the illegal fishing has already been reported.</p>
+
+{{ govukButton({
+  text: "Start now",
+  href: "fishing/location.html",
+  isStartButton: true
+}) }}
+
+{% include "./includes/index-alternative-content.html" %}
+
+  </div>
+</div>
+
+{% endblock %}

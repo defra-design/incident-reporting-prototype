@@ -282,6 +282,12 @@ router.post('/location-map-or-desc', function (req, res) {
     else if (check == "address"){
       res.redirect(incidenttype+'/location-address-option')
     }
+    else if (check == "coordinates"){
+      res.redirect(incidenttype+'/when')
+    }
+    else if (check == "w3w"){
+      res.redirect(incidenttype+'/when')
+    }        
     else {
       res.redirect(incidenttype+'/location-desc-option')
     }

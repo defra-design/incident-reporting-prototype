@@ -36,6 +36,7 @@
           isPageHeading: false
         }
       }) }}
+
       {{ govukTextarea({
         name: "more-detail",
         id: "more-detail",
@@ -43,6 +44,9 @@
           text: "More details of exact location if needed",
           classes: "govuk-label--m",
           isPageHeading: false
+        },
+        hint: {
+          text: "Include what3words or coordinates if available"
         }
       }) }}
 

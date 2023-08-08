@@ -1,0 +1,190 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<script
+type="text/javascript"
+src="/js/lib/dummy.js"
+
+></script>
+
+<link rel="stylesheet" type="text/css" href="/css/result-light.css">
+
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/leaflet@1/dist/leaflet.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/leaflet@1/dist/leaflet-src.js"></script>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/leaflet-control-geocoder@2/dist/Control.Geocoder.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/leaflet-control-geocoder@2/dist/Control.Geocoder.js"></script>
+
+<style id="compiled-css" type="text/css">
+html,
+body {
+padding: 0;
+margin: 0;
+height: 100%;
+}
+
+body {
+display: flex;
+flex-direction: column;
+}
+
+#mapId {
+min-width: 600px;
+min-height: 600px;;
+}
+
+
+/* EOS */
+</style>
+
+<script id="insert"></script>
+
+<script src="/js/stringify.js?1a570341d6add1a0b4cf185e5d728bea31de3e53" charset="utf-8"></script>
+<script>
+  const customConsole = (w) => {
+    const pushToConsole = (payload, type) => {
+      w.parent.postMessage({
+        console: {
+          payload: stringify(payload),
+          type:    type
+        }
+      }, "*")
+    }
+
+    w.onerror = (message, url, line, column) => {
+      // the line needs to correspond with the editor panel
+      // unfortunately this number needs to be altered every time this view is changed
+      line = line - 70
+      if (line < 0){
+        pushToConsole(message, "error")
+      } else {
+        pushToConsole(`[${line}:${column}] ${message}`, "error")
+      }
+    }
+
+    let console = (function(systemConsole){
+      return {
+        log: function(){
+          let args = Array.from(arguments)
+          pushToConsole(args, "log")
+          systemConsole.log.apply(this, args)
+        },
+        info: function(){
+          let args = Array.from(arguments)
+          pushToConsole(args, "info")
+          systemConsole.info.apply(this, args)
+        },
+        warn: function(){
+          let args = Array.from(arguments)
+          pushToConsole(args, "warn")
+          systemConsole.warn.apply(this, args)
+        },
+        error: function(){
+          let args = Array.from(arguments)
+          pushToConsole(args, "error")
+          systemConsole.error.apply(this, args)
+        },
+        system: function(arg){
+          pushToConsole(arg, "system")
+        },
+        clear: function(){
+          systemConsole.clear.apply(this, {})
+        },
+        time: function(){
+          let args = Array.from(arguments)
+          systemConsole.time.apply(this, args)
+        },
+        assert: function(assertion, label){
+          if (!assertion){
+            pushToConsole(label, "log")
+          }
+
+          let args = Array.from(arguments)
+          systemConsole.assert.apply(this, args)
+        }
+      }
+    }(window.console))
+
+    window.console = { ...window.console, ...console }
+
+    console.system("Running fiddle")
+  }
+
+  if (window.parent){
+    customConsole(window)
+  }
+</script>
+</head>
+<body>
+<div id="mapId"></div>
+
+<script type="text/javascript">//<![CDATA[
+
+
+'use strict';
+
+var myMap = L.map('mapId', { zoomControl: false })
+.setView([-23.9608, -46.3331], 13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+maxZoom: 19,
+attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
+}).addTo(myMap);
+
+var marker = L.marker([-23.9608, -46.3331])
+.addTo(myMap)
+.bindPopup('<b>Santos - SP</b>')
+.openPopup();
+
+L.Control.geocoder({
+defaultMarkGeocode: false,
+placeholder: "Search address..."
+}).on('markgeocode', function(e) {
+var bbox = e.geocode.bbox;
+var poly = L.polygon([
+  bbox.getSouthEast(),
+  bbox.getNorthEast(),
+  bbox.getNorthWest(),
+  bbox.getSouthWest()
+]).addTo(myMap);
+myMap.fitBounds(poly.getBounds());
+})
+.addTo(myMap);
+
+
+
+//]]></script>
+
+<script>
+// tell the embed parent frame the height of the content
+if (window.parent && window.parent.parent){
+  window.parent.parent.postMessage(["resultsFrame", {
+    height: document.body.getBoundingClientRect().height,
+    slug: "p59tbsz8"
+  }], "*")
+}
+
+// always overwrite window.name, in case users try to set it manually
+window.name = "result"
+</script>
+
+<script>
+  let allLines = []
+
+  window.addEventListener("message", (message) => {
+    if (message.data.console){
+      let insert = document.querySelector("#insert")
+      allLines.push(message.data.console.payload)
+      insert.innerHTML = allLines.join(";\r")
+
+      let result = eval.call(null, message.data.console.payload)
+      if (result !== undefined){
+        console.log(result)
+      }
+    }
+  })
+</script>
+
+{% endblock %}
