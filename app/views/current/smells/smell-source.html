@@ -20,6 +20,21 @@
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+{{ govukTextarea({
+  name: "more-detail",
+  id: "more-detail",
+  label: {
+    text: "Do you know where the smell is coming from? (optional)",
+    classes: "govuk-label--l",
+    isPageHeading: true
+  },
+  hint: {
+    text: "Give as many details of the source or activity causing the smell as you can, including an address if known."
+  }
+}) }}
+<!--
         {% set sourcedetailsHtml %}
         {{ govukTextarea({
           id: "source-details",
@@ -57,7 +72,7 @@
             }
           ]
         }) }}
-
+      -->
         {{ govukButton({
           text: "Continue"
         }) }}

@@ -18,7 +18,7 @@
 
       <form class="form" action="../previously-reported" method="post">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
-
+        <input type="hidden" id="incidentType" name="incidentType" value="smells">
         {{ govukRadios({
           classes: "govuk-radios--inline",
           name: "reported",
