@@ -60,10 +60,10 @@ router.post('/caughtorkilled-answer-new', function (req, res) {
   var fishtaken = req.session.data['fish-taken']
 
   if (fishtaken == 'no'){
-    res.redirect('fishing/otherinfo')
+    res.redirect('fishing/otherInfo')
   }
   else {
-      res.redirect("fishing/otherinfo")
+      res.redirect("fishing/otherInfo")
   }
 })
 
