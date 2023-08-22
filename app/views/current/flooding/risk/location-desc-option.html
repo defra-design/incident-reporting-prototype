@@ -18,40 +18,11 @@
     <div class="govuk-grid-column-two-thirds">
 
       <h1 class="govuk-heading-l">
-        Describe the location
+        Where is the problem that may cause flooding?
       </h1>
       <form class="form" action="cause" method="post">
-      {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
-      {% from "govuk/components/input/macro.njk" import govukInput %}
 
-
-      {{ govukInput({
-        id: "town",
-        name: "town",
-        spellcheck: false,
-        classes: "govuk-!-width-two-third",
-        label: {
-          text: "Nearest town or village",
-          classes: "govuk-label--m",
-          isPageHeading: false
-        }
-      }) }}
-      {{ govukTextarea({
-        name: "more-detail",
-        id: "more-detail",
-        label: {
-          text: "More details of exact location if needed",
-          classes: "govuk-label--m",
-          isPageHeading: false
-        },
-        hint: {
-          text: "Include what3words or coordinates if available"
-        }
-      }) }}
-
-      {{ govukButton({
-        text: "Continue"
-      }) }}
+          {% include "../../includes/location-description-form.html" %}
 
       </form>
 

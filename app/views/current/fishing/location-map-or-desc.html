@@ -20,38 +20,8 @@
     <form class="form" action="../location-map-or-desc" method="post">
       <!-- default incidentType in case skips the first page -->
       <input type="hidden" id="incidentType" name="incidentType" value="fishing">
-      {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
-      {{ govukRadios({
-        classes: "govuk-radios",
-        name: "location-map-or-desc",
-        fieldset: {
-          legend: {
-            text: "How do you want to tell us where you saw people illegally fishing?",
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
-          }
-        },
-        items: [
-          {
-            value: "address",
-            text: "Give an address"
-          },
-          {
-            value: "map",
-            text: "Mark the location on an online map"
-          },
-          {
-            value: "desc",
-            text: "Tell us the location in a different way (what3words or coordinates)
-            "
-          }
-        ]
-      }) }}
-
-      {{ govukButton({
-        text: "Continue"
-      }) }}
+        {% include "../includes/location-map-desc-form.html" %}
 
     </form>
 
