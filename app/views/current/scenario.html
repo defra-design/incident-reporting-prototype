@@ -59,10 +59,30 @@
                 </div>
 
                 <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen7" name="choose-account" type="radio" value="scen7">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen7">
+                    Report a blockage or large object in a water course
+                  </label>
+                </div>
+
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen6" name="choose-account" type="radio" value="scen6">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen6">
+                    Report a problem with a river or the sea (which may cause flooding)
+                  </label>
+                </div>
+
+                <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="scen4" name="choose-account" type="radio" value="scen4">
                   <label class="govuk-label govuk-radios__label whitelettering" for="scen4">
-                    Report flooding or a risk of flooding
+                    Report flooding or something that may cause flooding
                   </label>
+                </div>
+
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen8" name="choose-account" type="radio" value="scen8">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen8">
+                    Browse category for reporting environmental incidents
                 </div>
 
                 <div class="govuk-radios__item">
@@ -118,8 +138,14 @@
             if(scen5.checked==true)
             ogdLinks.href = "./content-v2/index";
 
+            if(scen8.checked==true)
+            ogdLinks.href = "browse";
+
             if(scen6.checked==true)
-            ogdLinks.href = "location/location-mapping-pin";
+            ogdLinks.href = "index-floodrisk";
+
+            if(scen7.checked==true)
+            ogdLinks.href = "index-blockage";
 
           }
 

@@ -41,7 +41,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details of the problem with the flood defences or water management"
+              text: "Give details"
             }
           }) }}
           {% endset -%}
@@ -62,7 +62,7 @@
           name: "flood-cause",
           fieldset: {
             legend: {
-              text: "Why do you think there's a risk of flooding?",
+              text: "Why do you think there's a risk of flooding here?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -85,7 +85,14 @@
             },
             {
               value: "defence-damage",
-              text: "Problem with flood defences or water management systems, for example a sluice gate",
+              text: "Damage to flood defences",
+              conditional: {
+                  html: defenceHtml
+                  }
+            },
+            {
+              value: "defence-damage",
+              text: "Water management systems not operating properly, for example a sluice gate in the wrong position",
               conditional: {
                   html: defenceHtml
                   }

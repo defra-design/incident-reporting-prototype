@@ -20,13 +20,13 @@
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
-        {% set sourcedetailsHtml %}
+        {% set smelldetailsHtml %}
         {{ govukTextarea({
-          id: "source-details",
-          name: "source-details",
+          id: "smell-details",
+          name: "smell-details",
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Give details",
+            text: "Describe the smell",
             classes: "govuk-fieldset__label--l"
           }
         }) }}
@@ -36,7 +36,7 @@
           name: "waterquality-source",
           fieldset: {
             legend: {
-              text: "Does the water have a smell?",
+              text: "Is there a smell?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

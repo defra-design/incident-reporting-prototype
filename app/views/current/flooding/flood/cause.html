@@ -29,8 +29,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details of what's causing the flooding"
-            }
+              text: "Give details of why the flooding has happened
           }) }}
           {% endset -%}
 
@@ -82,7 +81,7 @@
             items: [
             {
               value: "high-water",
-              text: "The water level is unusually high"
+              text: "Unusually high water levels, for example due to rainfall"
             },
               {
                 value: "banks-damage",
@@ -90,14 +89,21 @@
               },
               {
                 value: "defence-damage",
-                text: "Problem with flood defences or water management systems, for example a sluice gate",
+                text: "Damage to flood defences",
+                conditional: {
+                    html: defenceHtml
+                    }
+              },
+              {
+                value: "defence-damage",
+                text: "Water management systems not operating properly, for example a sluice gate in the wrong position",
                 conditional: {
                     html: defenceHtml
                     }
               },
               {
                 value: "blockage",
-                text: "There's something blocking the flow of water, for example a fallen tree",
+                text: "An object or blockage stopping the water flow",
                 conditional: {
                     html: blockHtml
                     }

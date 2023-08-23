@@ -1,0 +1,99 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="rivername" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set otherHtml %}
+          {{ govukInput({
+            id: "other-source",
+            name: "other-source",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set defenceHtml %}
+          {{ govukInput({
+            id: "defenceMore",
+            name: "defenceMore",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Describe the problem"
+            }
+          }) }}
+          {% endset -%}
+
+
+        {{ govukCheckboxes({
+          name: "block-cause",
+          fieldset: {
+            legend: {
+              text: "What's blocking the river?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "blockage",
+            text: "A vehicle"
+          },
+          {
+            value: "blockage",
+            text: "A fallen tree or other vegetation"
+          },
+            {
+              value: "banks-damage",
+              text: "Damage to the river bank or a bridge"
+            },
+              {
+                value: "banks-damage",
+                text: "Misuse of a water management system, for example a closed sluice gate or overflow"
+              },
+              {
+                value: "banks-damage",
+                text: "Someone has dammed or partially blocked the river with a structure"
+              },
+            {
+              value: "other",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

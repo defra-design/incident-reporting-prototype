@@ -16,6 +16,7 @@ router.use('/iteration-06', require('./views/iteration-06/_routes'));
 router.use('/iteration-07', require('./views/iteration-07/_routes'));
 router.use('/iteration-08', require('./views/iteration-08/_routes'));
 router.use('/iteration-09', require('./views/iteration-09/_routes'));
+router.use('/iteration-10', require('./views/iteration-10/_routes'));
 // current sprint, remember to add older sprint when adding a new folder!
 
 router.use('/current', require('./views/current/_routes'));

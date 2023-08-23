@@ -1,0 +1,56 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% set incidentType="flooding" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report a problem with a main river, the sea or on the coast
+    </h1>
+    <p>You can report the following issues online:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+    <li>blockages in main rivers</li>
+    <li>damage to river banks or flood defences</li>
+    <li>problems with water and flood management systems (such as sluices or weirs)</li>
+    <li>localised flooding from main rivers or the sea</li>
+    </ul>
+    <form class="form" action="floodrisk/feature" method="post">
+    <!-- default incidentType in case skips the first page -->
+    <input type="hidden" id="incidentType" name="incidentType" value="floodrisk">
+    {{ govukButton({
+    text: "Start now",
+    isStartButton: true
+    }) }}
+    </form>
+
+
+<h2 class="govuk-heading-m">Other ways to report</h2>
+<p>If you cannot use the online service you can phone the Environment Agency incident hotline.</p>
+ <div class="govuk-inset-text">
+ <ul class="govuk-list">
+   <li>Environment Agency incident hotline</li>
+   <li>Telephone: 020 7946 0101</li>
+   <li>24 hours</li>
+ </ul>
+ </div>
+ <h2 class="govuk-heading-l">Other incidents</h2>
+ <p>Report other issues to your local council or utilities company. This includes if you want to:</p>
+ <ul class="govuk-list govuk-list--bullet">
+ <li>
+ <a href="https://www.gov.uk/report-flood-cause">report flooding from smaller rivers or water courses</a></li>
+ <li><a href="https://www.gov.uk/report-flooding-burst-water-mains">report burst or leaking sewers or water mains</a></li>
+ <li><a href="https://www.gov.uk/report-dangerous-building-structure">report a nearby dangerous building or structure</a></li>
+ </ul>
+
+{% include "./includes/index-alternative-content.html" %}
+
+  </div>
+</div>
+
+{% endblock %}

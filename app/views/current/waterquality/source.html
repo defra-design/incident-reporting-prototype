@@ -20,24 +20,7 @@
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
-{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
-
-{{ govukTextarea({
-  name: "more-detail",
-  id: "more-detail",
-  label: {
-    text: "Do you think you know where the pollution is coming from? (optional)",
-    classes: "govuk-label--l",
-    isPageHeading: true
-  },
-  hint: {
-    text: "For example, a business, an object in the river, or an activity, such as muckspreading. If unknown, please do not investigate it."
-  }
-}) }}
-  
-
-<!--
-  {% set sourcedetailsHtml %}
+        {% set sourcedetailsHtml %}
         {{ govukTextarea({
           id: "source-details",
           name: "source-details",
@@ -53,13 +36,13 @@
           name: "waterquality-source",
           fieldset: {
             legend: {
-              text: "Do you think you know where the pollution is coming from? (optional)",
+              text: "Do you know where the pollution is coming from?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "For example, a business, an object in the river, or an activity, such as muckspreading. If unknown, please do not investigate it."
+            text: "For example, a business, an object in the river, or an activity, such as muckspreading."
           },
           items: [
             {
@@ -75,8 +58,6 @@
             }
           ]
         }) }}
-
-      -->
 
         {{ govukButton({
           text: "Continue"
