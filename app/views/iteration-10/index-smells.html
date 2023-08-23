@@ -1,0 +1,42 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report a smell
+    </h1>
+    <p>Use this service to report unpleasant or persistent smells.</p>
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p>You'll need:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>an address or description of where you noticed the smell</li>
+      <li>the dates and approximate time you noticed the smell</li>
+    </ul>
+
+<p>You do not have to give your personal details.</p>
+
+<p>If you have already reported the smell then you can report it again, if it has happened again.</p>
+
+<div class="govuk-inset-text">
+Do not use this service to report nuisance smells from your neighbours or domestic rubbish. <a href="https://www.gov.uk/guidance/nuisance-smells-how-councils-deal-with-complaints">Report this to your local council's environmental health department</a>.
+</div>
+
+{{ govukButton({
+  text: "Start now",
+  href: "smells/location-map-or-desc.html",
+  isStartButton: true
+}) }}
+
+{% include "./includes/index-alternative-content.html" %}
+
+  </div>
+</div>
+
+{% endblock %}

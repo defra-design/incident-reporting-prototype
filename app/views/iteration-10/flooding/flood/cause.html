@@ -1,0 +1,132 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="when" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-cause",
+            name: "other-cause",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of what's causing the flooding"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set blockHtml %}
+          {{ govukInput({
+            id: "block",
+            name: "block",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Describe what's causing the blockage, for example whether it's a fallen tree or vehicle"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set defenceHtml %}
+          {{ govukInput({
+            id: "defences-more",
+            name: "defences-more",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of the problem with the flood defences or water management"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set riverblockHtml %}
+          {{ govukInput({
+            id: "river-block",
+            name: "river-block",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of what's blocking the river, for example if it's a tree or a vehicle"
+            }
+          }) }}
+          {% endset -%}
+
+          {{ govukCheckboxes({
+            name: "flood-cause",
+            fieldset: {
+              legend: {
+                text: "What do you think has caused the flooding?",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [
+            {
+              value: "high-water",
+              text: "The water level is unusually high"
+            },
+              {
+                value: "banks-damage",
+                text: "Damage to the banks of river or watercourse"
+              },
+              {
+                value: "defence-damage",
+                text: "Problem with flood defences or water management systems, for example a sluice gate",
+                conditional: {
+                    html: defenceHtml
+                    }
+              },
+              {
+                value: "blockage",
+                text: "There's something blocking the flow of water, for example a fallen tree",
+                conditional: {
+                    html: blockHtml
+                    }
+              },
+              {
+                value: "other",
+                text: "Something else",
+                conditional: {
+                    html: otherHtml
+                    }
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "do-not-know",
+                text: "You do not know"
+              }
+            ]
+          }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
