@@ -17,9 +17,9 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="rivername" method="post">
+      <form class="form" action="../blockage-cause-answer" method="post">
 
-        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {% set otherHtml %}
@@ -29,53 +29,37 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details"
-            }
-          }) }}
-          {% endset -%}
-
-          {% set defenceHtml %}
-          {{ govukInput({
-            id: "defenceMore",
-            name: "defenceMore",
-            spellcheck: false,
-            classes: "govuk-!-width-two-third",
-            label: {
-              text: "Describe the problem"
+              text: "Give details of what's blocking the river"
             }
           }) }}
           {% endset -%}
 
 
-        {{ govukCheckboxes({
+        {{ govukRadios ({
           name: "block-cause",
           fieldset: {
             legend: {
-              text: "What's blocking the river?",
+              text: "What's causing the blockage?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
           {
-            value: "blockage",
+            value: "vehicle",
             text: "A vehicle"
           },
           {
-            value: "blockage",
+            value: "tree",
             text: "A fallen tree or other vegetation"
           },
-            {
-              value: "banks-damage",
-              text: "Damage to the river bank or a bridge"
-            },
               {
-                value: "banks-damage",
-                text: "Misuse of a water management system, for example a closed sluice gate or overflow"
+                value: "debris",
+                text: "A build up of material, such as rubbish, soil or stone"
               },
               {
-                value: "banks-damage",
-                text: "Someone has dammed or partially blocked the river with a structure"
+                value: "structure",
+                text: "Someone has dammed or partially blocked the river, for example with a temporary structure"
               },
             {
               value: "other",

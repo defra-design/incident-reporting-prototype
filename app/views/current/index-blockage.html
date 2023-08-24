@@ -10,17 +10,28 @@
   <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-xl">
-      Report a blockage or large object in a main river or water course
+      Report a blockage in a main river
     </h1>
-    <p>Use this service to report something blocking a major water course in England. This includes:</p>
+    <p>Use this service to report a major blockage to a large river in England. This may include:</p>
 
     <ul class="govuk-list govuk-list--bullet">
-    <li>abandoned vehicles stuck in water courses</li>
-    <li>fallen trees or overgrown vegetation</li>
-    <li>blocked, misused or broken water management systems</li>
-    <li>deliberate long-term blocking of the waterflow, for example temporary structures in the water</li>
+    <li>abandoned vehicles</li>
+    <li>fallen trees or other vegetation</li>
+    <li>a build up of material such as stone or soil, or rubbish </li>
+    <li>deliberate blocking of the river, for example temporary structures</li>
     </ul>
-    <form class="form" action="blockage/cause" method="post">
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p>You'll need to know the exact location of the blockage.</p>
+
+    <p>You do not have to give your personal details.</p>
+
+    <div class="govuk-inset-text">
+    Do not use this service to report blockages to other water courses, such as streams or canals. <a href="https://www.gov.uk/find-local-council">Contact your local council</a> instead.
+    </div>
+
+    <form class="form" action="blockage/rivername" method="post">
     <!-- default incidentType in case skips the first page -->
     <input type="hidden" id="incidentType" name="incidentType" value="blockage">
     {{ govukButton({
@@ -29,8 +40,7 @@
     }) }}
     </form>
 
-
-<h2 class="govuk-heading-m">Other ways to report</h2>
+<h2 class="govuk-heading-m">Other ways to report a blockage</h2>
 <p>If you cannot use the online service you can phone the Environment Agency incident hotline.</p>
  <div class="govuk-inset-text">
  <ul class="govuk-list">
@@ -40,15 +50,12 @@
  </ul>
  </div>
  <h2 class="govuk-heading-l">Other incidents</h2>
- <p>Report other issues to your local council or utilities company. This includes if you want to:</p>
+ <p>There are other ways to report:</p>
  <ul class="govuk-list govuk-list--bullet">
  <li>
- <a href="https://www.gov.uk/report-flood-cause">report flooding from smaller rivers or water courses</a></li>
- <li><a href="https://www.gov.uk/report-flooding-burst-water-mains">report burst or leaking sewers or water mains</a></li>
- <li><a href="https://www.gov.uk/report-dangerous-building-structure">report a nearby dangerous building or structure</a></li>
+ <a href="https://www.gov.uk/report-flood-cause">flooding or a possible cause of flooding</a></li>
+ <li><a href="https://www.gov.uk/report-flooding-burst-water-mains">burst or leaking sewers or water mains</a></li>
  </ul>
-
-{% include "./includes/index-alternative-content.html" %}
 
   </div>
 </div>
