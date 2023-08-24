@@ -20,35 +20,9 @@
       <h1 class="govuk-heading-l">
         Describe the location
       </h1>
-      <form class="form" action="flood-possibility" method="post">
-      {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
-      {% from "govuk/components/input/macro.njk" import govukInput %}
+      <form class="form" action="water-level" method="post">
 
-
-      {{ govukInput({
-        id: "town",
-        name: "town",
-        spellcheck: false,
-        classes: "govuk-!-width-two-third",
-        label: {
-          text: "Nearest town or village",
-          classes: "govuk-label--m",
-          isPageHeading: false
-        }
-      }) }}
-      {{ govukTextarea({
-        name: "more-detail",
-        id: "more-detail",
-        label: {
-          text: "More details of exact location if needed",
-          classes: "govuk-label--m",
-          isPageHeading: false
-        }
-      }) }}
-
-      {{ govukButton({
-        text: "Continue"
-      }) }}
+        {% include "../includes/location-description-form.html" %}
 
       </form>
 
