@@ -16,12 +16,40 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        Where do you think flood water will come from?
+        Do you know who's responsible for the {{ data['block-cause']}}?
       </h1>
+      <form class="form" action="location-map-or-desc" method="post">
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
-      <form class="form" action="../../flood-source-answer" method="post">
+        {% set sourcedetailsHtml %}
+        {{ govukTextarea({
+          id: "source-details",
+          name: "source-details",
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give as many details as you can, including a company name if known."
+          }
+        }) }}
+        {% endset -%}
 
-          {% include "../common-includes/source-list.html" %}
+        {{ govukRadios ({
+          name: "blockage-source",
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                html: sourcedetailsHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
         {{ govukButton({
           text: "Continue"
         }) }}
