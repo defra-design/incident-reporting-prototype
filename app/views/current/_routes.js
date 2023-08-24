@@ -18,14 +18,11 @@ router.post('/incident-type-answer', function (req, res) {
   else if (incidenttype == "waterquality"){
       res.redirect('waterquality/watertype')
   }
-  else if (incidenttype == "fishing"){
-      res.redirect('fishing/location')
-  }
-  else if (incidenttype == "smells"){
-      res.redirect('smells/location-map-or-desc')
+  else if (incidenttype == "blockage"){
+      res.redirect('blockage/rivername')
   }
   else {
-    res.redirect(incidenttype+'/location')
+    res.redirect(incidenttype+'/location-map-or-desc')
   }
 })
 
@@ -188,6 +185,22 @@ router.post('/aquaticlife-answer', function (req, res) {
   }
 })
 
+// blockages
+
+router.post('/blockage-cause-answer', function (req, res) {
+
+  // Make a variable and give it the value from 'how-many-balls'
+  var blockcause = req.session.data['block-cause']
+
+  if (blockcause == "tree"){
+    // Send user to next page
+    res.redirect('blockage/location-map-or-desc')
+  }
+  else {
+    res.redirect('blockage/source')
+  }
+})
+
 // Contact details
 
 router.post('/anonymous-answer', function (req, res) {
@@ -299,7 +312,7 @@ router.post('/location-map-or-desc', function (req, res) {
     }
     else if (check == "w3w"){
       res.redirect(incidenttype+'/when')
-    }        
+    }
     else {
       res.redirect(incidenttype+'/location-desc-option')
     }
