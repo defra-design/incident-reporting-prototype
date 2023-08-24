@@ -34,12 +34,12 @@
           }) }}
           {% endset -%}
 
-          {% set imminenceHtml %}
+        {% set imminenceHtml %}
         {{ govukCheckboxes({
           name: "flood-cause",
           fieldset: {
             legend: {
-              text: "How soon do you think a flood could happen?",
+              text: "How soon do you think the river may overflow?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--m"
             }
@@ -91,7 +91,7 @@
           },
           {
               value: "yes",
-              text: "Yes, there's a risk (for example the water is visibly rising)",
+              text: "Yes",
               conditional: {
                 html: imminenceHtml
               }
