@@ -36,7 +36,7 @@ router.post('/fishing-reason-answer', function (req, res) {
   if (whyillegal.includes("equipment")){
       res.redirect("fishing/equipment")
   } else {
-      res.redirect("fishing/caughtorkilled")
+      res.redirect("fishing/type-of-fish")
   }
 })
 
@@ -44,11 +44,11 @@ router.post('/caughtorkilled-answer', function (req, res) {
 
   var fishtaken = req.session.data['fish-taken']
 
-  if (fishtaken == 'no'){
-    res.redirect('fishing/number-of-anglers')
+  if (fishtaken == 'yes'){
+    res.redirect('fishing/number-of-fish')
   }
   else {
-      res.redirect("fishing/type-of-fish")
+      res.redirect("fishing/otherInfo")
   }
 })
 
@@ -69,7 +69,7 @@ router.post('/fishing-current-answer', function (req, res) {
   var ongoing = req.session.data['ongoing']
 
   if (ongoing == 'yes'){
-      res.redirect('fishing/reportreason')
+      res.redirect('fishing/number-of-anglers')
   }
   else {
       res.redirect("fishing/when")
@@ -84,7 +84,7 @@ router.post('/fish-type-answer', function (req, res) {
       res.redirect("fishing/number-of-fish")
   }
   else {
-      res.redirect("fishing/number-of-anglers")
+      res.redirect("fishing/caughtorkilled")
   }
 })
 
