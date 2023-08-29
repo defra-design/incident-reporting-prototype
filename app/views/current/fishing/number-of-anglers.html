@@ -16,16 +16,16 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="otherInfo" method="post">
+      <form class="form" action="reportreason" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
         {{ govukRadios({
-          classes: "govuk-radios--inline",
+          classes: "govuk-radios",
           name: "anglers-number",
           fieldset: {
             legend: {
-              text: "Are there more than 2 people involved?",
+              text: "Are there more than 2 people present?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
