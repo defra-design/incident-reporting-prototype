@@ -201,6 +201,20 @@ router.post('/blockage-cause-answer', function (req, res) {
   }
 })
 
+router.post('/flood-possibility-answer', function (req, res) {
+
+  // Make a variable and give it the value from 'how-many-balls'
+  var floodpossibility = req.session.data['flood-possibility']
+
+  if (floodpossibility == "flood"){
+    // Send user to next page
+    res.redirect('blockage/flood-danger')
+  }
+  else {
+    res.redirect('blockage/otherInfo')
+  }
+})
+
 // Contact details
 
 router.post('/anonymous-answer', function (req, res) {

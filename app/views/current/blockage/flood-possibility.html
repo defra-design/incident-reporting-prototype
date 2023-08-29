@@ -17,7 +17,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="../otherInfo" method="post">
+      <form class="form" action="../flood-possibility-answer" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -45,10 +45,6 @@
             }
           },
           items: [
-            {
-              value: "imminence-4hours",
-              text: "Within the next 6 hours"
-            },
             {
               value: "imminence-day",
               text: "Within the next day"
@@ -87,11 +83,11 @@
           items: [
           {
             value: "flood",
-            text: "Yes, there's already flooding"
+            text: "Yes, there's already flooding because of the blockage"
           },
           {
               value: "yes",
-              text: "Yes",
+              text: "Yes, there's a risk",
               conditional: {
                 html: imminenceHtml
               }
