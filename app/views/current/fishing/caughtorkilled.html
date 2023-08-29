@@ -16,26 +16,13 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../caughtorkilled-answer-new" method="post">
+      <form class="form" action="../caughtorkilled-answer" method="post">
 
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
-        
-        
-        {% set textHtml %}
-        {{ govukInput({
-          id: "contact-by-text",
-          name: "contact-by-text",
-          type: "tel",
-          autocomplete: "tel",
-          classes: "govuk-!-width-half",
-          label: {
-            text: "If known, what type of fish are they catching?"
-          }
-        }) }}
-        {% endset -%}
-        
+
+
         {{ govukRadios({
           name: "fish-taken",
           fieldset: {
@@ -46,16 +33,13 @@
             }
           },
           hint: {
-            text: "This means you think people are not planning to release the fish they've caught back into the water.
+            text: "This means you think the people catching fish will not release fish they catch back into the water.
             "
           },
           items: [
             {
               value: "yes",
-              text: "Yes",
-              conditional: {
-                html: textHtml
-              }
+              text: "Yes"
             },
             {
               value: "no",
