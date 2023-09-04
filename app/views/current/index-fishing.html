@@ -10,19 +10,18 @@
     <h1 class="govuk-heading-xl">
       Report someone fishing illegally
     </h1>
-    <p>Use this service to report people you suspect of catching fish when they're not supposed to be.</p>
-
-      <p>This includes:</p>
+    <p>Use this service to report people you suspect are:</p>
 
 <ul class="govuk-list govuk-list--bullet">
   <li>fishing out of season</li>
   <li>fishing without a licence</li>
+  <li>fishing on private land without permission</li>
   <li>using illegal equipment such as fixed lines or nets to catch fish</li>
-  <li>catching protected types of fish and not returning them to the water</li>
+  <li>catching protected types of fish</li>
 </ul>
 {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
 {{ govukWarningText({
-  text: "Dial 999 (or 101 if not currently in progress) if people are using explosives, firearms or other dangerous weapons to catch fish.",
+  text: "Dial 999 if people are using explosives, firearms or other dangerous weapons to catch fish. Or, if the incident is not happening right now, dial 101.",
   iconFallbackText: "Warning"
 }) }}
 
