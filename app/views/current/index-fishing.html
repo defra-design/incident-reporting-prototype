@@ -12,36 +12,38 @@
     </h1>
     <p>Use this service to report people you suspect are:</p>
 
-<ul class="govuk-list govuk-list--bullet">
-  <li>fishing out of season</li>
-  <li>fishing without a licence</li>
-  <li>fishing on private land without permission</li>
-  <li>using illegal equipment such as fixed lines or nets to catch fish</li>
-  <li>catching protected types of fish</li>
-</ul>
-{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
-{{ govukWarningText({
-  text: "Dial 999 if people are using explosives, firearms or other dangerous weapons to catch fish. Or, if the incident is not happening right now, dial 101.",
-  iconFallbackText: "Warning"
-}) }}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>fishing out of season</li>
+      <li>fishing without a licence</li>
+      <li>fishing on private land without permission</li>
+      <li>using illegal equipment such as fixed lines or nets to catch fish</li>
+      <li>catching protected types of fish</li>
+    </ul>
+    {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+    {{ govukWarningText({
+      text: "Dial 999 if people are using explosives, firearms or other dangerous weapons to catch fish. Or, if the incident is not happening right now, dial 101.",
+      iconFallbackText: "Warning"
+    }) }}
 
-<h2 class="govuk-heading-m">Before you start</h2>
+    <h2 class="govuk-heading-m">Before you start</h2>
 
-<p>You'll need:</p>
-<ul class="govuk-list govuk-list--bullet">
-  <li>to say why you think the fishing is illegal</li>
-  <li>a description of where you saw the fishing taking place</li>
-  <li>the date and approximate time you saw it happen</li>
-</ul>
-<p>You do not have to give your personal details.</p>
+    <p>You'll need:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>to know where you saw the incident</li>
+      <li>to give the reason why you think the fishing is illegal</li>
+    </ul>
 
-{{ govukButton({
-  text: "Start now",
-  href: "fishing/location-map-or-desc.html",
-  isStartButton: true
-}) }}
+    {% include "./includes/index-personal-details.html" %}
 
-{% include "./includes/index-alternative-content.html" %}
+    {{ govukButton({
+      text: "Start now",
+      href: "fishing/location-map-or-desc.html",
+      isStartButton: true
+    }) }}
+
+    {% include "./includes/index-other-ways-to-report.html" %}
+
+    {% include "./includes/index-other-incidents.html" %}
 
   </div>
 </div>

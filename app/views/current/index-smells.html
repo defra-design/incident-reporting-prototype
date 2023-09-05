@@ -16,25 +16,27 @@
 
     <p>You'll need:</p>
     <ul class="govuk-list govuk-list--bullet">
-      <li>an address or description of where you noticed the smell</li>
-      <li>the dates and approximate time you noticed the smell</li>
+      <li>to know the location where you experienced the smell</li>
+      <li>the dates and approximate times the smell was present</li>
     </ul>
 
-<p>You do not have to give your personal details.</p>
+    {% include "./includes/index-personal-details.html" %}
 
-<p>If you have already reported the smell then you can report it again, if it has happened again.</p>
+    <p>If you have already reported the smell then you can report it again, if it has happened again.</p>
 
-<div class="govuk-inset-text">
-Do not use this service to report nuisance smells from your neighbours or domestic rubbish. <a href="https://www.gov.uk/guidance/nuisance-smells-how-councils-deal-with-complaints">Report this to your local council's environmental health department</a>.
-</div>
+    <div class="govuk-inset-text">
+    Do not use this service to report nuisance smells from your neighbours, domestic rubbish or small local businesses, such as restaurants. <a href="https://www.gov.uk/guidance/nuisance-smells-how-councils-deal-with-complaints">Report this to your local council's environmental health department</a>.
+    </div>
 
-{{ govukButton({
-  text: "Start now",
-  href: "smells/location-map-or-desc.html",
-  isStartButton: true
-}) }}
+    {{ govukButton({
+      text: "Start now",
+      href: "smells/location-map-or-desc.html",
+      isStartButton: true
+    }) }}
 
-{% include "./includes/index-alternative-content.html" %}
+    {% include "./includes/index-other-ways-to-report.html" %}
+
+    {% include "./includes/index-other-incidents.html" %}
 
   </div>
 </div>

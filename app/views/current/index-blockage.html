@@ -12,20 +12,20 @@
     <h1 class="govuk-heading-xl">
       Report a blockage in a main river
     </h1>
-    <p>Use this service to report a major blockage to a large river in England. This may include:</p>
+    <p>Use this service to report a serious blockage to a large river in the UK. Blockages can include:</p>
 
     <ul class="govuk-list govuk-list--bullet">
     <li>abandoned vehicles</li>
     <li>fallen trees or other vegetation</li>
     <li>a build up of material such as stone or soil, or rubbish </li>
-    <li>deliberate blocking of the river, for example temporary structures</li>
+    <li>someone deliberately blocking the river, for example with temporary structures</li>
     </ul>
 
     <h2 class="govuk-heading-m">Before you start</h2>
 
-    <p>You'll need to know the exact location of the blockage.</p>
+    <p>You'll need to know the location of the blockage.</p>
 
-    <p>You do not have to give your personal details.</p>
+    {% include "./includes/index-personal-details.html" %}
 
     <div class="govuk-inset-text">
     Do not use this service to report blockages to other water courses, such as streams or canals. <a href="https://www.gov.uk/find-local-council">Contact your local council</a> instead.
@@ -40,7 +40,9 @@
     }) }}
     </form>
 
-{% include "./includes/index-alternative-content.html" %}
+    {% include "./includes/index-other-ways-to-report.html" %}
+
+    {% include "./includes/index-other-incidents.html" %}
 
   </div>
 </div>

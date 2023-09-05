@@ -10,31 +10,27 @@
     <h1 class="govuk-heading-xl">
       Report water pollution
     </h1>
-    <p>Use this service to report pollution in the sea or a main river.</p>
+    <p>Use this service to report pollution in the sea, lakes, reservoirs and large rivers in the UK.</p>
 
     <h2 class="govuk-heading-m">Before you start</h2>
 
-    <p>You'll need:</p>
-    <ul class="govuk-list govuk-list--bullet">
-      <li>a description of where you saw the pollution</li>
-      <li>an estimation of how far up or down river the pollution stretches</li>
-    </ul>
+    <p>You'll need to know the location of the pollution along the watercourse.</p>
 
-<p>You do not have to give your personal details.</p>
+    {% include "./includes/index-personal-details.html" %}
 
-<div class="govuk-inset-text">
-Do not use this service to report pollution in smaller water courses, such as streams or small rivers. <a href="https://www.gov.uk/find-local-council">Contact your local council</a> instead.
-</div>
+    <div class="govuk-inset-text">Do not use this service to report littering in rivers. <a href="https://www.gov.uk/find-local-council">Contact your local council</a> instead.</div>
 
-<!--<p>You can <a href="#">search recent reports</a> to see if the pollution has already been reported.</p>-->
+    <!--<p>You can <a href="#">search recent reports</a> to see if the pollution has already been reported.</p>-->
 
-{{ govukButton({
-  text: "Start now",
-  href: "waterquality/watertype.html",
-  isStartButton: true
-}) }}
+    {{ govukButton({
+      text: "Start now",
+      href: "waterquality/watertype.html",
+      isStartButton: true
+    }) }}
 
-{% include "./includes/index-alternative-content.html" %}
+    {% include "./includes/index-other-ways-to-report.html" %}
+
+    {% include "./includes/index-other-incidents.html" %}
 
   </div>
 </div>
