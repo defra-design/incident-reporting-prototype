@@ -23,23 +23,10 @@
         name: "more-detail",
         id: "more-detail",
         label: {
-          text: "Can you give us any other information?",
+          text: "Is there anything else you would like to add (optional)?",
           classes: "govuk-label--l",
           isPageHeading: true
-        },
-        hint: {
-          text: "For example, a description of the people involved or their vehicle."
         }
-      }) }}
-      {% from "govuk/components/input/macro.njk" import govukInput %}
-
-      {{ govukInput({
-        label: {
-          text: "Vehicle registration (if known)"
-        },
-        classes: "govuk-input--width-10",
-        id: "width-10",
-        name: "vrn"
       }) }}
 
       {{ govukButton({

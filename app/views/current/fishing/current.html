@@ -16,15 +16,43 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../fishing-current-answer" method="post">
+      <form class="form" action="description" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+      {% set howmanyHtml %}
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "anglers-number",
+        fieldset: {
+          legend: {
+            text: "How many people are there?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "1",
+            text: "One"
+          },
+          {
+            value: "2",
+            text: "Two"
+          },
+          {
+            value: "More",
+            text: "Three or more"
+          }
+        ]
+      }) }}
+
+      {% endset -%}
 
       {{ govukRadios({
         classes: "govuk-radios",
         name: "ongoing",
         fieldset: {
           legend: {
-            text: "Are there people currently at the location you've given?",
+            text: "Are there people fishing illegally at this location right now?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
@@ -32,7 +60,10 @@
         items: [
           {
             value: "yes",
-            text: "Yes"
+            text: "Yes",
+            conditional: {
+                html: howmanyHtml
+                }
           },
           {
             value: "no",

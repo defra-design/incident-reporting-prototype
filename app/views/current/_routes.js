@@ -69,7 +69,7 @@ router.post('/fishing-current-answer', function (req, res) {
   var ongoing = req.session.data['ongoing']
 
   if (ongoing == 'yes'){
-      res.redirect('fishing/number-of-anglers')
+      res.redirect('fishing/reportreason')
   }
   else {
       res.redirect("fishing/when")
