@@ -4,6 +4,20 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 #}
 
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Alpha"
+    },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    href: "javascript:window.history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
 
 {% block footer %}
 
@@ -22,7 +36,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
     }, {
         href: "/manage-prototype/clear-data",
         text: "Clear data"
-      } 
+      }
       ]
     },
     {
@@ -42,7 +56,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
       }, {
         href: "/current/outcomes/GOVemail-noaction",
         text: "Link to Gov email - no action"
-      } 
+      }
       ]
     }
   ]
