@@ -16,42 +16,43 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        How far across the {{ data['pollution-watertype']}} does the pollution stretch?
+        Is the pollution just in the location you've given?
       </h1>
-      <form class="form" action="extent03" method="post">
+
+      <form class="form" action="extent02" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
+        {% set extentHtml %}
+        {{ govukInput({
+          id: "spread-of-pollution",
+          name: "spread-of-pollution",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give details of how far it extends up or downstream (optional)"
+          }
+        }) }}
+        {% endset -%}
+
         {{ govukRadios({
-          name: "pollution-width",
+          name: "pollution-extent",
           hint: {
-            text: "Measure from where you saw the pollution to the opposite side of the water."
+            text: "For example, you could see where the pollution starts and ends from where you indicated."
           },
           items: [
           {
-            value: "all",
-            text: "Covers it fully (touching both sides)"
+            value: "yes",
+            text: "Yes"
           },
-            {
-              value: "half",
-              text: "Half of the width or more"
-            },
-            {
-              value: "oneside",
-              text: "Less than half the width"
-            },
-            {
-              value: "onebank",
-              text: "It's only along one side"
-            },
-            {
-              divider: "or"
-            },
-            {
-              value: "dunno",
-              text: "You're not sure"
-            }
+          {
+            value: "no",
+            text: "No, it stretches up or downstream",
+            conditional: {
+                html: extentHtml
+                }
+          }
           ]
         }) }}
 
