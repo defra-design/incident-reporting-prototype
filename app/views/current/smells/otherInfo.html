@@ -4,13 +4,6 @@
   Question page template – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
-{% endblock %}
-
 {% block content %}
 
   <div class="govuk-grid-row">
@@ -23,7 +16,7 @@
         name: "otherInfo",
         id: "otherInfo",
         label: {
-          text: "Finally, is there anything else you'd like to add? (optional)",
+          text: "Is there anything else you'd like to add (optional)?",
           classes: "govuk-label--l",
           isPageHeading: true
         }

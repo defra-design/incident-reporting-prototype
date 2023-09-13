@@ -4,13 +4,6 @@
   Question page template – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
-{% endblock %}
-
 {% block content %}
 
   <div class="govuk-grid-row">
@@ -26,7 +19,7 @@
           name: "source-details",
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Give as many details of the source or activity causing the smell as you can, including an address if known."
+            text: "Give as many details of the source of the smell as you can, including an address if known."
           }
         }) }}
         {% endset -%}
@@ -41,7 +34,7 @@
             }
           },
           hint: {
-            text: "For example, a business or site you think the smell is coming from."
+            text: "For example, a business, site or activity you think is responsible for the smell."
           },
           items: [
             {

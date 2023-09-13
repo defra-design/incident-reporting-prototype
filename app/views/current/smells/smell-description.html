@@ -4,13 +4,6 @@
   Question page template – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
-{% endblock %}
-
 {% block content %}
 
   <div class="govuk-grid-row">
@@ -37,7 +30,7 @@
           name: "smell-description",
           fieldset: {
             legend: {
-              text:  "Would you describe the smell as any of the following?",
+              text:  "How would you describe the smell?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

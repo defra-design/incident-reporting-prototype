@@ -24,7 +24,7 @@
           spellcheck: false,
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Give details of how far it extends up or down the coast (optional)"
+            text: "Give details of how far along the shore it continues (optional)"
           }
         }) }}
         {% endset -%}
@@ -32,7 +32,7 @@
         {{ govukRadios({
           name: "pollution-extent",
           hint: {
-            text: "For example, you could see where the pollution starts and ends from where you indicated."
+            text: "For example, you can see where the pollution starts and ends from where you indicated."
           },
           items: [
           {
@@ -41,7 +41,7 @@
           },
           {
             value: "no",
-            text: "No, it stretches up or downstream",
+            text: "No, it continues along the shoreline",
             conditional: {
                 html: extentHtml
                 }
