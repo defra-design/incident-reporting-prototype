@@ -26,6 +26,18 @@ router.post('/incident-type-answer', function (req, res) {
   }
 })
 
+router.post('/other-incident-type-answer', function (req, res) {
+
+  var incidenttype = req.session.data['other-incident-type']
+
+  if (incidenttype == "other"){
+    res.redirect('outcomes/something-else')
+  }
+  else {
+    res.redirect(incidenttype+'/location-map-or-desc')
+  }
+})
+
 
 // Fishing
 
