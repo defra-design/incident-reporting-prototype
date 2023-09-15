@@ -22,9 +22,26 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {% block footer %}
 
 {% from "govuk/components/footer/macro.njk" import govukFooter %}
-
 {{ govukFooter({
   navigation: [
+  {
+    width: "two-thirds",
+    columns: 3,
+    items: [
+      {
+        href: "/notices/accessibility",
+        text: "Accessibility"
+      },
+      {
+        href: "/notices/privacy",
+        text: "Privacy"
+      },
+      {
+        href: "/notices/cookies",
+        text: "Cookies"
+      }
+    ]
+  },
     {
       title: "Prototype management",
       width: "one-half",
