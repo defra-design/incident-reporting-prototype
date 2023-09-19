@@ -10,7 +10,7 @@ router.post('/incident-type-answer', function (req, res) {
   var incidenttype = req.session.data['incident-type']
 
   if (incidenttype == "other"){
-    res.redirect('outcomes/something-else')
+    res.redirect('other/incident-type')
   }
   else if (incidenttype == "flooding"){
       res.redirect('flooding/flood-risk')
@@ -34,7 +34,7 @@ router.post('/other-incident-type-answer', function (req, res) {
     res.redirect('outcomes/something-else')
   }
   else {
-    res.redirect(incidenttype+'/location-map-or-desc')
+    res.redirect('other/location-map-or-desc')
   }
 })
 
