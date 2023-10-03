@@ -19,7 +19,7 @@ router.post('/incident-type-answer', function (req, res) {
       res.redirect('waterquality/watertype')
   }
   else if (incidenttype == "blockage"){
-      res.redirect('blockage/rivername')
+      res.redirect('blockage/river')
   }
   else {
     res.redirect(incidenttype+'/location-map-or-desc')
@@ -201,21 +201,38 @@ router.post('/aquaticlife-answer', function (req, res) {
 
 router.post('/blockage-cause-answer', function (req, res) {
 
-  // Make a variable and give it the value from 'how-many-balls'
-  var blockcause = req.session.data['block-cause']
+  var cause = req.session.data['block-cause']
+  res.redirect('blockage/location-map-or-desc')
+})
 
-  if (blockcause == "tree"){
+router.post('/main-river-answer', function (req, res) {
+
+  var mainriver = req.session.data['main-river']
+
+  if (mainriver == "yes"){
     // Send user to next page
-    res.redirect('blockage/location-map-or-desc')
+    res.redirect('blockage/rivername')
   }
   else {
-    res.redirect('blockage/source')
+    res.redirect('outcomes/contact-local-council-blockages')
+  }
+})
+
+router.post('/ea-asset-answer', function (req, res) {
+
+  var remit = req.session.data['ea-asset']
+
+  if (remit == "yes"){
+    // Send user to next page
+    res.redirect('blockage/cause')
+  }
+  else {
+    res.redirect('outcomes/contact-local-council-blockages')
   }
 })
 
 router.post('/flood-possibility-answer', function (req, res) {
 
-  // Make a variable and give it the value from 'how-many-balls'
   var floodpossibility = req.session.data['flood-possibility']
 
   if (floodpossibility == "flood"){
