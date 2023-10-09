@@ -1,0 +1,345 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<link href="https://makerecall-prototype.apps.live.cloud-platform.service.justice.gov.uk/public/stylesheets/application.css" media="all" rel="stylesheet" type="text/css">
+<script>document.body.className = ((document.body.className) ? document.body.className + ' js-enabled' : 'js-enabled');</script>
+<style>
+
+  .moj-filter-layout:after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+  
+  .moj-filter-layout__filter {
+    box-shadow: inset 0 0 0 1px #f3f2f1;
+  }
+  @media (min-width: 48.0625em) {
+    .moj-filter-layout__filter {
+      float: left;
+      margin-right: 40px;
+      max-width: 385px;
+      min-width: 260px;
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 48.0525em) {
+    .js-enabled .moj-filter-layout__filter {
+      background-color: #ffffff;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      overflow-y: scroll;
+      z-index: 100;
+    }
+  }
+  .moj-filter-layout__content {
+    overflow: hidden;
+    overflow-x: auto;
+  }
+  
+  @media (max-width: 63.75em) {
+    .moj-scrollable-pane {
+      position: relative;
+      overflow: hidden;
+      clear: both;
+    }
+    .moj-scrollable-pane:after {
+      position: absolute;
+      top: 0;
+      left: 100%;
+      width: 50px;
+      height: 100%;
+      border-radius: 10px 0 0 10px/50% 0 0 50%;
+      box-shadow: -5px 0 10px rgba(0, 0, 0, 0.25);
+      content: "";
+    }
+  }
+  
+  @media (max-width: 63.75em) {
+    .moj-scrollable-pane__wrapper {
+      overflow-x: auto;
+    }
+  
+    .moj-scrollable-pane__wrapper .govuk-table__header,
+  .moj-scrollable-pane__wrapper .govuk-table__cell {
+      white-space: nowrap;
+    }
+  
+    .moj-scrollable-pane > div::-webkit-scrollbar {
+      height: 10px;
+    }
+  
+    .moj-scrollable-pane > div::-webkit-scrollbar-track {
+      background: #f3f2f1;
+      box-shadow: 0 0 2px rgba(0, 0, 0, 0.15) inset;
+    }
+  
+    .moj-scrollable-pane > div::-webkit-scrollbar-thumb {
+      background: #505a5f;
+      border-radius: 5px;
+    }
+  }
+  .moj-action-bar {
+    font-size: 0;
+  }
+  
+  .moj-action-bar__filter {
+    display: inline-block;
+    position: relative;
+  }
+  @media (max-width: 48.0525em) {
+    .moj-action-bar__filter {
+      float: right;
+    }
+  }
+  @media (min-width: 48.0625em) {
+    .moj-action-bar__filter {
+      margin-right: 10px;
+      padding-right: 12px;
+    }
+    .moj-action-bar__filter:after {
+      content: "";
+      background-color: #f3f2f1;
+      height: 40px;
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 2px;
+    }
+  }
+  </style>
+
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-width-container ">
+        
+
+    <main class="govuk-main-wrapper govuk-main-wrapper--auto-spacing" id="main-content" role="main">
+      
+
+<h1 class="govuk-heading-xl">
+Search for a person on probation
+</h1>
+
+<div class="moj-search">
+
+
+
+
+
+<form action="#" method="post">
+
+
+<div class="govuk-form-group">
+<label class="govuk-label moj-search__label govuk-!-font-weight-bold" for="search">
+Search
+</label>
+
+
+
+<div id="search-hint" class="govuk-hint moj-search__hint ">
+Search by name, date of birth, offender manager or NDelius case reference number (CRN).
+</div>
+
+<input class="govuk-input moj-search__input " id="search" name="search" type="search" aria-describedby="search-hint">
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<button class="govuk-button moj-search__button " data-module="govuk-button">
+Search
+</button>
+
+</form>
+</div>
+
+<div class="govuk-width-container">
+<main class="govuk-main-wrapper">
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h2 class="govuk-heading-m">Search results</h2><table class="govuk-table" data-module="moj-sortable-table">
+
+
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+
+  <th scope="col" class="govuk-table__header" aria-sort="ascending"><button type="button" data-index="0">Name</button></th>
+
+  <th scope="col" class="govuk-table__header" aria-sort="none"><button type="button" data-index="1">Case reference number (CRN)</button></th>
+
+  <th scope="col" class="govuk-table__header" aria-sort="none"><button type="button" data-index="2">Date of birth</button></th>
+
+  <th scope="col" class="govuk-table__header" aria-sort="none"><button type="button" data-index="3">Offender manager</button></th>
+
+  <th scope="col" class="govuk-table__header" aria-sort="none"><button type="button" data-index="4">Geographical area</button></th>
+
+  <th scope="col" class="govuk-table__header" aria-sort="none"><button type="button" data-index="5">Sentence type and length</button></th>
+
+  <th scope="col" class="govuk-table__header" aria-sort="none"><button type="button" data-index="6">Risk of serious harm</button></th>
+
+</tr>
+</thead>
+
+<tbody class="govuk-table__body">
+
+  
+    <tr class="govuk-table__row">
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s"><a href="case">Charles Edwin</a></p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">237861287361</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">24 July 1980</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">Jane Smith</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">North London</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">ORA adult custody (not PSS) 3 years</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s"><span class="govuk-tag govuk-tag--red govuk-body-s">High</span></p></td>
+      
+    
+    </tr>
+  
+
+  
+    <tr class="govuk-table__row">
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s"><a href="/case">Charles Edwards</a></p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">A00001</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">25 Aug 1962</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">Judy Wick</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">North East</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">ORA adult custody (not PSS) 6 years</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s"><span class="govuk-tag govuk-tag--red govuk-body-s">High</span></p></td>
+      
+    
+    </tr>
+  
+
+  
+    <tr class="govuk-table__row">
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s"><a href="/case">Edwin Charles</a></p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">A0003C</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">12 Jun 1992</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">Susan Ficus</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">South West</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s">Community order 14 months</p></td>
+      
+    
+      
+      
+      <td class="govuk-table__cell"><p class="govuk-body-s"><span class="govuk-tag govuk-tag--green govuk-body-s">Low</span></p></td>
+      
+    
+    </tr>
+  
+
+</tbody>
+</table>
+
+
+        <div aria-live="polite" role="status" aria-atomic="true" class="govuk-visually-hidden"></div></div>
+</div>
+
+</main>
+</div>
+
+
+
+    </main>
+  </div>
+</div>
+
+<script src="https://makerecall-prototype.apps.live.cloud-platform.service.justice.gov.uk/public/javascripts/jquery-1.11.3.js"></script>
+<script src="https://makerecall-prototype.apps.live.cloud-platform.service.justice.gov.uk/extension-assets/govuk-frontend/govuk/all.js"></script>
+
+<script src="https://makerecall-prototype.apps.live.cloud-platform.service.justice.gov.uk/extension-assets/%40ministryofjustice%2Ffrontend/moj/all.js"></script>
+<script src="https://makerecall-prototype.apps.live.cloud-platform.service.justice.gov.uk/public/javascripts/application.js">
+<script src="https://makerecall-prototype.apps.live.cloud-platform.service.justice.gov.uk/public/javascripts/auto-store-data.js"></script>
+{% endblock %}
