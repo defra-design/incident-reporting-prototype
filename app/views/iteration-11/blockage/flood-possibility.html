@@ -1,0 +1,112 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="../flood-possibility-answer" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-imminence",
+            name: "other-imminence",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details"
+            }
+          }) }}
+          {% endset -%}
+
+        {% set imminenceHtml %}
+        {{ govukCheckboxes({
+          name: "flood-cause",
+          fieldset: {
+            legend: {
+              text: "How soon do you think the river may overflow?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "imminence-day",
+              text: "Within the next day"
+            },
+            {
+              value: "imminence-week",
+              text: "Within the week"
+            },
+            {
+              value: "imminence-event",
+              text: "At a certain time, for example if there's a high tide or heavy rainfall forecast",
+              conditional: {
+                  html: otherHtml
+                  }
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "do-not-know",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+        {% endset -%}
+
+        {{ govukRadios ({
+          name: "flood-possibility",
+          fieldset: {
+            legend: {
+              text: "Will the river overflow if this is not dealt with?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "flood",
+            text: "There's already flooding because of the blockage"
+          },
+          {
+              value: "yes",
+              text: "Yes, there's a risk",
+              conditional: {
+                html: imminenceHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No"
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "do-not-know",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

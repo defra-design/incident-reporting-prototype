@@ -1,0 +1,116 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="cause" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+
+        {% set otherHtml %}
+        {{ govukInput({
+          id: "other-source",
+          name: "other-source",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give details of the type of water"
+          }
+        }) }}
+        {% endset -%}
+
+        {% set lakeHtml %}
+          {{ govukInput({
+            id: "lake",
+            name: "lake",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Name of the lake or reservoir, if known"
+            }
+          }) }}
+          {% endset -%}
+
+        {% set rivernameHtml %}
+        {{ govukInput({
+          id: "river-name",
+          name: "river-name",
+          spellcheck: false,
+          classes: "govuk-!-width-one-third",
+          label: {
+            text: "Name of the river, if known"
+          }
+        }) }}
+        {% endset -%}
+
+        {{ govukCheckboxes({
+          name: "flood-cause",
+          fieldset: {
+            legend: {
+              text: "In what type of water feature is the problem?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "river",
+            text: "A major river",
+            conditional: {
+                html: rivernameHtml
+                }
+          },
+          {
+            value: "thesea",
+            text: "The sea, including the coast"
+          },
+            {
+              value: "lake",
+              text: "A reservoir or lake",
+              conditional: {
+                  html: lakeHtml
+                  }
+            },
+            {
+              value: "other",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "do-not-know",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

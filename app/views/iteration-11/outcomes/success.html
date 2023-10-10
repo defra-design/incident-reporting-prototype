@@ -1,0 +1,43 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Confirmation page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {{ govukPanel({
+        titleText: "Thank you",
+        html: "We've got your report<br><br>Reference: EAJ2123F"
+      }) }}
+
+
+      <h2 class="govuk-heading-m">
+        What happens next
+      </h2>
+
+      <p>An agent will look into the incident. This may include:
+      <ul class="govuk-list govuk-list--bullet">
+        <li>checking for similar reports in the area</li>
+        <li>sending people to investigate if necessary</li>
+        <li>passing details of the problem to local teams or other organisations</li>
+      </ul>
+      <p>Your contact details will not be shared with anyone else. You'll only be contacted if the Environment Agency needs more information.</p>
+      {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+            {{ govukInsetText({
+              text: "Do not contact the Environment Agency call centre to check we've got your report."
+            }) }}
+      <p><a href="public-report-{{ data['incidentType']}}">See your report and track the response status online</a></p>
+      <!-- <p><a style="text-decoration:none" href='GOVemail.html'><font color="#d4d2d2">See email confirmation</font></a></p>
+      <p>
+        <a href="#">What did you think of this service?</a> (takes 30 seconds)
+      </p> -->
+
+
+    </div>
+  </div>
+
+{% endblock %}
