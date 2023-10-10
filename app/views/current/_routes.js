@@ -209,7 +209,7 @@ router.post('/main-river-answer', function (req, res) {
 
   var mainriver = req.session.data['main-river']
 
-  if (mainriver == "yes"){
+  if (mainriver == "Yes"){
     // Send user to next page
     res.redirect('blockage/rivername')
   }

@@ -187,3 +187,111 @@
 .gem-c-lead-paragraph--inverse {
     color: #fff
 }
+
+//admin
+
+.moj-filter-layout:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.moj-filter-layout__filter {
+  box-shadow: inset 0 0 0 1px #f3f2f1;
+}
+@media (min-width: 48.0625em) {
+  .moj-filter-layout__filter {
+    float: left;
+    margin-right: 40px;
+    max-width: 385px;
+    min-width: 260px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 48.0525em) {
+  .js-enabled .moj-filter-layout__filter {
+    background-color: #ffffff;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: scroll;
+    z-index: 100;
+  }
+}
+.moj-filter-layout__content {
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+@media (max-width: 63.75em) {
+  .moj-scrollable-pane {
+    position: relative;
+    overflow: hidden;
+    clear: both;
+  }
+  .moj-scrollable-pane:after {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 50px;
+    height: 100%;
+    border-radius: 10px 0 0 10px/50% 0 0 50%;
+    box-shadow: -5px 0 10px rgba(0, 0, 0, 0.25);
+    content: "";
+  }
+}
+
+@media (max-width: 63.75em) {
+  .moj-scrollable-pane__wrapper {
+    overflow-x: auto;
+  }
+
+  .moj-scrollable-pane__wrapper .govuk-table__header,
+.moj-scrollable-pane__wrapper .govuk-table__cell {
+    white-space: nowrap;
+  }
+
+  .moj-scrollable-pane > div::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  .moj-scrollable-pane > div::-webkit-scrollbar-track {
+    background: #f3f2f1;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.15) inset;
+  }
+
+  .moj-scrollable-pane > div::-webkit-scrollbar-thumb {
+    background: #505a5f;
+    border-radius: 5px;
+  }
+}
+.moj-action-bar {
+  font-size: 0;
+}
+
+.moj-action-bar__filter {
+  display: inline-block;
+  position: relative;
+}
+@media (max-width: 48.0525em) {
+  .moj-action-bar__filter {
+    float: right;
+  }
+}
+@media (min-width: 48.0625em) {
+  .moj-action-bar__filter {
+    margin-right: 10px;
+    padding-right: 12px;
+  }
+  .moj-action-bar__filter:after {
+    content: "";
+    background-color: #f3f2f1;
+    height: 40px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 2px;
+  }
+}

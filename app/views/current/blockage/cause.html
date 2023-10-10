@@ -17,8 +17,8 @@
 
         {% set otherHtml %}
           {{ govukInput({
-            id: "other-source",
-            name: "other-source",
+            id: "other-block",
+            name: "other-block",
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
@@ -39,7 +39,7 @@
           },
           items: [
           {
-            value: "tree",
+            value: "tree or vegetation",
             text: "A fallen tree or other vegetation"
           },
           {
@@ -55,7 +55,7 @@
             text: "Someone has dammed or partially blocked the river, for example with a temporary structure"
           },
           {
-            value: "other",
+            value: "blockage",
             text: "Something else",
             conditional: {
                   html: otherHtml
