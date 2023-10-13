@@ -1,0 +1,65 @@
+{% extends "../layouts/admin.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-form-group">
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+          <h1 class="govuk-fieldset__heading">
+            Incident Category
+          </h1>
+        </legend>
+        <div id="more-detail-hint" class="govuk-hint">
+          If you change the category, you must leave a comment as to why
+        </div>
+        <div class="govuk-radios" data-module="govuk-radios">
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="whereDoYouLive" name="whereDoYouLive" type="radio" value="england" checked data-aria-controls="conditional-contact">
+            <label class="govuk-label govuk-radios__label" for="whereDoYouLive">
+              In progress
+            </label>
+          </div>       
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="whereDoYouLive-2" name="whereDoYouLive" type="radio" value="scotland">
+            <label class="govuk-label govuk-radios__label" for="whereDoYouLive-2">
+              Assigned
+            </label>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="whereDoYouLive-3" name="whereDoYouLive" type="radio" value="wales">
+            <label class="govuk-label govuk-radios__label" for="whereDoYouLive-3">
+              Not assigned
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+
+
+      <p class="govuk-!-margin-top-9"><strong>Changes by</strong>: name@emailaddress.com</p>
+
+      <div class="govuk-form-group">
+  <label class="govuk-label govuk-fieldset__label--l" for="source-details">
+    If you change the category, you must leave a comment as to why
+  </label>
+
+  <textarea class="govuk-textarea govuk-!-width-two-third" id="source-details" name="source-details" rows="5"></textarea>
+</div>
+    </div>
+
+    <form action="/form-handler" method="post" novalidate>
+      <input type="hidden" name="answers-checked" value="true">
+      <button class="govuk-button" data-module="govuk-button">
+        Continue
+      </button>
+    </form>
+
+</div>
+</div>
+
+{% endblock %}
