@@ -239,6 +239,10 @@ router.post('/flood-possibility-answer', function (req, res) {
     // Send user to next page
     res.redirect('blockage/flood-danger')
   }
+  else if (floodpossibility == "yes"){
+    // Send user to next page
+    res.redirect('blockage/flood-risk-danger')
+  }
   else {
     res.redirect('blockage/otherInfo')
   }
