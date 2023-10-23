@@ -101,19 +101,46 @@
         }) }}
 
         </form>
-        <h2 class="govuk-heading-l">Report details</h2>
+        <h2 class="govuk-heading-m">Report details</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
           <div class="govuk-summary-list__row">
 
           <dt class="govuk-summary-list__key">
-            Report text
+            Details and description of incident
           </dt>
           <dd class="govuk-summary-list__value">
-            {{data['report']}}
+            {{data['report']}}<br />
+            {{data['reason']}}
           </dd>
           <dd class="govuk-summary-list__actions">
           </dd>
           </div>
+        </dl>
+        <h2 class="govuk-heading-m">Reporter details</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Name and contact
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{data['full-name']}} <br>
+              Email: {{data['reporter-email']}}<br>
+              Phone: {{data['reporter-phone']}}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Images available
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{data['images']}}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+
         </dl>
         <!--<p class="govuk-body">By submitting this application you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>-->
       </div>

@@ -6,12 +6,6 @@
   },
   head: [
     {
-      text: "Category",
-      attributes: {
-        "aria-sort": "ascending"
-      }
-    },
-    {
       text: "Date reported",
       attributes: {
         "aria-sort": "none"
@@ -37,7 +31,7 @@
       }
     },
     {
-      text: "Status",
+      text: "Category",
       attributes: {
         "aria-sort": "none"
       }
@@ -45,9 +39,6 @@
   ],
   rows: [
     [
-      {
-        text: "1"
-      },
       {
         text: "20 October 2023"
       },
@@ -64,13 +55,13 @@
         }
       },
       {
-        html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>To be confirmed</span>"
+        html: "<a href='case'><span class='govuk-tag govuk-tag--red govuk-body-s'>Category 1</span></a>",
+        attributes: {
+          "data-sort-value": "1"
+        }
       }
     ],
     [
-      {
-        text: "3"
-      },
       {
         text: "19 October 2023"
       },
@@ -87,13 +78,13 @@
         }
       },
       {
-        html: "<span class='govuk-tag govuk-tag govuk-body-s'>Complete</span>"
+        html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Category 3</span>",
+        attributes: {
+          "data-sort-value": "3"
+        }
       }
     ],
     [
-      {
-        text: "3"
-      },
       {
         text: "19 October 2023"
       },
@@ -110,13 +101,13 @@
         }
       },
       {
-        html: "<span class='govuk-tag govuk-tag govuk-body-s'>Complete</span>"
+        html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Category 2</span>",
+        attributes: {
+          "data-sort-value": "2"
+        }
       }
     ],
     [
-      {
-        text: "2"
-      },
       {
         text: "18 October 2023"
       },
@@ -133,13 +124,13 @@
         }
       },
       {
-        html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>To be confirmed</span>"
+        html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Category 2</span>",
+        attributes: {
+          "data-sort-value": "2"
+        }
       }
     ],
     [
-      {
-        text: "4"
-      },
       {
         text: "17 October 2023"
       },
@@ -156,13 +147,13 @@
         }
       },
       {
-        html: "<span class='govuk-tag govuk-tag govuk-body-s'>Complete</span>"
+        html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Category 4</span>",
+        attributes: {
+          "data-sort-value": "4"
+        }
       }
     ],
     [
-      {
-        text: "3"
-      },
       {
         text: "21 October 2023"
       },
@@ -179,13 +170,13 @@
         }
       },
       {
-        html: "<span class='govuk-tag govuk-tag govuk-body-s'>Complete</span>"
+        html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Category 4</span>",
+        attributes: {
+          "data-sort-value": "4"
+        }
       }
     ],
     [
-      {
-        text: "2"
-      },
       {
         text: "21 October 2023"
       },
@@ -202,7 +193,10 @@
         }
       },
       {
-        html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>To be confirmed</span>"
+        html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Category 3</span>",
+        attributes: {
+          "data-sort-value": "3"
+        }
       }
     ]
   ]
