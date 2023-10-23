@@ -1,0 +1,90 @@
+{% extends "../../layouts/admin.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+      <h1 class="govuk-fieldset__heading">
+        Create an incident report - type of incident
+      </h1>
+      </legend>
+      <form class="form" action="report" method="post">
+        {{ govukRadios({
+          name: "incident-type",
+          fieldset: {
+            legend: {
+              text: "Incident type",
+              classes: "govuk-label--m"
+            }
+          },
+          items: [
+            {
+              value: "waterquality",
+              text: "Water pollution"
+            },
+            {
+              value: "smells",
+              text: "Unusual or unpleasant smell (odour)"
+            },
+            {
+              value: "blockage",
+              text: "Blockage to watercourse"
+            },
+            {
+              value: "fishing",
+              text: "Illegal fishing"
+            },
+            {
+              value: "flooding",
+              text: "Flooding or flood risk"
+            },
+            {
+              value: "fire",
+              text: "Illegal burning of waste"
+            },
+            {
+              value: "damage",
+              text: "Deliberate damage to nature"
+            },
+            {
+              value: "vermin",
+              text: "Vermin problem, for example rats or wasps"
+            },
+            {
+              value: "invasive",
+              text: "An invasive species"
+            },
+            {
+              value: "littering",
+              text: "Litter"
+            },
+            {
+              value: "beach",
+              text: "Pollution on a beach"
+            },
+            {
+              value: "radioactive",
+              text: "Suspected radiation"
+            },
+            {
+              value: "mud",
+              text: "Mud"
+            }
+          ]
+        }) }}
+
+                {{ govukButton({
+                  text: "Continue"
+                }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

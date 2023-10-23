@@ -1,0 +1,128 @@
+{% extends "../../layouts/admin.html" %}
+
+{% block pageTitle %}
+  Check your answers template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds-from-desktop">
+
+      <h1 class="govuk-heading-xl">
+        Check your report
+      </h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "Reporter"
+            },
+            value: {
+              text: data['full-name']
+            },
+            actions: {
+              items: [
+                {
+                  href: "contact",
+                  text: "Change",
+                  visuallyHiddenText: "reporter"
+                }
+              ]
+            }
+          }
+          ,
+          {
+            key: {
+              text: "Report"
+            },
+            value: {
+              text: data['report']
+            },
+            actions: {
+              items: [
+                {
+                  href: "report",
+                  text: "Change",
+                  visuallyHiddenText: "report"
+                }
+              ]
+            }
+          }
+          ,
+          {
+            key: {
+              text: "Category"
+            },
+            value: {
+              html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Category 1</span>"
+            },
+            actions: {
+              items: [
+                {
+                  href: "report",
+                  text: "Change",
+                  visuallyHiddenText: "report"
+                }
+              ]
+            }
+          }
+          ,
+          {
+            key: {
+              text: "Assigned officer"
+            },
+            value: {
+              text: data['officer']
+            },
+            actions: {
+              items: [
+                {
+                  href: "report",
+                  text: "Change",
+                  visuallyHiddenText: "report"
+                }
+              ]
+            }
+          }
+          ,
+          {
+            key: {
+              text: "Location"
+            },
+            value: {
+              text: "Birmingham"
+            },
+            actions: {
+              items: [
+                {
+                  href: "location-mapping-option",
+                  text: "Change",
+                  visuallyHiddenText: "location"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      <form action="confirmation" method="post" novalidate>
+
+        {{ govukButton({
+          text: "Confirm and create report"
+        }) }}
+
+      </form>
+      <p>
+        This will create a record and send it to NIRs
+      </p>
+    </div>
+  </div>
+{% endblock %}
