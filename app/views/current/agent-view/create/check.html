@@ -77,7 +77,7 @@
           ,
           {
             key: {
-              text: "Assigned officer"
+              text: "Assigned duty officer"
             },
             value: {
               text: data['officer']
@@ -116,13 +116,16 @@
       <form action="confirmation" method="post" novalidate>
 
         {{ govukButton({
-          text: "Confirm and create report"
+          text: "Submit report"
         }) }}
 
       </form>
       <p>
-        This will create a record and send it to NIRs
-      </p>
+        Submitting will automtically:</p>
+        <ul class="govuk-list govuk-list--bullet">
+           <li>create a record of the incident in NIRs</li>
+           <li>send an alert to <strong>{{data['officer-email']}}</strong> (the assigned duty officer)</li>
+        </ul>
     </div>
   </div>
 {% endblock %}
