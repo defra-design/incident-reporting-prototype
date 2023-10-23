@@ -10,7 +10,7 @@
     <div class="govuk-grid-column-two-thirds">
       <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
         <h1 class="govuk-fieldset__heading">
-          Create an incident report - report details
+          Create a report: incident details
         </h1>
       </legend>
       <form class="form" action="location-mapping-option" method="post">
@@ -21,14 +21,14 @@
           name: "report",
           id: "report",
           label: {
-            text: "Text description of incident",
+            text: "Details and description of incident",
             classes: "govuk-label--m"
           }
         }) }}
 
         {{ govukRadios({
           classes: "govuk-radios",
-          name: "anglers-number",
+          name: "category",
           fieldset: {
             legend: {
               html: "Category of incident",
