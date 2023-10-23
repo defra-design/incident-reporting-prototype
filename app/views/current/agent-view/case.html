@@ -7,11 +7,11 @@
 
 <div class="govuk-width-container">
   <a href="#" class="govuk-back-link">Back</a>
+  <span class="govuk-heading-m right">Signed in as: <a href="#" class="">John Doe</a> | <a href="#"  class="">sign out</a></span>
   <main class="govuk-main-wrapper " id="main-content" role="main">
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds-from-desktop">
-        <h1 class="govuk-heading-l">Incident: Water Pollution - EA8973780</h1>
-        <h2 class="govuk-heading-m">Case details</h2>
+        <h1 class="govuk-heading-l">Incident type: Water Pollution<br /> Reference: EA8973780</h1>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
@@ -22,49 +22,54 @@
               14:09
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="edit-category">
-                Change<span class="govuk-visually-hidden"> name</span>
-              </a>
             </dd>
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              When last seen pollution
+              Pollution last seen
             </dt>
             <dd class="govuk-summary-list__value">
               10 October 2023<br>
               Approx time: 14:00
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> previous application number</span>
-              </a>
             </dd>
-          </div>          
+          </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
               Incident Category
             </dt>
             <dd class="govuk-summary-list__value">
-              Category 1
+              <span class="govuk-tag govuk-tag--red govuk-body-s">Category 1</span>
             </dd>
             <dd class="govuk-summary-list__actions">
               <a class="govuk-link" href="edit-category">
-                Change<span class="govuk-visually-hidden"> name</span>
+                Change<span class="govuk-visually-hidden"> status</span>
               </a>
             </dd>
-          </div>          
+          </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Process status
+               Status
             </dt>
             <dd class="govuk-summary-list__value">
-              <span class="govuk-tag govuk-tag--blue govuk-body-s">Assigned</span>
+              <span class="govuk-tag govuk-tag--blue govuk-body-s">To be confirmed</span>
             </dd>
             <dd class="govuk-summary-list__actions">
               <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> date of birth</span>
+                Confirm
               </a>
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+               Reason for categorisation
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Hazardous waste <br />
+              Possible health threat
+            </dd>
+            <dd class="govuk-summary-list__actions">
             </dd>
           </div>
           <div class="govuk-summary-list__row">
@@ -75,9 +80,7 @@
               1824293
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> customer reference</span>
-              </a>
+              <a href='#'>See in NIRS</a>
             </dd>
           </div>
           <div class="govuk-summary-list__row">
@@ -89,26 +92,38 @@
             </dd>
             <dd class="govuk-summary-list__actions">
               <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> address</span>
+                Change
               </a>
             </dd>
           </div>
         </dl>
+        <form class="form" action="../contact" method="post">
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
+        {{ govukTextarea({
+          name: "note",
+          id: "note",
+          label: {
+            text: "Add a note",
+            classes: "govuk-label--m"
+          }
+        }) }}
 
-        <h2 class="govuk-heading-m">Pollution details</h2>
+        {{ govukButton({
+          text: "Save changes"
+        }) }}
+
+        </form>
+        <h2 class="govuk-heading-l">Report details</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Kind of water feature
+              Type of water feature
             </dt>
             <dd class="govuk-summary-list__value">
               River
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> name</span>
-              </a>
             </dd>
           </div>
           <div class="govuk-summary-list__row">
@@ -116,37 +131,21 @@
               Name of river
             </dt>
             <dd class="govuk-summary-list__value">
-              Unknown
+              Not given
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> date of birth</span>
-              </a>
             </dd>
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Type of address given
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Address
-            </dd>
-            <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> customer reference</span>
-              </a>
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Address
+              Location
             </dt>
             <dd class="govuk-summary-list__value">
               Birmingham<br>B5 4BU<br>52°28′39.72″N 1°53′39.04″W
             </dd>
             <dd class="govuk-summary-list__actions">
               <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> address</span>
+                See on map
               </a>
             </dd>
           </div>
@@ -156,163 +155,107 @@
 
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              What can you see in or on the water?
+              Appearance
             </dt>
             <dd class="govuk-summary-list__value">
               Cloudy or grey water<br>
               A 'rainbow' film
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> licence type</span>
-              </a>
             </dd>
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              What do you think is in the water?
+              Type of waste reported
             </dt>
             <dd class="govuk-summary-list__value">
-              Agricultural waste, for example from muck spreading<br>
+              Agricultural waste<br>
               Rubbish or refuse
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> home address</span>
-              </a>
             </dd>
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Is there a smell
+              Smell
             </dt>
             <dd class="govuk-summary-list__value">
-              Yes
+              Yes<br /> Rotten eggs
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> licence period</span>
-              </a>
             </dd>
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Describe the smell
+              Possible source
             </dt>
             <dd class="govuk-summary-list__value">
-              Some text in here that i aint writing this second
+              Home Farm, Stalybridge is across the river has been muckspreading
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> licence period</span>
-              </a>
             </dd>
-          </div>   
+          </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Do you know where the pollution is coming from?
+              Extent of pollution
             </dt>
             <dd class="govuk-summary-list__value">
-              Yes
+              <strong>Length:</strong> not given<br />
+              <strong>Width:</strong> covers river fully
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> licence period</span>
-              </a>
             </dd>
-          </div>  
+          </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Describe where the pollution is coming from
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Some text in here that i aint writing this second
-            </dd>
-            <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> licence period</span>
-              </a>
-            </dd>
-          </div> 
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Is the pollution just in the location you've given?
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Yes
-            </dd>
-            <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> licence period</span>
-              </a>
-            </dd>
-          </div> 
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              How far across the river does the pollution stretch?
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Covers it fully (touching both sides)
-            </dd>
-            <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> licence period</span>
-              </a>
-            </dd>
-          </div> 
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Have you seen any dead fish nearby?
+              Other locations given
             </dt>
             <dd class="govuk-summary-list__value">
               No
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> licence period</span>
-              </a>
             </dd>
-          </div>  
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Dead fish reported
+            </dt>
+            <dd class="govuk-summary-list__value">
+              No
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
         </dl>
         <h2 class="govuk-heading-m">Contact details</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Contact details given
+              Contact details
             </dt>
             <dd class="govuk-summary-list__value">
               David Smith<br>
-              david.smith@emails.com
+              Email: david.smith@emails.com
+              Phone: not given
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> licence period</span>
-              </a>
             </dd>
-          </div>  
+          </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Do you want to send us any images or videos of the problem?
+              Images available
             </dt>
             <dd class="govuk-summary-list__value">
-              Yes
+              No
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> licence period</span>
-              </a>
             </dd>
-          </div>                     
-          
+          </div>
+
         </dl>
         <!--<p class="govuk-body">By submitting this application you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>-->
-        <form action="/form-handler" method="post" novalidate>
-          <input type="hidden" name="answers-checked" value="true">
-          <button class="govuk-button" data-module="govuk-button">
-            Continue
-          </button>
-        </form>
       </div>
+
     </div>
   </main>
 </div>

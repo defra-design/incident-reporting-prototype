@@ -1,47 +1,209 @@
-<table class="govuk-table" data-module="moj-sortable-table">
+{%- from "govuk/components/table/macro.njk" import govukTable -%}
 
-<thead class="govuk-table__head">
-<tr class="govuk-table__row">
-
-<th scope="col" class="govuk-table__header" aria-sort="none"><button type="button" data-index="2">Date reported</button></th>
-
-<th scope="col" class="govuk-table__header" aria-sort="none"><button type="button" data-index="3">Incident type</button></th>
-
-<th scope="col" class="govuk-table__header" aria-sort="none">Location</th>
-
-<th scope="col" class="govuk-table__header" aria-sort="none"><button type="button" data-index="4">Reference number</button></th>
-
-<th scope="col" class="govuk-table__header" aria-sort="none"><button type="button" data-index="6">Status</button></th>
-
-</tr>
-</thead>
-
-<tbody class="govuk-table__body">
-
-
-<tr class="govuk-table__row">
-  <td class="govuk-table__cell"><p class="govuk-body-s">13 October 2023</p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s">Odour</p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s">Stalybridge, Cheshire</p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s">EA8973780</p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s"><span class="govuk-tag govuk-tag--green govuk-body-s">In progress</span></p></td>
-
-</tr>
-<tr class="govuk-table__row">
-  <td class="govuk-table__cell"><p class="govuk-body-s">12 October 2023</p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s">Water pollution</p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s">Birmingham</p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s"><a href="case">EA8973781</a></p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s"><span class="govuk-tag govuk-tag--blue govuk-body-s">Assigned</span></p></td>
-</tr>
-<tr class="govuk-table__row">
-  <td class="govuk-table__cell"><p class="govuk-body-s">12 October 2023</p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s">Illegal fishing</p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s">East Sheen</p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s">EA8973782</p></td>
-  <td class="govuk-table__cell"><p class="govuk-body-s"><span class="govuk-tag govuk-tag--orange govuk-body-s">Not assigned</span></p></td>
-</tr>
-
-
-</tbody>
-</table>
+{{ govukTable({
+  attributes: {
+    'data-module': 'moj-sortable-table'
+  },
+  head: [
+    {
+      text: "Category",
+      attributes: {
+        "aria-sort": "ascending"
+      }
+    },
+    {
+      text: "Date reported",
+      attributes: {
+        "aria-sort": "none"
+      }
+    },
+    {
+      text: "Incident type",
+      attributes: {
+        "aria-sort": "none"
+      }
+    },
+    {
+      text: "Location",
+      attributes: {
+        "aria-sort": "none"
+      },
+      format: "numeric"
+    },
+    {
+      text: "Reference",
+      attributes: {
+        "aria-sort": "none"
+      }
+    },
+    {
+      text: "Status",
+      attributes: {
+        "aria-sort": "none"
+      }
+    }
+  ],
+  rows: [
+    [
+      {
+        text: "1"
+      },
+      {
+        text: "20 October 2023"
+      },
+      {
+        text: "Water pollution"
+      },
+      {
+        text: "Birmingham"
+      },
+      {
+        html: "<a href='case'>EA8973780</a>",
+        attributes: {
+          "data-sort-value": "80"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>To be confirmed</span>"
+      }
+    ],
+    [
+      {
+        text: "3"
+      },
+      {
+        text: "19 October 2023"
+      },
+      {
+        text: "Water pollution"
+      },
+      {
+        text: "Stalybridge"
+      },
+      {
+        html: "EA8973778",
+        attributes: {
+          "data-sort-value": "78"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag govuk-body-s'>Complete</span>"
+      }
+    ],
+    [
+      {
+        text: "3"
+      },
+      {
+        text: "19 October 2023"
+      },
+      {
+        text: "Odour"
+      },
+      {
+        text: "Portsmouth"
+      },
+      {
+        html: "EA8973779",
+        attributes: {
+          "data-sort-value": "79"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag govuk-body-s'>Complete</span>"
+      }
+    ],
+    [
+      {
+        text: "2"
+      },
+      {
+        text: "18 October 2023"
+      },
+      {
+        text: "Odour"
+      },
+      {
+        text: "Portsmouth"
+      },
+      {
+        html: "EA8973777",
+        attributes: {
+          "data-sort-value": "77"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>To be confirmed</span>"
+      }
+    ],
+    [
+      {
+        text: "4"
+      },
+      {
+        text: "17 October 2023"
+      },
+      {
+        text: "Blockage to water"
+      },
+      {
+        text: "River Tame"
+      },
+      {
+        html: "EA8973776",
+        attributes: {
+          "data-sort-value": "76"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag govuk-body-s'>Complete</span>"
+      }
+    ],
+    [
+      {
+        text: "3"
+      },
+      {
+        text: "21 October 2023"
+      },
+      {
+        text: "Odour"
+      },
+      {
+        text: "Hexham"
+      },
+      {
+        html: "EA8973781",
+        attributes: {
+          "data-sort-value": "81"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag govuk-body-s'>Complete</span>"
+      }
+    ],
+    [
+      {
+        text: "2"
+      },
+      {
+        text: "21 October 2023"
+      },
+      {
+        text: "Blockage to water"
+      },
+      {
+        text: "Whitby"
+      },
+      {
+        html: "EA8973782",
+        attributes: {
+          "data-sort-value": "82"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>To be confirmed</span>"
+      }
+    ]
+  ]
+}) }}

@@ -4,62 +4,63 @@
 
 {% block content %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        Report EA8973780 - water pollution
+      </h1>
+      <p><span class="govuk-tag govuk-tag--red govuk-body-s">Category 1</span>
+      <form class="form" action="case" method="post">
 
-    <div class="govuk-form-group">
-      <fieldset class="govuk-fieldset">
-        <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-          <h1 class="govuk-fieldset__heading">
-            Incident Category
-          </h1>
-        </legend>
-        <div id="more-detail-hint" class="govuk-hint">
-          If you change the category, you must leave a comment as to why
-        </div>
-        <div class="govuk-radios" data-module="govuk-radios">
-          <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="whereDoYouLive" name="whereDoYouLive" type="radio" value="england" checked data-aria-controls="conditional-contact">
-            <label class="govuk-label govuk-radios__label" for="whereDoYouLive">
-              In progress
-            </label>
-          </div>       
-          <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="whereDoYouLive-2" name="whereDoYouLive" type="radio" value="scotland">
-            <label class="govuk-label govuk-radios__label" for="whereDoYouLive-2">
-              Assigned
-            </label>
-          </div>
-          <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="whereDoYouLive-3" name="whereDoYouLive" type="radio" value="wales">
-            <label class="govuk-label govuk-radios__label" for="whereDoYouLive-3">
-              Not assigned
-            </label>
-          </div>
-        </div>
-      </fieldset>
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "anglers-number",
+          fieldset: {
+            legend: {
+              html: "New category of incident",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "1",
+              text: "Category one"
+            },
+            {
+              value: "2",
+              text: "Category two"
+            },
+            {
+              value: "3",
+              text: "Category three"
+            },
+            {
+              value: "4",
+              text: "Category four"
+            }
+          ]
+        }) }}
 
+        {{ govukTextarea({
+          name: "reason",
+          id: "reasn",
+          label: {
+            text: "Reason for change",
+            classes: "govuk-label--m",
+            isPageHeading: true
+          }
+        }) }}
 
-      <p class="govuk-!-margin-top-9"><strong>Changes by</strong>: name@emailaddress.com</p>
+        {{ govukButton({
+          text: "Confirm and return to report"
+        }) }}
 
-      <div class="govuk-form-group">
-  <label class="govuk-label govuk-fieldset__label--l" for="source-details">
-    If you change the category, you must leave a comment as to why
-  </label>
+      </form>
 
-  <textarea class="govuk-textarea govuk-!-width-two-third" id="source-details" name="source-details" rows="5"></textarea>
-</div>
     </div>
-
-    <form action="/form-handler" method="post" novalidate>
-      <input type="hidden" name="answers-checked" value="true">
-      <button class="govuk-button" data-module="govuk-button">
-        Continue
-      </button>
-    </form>
-
-</div>
-</div>
+  </div>
 
 {% endblock %}
