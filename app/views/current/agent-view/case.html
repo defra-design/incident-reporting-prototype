@@ -97,7 +97,8 @@
         }) }}
 
         {{ govukButton({
-          text: "Save changes"
+          text: "Save changes",
+          classes: "govuk-button--secondary"
         }) }}
 
         </form>
@@ -240,8 +241,19 @@
           </div>
 
         </dl>
-        <!--<p class="govuk-body">By submitting this application you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>-->
-      </div>
+        <form action="confirmation" method="post" novalidate>
+
+          {{ govukButton({
+            text: "Confirm report"
+          }) }}
+
+        </form>
+        <p>
+          Confirming report will automatically:</p>
+          <ul class="govuk-list govuk-list--bullet">
+             <li>create a record of the incident in NIRs</li>
+             <li>send an alert to <strong>{{data['officer-email']}}</strong> (the assigned duty officer)</li>
+          </ul></div>
 
     </div>
   </main>

@@ -1,4 +1,4 @@
-{% extends "../layouts/admin.html" %}
+{% extends "../../layouts/admin-do.html" %}
 
 {% set pageName="Home" %}
 
@@ -7,18 +7,18 @@
 
 <div class="govuk-width-container">
   <a href="#" class="govuk-back-link">Back</a>
-  <span class="govuk-heading-m right">Signed in as: <a href="#" class="">John Doe</a> | <a href="#"  class="">sign out</a></span>
+  <span class="govuk-heading-m right">Signed in as: <a href="#" class="">Fred Digence</a></span>
   <main class="govuk-main-wrapper " id="main-content" role="main">
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds-from-desktop">
-        <h1 class="govuk-heading-l">Incident type: Water Pollution<br /> Reference: EA8973780</h1>
+        <h1 class="govuk-heading-l">Incident type: Odour<br /> Reference: EA8973780</h1>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
               Date reported
             </dt>
             <dd class="govuk-summary-list__value">
-              12 October 2023<br>
+              20 October 2023<br>
               14:09
             </dd>
             <dd class="govuk-summary-list__actions">
@@ -26,10 +26,10 @@
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Pollution last seen
+              Smell first noticed
             </dt>
             <dd class="govuk-summary-list__value">
-              10 October 2023<br>
+              19 October 2023<br>
               Approx time: 14:00
             </dd>
             <dd class="govuk-summary-list__actions">
@@ -37,27 +37,24 @@
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Incident Category
+              Smell present at time of reporting
             </dt>
             <dd class="govuk-summary-list__value">
-              <span class="govuk-tag govuk-tag--red govuk-body-s">Category 1</span>
+              Yes
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="edit-category">
-                Change<span class="govuk-visually-hidden"> status</span>
-              </a>
             </dd>
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-               Status
+              Incident category
             </dt>
             <dd class="govuk-summary-list__value">
-              <span class="govuk-tag govuk-tag--blue govuk-body-s">To be confirmed</span>
+              <span class="govuk-tag govuk-tag--yellow govuk-body-s">Category 2</span>
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
-                Confirm
+              <a class="govuk-link" href="edit-category">
+                Change<span class="govuk-visually-hidden"> category</span>
               </a>
             </dd>
           </div>
@@ -66,8 +63,8 @@
                Reason for categorisation
             </dt>
             <dd class="govuk-summary-list__value">
-              Hazardous waste <br />
-              Possible health threat
+              Nuisance <br />
+              More than 30 reports in last 30 days
             </dd>
             <dd class="govuk-summary-list__actions">
             </dd>
@@ -77,7 +74,7 @@
               NIRs reference
             </dt>
             <dd class="govuk-summary-list__value">
-              1824293
+              1824298
             </dd>
             <dd class="govuk-summary-list__actions">
               <a href='#'>See in NIRS</a>
@@ -88,7 +85,7 @@
               Assigned to
             </dt>
             <dd class="govuk-summary-list__value">
-              name@emailaddress.com
+              fred.digence@environment-agency.gov.uk
             </dd>
             <dd class="govuk-summary-list__actions">
               <a class="govuk-link" href="#">
@@ -110,32 +107,13 @@
         }) }}
 
         {{ govukButton({
-          text: "Save changes"
+          text: "Save changes",
+          classes: "govuk-button--secondary"
         }) }}
 
         </form>
         <h2 class="govuk-heading-l">Report details</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Type of water feature
-            </dt>
-            <dd class="govuk-summary-list__value">
-              River
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Name of river
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Not given
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
               Location
@@ -150,37 +128,25 @@
             </dd>
           </div>
         </dl>
-        <h2 class="govuk-heading-m">Pollution description</h2>
+        <h2 class="govuk-heading-m">Odour description</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
 
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Appearance
+              Description
             </dt>
             <dd class="govuk-summary-list__value">
-              Cloudy or grey water<br>
-              A 'rainbow' film
+              Eggy, strong smell
             </dd>
             <dd class="govuk-summary-list__actions">
             </dd>
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Type of waste reported
+              Intensity
             </dt>
             <dd class="govuk-summary-list__value">
-              Agricultural waste<br>
-              Rubbish or refuse
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Smell
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Yes<br /> Rotten eggs
+              Can smell all the time when breathing normally
             </dd>
             <dd class="govuk-summary-list__actions">
             </dd>
@@ -190,48 +156,38 @@
               Possible source
             </dt>
             <dd class="govuk-summary-list__value">
-              Home Farm, Stalybridge is across the river has been muckspreading
+              Whalley's Quarry
             </dd>
             <dd class="govuk-summary-list__actions">
             </dd>
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Extent of pollution
+              Impact on reporter
             </dt>
             <dd class="govuk-summary-list__value">
-              <strong>Length:</strong> not given<br />
-              <strong>Width:</strong> covers river fully
+              Windows and doors kept closed for duration<br />
+              Could not leave house
             </dd>
             <dd class="govuk-summary-list__actions">
             </dd>
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Other locations given
+              Symptoms reported
             </dt>
             <dd class="govuk-summary-list__value">
-              No
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Dead fish reported
-            </dt>
-            <dd class="govuk-summary-list__value">
-              No
+              Nausea
             </dd>
             <dd class="govuk-summary-list__actions">
             </dd>
           </div>
         </dl>
-        <h2 class="govuk-heading-m">Contact details</h2>
+        <h2 class="govuk-heading-m">Reporter details</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Contact details
+              Name and contact
             </dt>
             <dd class="govuk-summary-list__value">
               David Smith<br>
@@ -253,8 +209,14 @@
           </div>
 
         </dl>
-        <!--<p class="govuk-body">By submitting this application you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>-->
-      </div>
+        <form action="confirmation" method="post" novalidate>
+
+          {{ govukButton({
+            text: "Close report"
+          }) }}
+
+        </form>
+        <p>Closing the report will not remove it from NIRs. You can continue to manage the report in NIRs.</p>
 
     </div>
   </main>
