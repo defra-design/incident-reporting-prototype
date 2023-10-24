@@ -7,9 +7,9 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        Report EA8973780 - odour
+        Report EA8973779 - odour
       </h1>
-      <p><span class="govuk-tag govuk-tag--red govuk-body-s">Category 1</span>
+      <p><span class="govuk-tag govuk-tag--yellow govuk-body-s">Category 2</span>
       <form class="form" action="case" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
@@ -27,19 +27,19 @@
           items: [
             {
               value: "1",
-              text: "Category one"
+              html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Category 1</span>"
             },
             {
               value: "2",
-              text: "Category two"
+              html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Category 2</span>"
             },
             {
               value: "3",
-              text: "Category three"
+              html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Category 3</span>"
             },
             {
               value: "4",
-              text: "Category four"
+              html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Category 4</span>"
             }
           ]
         }) }}
