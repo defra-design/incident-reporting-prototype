@@ -7,7 +7,7 @@
 {% block content %}
 
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+    <div class="govuk-grid-column-full">
       <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
         <h1 class="govuk-fieldset__heading">
           Create a report: incident details
@@ -16,6 +16,41 @@
       <form class="form" action="location-mapping-option" method="post">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set permitHtml %}
+        {{ govukInput({
+          id: "sitename",
+          name: "sitensme",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Name of site"
+          }
+        }) }}
+        {{ govukInput({
+          id: "permitpostcode",
+          name: "permitpostcode",
+          spellcheck: false,
+          classes: "govuk-!-width-one-third",
+          label: {
+            text: "Postcode"
+          }
+        }) }}
+        {{ govukInput({
+          id: "permitnumber",
+          name: "permitnumber",
+          spellcheck: false,
+          classes: "govuk-!-width-one-third",
+          label: {
+            text: "Site number (if known)"
+          },
+          hint: {
+            html: "<a href='#'>Look up permitted site numbers (opens new window)</a>"
+          }
+        }) }}
+        {% endset -%}
+
 
         {{ govukTextarea({
           name: "report",
@@ -25,9 +60,52 @@
             classes: "govuk-label--m"
           }
         }) }}
-
+        <h2 class="govuk-heading-m">Location</h2>
+        {{ govukInput({
+          id: "coords",
+          name: "coords",
+          spellcheck: false,
+          classes: "govuk-!-width-one-third",
+          label: {
+            text: "Coordinates north"
+          }
+        }) }}
+        {{ govukInput({
+          id: "coordswest",
+          name: "coordsnorth",
+          spellcheck: false,
+          classes: "govuk-!-width-one-third",
+          label: {
+            text: "Coordinates west"
+          }
+        }) }}
         {{ govukRadios({
           classes: "govuk-radios",
+          name: "anonymous",
+          fieldset: {
+            legend: {
+              text: "Do you know the source site?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                html: permitHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
+
+        {{ govukRadios({
+          classes: "govuk-radios--inline",
           name: "category",
           fieldset: {
             legend: {
@@ -38,19 +116,19 @@
           items: [
             {
               value: "1",
-              html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Category 1</span>"
+              html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Cat 1</span>"
             },
             {
               value: "2",
-              html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Category 2</span>"
+              html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Cat 2</span>"
             },
             {
               value: "3",
-              html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Category 3</span>"
+              html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Cat 3</span>"
             },
             {
               value: "4",
-              html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Category 4</span>"
+              html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Cat 4</span>"
             }
           ]
         }) }}
