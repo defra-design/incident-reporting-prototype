@@ -51,16 +51,19 @@
         }) }}
         {% endset -%}
 
-
-        {{ govukTextarea({
-          name: "report",
-          id: "report",
+        {% set w3wHtml %}
+        {{ govukInput({
+          id: "w3w",
+          name: "w3w",
+          spellcheck: false,
+          classes: "govuk-!-width-one-third",
           label: {
-            text: "Details and description of incident",
-            classes: "govuk-label--m"
+            text: "What 3 words"
           }
         }) }}
-        <h2 class="govuk-heading-m">Location</h2>
+        {% endset -%}
+
+        {% set coordsHtml %}
         {{ govukInput({
           id: "coords",
           name: "coords",
@@ -79,6 +82,53 @@
             text: "Coordinates west"
           }
         }) }}
+        {% endset -%}
+
+        {{ govukTextarea({
+          name: "report",
+          id: "report",
+          label: {
+            text: "Details and description of incident",
+            classes: "govuk-label--m"
+          }
+        }) }}
+        <hr />
+        <h2 class="govuk-heading-l">Location</h2>
+
+        {{ govukCheckboxes({
+          classes: "govuk-checkboxes",
+          name: "location",
+          fieldset: {
+            legend: {
+              text: "How do you want to add location?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "coords",
+              text: "Coordinates",
+              hint: {
+                html: "<a href='#'>Open easimaps</a> (new window)"
+              },
+              conditional: {
+                html: coordsHtml
+              }
+            },
+            {
+              value: "no",
+              text: "What3words",
+              hint: {
+                html: "To avoid errors copy and paste from <a href='#'>what 3 words</a> (new window)"
+              },
+              conditional: {
+                html: w3wHtml
+              }
+            }
+          ]
+        }) }}
+
+
         {{ govukRadios({
           classes: "govuk-radios",
           name: "anonymous",
@@ -103,16 +153,12 @@
           ]
         }) }}
 
-
+        <hr />
+        <h2 class="govuk-heading-l">Categorisation</h2>
+        <p><a href='#'>See CiCs guidance for categorisation</a></p>
         {{ govukRadios({
           classes: "govuk-radios--inline",
           name: "category",
-          fieldset: {
-            legend: {
-              html: "Category of incident",
-              classes: "govuk-fieldset__legend--m"
-            }
-          },
           items: [
             {
               value: "1",
@@ -136,14 +182,14 @@
           name: "reason",
           id: "reason",
           label: {
-            text: "Reason for categorisation given above",
+            text: "Reason for categorisation",
             classes: "govuk-label--m"
           }
         }) }}
 
 
         {{ govukButton({
-          text: "Continue"
+          text: "Save and continue"
         }) }}
 
       </form>
