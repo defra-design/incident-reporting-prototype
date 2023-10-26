@@ -7,12 +7,16 @@
 {% block content %}
 
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full">
+    <div class="govuk-grid-column-two-thirds">
       <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
         <h1 class="govuk-fieldset__heading">
           Create a report: incident details
         </h1>
       </legend>
+    </div>
+  </div>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
       <form class="form" action="location-mapping-option" method="post">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
@@ -22,6 +26,7 @@
         {{ govukTextarea({
           name: "report",
           id: "report",
+          rows: "14",
           label: {
             text: "Details and description of incident",
             classes: "govuk-label--l"
@@ -30,7 +35,7 @@
         <hr />
         <hr />
         <h2 class="govuk-heading-l">Categorisation</h2>
-        <p><a href='#'>See CiCs guidance for categorisation</a></p>
+        <p><a href='#'>See guidance for categorisation</a></p>
         {{ govukRadios({
           classes: "govuk-radios--inline",
           name: "category",
@@ -69,6 +74,10 @@
 
       </form>
 
+    </div>
+    <div class="govuk-grid-column-one-third outline">
+      <h2 class="govuk-heading-l">Ask caller and include in report</h2>
+      {% include "../includes/questions-waterquality.html" %}
     </div>
   </div>
 
