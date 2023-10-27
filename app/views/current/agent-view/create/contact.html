@@ -13,7 +13,7 @@
           Create a report: reporter
         </h1>
       </legend>
-      <form class="form" action="assign" method="post">
+      <form class="form" action="incident-type-agent" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -100,7 +100,7 @@
 
 
         {{ govukButton({
-          text: "Continue"
+          text: "Continue to add description"
         }) }}
 
       </form>

@@ -10,7 +10,7 @@
     <div class="govuk-grid-column-two-thirds">
       <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
         <h1 class="govuk-fieldset__heading">
-          Create a report: incident details
+          Create a report: details and description
         </h1>
       </legend>
     </div>
@@ -26,50 +26,11 @@
         {{ govukTextarea({
           name: "report",
           id: "report",
-          rows: "14",
-          label: {
-            text: "Details and description of incident",
-            classes: "govuk-label--l"
-          }
+          rows: "20"
         }) }}
-        <hr />
-        <hr />
-        <h2 class="govuk-heading-l">Categorisation</h2>
-        <p><a href='#'>See guidance for categorisation</a></p>
-        {{ govukRadios({
-          classes: "govuk-radios--inline",
-          name: "category",
-          items: [
-            {
-              value: "1",
-              html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Cat 1</span>"
-            },
-            {
-              value: "2",
-              html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Cat 2</span>"
-            },
-            {
-              value: "3",
-              html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Cat 3</span>"
-            },
-            {
-              value: "4",
-              html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Cat 4</span>"
-            }
-          ]
-        }) }}
-        {{ govukTextarea({
-          name: "reason",
-          id: "reason",
-          label: {
-            text: "Reason for categorisation",
-            classes: "govuk-label--m"
-          }
-        }) }}
-
 
         {{ govukButton({
-          text: "Save and go to add location"
+          text: "Continue to add location"
         }) }}
 
       </form>
