@@ -605,4 +605,19 @@ router.post('/location-mapping-pinpoint-flood-common', function (req, res) {
   }
 })
 
+
+//agent
+
+router.post('/agent-signin', function (req, res) {
+
+  var user = req.session.data['user']
+
+  if (user == "dutyofficer"){
+    res.redirect('agent-view/duty-officer/home')
+  }
+  else {
+    res.redirect('agent-view/home')
+  }
+})
+
 module.exports = router

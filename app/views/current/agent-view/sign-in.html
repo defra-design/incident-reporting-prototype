@@ -12,13 +12,13 @@
         Sign in
       </h1>
       <p>This is the sign in page for administrators of the  Environment Agency's environmental incident management service.</p>
-      <p>If you are a member of the public you can <a href="../browse">report a problem in your environment on GOV.UK</a>.
-        <form class="form" action="home" method="post">
+      <p>If you are a member of the public you can <a href="../browse.html">report a problem in your environment on GOV.UK</a>.
+        <form class="form" action="../agent-signin" method="post">
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {{ govukInput({
-          id: "user-name",
-          name: "user-name",
+          id: "user",
+          name: "user",
           spellcheck: false,
           classes: "govuk-!-width-one-third",
           label: {
