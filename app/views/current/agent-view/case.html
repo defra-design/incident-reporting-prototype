@@ -242,14 +242,15 @@
         <form action="confirmation" method="post" novalidate>
 
           {{ govukButton({
-            text: "Confirm report"
+            text: "Save and confirm"
           }) }}
 
         </form>
         <p>
-          Confirming report will automatically:</p>
+          Confirming the report will automatically:</p>
           <ul class="govuk-list govuk-list--bullet">
-             <li>create or update the record of the incident in NIRs</li>
+             <li>remove the report from the list of recent reports</li>
+             <li>create or update the report of the incident in NIRs</li>
              <li>send an alert to <strong>{{data['officer-email']}}</strong> (the assigned duty officer)</li>
           </ul></div>
 
