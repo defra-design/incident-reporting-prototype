@@ -18,13 +18,13 @@
           name: "ea-asset",
           fieldset: {
             legend: {
-              text: "Is the blockage on something else that you know the Environment Agency manages?",
+              text: "Is the problem with something that you know the Environment Agency (EA) is responsible for?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            html: "This can include things like overflows or culverts. You may see the Environment Agency on a notice nearby."
+            html: "For example, an overflow or culvert."
           },
           items: [
           {
@@ -42,6 +42,12 @@
 
           ]
         }) }}
+        {% from "govuk/components/details/macro.njk" import govukDetails %}
+
+{{ govukDetails({
+  summaryText: "How to tell if the EA is responsible",
+  text: "Look for the Environment Agency name or logo, or an 'asset reference number' in the format EA/1234 on a notice nearby."
+}) }}
 
         {{ govukButton({
           text: "Continue"

@@ -226,6 +226,10 @@ router.post('/ea-asset-answer', function (req, res) {
     // Send user to next page
     res.redirect('blockage/cause')
   }
+  else if (remit == "dunno"){
+    // Send user to next page
+    res.redirect('outcomes/call-us')
+  }
   else {
     res.redirect('outcomes/contact-local-council-blockages')
   }
