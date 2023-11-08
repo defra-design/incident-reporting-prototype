@@ -11,7 +11,7 @@
       <h1 class="govuk-heading-l">
         Add images for report of water pollution <strong>EAJ2123F</strong>
       </h1>
-      <h2 class="govuk-heading-l">Report details</h2>
+      <h2 class="govuk-heading-m">Report details</h2>
       <dl class="govuk-summary-list govuk-!-margin-bottom-9">
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">
@@ -38,7 +38,7 @@
             Location
           </dt>
           <dd class="govuk-summary-list__value">
-            Birmingham<br>B5 4BU<br>52°28′39.72″N 1°53′39.04″W
+            Birmingham<br>B5 4BU<br>Grid ref: 066868
           </dd>
           <dd class="govuk-summary-list__actions">
             <a class="govuk-link" href="#">
@@ -48,14 +48,12 @@
         </div>
       </dl>
         <form class="form" action="home" method="post">
+          <h2 class="govuk-heading-m">Add your image or video</h2>
         {% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
 
         {{ govukFileUpload({
           id: "file-upload-1",
-          name: "file-upload-1",
-          label: {
-            text: "Attach an image or video"
-          }
+          name: "file-upload-1"
         }) }}
 
 
