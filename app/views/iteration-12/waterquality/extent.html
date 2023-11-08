@@ -1,0 +1,74 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="extent02" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set extentHtml %}
+        {{ govukInput({
+          id: "spread-of-pollution",
+          name: "spread-of-pollution",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Can you give any details (for example, a point you saw the pollution start or end along the river)?"
+          }
+        }) }}
+
+        {{ govukInput({
+          id: "coverage-of-pollution",
+          name: "coverage-of-pollution",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Could you estimate how far you're aware the pollution extends up or down the river (in metres)"
+          }
+        }) }}
+        {% endset -%}
+
+        {{ govukRadios({
+          name: "pollution-extent",
+          fieldset: {
+            legend: {
+              text: "Does the pollution spread up or down river?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "Answer 'yes'."
+          },
+          items: [
+          {
+            value: "yes",
+            text: "Yes",
+            conditional: {
+                html: extentHtml
+                }
+          },
+          {
+            value: "no-dunno",
+            text: "No, you've only seen it at this location",
+          }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

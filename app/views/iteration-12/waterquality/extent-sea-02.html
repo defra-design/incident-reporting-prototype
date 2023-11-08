@@ -1,0 +1,57 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        How far out from the shore does the pollution reach?
+      </h1>
+      <form class="form" action="impact/aquaticlife" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukRadios({
+          name: "pollution-width",
+          items: [
+          {
+            value: "500m",
+            text: "500 metres or more"
+          },
+            {
+              value: "100m",
+              text: "100 to 500 metres"
+            },
+            {
+              value: "less-than-100",
+              text: "Less than 100 metres"
+            },
+            {
+              value: "small",
+              text: "A few metres"
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "dunno",
+              text: "You're not sure"
+            }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

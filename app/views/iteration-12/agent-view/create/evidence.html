@@ -1,0 +1,111 @@
+{% extends "../../layouts/admin.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+        <h1 class="govuk-fieldset__heading">
+          Create a report: reporter
+        </h1>
+      </legend>
+      <form class="form" action="assign" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+
+
+        {{ govukInput({
+          label: {
+            text: "Name of reporter",
+            classes: "govuk-label--m"
+          },
+          id: "full-name",
+          name: "full-name",
+          autocomplete: "name",
+          spellcheck: false
+        }) }}
+
+        {{ govukInput({
+          id: "reporter-email",
+          name: "reporter-email",
+          type: "email",
+          autocomplete: "email",
+          spellcheck: false,
+          classes: "govuk-!-width-two-thirds govuk-label--m",
+          label: {
+            text: "Email address (optional)"
+          }
+        }) }}
+
+        {{ govukInput({
+          id: "reporter-phone",
+          name: "reporter-phone",
+          type: "tel",
+          autocomplete: "tel",
+          classes: "govuk-!-width-two-thirds govuk-label--m",
+          label: {
+            text: "Phone number (optional)"
+          }
+        }) }}
+
+        {{ govukRadios ({
+          name: "images",
+          fieldset: {
+            legend: {
+              text: "Has images or video available",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "anonymous",
+          fieldset: {
+            legend: {
+              text: "Available for further contact",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                html: contactHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

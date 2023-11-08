@@ -1,0 +1,40 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report water pollution
+    </h1>
+    <p>Use this service to report pollution in the sea, lakes, reservoirs and large rivers in England.</p>
+
+            <div class="govuk-inset-text">There’s a different way to report <a rel="external" href="https://naturalresources.wales/about-us/contact-us/report-an-incident/?lang=en">water pollution in Wales</a>, <a rel="external" href="https://www.mygov.scot/report-environmental-incident">water pollution in Scotland</a> or <a rel="external" href="https://www.nidirect.gov.uk/information-and-services/environment-and-outdoors/environmental-quality-your-area">water pollution in Northern Ireland</a>.</div>
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p>You'll need to know the location of the pollution along the watercourse.</p>
+
+    {% include "./includes/index-personal-details.html" %}
+
+    <div class="govuk-inset-text">Do not use this service to report littering in rivers. <a href="https://www.gov.uk/find-local-council">Contact your local council</a> instead.</div>
+
+    <!--<p>You can <a href="#">search recent reports</a> to see if the pollution has already been reported.</p>-->
+
+    {{ govukButton({
+      text: "Start now",
+      href: "waterquality/watertype.html",
+      isStartButton: true
+    }) }}
+
+    {% include "./includes/index-other-ways-to-report.html" %}
+
+    {% include "./includes/index-other-incidents.html" %}
+
+  </div>
+</div>
+
+{% endblock %}

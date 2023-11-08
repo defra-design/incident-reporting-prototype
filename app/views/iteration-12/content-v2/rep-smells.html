@@ -1,0 +1,111 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Mainstream guide example
+{% endblock %}
+
+{% block header %}
+  <!-- Blank header with no service name for this page -->
+  {{ govukHeader() }}
+{% endblock %}
+
+{% block beforeContent %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Home",
+        href: "#"
+      },
+      {
+        text: "Section",
+        href: "#"
+      },
+      {
+        text: "Subsection"
+      }
+    ]
+  }) }}
+
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">
+        Report a problem in your environment
+      </h1>
+    </div>
+
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds govuk-prototype-kit-common-templates-mainstream-guide-body">
+      {% include "./includes/sub-nav.html" %}
+      <h2 class="govuk-heading-l">
+          Report a nuisance smell from a waste site or waste disposal
+      </h2>
+
+      <p>Use this service to report unpleasant or persistent smells from sites and activities regulated by the Environment Agency.
+        This includes waste sites as well as waste disposal and storage.</p>
+
+      <h2 class="govuk-heading-m">Before you start</h2>
+
+      <p>You'll need:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>an address or description of where you noticed the smell</li>
+        <li>the dates and approximate time you noticed the smell</li>
+      </ul>
+
+  <p>You do not have to give your personal details.</p>
+
+  <div class="govuk-inset-text">
+  Do not use this service to report nuisance smells from your neighbours or domestic rubbish. <a href="https://www.gov.uk/guidance/nuisance-smells-how-councils-deal-with-complaints">Report this to your local council's environmental health department</a>.
+</div>
+
+  {{ govukButton({
+    text: "Start now",
+    href: "../smells/location-map-or-desc",
+    isStartButton: true
+  }) }}
+<h2 class="govuk-heading-m">Other ways to report</h2>
+ <p>If you cannot report the smell online, call the Environment Agency incident hotline.</p>
+  <div class="govuk-inset-text">
+  <ul class="govuk-list">
+    <li>Environment Agency incident hotline</li>
+    <li>Telephone: 020 7946 0101</li>
+    <li>24 hours</li>
+  </ul>
+  </div>
+
+      <nav class="govuk-prototype-kit-common-templates-pagination" role="navigation" aria-label="Pagination">
+
+      {{ govukPagination({
+        previous: {
+          labelText: "Page 1 title",
+          href: "#"
+        },
+        next: {
+          labelText: "Page 3 title",
+          href: "#"
+        }
+      }) }}
+
+      <p>
+        <a href="#">
+          View a printable version of the whole guide
+        </a>
+      </p>
+
+    </div>
+</div>
+
+
+
+
+
+    </div>
+  </div>
+
+{% endblock %}
