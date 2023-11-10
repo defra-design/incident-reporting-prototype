@@ -75,7 +75,7 @@
                 </div>
                 <p>&nbsp;</p>
                 <hr/>
-                <h2 class="govuk-heading-m whitelettering">Different navigation / content approaches</h2>
+                <h2 class="govuk-heading-m whitelettering">Alternatie navigation / content iterations</h2>
 
                 <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="scen7" name="choose-account" type="radio" value="scen7">
@@ -92,15 +92,42 @@
                 <div class="govuk-radios__item ">
                   <input class="govuk-radios__input" id="scen9" name="choose-account" type="radio" value="scen9">
                   <label class="govuk-label govuk-radios__label whitelettering" for="scen9">
-                    Reporting any incident using a single entry point
+                    Reporting any incident using a single service/entry point
                   </label>
                 </div>
                 <p>&nbsp;</p>
                 <hr/>
-                <h2 class="govuk-heading-m whitelettering">Business user and administrator</h2>
+                <h2 class="govuk-heading-m whitelettering">Emails</h2>
                 <div class="govuk-radios__item ">
                   <input class="govuk-radios__input" id="scen10" name="choose-account" type="radio" value="scen10">
                   <label class="govuk-label govuk-radios__label whitelettering" for="scen10">
+                    Report received
+                  </label>
+                </div>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen11" name="choose-account" type="radio" value="scen11">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen11">
+                    Upload evidence following reporting (email to upload screens)
+                  </label>
+                </div>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen12" name="choose-account" type="radio" value="scen12">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen12">
+                    Problem resolved
+                  </label>
+                </div>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen13" name="choose-account" type="radio" value="scen13">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen13">
+                    No action taken / possible
+                  </label>
+                </div>
+                <p>&nbsp;</p>
+                <hr/>
+                <h2 class="govuk-heading-m whitelettering">Business users and administrators</h2>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen14" name="choose-account" type="radio" value="scen14">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen14">
                     Report management
                   </label>
                 </div>
@@ -162,6 +189,18 @@
             ogdLinks.href = "index-allincidents";
 
             if(scen10.checked==true)
+            ogdLinks.href = "outcomes/emails/GOVemail";
+
+            if(scen11.checked==true)
+            ogdLinks.href = "outcomes/emails/GOVemail-imagerequest";
+
+            if(scen12.checked==true)
+            ogdLinks.href = "outcomes/emails/GOVemail-action";
+
+            if(scen13.checked==true)
+            ogdLinks.href = "outcomes/emails/GOVemail-noaction";
+
+            if(scen14.checked==true)
             ogdLinks.href = "agent-view/sign-in";
 
           }
