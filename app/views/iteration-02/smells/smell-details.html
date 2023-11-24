@@ -4,13 +4,6 @@
   Question page template – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
-{% endblock %}
-
 {% block content %}
 
   <div class="govuk-grid-row">
@@ -20,7 +13,7 @@
         Describe the smell
       </h1>
 
-      <form class="form" action="/evidence" method="post">
+      <form class="form" action="../anonymous" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 

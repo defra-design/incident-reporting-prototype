@@ -1,0 +1,65 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+
+      <form class="form" action="smell-affect" method="post">
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+          {{ govukRadios({
+            classes: "govuk-radios",
+            name: "noticeable",
+            fieldset: {
+              legend: {
+                text: "How strong is the smell?",
+                classes: "govuk-fieldset__legend--l",
+                isPageHeading: true
+              }
+            },
+            items: [
+              {
+                value: "1",
+                text: "Very slight smell"
+              },
+              {
+                value: "2",
+                text: "Slight smell"
+              },
+              {
+                value: "3",
+                text: "Noticeable smell (a smell you notice while breathing normally)"
+              },
+              {
+                value: "4",
+                text: "Distinct smell (a smell that might make your hair and clothes smell)"
+              },
+              {
+                value: "5",
+                text: "Overwhelming smell (a smell that makes you want to leave the area)"
+              },
+              {
+                value: "6",
+                text: "Intolerable smell (a smell that forces you to hold your breath and leave the area)"
+              }
+            ]
+          }) }}
+
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
