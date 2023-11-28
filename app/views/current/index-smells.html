@@ -27,12 +27,13 @@
     <div class="govuk-inset-text">
     Do not use this service to report nuisance smells from your neighbours, domestic rubbish or small local businesses, such as restaurants. <a href="https://www.gov.uk/guidance/nuisance-smells-how-councils-deal-with-complaints">Report this to your local council's environmental health department</a>.
     </div>
-
+    <form class="form" action="smells/location-map-or-desc" method="post">
+    <input type="hidden" id="incidentType" name="incidentType" value="smells">
     {{ govukButton({
       text: "Start now",
-      href: "smells/location-map-or-desc.html",
       isStartButton: true
     }) }}
+    </form>
 
     {% include "./includes/index-other-ways-to-report.html" %}
 

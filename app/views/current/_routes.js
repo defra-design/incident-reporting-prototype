@@ -309,6 +309,14 @@ router.post('/when-seen-answer', function (req, res) {
       res.redirect(incidenttype+'/appearance')
     }
   }
+  else if (incidenttype == "smells"){
+    if ((check == "thisweek") || (check == "date")) {
+      res.redirect('smells/date')
+    }
+    else {
+      res.redirect('smells/current')
+    }
+  }
   else {
     if (check == "thisweek"){
       res.redirect(incidenttype+'/date')

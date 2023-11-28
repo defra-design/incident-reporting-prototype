@@ -4,13 +4,6 @@
   Question page template – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
-{% endblock %}
-
 {% block content %}
 
   <div class="govuk-grid-row">
@@ -25,7 +18,7 @@
         namePrefix: "date-of-incident",
         fieldset: {
           legend: {
-            text: "What was the date?",
+            text: "When did you see the pollution?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
