@@ -202,7 +202,12 @@ router.post('/aquaticlife-answer', function (req, res) {
 router.post('/blockage-cause-answer', function (req, res) {
 
   var cause = req.session.data['block-cause']
-  res.redirect('blockage/location-map-or-desc')
+  if (cause == "blockage"){
+    res.redirect('blockage/location-map-or-desc')
+  }
+  else {
+    res.redirect('blockage/source')
+  }
 })
 
 router.post('/main-river-answer', function (req, res) {
@@ -245,7 +250,7 @@ router.post('/flood-possibility-answer', function (req, res) {
   }
   else if (floodpossibility == "yes"){
     // Send user to next page
-    res.redirect('blockage/flood-risk-danger')
+    res.redirect('blockage/flood-imminence')
   }
   else {
     res.redirect('blockage/otherInfo')
@@ -315,6 +320,14 @@ router.post('/when-seen-answer', function (req, res) {
     }
     else {
       res.redirect('smells/current')
+    }
+  }
+  else if (incidenttype == "blockage"){
+    if ((check == "thisweek") || (check == "date")) {
+      res.redirect('blockage/date')
+    }
+    else {
+      res.redirect('blockage/flood-possibility')
     }
   }
   else {

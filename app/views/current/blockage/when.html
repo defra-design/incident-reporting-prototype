@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="flood-possibility" method="post">
+      <form class="form" action="../when-seen-answer" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
       {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
 
@@ -77,17 +77,11 @@
           },
           {
             value: "thisweek",
-            text: "In the last week",
-            conditional: {
-                html: otherHtml
-                }
+            text: "In the last week"
           },
           {
             value: "date",
-            text: "Before then",
-            conditional: {
-                html: otherHtml
-                }
+            text: "Before then"
           },
           {
             divider: "or"

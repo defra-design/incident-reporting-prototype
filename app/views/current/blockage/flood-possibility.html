@@ -27,43 +27,6 @@
           }) }}
           {% endset -%}
 
-        {% set imminenceHtml %}
-        {{ govukCheckboxes({
-          name: "flood-cause",
-          fieldset: {
-            legend: {
-              text: "How soon do you think the river may overflow?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--m"
-            }
-          },
-          items: [
-            {
-              value: "imminence-day",
-              text: "Within the next day"
-            },
-            {
-              value: "imminence-week",
-              text: "Within the week"
-            },
-            {
-              value: "imminence-event",
-              text: "At a certain time, for example if there's a high tide or heavy rainfall forecast",
-              conditional: {
-                  html: otherHtml
-                  }
-            },
-            {
-              divider: "or"
-            },
-            {
-              value: "do-not-know",
-              text: "You do not know"
-            }
-          ]
-        }) }}
-        {% endset -%}
-
         {{ govukRadios ({
           name: "flood-possibility",
           fieldset: {
@@ -80,10 +43,7 @@
           },
           {
               value: "yes",
-              text: "Yes, there's a risk",
-              conditional: {
-                html: imminenceHtml
-              }
+              text: "Yes, there's a risk"
             },
             {
               value: "no",

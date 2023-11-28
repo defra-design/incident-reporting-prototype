@@ -10,7 +10,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="../flood-danger" method="post">
+      <form class="form" action="flood-risk-danger" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -37,10 +37,6 @@
             }
           },
           items: [
-            {
-              value: "imminence-4hours",
-              text: "Within the next 6 hours"
-            },
             {
               value: "imminence-day",
               text: "Within the next day"
