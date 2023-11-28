@@ -16,7 +16,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="appearance" method="post">
+      <form class="form" action="../when-seen-answer" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
       {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
 
@@ -59,7 +59,7 @@
 
       {{ govukRadios({
         classes: "govuk-radios",
-        name: "current",
+        name: "when",
         fieldset: {
           legend: {
             text: "When did you most recently see water pollution here?",
@@ -84,24 +84,18 @@
           },
           {
             value: "thisweek",
-            text: "In the last week",
-            conditional: {
-                html: otherHtml
-                }
+            text: "In the last week"
           },
           {
             value: "date",
-            text: "Before then",
-            conditional: {
-                html: otherHtml
-                }
+            text: "Before then"
           },
           {
             divider: "or"
           },
           {
             value: "dunno",
-            text: "You do not know"
+            text: "You cannot remember"
           }
         ]
       }) }}

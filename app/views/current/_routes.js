@@ -296,6 +296,29 @@ router.post('/previously-reported', function (req, res) {
   }
 })
 
+router.post('/when-seen-answer', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var check = req.session.data['when']
+
+  if (incidenttype == "waterquality"){
+    if ((check == "thisweek") || (check == "date")) {
+      res.redirect(incidenttype+'/date')
+    }
+    else {
+      res.redirect(incidenttype+'/appearance')
+    }
+  }
+  else {
+    if (check == "thisweek"){
+      res.redirect(incidenttype+'/date')
+    }
+    else {
+      res.redirect(incidenttype+'/appearance')
+    }
+  }
+})
+
 router.post('/recurring-answer', function (req, res) {
 
   var incidenttype = req.session.data['incidentType']
