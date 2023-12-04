@@ -14,17 +14,7 @@
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {% set emailHtml %}
-        {{ govukInput({
-          id: "contact-by-email",
-          name: "contact-by-email",
-          type: "email",
-          autocomplete: "email",
-          spellcheck: false,
-          classes: "govuk-!-width-two-thirds",
-          label: {
-            text: "Email address"
-          }
-        }) }}
+
         {% endset -%}
 
         {% set phoneHtml %}
@@ -39,45 +29,38 @@
           }
         }) }}
         {% endset -%}
-
         {% set contactHtml %}
+        <p>Leave your name and an email, phone number or both. We'll not give your details to anyone else.</p>
         {{ govukInput({
           label: {
             text: "Your name",
-            classes: "govuk-label--m"
+            classes: "govuk-label"
           },
           id: "full-name",
           name: "full-name",
           autocomplete: "name",
           spellcheck: false
         }) }}
-        {{ govukCheckboxes({
-          name: "contact",
-          fieldset: {
-            legend: {
-              text: "Contact details",
-              classes: "govuk-fieldset__legend--m"
-            }
-          },
-          hint: {
-            text: "Leave an email, phone number or both. We'll not give your details to anyone else."
-          },
-          items: [
-            {
-              value: "email",
-              text: "Email",
-              conditional: {
-                html: emailHtml
-              }
-            },
-            {
-              value: "phone",
-              text: "Phone",
-              conditional: {
-                html: phoneHtml
-              }
-            }
-          ]
+        {{ govukInput({
+          id: "contact-by-email",
+          name: "contact-by-email",
+          type: "email",
+          autocomplete: "email",
+          spellcheck: false,
+          classes: "govuk-!-width-two-thirds",
+          label: {
+            text: "Email address"
+          }
+        }) }}
+        {{ govukInput({
+          id: "contact-by-phone",
+          name: "contact-by-phone",
+          type: "tel",
+          autocomplete: "tel",
+          classes: "govuk-!-width-two-thirds",
+          label: {
+            text: "Phone number"
+          }
         }) }}
         {% endset -%}
 
