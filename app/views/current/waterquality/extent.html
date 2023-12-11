@@ -8,31 +8,43 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">
-        Is the pollution just in the location you've given?
-      </h1>
-
       <form class="form" action="extent02" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
-        {% set extentHtml %}
+        {% set pointsHtml %}
         {{ govukInput({
           id: "spread-of-pollution",
           name: "spread-of-pollution",
           spellcheck: false,
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Give details of how far it extends up or downstream (optional)"
+            text: "Can you give any details of other places you saw the pollution?"
+          }
+        }) }}
+        {% endset -%}
+
+        {% set extentHtml %}
+        {{ govukInput({
+          id: "coverage-of-pollution",
+          name: "coverage-of-pollution",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Approximately how far does the pollution stretch up or down the river?"
           }
         }) }}
         {% endset -%}
 
         {{ govukRadios({
           name: "pollution-extent",
-          hint: {
-            text: "For example, you could see where the pollution starts and ends from one spot."
+          fieldset: {
+            legend: {
+              text: "Is the pollution only at this location?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
           },
           items: [
           {
@@ -40,10 +52,17 @@
             text: "Yes"
           },
           {
-            value: "no",
-            text: "No, it stretches up or downstream",
+            value: "no-dunno",
+            text: "No, it covers a larger area",
             conditional: {
                 html: extentHtml
+                }
+          },
+          {
+            value: "no-dunno",
+            text: "No, you've seen it at other spots",
+            conditional: {
+                html: pointsHtml
                 }
           }
           ]
