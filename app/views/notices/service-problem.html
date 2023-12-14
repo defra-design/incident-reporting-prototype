@@ -1,20 +1,16 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Service unavailable – {{ serviceName }} – GOV.UK Prototype Kit
+  Service unavailable – {{ serviceName }}
 {% endblock %}
 
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">There's a  problem</h1>
-      <p class="govuk-body">We cannot take your report right now.</p>
-      <p>You can try again later or report your problem by calling the Environment Agency incident hotline.</p>
-      <div class="contact">
-        <p>Environment Agency incident hotline<br />
-        Telephone: 0800 80 70 60<br />
-        24 hours</p>
-      </div>
+      <p class="govuk-body">We cannot take your report right now. Try again later.</p>
+      <p><a href="https://www.gov.uk/report-an-environmental-incident">Call the Environment Agency incident hotline to report water pollution in England over the phone.</p>
+
     </div>
   </div>
 {% endblock %}
