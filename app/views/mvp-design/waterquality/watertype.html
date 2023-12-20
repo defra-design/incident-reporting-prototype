@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  Type of water feature – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
@@ -17,7 +17,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="location-map-or-desc" method="post">
+      <form class="form" action="location-desc-option" method="post">
         <!-- default incidentType in case skips the first page -->
         <input type="hidden" id="incidentType" name="incidentType" value="waterquality">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
