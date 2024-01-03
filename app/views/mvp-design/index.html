@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "./layouts/main.html" %}
 
 {% set pageName="Home" %}
 
@@ -84,14 +84,6 @@
                   </label>
                 </div>
                 <p>&nbsp;</p>
-                <hr/>
-                <h2 class="govuk-heading-m whitelettering">Business users and administrators</h2>
-                <div class="govuk-radios__item ">
-                  <input class="govuk-radios__input" id="scen14" name="choose-account" type="radio" value="scen14">
-                  <label class="govuk-label govuk-radios__label whitelettering" for="scen14">
-                    Report management
-                  </label>
-                </div>
               <!--
                 <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="scen6" name="choose-account" type="radio" value="scen6">
@@ -128,26 +120,8 @@
             if(scen2.checked==true)
             ogdLinks.href = "index-smells";
 
-            if(scen3.checked==true)
-            ogdLinks.href = "index-fishing";
-
-            if(scen4.checked==true)
-            ogdLinks.href = "index-blockage";
-
-            if(scen5.checked==true)
-            ogdLinks.href = "index-floodrisk";
-
-            if(scen6.checked==true)
-            ogdLinks.href = "index-flood";
-
             if(scen7.checked==true)
             ogdLinks.href = "browse";
-
-            if(scen8.checked==true)
-            ogdLinks.href = "./content-v2/index";
-
-            if(scen9.checked==true)
-            ogdLinks.href = "index-allincidents";
 
             if(scen10.checked==true)
             ogdLinks.href = "outcomes/emails/GOVemail";
@@ -160,9 +134,6 @@
 
             if(scen13.checked==true)
             ogdLinks.href = "outcomes/emails/GOVemail-noaction";
-
-            if(scen14.checked==true)
-            ogdLinks.href = "agent-view/sign-in";
 
           }
 
