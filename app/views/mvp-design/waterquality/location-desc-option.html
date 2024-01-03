@@ -1,7 +1,7 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  Pollution location - {{ serviceName }} – GOV.UK Prototype Kit
+  Describe the location - {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -12,8 +12,26 @@
 
       <form class="form" action="pollution-desc" method="post">
 
-        {% include "../includes/location-description-form-mvp.html" %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
 
+        {{ govukTextarea({
+          name: "more-detail",
+          id: "more-detail",
+          rows: "10",
+          label: {
+            text: "Where is the pollution?",
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          hint: {
+            html: "Include things like the name of the watercourse, and nearest town or landmarks. You can also use things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
       </form>
 
     </div>
