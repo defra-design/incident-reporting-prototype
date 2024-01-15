@@ -1,0 +1,40 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  GOV.UK page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      Report of illegal fishing - reference EAJ2123F
+    </h1>
+
+    <p>The Environment Agency is currently investigating a report of a problem with {{ data['source']}} that is a possible flood risk, near to {{ data['address-town']}}{{ data['town']}}</p>
+    <p>Reported on <span id='date-time'></span></p>
+    <hr />
+    <br />
+    <p><strong>Current status:</strong> local council and agencies have been alerted</p>
+    <hr />
+    <br />
+    <p>This page will be updated with any further action or decisions.</p>
+    <p>You can bookmark this page or take a note of the website address.</p>
+  </div>
+</div>
+
+<script>
+var dt = new Date();
+var today = new Date();
+var dd = String(today.getDate()).padStart(2, '0');
+var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+var yyyy = today.getFullYear();
+
+today = dd + '/' + mm + '/' + yyyy;
+
+document.getElementById('date-time').innerHTML=today;
+</script>
+
+{% endblock %}

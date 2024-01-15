@@ -1,0 +1,43 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  Sign in - {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        Sign in
+      </h1>
+      <p>This service is currently in 'private beta'. Something that's in 'private beta' isn’t open to everyone or may not work for everyone.<p>
+      <p>We do this so we can test and make improvements before releasing it to more people.</p>
+      <p>If you have been invited to take part, enter your unique code to access the service.</p>
+        <form class="form" action="index" method="post">
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukInput({
+          id: "sign-in",
+          name: "sign-in",
+          type: "password",
+          spellcheck: false,
+          classes: "govuk-!-width-one-third",
+          label: {
+            text: "Unique code",
+            classes: 'govuk-label--m'
+          }
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+      <p>If you have been invited but do not have a unique code, contact the person who invited you and ask for one.</p>
+      <p>Alternatively, call the Environment Agency incident hotline to <a href="https://www.gov.uk/report-an-environmental-incident">report a problem an environmental incident</a>.</p>
+    </div>
+  </div>
+
+{% endblock %}
