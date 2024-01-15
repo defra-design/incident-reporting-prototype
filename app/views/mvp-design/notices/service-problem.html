@@ -1,0 +1,15 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  Sorry, there is a problem with the service – {{ serviceName }} - GOV.UK
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Sorry, there is a problem with the service</h1>
+      <p>Try again later.</p>
+      <p>Find other ways to <a href="https://www.gov.uk/report-an-environmental-incident">report an environmental incident</a>.</p>
+    </div>
+  </div>
+{% endblock %}
