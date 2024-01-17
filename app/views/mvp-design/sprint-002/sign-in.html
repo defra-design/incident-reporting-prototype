@@ -9,12 +9,11 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        Sign in
+        Sign in - report an environmental problem
       </h1>
-      <p>This service is currently in 'private beta'. This means it is not open to everyone.<p>
-      <p>We do this so we can test and make improvements before releasing it to more people.</p>
-      <p>If you have been invited to take part, enter your unique code to access the service.</p>
-        <form class="form" action="index" method="post">
+      <p>You can use this service to report an environmental problem in England if you have an access code.</p>
+      <div class="govuk-inset-text">This service is in 'private beta'. This means we are limiting the number of people who can use it. We do this so we can test and make improvements before releasing it to more people.</div>
+      <form class="form" action="index" method="post">
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {{ govukInput({
@@ -24,7 +23,7 @@
           spellcheck: false,
           classes: "govuk-!-width-one-third",
           label: {
-            text: "Unique code",
+            text: "Access code",
             classes: 'govuk-label--m'
           }
         }) }}
@@ -35,8 +34,8 @@
         }) }}
 
       </form>
-      <p>If you have been invited but do not have a unique code, contact the person who invited you and ask for one.</p>
-      <p>Alternatively, find other ways to <a href="https://www.gov.uk/report-an-environmental-incident">report a problem an environmental incident</a> on GOV.UK.</p>
+      <p>If you were not given or have forgotten the code, check with the person who invited you.</p>
+      <p>If you have not been invited to take part in this private beta, find out how to <a href="https://www.gov.uk/report-an-environmental-incident">report an environmental incident</a> on GOV.UK.</p>
     </div>
   </div>
 

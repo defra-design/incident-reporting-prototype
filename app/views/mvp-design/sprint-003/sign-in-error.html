@@ -1,0 +1,55 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  Sign in - {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Enter a valid access code",
+            href: "#"
+          }
+        ]
+      }) }}
+      <h1 class="govuk-heading-l">
+        Sign in - report an environmental problem
+      </h1>
+      <p>You can use this service to report an environmental problem in England if you have an access code.</p>
+      <div class="govuk-inset-text">This service is in 'private beta'. This means we are limiting the number of people who can use it. We do this so we can test and make improvements before releasing it to more people.</div>
+      <form class="form" action="index" method="post">
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukInput({
+          id: "sign-in",
+          name: "sign-in",
+          spellcheck: false,
+          classes: "govuk-!-width-one-third",
+          label: {
+            text: "Access code",
+            classes: 'govuk-label--m'
+          },
+          errorMessage: {
+            text: "Enter a valid access code"
+          }
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+      <p>If you were not given or have forgotten the code, check with the person who invited you.</p>
+      <p>If you have not been invited to take part in this private beta, find out how to <a href="https://www.gov.uk/report-an-environmental-incident">report an environmental incident</a> on GOV.UK.</p>
+    </div>
+  </div>
+
+{% endblock %}
