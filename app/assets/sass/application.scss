@@ -307,3 +307,41 @@
   background-color: #f3f2f1;
   border-top: 1px solid #263135;
 }
+
+//////////////////////////////////////////////////
+// OS MAP STYLES START ///////////////////////////
+//////////////////////////////////////////////////
+.map {
+  border: 1px solid #b1b4b6;
+  height: 400px;
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+  &:focus {
+    outline: 0 !important;
+  }
+}
+
+.ol-control button {
+  color: #626a6e !important;
+  background-color: white !important;
+  font-size: 1.5em !important;
+}
+
+.ol-control {
+  background-color: rgba(98, 106, 110, 0.5) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+.ol-zoom .ol-zoom-in {
+  border-radius: 2px 2px 0 0;
+}
+
+.ol-full-screen {
+  display: none;
+}
+
+//////////////////////////////////////////////////
+// OS MAP STYLES END /////////////////////////////
+//////////////////////////////////////////////////

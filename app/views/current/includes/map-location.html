@@ -1,0 +1,44 @@
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">Where is the pollution?</h1>
+      {{ govukInput({
+        label: {
+        text: "Search for a location?"
+        },
+        id: "location",
+        name: "location"
+        }) }}
+      <button class="govuk-button" id="search-location">
+        Search
+      </button>
+      <button class="govuk-button" id="current-location">
+        Use your current location
+      </button>
+      <div class="govuk-hint">Click the map to mark the location of the water pollution</div>
+      <div id="map" class="map" tabindex="0"></div>
+      <!--This hidden field holds the OSGB coordinate for the marker placed on the map-->
+      <input type="hidden" id="point" name="point" value="[]">
+      {{ govukButton({
+        text: "Continue",
+        disabled: true,
+        attributes: {
+        id: "continue",
+        "data-testid": "continue"
+        }
+      }) }}
+    </div>
+  </div>
+
+{% block pageScripts %}
+<!-- Import ol via cdns -->
+<script src="https://cdn.jsdelivr.net/npm/ol@v8.2.0/dist/ol.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.10.0/proj4.js"
+  integrity="sha512-e3rsOu6v8lmVnZylXpOq3DO/UxrCgoEMqosQxGygrgHlves9HTwQzVQ/dLO+nwSbOSAecjRD7Y/c4onmiBVo6w=="
+  crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css">
+<script src="/public/javascripts/location-map.js"></script>
+
+<script>
+  initialiseMap()
+</script>
+{% endblock %}
