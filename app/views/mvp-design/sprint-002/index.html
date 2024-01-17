@@ -21,11 +21,15 @@
     <h2 class="govuk-heading-m">Before you start</h2>
         <p>You must be able to describe the location of the pollution, or we cannot investigate it.</p>
         <div class="govuk-inset-text">Do not use this service to report littering in rivers. <a href="https://www.gov.uk/find-local-council">Contact your local council</a> instead.</div>
-    {{ govukButton({
-      text: "Start now",
-      href: "waterquality/location-desc-option.html",
-      isStartButton: true
-    }) }}
+        <!-- set incidentType and version in case skips the first page -->
+        <form class="form" action="waterquality/location-description" method="post">
+          <input type="hidden" id="incidentType" name="incidentType" value="sprint-002/waterquality">
+
+        {{ govukButton({
+          text: "Start now",
+          isStartButton: true
+        }) }}
+        </form>
     <h2 class="govuk-heading-l">If you cannot report online</h2>
     <p>You can report the problem to the Environment Agency over the phone.</p>
     <div class="contact">
