@@ -12,7 +12,7 @@
 {% endblock %}
 
 {% block content %}
-
-        {% include "../includes/map-content.html" %}
-
+<form action="../location-mapping-option" method="POST">
+  {% include "../includes/map-location.html" %}
+</form>
 {% endblock %}
