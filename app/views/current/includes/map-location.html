@@ -3,24 +3,28 @@
       <h1 class="govuk-heading-xl">Where is the pollution?</h1>
       {{ govukInput({
         label: {
-        text: "Search for a location?"
+        text: "Search for a place name or postcode",
+        classes: "govuk-label--m"
+        },
+        hint: {
+          text: "This will recentre the map"
         },
         id: "location",
         name: "location"
         }) }}
-      <button class="govuk-button" id="search-location">
-        Search
-      </button>
-      <button class="govuk-button" id="current-location">
-        Use your current location
-      </button>
-      <div class="govuk-hint">Click the map to mark the location of the water pollution</div>
+      <div class="govuk-button-group">
+        <button class="govuk-button govuk-button--secondary" id="search-location">
+          Recentre
+        </button>
+        <a href="#" id="current-location">Use your current location</a>
+      </div>
+      <div class="govuk-label--m">Mark the location</div>
+      <div class="govuk-hint">Zoom in or out using the plus and minus signs and drag to move the map. Double tap or click to drop or move a pin to mark the location.</div>
       <div id="map" class="map" tabindex="0"></div>
       <!--This hidden field holds the OSGB coordinate for the marker placed on the map-->
       <input type="hidden" id="point" name="point" value="[]">
       {{ govukButton({
         text: "Continue",
-        disabled: true,
         attributes: {
         id: "continue",
         "data-testid": "continue"
