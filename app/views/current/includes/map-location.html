@@ -3,20 +3,20 @@
       <h1 class="govuk-heading-xl">Where is the pollution?</h1>
       {{ govukInput({
         label: {
-        text: "Search for a place name or postcode",
+        text: "Enter a place name or postcode",
         classes: "govuk-label--m"
         },
         hint: {
-          text: "This will recentre the map"
+          text: "If found, this will zoom the map to this location."
         },
         id: "location",
         name: "location"
         }) }}
       <div class="govuk-button-group">
         <button class="govuk-button govuk-button--secondary" id="search-location">
-          Recentre
+          Search map
         </button>
-        <a href="#" id="current-location">Use your current location</a>
+        <a href="#" id="current-location">Centre map on your current location</a>
       </div>
       <div class="govuk-label--m">Mark the location</div>
       <div class="govuk-hint">Zoom in or out using the plus and minus signs and drag to move the map. Double tap or click to drop or move a pin to mark the location.</div>
