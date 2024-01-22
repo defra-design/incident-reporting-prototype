@@ -76,7 +76,7 @@
      '+towgs84=446.448,-125.157,542.06,0.15,0.247,0.842,-20.489 ' +
      '+units=m +no_defs')
    ol.proj.proj4.register(proj4)
-   ol.proj.get('EPSG:27700').setExtent([0, 0, 700000, 1300000])
+   ol.proj.get('EPSG:27700').setExtent([0, 0, 700000, 600000])
  }
 
  const getOptionsFromCapabilities = async () => {
@@ -146,7 +146,7 @@
        map = new ol.Map({
          target: 'map',
          interactions: ol.interaction.defaults.defaults({
-          altShiftDragRotate: false, 
+          altShiftDragRotate: false,
           pinchRotate: false
         }),
          layers: [
@@ -159,7 +159,7 @@
            extent: [0, 0, 700000, 1300000],
            zoom: 1,
            maxZoom: 11, // This is the maximum scale for OS opendata
-           showFullExtent: true
+           showFullExtent: false
          })
        })
 
