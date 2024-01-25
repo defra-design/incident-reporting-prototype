@@ -1,0 +1,71 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">
+      Report water pollution
+    </h1>
+    <div class="govuk-inset-text">This service is in 'private beta'. This means we limit the number of people who can use it, so we can test and make improvements before releasing it to more people.</div>
+    <p>You must have been invited to test the service and have an access code.</p>
+    <p>You can use this service to report pollution in the sea, lakes, reservoirs, rivers or other watercourses in:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Birmingham</li>
+      <li>The Broads</li>
+      <li>Devon</li>
+    </ul>
+    <p>Pollution can include:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>sewage</li>
+      <li>'run-off' from farms</li>
+      <li>discharges from industry</li>
+      <li>leaks from objects in the river, such as vehicles</li>
+    </ul>
+    <h2 class="govuk-heading-m">Before you start</h2>
+        <p>You must be able to pinpoint the exact location of the pollution on an online map, or give a detailed description of where it is.</p>
+        <div class="govuk-inset-text">Do not use this service to report littering in rivers. <a href="https://www.gov.uk/find-local-council">Contact your local council</a> instead.</div>
+    <!-- set incidentType and version in case skips the first page -->
+    <form class="form" action="waterquality/location" method="post">
+      <input type="hidden" id="incidentType" name="incidentType" value="sprint-003/waterquality">
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukInput({
+          id: "sign-in",
+          name: "sign-in",
+          type: "password",
+          spellcheck: false,
+          classes: "govuk-!-width-one-third",
+          label: {
+            text: "Access code",
+            classes: 'govuk-label--m'
+          }
+        }) }}
+    {{ govukButton({
+      text: "Start now",
+      isStartButton: true
+    }) }}
+    </form>
+    <p>If you do not have a code, check with the person who gave you this link.</p>
+    <p>If you have not been invited to this private beta or would prefer to report your problem by phone, you can <a href="https://www.gov.uk/report-an-environmental-incident">report an environmental incident</a> on GOV.UK.</p>
+    <h2 class="govuk-heading-l">If you cannot report online</h2>
+    <p>You can report the problem to the Environment Agency over the phone.</p>
+    <div class="contact">
+      <p>Environment Agency incident hotline<br />
+      Telephone: 0800 80 70 60<br />
+      24 hours</p>
+    </div>
+    <h2 class="govuk-heading-l">Other environmental problems</h2>
+    <p>How you report other problems affecting the environment depends on the type of problem it is and where it's happening. You may have to report it to:
+      <ul class="govuk-list govuk-list--bullet">
+    <li>the Environment Agency</li>
+    <li>your local council</li>
+    <li>your utilities company</li>
+    </ul>
+    <p><a href="https://www.gov.uk/report-an-environmental-incident">Report other environmental problems</a>.</p>
+  </div>
+</div>
+
+{% endblock %}
