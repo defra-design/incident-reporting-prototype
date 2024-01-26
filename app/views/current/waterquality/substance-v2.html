@@ -1,14 +1,7 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
+  What do you think is in the water? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block content %}

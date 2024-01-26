@@ -1,14 +1,7 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
+  What do you think is in the water? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block content %}
@@ -109,7 +102,7 @@
               <h4 class="govuk-heading-m">Help with sewage</h4>
               <img src="/public/images/example-1.jpg" alt="" width="100%">
               <p class="govuk-body govuk-caption-m govuk-hint">Example of bluebell and bracken vegetation
-              </p>                                                                      
+              </p>
           </div>
         </details>
 

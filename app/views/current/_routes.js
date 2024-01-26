@@ -655,7 +655,7 @@ router.post('/location-mapping-pinpoint-flood-common', function (req, res) {
 
 router.post('/location-mapping-option', function (req, res) {
   console.log(`OSGB point from map: ${req.session.data['point']}`)
-  res.redirect('waterquality/when')
+  res.redirect('waterquality/reported')
 })
 
 //agent
