@@ -31,12 +31,7 @@
         Report an environmental problem: sign in
       </h1>
       <div class="govuk-inset-text">This service is in 'private beta'. This means we limit the number of people using it, so we can test it and make improvements, before it's available to everyone.</div>
-      <p>If you have an access code, you can use this service to report an environmental problem in England. To use the service you will need:</p>
-      <ul class="govuk-list govuk-list--bullet">
-        <li>your name</li>
-        <li>your phone number, so we can contact you if there is a problem</li>
-        <li>the access code</li>
-      </ul>
+      <p>If you have an access code, you can use this service to report an environmental problem in England.</p>
       <form class="form" action="index" method="post">
         {% from "govuk/components/input/macro.njk" import govukInput %}
         {{ govukInput({
@@ -65,6 +60,9 @@
           },
           errorMessage: {
             text: "Enter a valid phone number"
+          },
+          hint: {
+            html: "We will only use this to contact you if there's a problem."
           }
         }) }}
         {{ govukInput({
