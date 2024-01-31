@@ -14,20 +14,40 @@
 
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
+        {% from "govuk/components/fieldset/macro.njk" import govukFieldset %}
+
+        {% call govukFieldset({
+          legend: {
+            text: "Where is the pollution?",
+            classes: "govuk-fieldset__legend--xl",
+            isPageHeading: true
+          }
+        }) %}
+
+        {{ govukInput({
+          id: "town",
+          name: "town",
+          spellcheck: false,
+          classes: "govuk-!-width-two-thirds",
+          label: {
+            text: "Nearest town or village",
+            isPageHeading: false
+          }
+        }) }}
 
         {{ govukTextarea({
           name: "more-detail",
           id: "more-detail",
           rows: "10",
           label: {
-            text: "Where is the pollution?",
-            classes: "govuk-label--l",
+            text: "More details",
             isPageHeading: true
           },
           hint: {
-            html: "Include things like the name of the watercourse and nearest town or landmarks. You can also use things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+            html: "Include things like the name of the watercourse and landmarks, such as bridges. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a>, or a map reference."
           }
         }) }}
+        {% endcall %}
 
         {{ govukButton({
           text: "Continue"
