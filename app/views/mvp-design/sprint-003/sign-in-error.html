@@ -66,7 +66,7 @@
             text: "Phone number"
           },
           errorMessage: {
-            text: "Enter a valid phone number"
+            text: "Enter a phone number"
           }
         }) }}
         {% endcall %}
@@ -79,17 +79,16 @@
             text: "Access code"
           },
           errorMessage: {
-            text: "Enter a valid access code"
+            text: "Enter an access code"
           }
         }) }}
 
 
         {{ govukButton({
-          text: "Continue"
+          text: "Sign in"
         }) }}
-
       </form>
-      <p>If you were given this link but do not have an access code, check with the person who gave you this link.</p>
+      <p>If you do not have an access code or your code does not work, check with the person who gave you this link.</p>
       <p>If you were not directly given this link or want to report your problem by phone, you can <a href="https://www.gov.uk/report-an-environmental-incident">report an environmental incident</a> on GOV.UK.</p>
     </div>
   </div>
