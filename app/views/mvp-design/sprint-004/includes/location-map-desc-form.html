@@ -1,0 +1,22 @@
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+
+
+{{ govukRadios({
+  classes: "govuk-radios",
+  name: "location-map-or-desc",
+  items: [
+  {
+    value: "map",
+    text: "Mark the location on a map"
+  },
+    {
+      value: "desc",
+      text: "Describe the location (including using things like what3words if you want to)"
+    }
+  ]
+}) }}
+
+{{ govukButton({
+  text: "Continue"
+}) }}
