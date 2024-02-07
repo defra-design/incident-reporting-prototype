@@ -10,7 +10,7 @@
     <div class="govuk-grid-column-two-thirds">
 
       <h1 class="govuk-heading-l">
-        How far up or down the {{ data['pollution-watertype']}} does the pollution extend?
+        How far up or down the {{ data['pollution-watertype']}} does the pollution stretch?
       </h1>
 
       <form class="form" action="width" method="post">
@@ -20,7 +20,7 @@
         {{ govukRadios({
           name: "waterquality-appearance",
           hint: {
-            text: "Answer based on what you've seen yourself. We'll check if it has spread elsewhere if needed."
+            text: "Only answer based on what you've seen yourself. We'll check if it has spread, if needed."
           },
           items: [
           {
