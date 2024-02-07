@@ -97,6 +97,19 @@ router.post('/pollution-source-answer', function (req, res) {
     }
   })
 
+
+router.post('/extent-small-or-large', function (req, res) {
+
+      var extent = req.session.data['pollution-extent']
+
+      if (extent == 'small'){
+        res.redirect('waterquality/width')
+      }
+      else {
+        res.redirect("waterquality/extent02")
+      }
+    })
+
 router.post('/aquaticlife-answer', function (req, res) {
 
   var deadfish = req.session.data['deadfish']

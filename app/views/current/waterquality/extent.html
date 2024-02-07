@@ -8,7 +8,7 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="extent02" method="post">
+      <form class="form" action="../extent-small-or-large" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -39,19 +39,12 @@
           },
           items: [
           {
-            value: "yes",
+            value: "small",
             text: "Yes"
           },
           {
-            value: "no-dunno",
+            value: "larger",
             text: "No, it's larger than that (covers a wider area)"
-          },
-          {
-            value: "no-dunno",
-            text: "No, you've seen the same pollution at different spots",
-            conditional: {
-                html: pointsHtml
-                }
           },
           {
             value: "no-dunno",
