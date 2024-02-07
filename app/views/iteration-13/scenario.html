@@ -1,0 +1,215 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<style>
+  .govuk-template__body {
+    background-color: 	#fff;
+  }
+
+  .whitelettering {
+    color: #fff;
+  }
+</style>
+
+<div class="govuk-grid-row">
+
+
+    <div class="govuk-grid-row" style=" padding: 5%; background-color: 	#1d70b8; color: white!important;">
+      <div class="govuk-grid-column-two-thirds">
+
+        <h1 class="govuk-heading-xl whitelettering">Scenarios for research<span class="govuk-heading-s whitelettering">The researcher will advise which of these to use depending on the focus of the research.</span></h1>
+
+        <div class="govuk-form-group" id="user-selections">
+
+          <fieldset class="govuk-fieldset">
+            <p id="error-message" class="govuk-error-message" style="display: none;">
+               Choose a user scenario to continue.
+            </p>
+            <h2 class="govuk-heading-m whitelettering">Incident specific</h2>
+            <div class="govuk-radios" data-module="govuk-radios">
+              <form id="radio-group ">
+
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen1" name="choose-account" type="radio" value="scen1">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen1">
+                    Reporting water pollution
+                  </label>
+                </div>
+
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen2" name="choose-account" type="radio" value="scen2">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen2">
+                    Reporting a smell
+                  </label>
+                </div>
+
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen3" name="choose-account" type="radio" value="scen3">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen3">
+                    Reporting someone fishing illegally
+                  </label>
+                </div>
+
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen4" name="choose-account" type="radio" value="scen4">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen4">
+                    Reporting a blockage or large object in a major river
+                  </label>
+                </div>
+
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen5" name="choose-account" type="radio" value="scen5">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen5">
+                    Report by location type - report a problem with a river or the sea (which may cause flooding)
+                  </label>
+                </div>
+
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen6" name="choose-account" type="radio" value="scen6">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen6">
+                    Reporting flooding or something that may cause flooding
+                  </label>
+                </div>
+                <p>&nbsp;</p>
+                <hr/>
+                <h2 class="govuk-heading-m whitelettering">Alternative navigation / content iterations</h2>
+
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen7" name="choose-account" type="radio" value="scen7">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen7">
+                    Browse category for reporting any problem in the environment
+                </div>
+
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen8" name="choose-account" type="radio" value="scen8">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen8">
+                    Reporting any incidents from the same multi-page guidance
+                </div>
+
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen9" name="choose-account" type="radio" value="scen9">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen9">
+                    Reporting any incident using a single service/entry point
+                  </label>
+                </div>
+                <p>&nbsp;</p>
+                <hr/>
+                <h2 class="govuk-heading-m whitelettering">Emails</h2>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen10" name="choose-account" type="radio" value="scen10">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen10">
+                    Report received
+                  </label>
+                </div>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen11" name="choose-account" type="radio" value="scen11">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen11">
+                    Upload evidence following reporting (email to upload screens)
+                  </label>
+                </div>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen12" name="choose-account" type="radio" value="scen12">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen12">
+                    Problem resolved
+                  </label>
+                </div>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen13" name="choose-account" type="radio" value="scen13">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen13">
+                    No action taken / possible
+                  </label>
+                </div>
+                <p>&nbsp;</p>
+                <hr/>
+                <h2 class="govuk-heading-m whitelettering">Business users and administrators</h2>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen14" name="choose-account" type="radio" value="scen14">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen14">
+                    Report management
+                  </label>
+                </div>
+              <!--
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen6" name="choose-account" type="radio" value="scen6">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen6">
+                    Location tagging - pin
+                </div>
+              -->
+
+              </form>
+
+            </div>
+
+          </fieldset>
+        </div>
+
+        <a href="#" onclick="myFunction()" id="ogdLinks" class="govuk-button" role="button" draggable="false" data-module="govuk-button">Continue</a>
+
+
+
+    </div>
+
+
+
+    <script>
+       // this is where we bodge routing
+      function myFunction(eventArgs)
+      {
+
+          {
+
+            if(scen1.checked==true)
+            ogdLinks.href = "index-waterquality";
+
+            if(scen2.checked==true)
+            ogdLinks.href = "index-smells";
+
+            if(scen3.checked==true)
+            ogdLinks.href = "index-fishing";
+
+            if(scen4.checked==true)
+            ogdLinks.href = "index-blockage";
+
+            if(scen5.checked==true)
+            ogdLinks.href = "index-floodrisk";
+
+            if(scen6.checked==true)
+            ogdLinks.href = "index-flood";
+
+            if(scen7.checked==true)
+            ogdLinks.href = "browse";
+
+            if(scen8.checked==true)
+            ogdLinks.href = "./content-v2/index";
+
+            if(scen9.checked==true)
+            ogdLinks.href = "index-allincidents";
+
+            if(scen10.checked==true)
+            ogdLinks.href = "outcomes/emails/GOVemail";
+
+            if(scen11.checked==true)
+            ogdLinks.href = "outcomes/emails/GOVemail-imagerequest";
+
+            if(scen12.checked==true)
+            ogdLinks.href = "outcomes/emails/GOVemail-action";
+
+            if(scen13.checked==true)
+            ogdLinks.href = "outcomes/emails/GOVemail-noaction";
+
+            if(scen14.checked==true)
+            ogdLinks.href = "agent-view/sign-in";
+
+          }
+
+      }
+
+  </script>
+
+
+          </div>
+
+{% endblock %}

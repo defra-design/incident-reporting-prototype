@@ -1,0 +1,59 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="incident-type-answer" method="post">
+        {{ govukRadios({
+          name: "incident-type",
+          fieldset: {
+            legend: {
+              text: "What type of environmental problem do you want to report?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "waterquality",
+              text: "Water pollution"
+            },
+            {
+              value: "smells",
+              text: "Unusual or unpleasant smells"
+            },
+            {
+              value: "blockage",
+              text: "A blockage to a main river"
+            },
+            {
+              value: "fishing",
+              text: "Someone poaching or fishing illegally"
+            },
+            {
+              value: "flooding",
+              text: "Flooding or a possible risk of flooding"
+            },
+            {
+              value: "other",
+              text: "Something else"
+            }
+          ]
+        }) }}
+
+                {{ govukButton({
+                  text: "Continue"
+                }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

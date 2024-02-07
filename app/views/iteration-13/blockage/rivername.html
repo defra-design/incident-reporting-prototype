@@ -1,0 +1,63 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="cause" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set rivernameHtml %}
+        {{ govukInput({
+          id: "river-name",
+          name: "river-name",
+          spellcheck: false,
+          classes: "govuk-!-width-one-third",
+          label: {
+            text: "Name of the river"
+          }
+        }) }}
+        {% endset -%}
+
+        {{ govukRadios({
+          name: "know-name",
+          fieldset: {
+            legend: {
+              text: "Do you know the name of the river the blockage is on?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "river-name",
+            text: "Yes",
+            conditional: {
+                html: rivernameHtml
+                }
+          },
+          {
+            value: "No",
+            text: "No"
+          }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

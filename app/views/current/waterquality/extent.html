@@ -20,19 +20,7 @@
           spellcheck: false,
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Can you give any details of other places you saw the pollution?"
-          }
-        }) }}
-        {% endset -%}
-
-        {% set extentHtml %}
-        {{ govukInput({
-          id: "coverage-of-pollution",
-          name: "coverage-of-pollution",
-          spellcheck: false,
-          classes: "govuk-!-width-two-third",
-          label: {
-            text: "Approximately how far does the pollution stretch up or down the river?"
+            text: "Can you give any details of other places you saw this pollution?"
           }
         }) }}
         {% endset -%}
@@ -41,10 +29,13 @@
           name: "pollution-extent",
           fieldset: {
             legend: {
-              text: "Is the pollution only at this location?",
+              text: "Is the pollution you're reporting just in this spot?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
+          },
+          hint: {
+            text: "Answer 'yes' if it's all within about 10 metres from the location - you could probably clearly see where the pollution starts and ends."
           },
           items: [
           {
@@ -53,17 +44,18 @@
           },
           {
             value: "no-dunno",
-            text: "No, it covers a larger area",
+            text: "No, it's larger than that (covers a wider area)"
+          },
+          {
+            value: "no-dunno",
+            text: "No, you've seen the same pollution at different spots",
             conditional: {
-                html: extentHtml
+                html: pointsHtml
                 }
           },
           {
             value: "no-dunno",
-            text: "No, you've seen it at other spots",
-            conditional: {
-                html: pointsHtml
-                }
+            text: "You do not know"
           }
           ]
         }) }}

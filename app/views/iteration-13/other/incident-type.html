@@ -1,0 +1,78 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../other-incident-type-answer" method="post">
+        {{ govukRadios({
+          name: "other-incident-type",
+          fieldset: {
+            legend: {
+              text: "Are you reporting any of these environmental problems?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "damage",
+            text: "Deliberate damage to nature"
+          },
+          {
+            value: "vermin",
+            text: "Vermin problem, for example rats or wasps"
+          },
+          {
+            value: "invasive",
+            text: "An invasive species"
+          },
+          {
+            value: "littering",
+            text: "Litter"
+          },
+          {
+            value: "beach",
+            text: "Pollution on a beach"
+          },
+          {
+            value: "radioactive",
+            text: "Suspected radiation"
+          },
+          {
+            value: "mud",
+            text: "Problem with mud"
+          },
+          {
+            value: "traffic",
+            text: "Road traffic"
+          },
+          {
+            value: "reservoir",
+            text: "A problem in or with a reservoir"
+          },
+          {
+            divider: "or"
+          },
+            {
+              value: "other",
+              text: "No, it's something else"
+            }
+          ]
+        }) }}
+
+                {{ govukButton({
+                  text: "Continue"
+                }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

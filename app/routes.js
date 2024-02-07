@@ -19,6 +19,7 @@ router.use('/iteration-09', require('./views/iteration-09/_routes'));
 router.use('/iteration-10', require('./views/iteration-10/_routes'));
 router.use('/iteration-11', require('./views/iteration-11/_routes'));
 router.use('/iteration-12', require('./views/iteration-12/_routes'));
+router.use('/iteration-13', require('./views/iteration-13/_routes'));
 router.use('/mvp-design', require('./views/mvp-design/_routes'));
 // current sprint, remember to add older sprint when adding a new folder!
 

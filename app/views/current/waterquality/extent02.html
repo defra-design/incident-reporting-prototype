@@ -1,40 +1,40 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  How far along the {{ data['pollution-watertype']}} does the pollution stretch? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+
       <h1 class="govuk-heading-l">
-        How far across the {{ data['pollution-watertype']}} does the pollution stretch?
+        How far up or down the {{ data['pollution-watertype']}} does the pollution extend?
       </h1>
-      <form class="form" action="impact/aquaticlife" method="post">
+
+      <form class="form" action="width" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
-
         {{ govukRadios({
-          name: "pollution-width",
+          name: "waterquality-appearance",
+          hint: {
+            text: "Answer based on what you've seen yourself. We'll check if it has spread elsewhere if needed."
+          },
           items: [
           {
-            value: "all",
-            text: "Covers it fully (touching both sides)"
+            value: "less-than-100",
+            text: "Less than 100 metres (about a minute or less of average walking)"
           },
-            {
-              value: "half",
-              text: "Half of the width or more"
-            },
-            {
-              value: "oneside",
-              text: "Less than half the width"
-            },
-            {
-              value: "onebank",
-              text: "It's only along one side"
-            },
+          {
+            value: "100m",
+            text: "100 to 500 metres (up to about 5 minutes walk)"
+          },
+          {
+            value: "500m",
+            text: "500 metres or more"
+          },
             {
               divider: "or"
             },

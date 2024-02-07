@@ -39,94 +39,6 @@ router.post('/other-incident-type-answer', function (req, res) {
 })
 
 
-// Fishing
-
-router.post('/fishing-reason-answer', function (req, res) {
-
-  var whyillegal = req.session.data['fish-illegality']
-
-  if (whyillegal.includes("equipment")){
-      res.redirect("fishing/equipment")
-  } else {
-      res.redirect("fishing/type-of-fish")
-  }
-})
-
-router.post('/caughtorkilled-answer', function (req, res) {
-
-  var fishtaken = req.session.data['fish-taken']
-
-  if (fishtaken == 'yes'){
-    res.redirect('fishing/number-of-fish')
-  }
-  else {
-      res.redirect("fishing/otherInfo")
-  }
-})
-
-router.post('/caughtorkilled-answer-new', function (req, res) {
-
-  var fishtaken = req.session.data['fish-taken']
-
-  if (fishtaken == 'no'){
-    res.redirect('fishing/otherInfo')
-  }
-  else {
-      res.redirect("fishing/otherInfo")
-  }
-})
-
-router.post('/fishing-current-answer', function (req, res) {
-
-  var ongoing = req.session.data['ongoing']
-
-  if (ongoing == 'yes'){
-      res.redirect('fishing/reportreason')
-  }
-  else {
-      res.redirect("fishing/when")
-  }
-})
-
-router.post('/fish-type-answer', function (req, res) {
-
-  var fishtype = req.session.data['fish-type']
-
-  if (fishtype.includes("salmon")){
-      res.redirect("fishing/number-of-fish")
-  }
-  else {
-      res.redirect("fishing/caughtorkilled")
-  }
-})
-
-// Flooding
-
-router.post('/flood-risk-answer', function (req, res) {
-
-  var risk = req.session.data['flood-or-risk']
-  if (risk == "past"){
-    res.redirect('outcomes/historic-flooding')
-  }
-  else {
-  res.redirect("flooding/"+risk+"/source")
-  }
-})
-
-// optional - exit loop to check for flood before reporting
-
-router.post('/flood-check-answer', function (req, res) {
-
-  var check = req.session.data['flood-check']
-
-  if (check == "no"){
-    res.redirect('flooding/flood-risk')
-  }
-  else {
-    res.redirect('flooding/flood-risk')
-  }
-})
-
 // optional - exit loop to whether in EA remit
 
 router.post('/flood-source-answer', function (req, res) {
@@ -492,18 +404,6 @@ router.post('/location-mapping-pinpoint-waterquality', function (req, res) {
   }
 })
 
-//illegal fishing
-router.post('/location-mapping-pinpoint-fishing', function (req, res) {
-
-  var check = req.session.data['location-mapping-pinpoint-fishing']
-
-  if (check == "no"){
-    res.redirect('fishing/current')
-  }
-  else {
-    res.redirect('fishing/location-map')
-  }
-})
 
 //smells
 router.post('/location-do-you-know-smells', function (req, res) {
@@ -542,120 +442,13 @@ router.post('/location-mapping-pinpoint-smells', function (req, res) {
   }
 })
 
-//flood
-router.post('/location-do-you-know-flood', function (req, res) {
 
-  var check = req.session.data['location-check-flood']
 
-  if (check == "no"){
-    res.redirect('flooding/flood/location-mapping')
-  }
-  else {
-    res.redirect('flooding/flood/location-address')
-  }
-})
 
-router.post('/location-mapping-flood', function (req, res) {
-
-  var check = req.session.data['location-mapping-flood']
-
-  if (check == "no"){
-    res.redirect('flooding/flood/location-description')
-  }
-  else {
-    res.redirect('flooding/flood/location-address')
-  }
-})
-
-router.post('/location-mapping-pinpoint-flood', function (req, res) {
-
-  var check = req.session.data['location-mapping-pinpoint-flood']
-
-  if (check == "no"){
-    res.redirect('flooding/flood/when')
-  }
-  else {
-    res.redirect('flooding/flood/location-mapping-option')
-  }
-})
-
-//flood-risk
-router.post('/location-do-you-know-flood-risk', function (req, res) {
-
-  var check = req.session.data['location-check-flood-risk']
-
-  if (check == "no"){
-    res.redirect('flooding/risk/location-mapping')
-  }
-  else {
-    res.redirect('flooding/risk/location-address')
-  }
-})
-
-router.post('/location-mapping-flood-risk', function (req, res) {
-
-  var check = req.session.data['location-mapping-flood-risk']
-
-  if (check == "no"){
-    res.redirect('flooding/risk/location-description')
-  }
-  else {
-    res.redirect('flooding/risk/location-address')
-  }
-})
-
-router.post('/location-mapping-pinpoint-flood-risk', function (req, res) {
-
-  var check = req.session.data['location-mapping-pinpoint-flood-risk']
-
-  if (check == "no"){
-    res.redirect('flooding/risk/cause')
-  }
-  else {
-    res.redirect('flooding/risk/location-mapping-option')
-  }
-})
-
-//flood-common (not used yet)
-router.post('/location-do-you-know-flood-common', function (req, res) {
-
-  var check = req.session.data['location-check-flood-common']
-
-  if (check == "no"){
-    res.redirect('flooding/common-includes/location-mapping')
-  }
-  else {
-    res.redirect('flooding/common-includes/location-address')
-  }
-})
-
-router.post('/location-mapping-flood-common', function (req, res) {
-
-  var check = req.session.data['location-mapping-flood-common']
-
-  if (check == "no"){
-    res.redirect('flooding/common-includes/location-description')
-  }
-  else {
-    res.redirect('flooding/common-includes/location-address')
-  }
-})
-
-router.post('/location-mapping-pinpoint-flood-common', function (req, res) {
-
-  var check = req.session.data['location-mapping-pinpoint-flood-common']
-
-  if (check == "no"){
-    res.redirect('flooding/common-includes/cause')
-  }
-  else {
-    res.redirect('flooding/common-includes/location-mapping-option')
-  }
-})
 
 router.post('/location-mapping-option', function (req, res) {
   console.log(`OSGB point from map: ${req.session.data['point']}`)
-  res.redirect('waterquality/reported')
+  res.redirect('waterquality/extent')
 })
 
 //agent
