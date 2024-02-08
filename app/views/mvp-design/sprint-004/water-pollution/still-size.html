@@ -1,0 +1,56 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  How large do you estimate the pollution is – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="width" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+        {{ govukRadios({
+          name: "pollution-extent",
+          fieldset: {
+            legend: {
+              html: "Over how much of the water have you seen pollution?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "Only answer based on what you've seen yourself. We'll check if it has spread, if needed."
+          },
+          items: [
+          {
+            value: "499m",
+            text: "Less than 500 square metres"
+          },
+          {
+            value: "500m",
+            text: "500 square metres or more"
+          },
+            {
+              divider: "or"
+            },
+            {
+              value: "dunno",
+              text: "You're not sure"
+            }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

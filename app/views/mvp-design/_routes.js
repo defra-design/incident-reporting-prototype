@@ -65,20 +65,45 @@ router.post('/current-answer', function (req, res) {
 })
 
 
-// Water quality
+// Water pollution
 
-router.post('/pollution-source-answer', function (req, res) {
+router.post('/still-or-running', function (req, res) {
 
-    var source = req.session.data['pollution-watertype']
+    var type = req.session.data['pollution-watertype']
+    var incidenttype = req.session.data['incidentType']
 
-    if (source.includes("sea")){
-        res.redirect('waterquality/extent-sea')
+    if ((type == "sea") || (type == "lake")) {
+        res.redirect(incidenttype+'/still-small-or-large')
     }
     else
     {
-    res.redirect("waterquality/extent")
+    res.redirect(incidenttype+'/flow-small-or-large')
     }
   })
+
+router.post('/flow-small-or-large-response', function (req, res) {
+    var size = req.session.data['pollution-size']
+    var incidenttype = req.session.data['incidentType']
+
+    if (size == 'small'){
+        res.redirect(incidenttype+'/flow-width')
+    }
+    else {
+        res.redirect(incidenttype+'/flow-size')
+    }
+})
+
+router.post('/still-small-or-large-response', function (req, res) {
+  var size = req.session.data['pollution-size']
+  var incidenttype = req.session.data['incidentType']
+
+  if (size == 'small'){
+      res.redirect(incidenttype+'/other-information')
+  }
+  else {
+      res.redirect(incidenttype+'/still-size')
+  }
+})
 
 router.post('/aquaticlife-answer', function (req, res) {
 

@@ -1,14 +1,7 @@
-{% extends "layouts/main.html" %}
+{% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
+   What type of water is the pollution in – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -17,7 +10,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="location-description" method="post">
+      <form class="form" action="../../still-or-running" method="post">
         <!-- default incidentType in case skips the first page -->
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -34,47 +27,13 @@
           }) }}
           {% endset -%}
 
-          {% set rivernameHtml %}
-          {{ govukInput({
-            id: "water-name",
-            name: "water-name",
-            spellcheck: false,
-            classes: "govuk-!-width-two-third",
-            label: {
-              text: "Name of river (if known)"
-            }
-          }) }}
-          {% endset -%}
 
-          {% set lakenameHtml %}
-          {{ govukInput({
-            id: "water-name",
-            name: "water-name",
-            spellcheck: false,
-            classes: "govuk-!-width-two-third",
-            label: {
-              text: "Name of lake (if known)"
-            }
-          }) }}
-          {% endset -%}
-
-          {% set reservoirnameHtml %}
-          {{ govukInput({
-            id: "water-name",
-            name: "water-name",
-            spellcheck: false,
-            classes: "govuk-!-width-two-third",
-            label: {
-              text: "Name of reservoir (if known)"
-            }
-          }) }}
-          {% endset -%}
 
         {{ govukRadios({
           name: "pollution-watertype",
           fieldset: {
             legend: {
-              text: "In what type of water is the pollution?",
+              text: "What type of water is the pollution in?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -82,17 +41,11 @@
           items: [
           {
             value: "river",
-            text: "A river",
-            conditional: {
-                html: rivernameHtml
-                }
+            text: "A river"
           },
             {
               value: "lake",
-              text: "A lake or reservoir",
-              conditional: {
-                  html: lakenameHtml
-                  }
+              text: "A lake or reservoir"
             },
             {
               value: "sea",
@@ -108,10 +61,7 @@
             },
             {
               value: "water feature",
-              text: "Something else",
-              conditional: {
-                  html: otherHtml
-                  }
+              text: "Something else"
             },
             {
               divider: "or"
