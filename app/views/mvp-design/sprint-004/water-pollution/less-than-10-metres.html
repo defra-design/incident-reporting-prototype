@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Does the pollution stretch less than 10 metres along the river – {{ serviceName }} – GOV.UK Prototype Kit
+  Does the pollution spread less than 10 metres along the river – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -17,7 +17,7 @@
           name: "pollution-size",
           fieldset: {
             legend: {
-              html: "Does the pollution stretch less than 10 metres along the river?",
+              html: "Does the pollution spread less than 10 metres along the river?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -32,7 +32,7 @@
           },
           {
             value: "larger",
-            text: "No, it stretches further than 10 metres"
+            text: "No, it spreads over a longer stretch"
           },
           {
             divider: "or"
