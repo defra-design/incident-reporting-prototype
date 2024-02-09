@@ -1,46 +1,46 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  How large do you estimate the pollution is – {{ serviceName }} – GOV.UK Prototype Kit
+  Does the pollution cover more than 100 square metres or so of water – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
-      <form class="form" action="other-information" method="post">
+      <form class="form" action="../../still-small-or-large-response" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
+
         {{ govukRadios({
-          name: "pollution-extent",
+          name: "pollution-size",
           fieldset: {
             legend: {
-              html: "How large an area do you think the pollution covers?",
+              html: "Does the pollution cover more than 100 square metres or so?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "Only answer based on what you've seen yourself. We'll check if it has spread, if needed."
+            text: "Answer based on what you've seen yourself. We'll check if it has spread, if needed."
           },
           items: [
           {
-            value: "499m",
-            text: "Between 100 square metres (sq m) and 500 sq m"
+            value: "larger",
+            text: "Yes, it covers more than 100 square metres"
           },
           {
-            value: "500m",
-            text: "500 sq m or more"
+            value: "small",
+            text: "No"
           },
-            {
-              divider: "or"
-            },
-            {
-              value: "dunno",
-              text: "You're not sure"
-            }
+          {
+            divider: "or"
+          },
+          {
+            value: "no-dunno",
+            text: "You do not know"
+          }
           ]
         }) }}
 

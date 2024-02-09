@@ -1,0 +1,64 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  How far along the {{ data['pollution-watertype']}} does the pollution stretch? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="flow-width" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+        {{ govukRadios({
+          name: "waterquality-extent",
+          fieldset: {
+            legend: {
+              html: "How far up or down the river does the pollution stretch?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "Answer based on what you've seen yourself. We'll check if it has spread, if needed."
+          },
+          items: [
+          {
+            value: "less-than-100",
+            text: "Up to 100 metres (up to 1 and a half minutes average walking)"
+          },
+          {
+            value: "100m",
+            text: "100 to 500 metres ( minutes walk)"
+          },
+          {
+            value: "500m",
+            text: "500 metres to 1 kilometre (10 to 20 minutes walk)"
+          },
+          {
+            value: "1km",
+            text: "Over 1 kilometre"
+          },
+            {
+              divider: "or"
+            },
+            {
+              value: "dunno",
+              text: "You're not sure"
+            }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

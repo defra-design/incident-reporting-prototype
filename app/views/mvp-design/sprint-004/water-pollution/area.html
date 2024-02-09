@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  How far along the {{ data['pollution-watertype']}} does the pollution stretch? – {{ serviceName }} – GOV.UK Prototype Kit
+  How much of the water do you think the pollution covers – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -9,38 +9,30 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="flow-width" method="post">
+      <form class="form" action="other-information" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
         {{ govukRadios({
-          name: "waterquality-extent",
+          name: "pollution-extent",
           fieldset: {
             legend: {
-              html: "How far up or down the river does the pollution stretch?",
+              html: "How much of the water do you think the pollution covers?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "Only answer based on what you've seen yourself. We'll check if it has spread, if needed."
+            text: "Answer based on what you've seen yourself. We'll check if it has spread, if needed."
           },
           items: [
           {
-            value: "less-than-100",
-            text: "Less than 100 metres (up to around 2 minutes of walking on average)"
-          },
-          {
-            value: "100m",
-            text: "100 to 500 metres (2 to 10 minutes walk)"
+            value: "under500",
+            text: "Up to 500 sq m"
           },
           {
             value: "500m",
-            text: "500 metres to 1 kilometre (10 to 20 minutes walk)"
-          },
-          {
-            value: "1km",
-            text: "Over 1 kilometre"
+            text: "More than 500 sq m"
           },
             {
               divider: "or"

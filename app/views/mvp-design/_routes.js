@@ -73,11 +73,11 @@ router.post('/still-or-running', function (req, res) {
     var incidenttype = req.session.data['incidentType']
 
     if ((type == "sea") || (type == "lake")) {
-        res.redirect(incidenttype+'/still-small-or-large')
+        res.redirect(incidenttype+'/less-than-100-sq-metres')
     }
     else
     {
-    res.redirect(incidenttype+'/flow-small-or-large')
+    res.redirect(incidenttype+'/less-than-10-metres')
     }
   })
 
@@ -86,10 +86,10 @@ router.post('/flow-small-or-large-response', function (req, res) {
     var incidenttype = req.session.data['incidentType']
 
     if (size == 'small'){
-        res.redirect(incidenttype+'/flow-width')
+        res.redirect(incidenttype+'/width')
     }
     else {
-        res.redirect(incidenttype+'/flow-size')
+        res.redirect(incidenttype+'/length')
     }
 })
 
@@ -101,7 +101,7 @@ router.post('/still-small-or-large-response', function (req, res) {
       res.redirect(incidenttype+'/other-information')
   }
   else {
-      res.redirect(incidenttype+'/still-size')
+      res.redirect(incidenttype+'/area')
   }
 })
 

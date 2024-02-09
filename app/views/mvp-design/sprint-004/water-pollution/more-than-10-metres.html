@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Is the pollution within a short section of the river – {{ serviceName }} – GOV.UK Prototype Kit
+  Does the pollution stretch more than 10 metres along the river – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -13,38 +13,26 @@
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
-        {% set pointsHtml %}
-        {{ govukInput({
-          id: "spread-of-pollution",
-          name: "spread-of-pollution",
-          spellcheck: false,
-          classes: "govuk-!-width-two-third",
-          label: {
-            text: "Can you give any details of other places you saw this pollution?"
-          }
-        }) }}
-        {% endset -%}
-
         {{ govukRadios({
           name: "pollution-size",
           fieldset: {
             legend: {
-              html: "Does the pollution stretch less than about 10 metres or so, along the river?",
+              html: "Does the pollution stretch more than 10 metres along the river?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "Only answer based on what you've seen yourself. This helps us decide how to tackle the problem."
+            text: "Answer based on what you've seen yourself. We'll check if it has spread, if needed."
           },
           items: [
           {
-            value: "small",
-            text: "Yes"
+            value: "larger",
+            text: "Yes, it's more than 10 metres"
           },
           {
-            value: "larger",
-            text: "No, it spreads further than that"
+            value: "small",
+            text: "No"
           },
           {
             divider: "or"
