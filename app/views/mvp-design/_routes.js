@@ -73,11 +73,11 @@ router.post('/still-or-running', function (req, res) {
     var incidenttype = req.session.data['incidentType']
 
     if ((type == "sea") || (type == "lake")) {
-        res.redirect(incidenttype+'/less-than-100-sq-metres')
+        res.redirect(incidenttype+'/more-than-100-sq-metres')
     }
     else
     {
-    res.redirect(incidenttype+'/less-than-10-metres')
+    res.redirect(incidenttype+'/more-than-10-metres')
     }
   })
 
