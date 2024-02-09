@@ -85,11 +85,11 @@ router.post('/flow-small-or-large-response', function (req, res) {
     var size = req.session.data['pollution-size']
     var incidenttype = req.session.data['incidentType']
 
-    if (size == 'small'){
-        res.redirect(incidenttype+'/width')
+    if (size == 'larger'){
+        res.redirect(incidenttype+'/length')
     }
     else {
-        res.redirect(incidenttype+'/length')
+        res.redirect(incidenttype+'/width')
     }
 })
 
@@ -97,11 +97,11 @@ router.post('/still-small-or-large-response', function (req, res) {
   var size = req.session.data['pollution-size']
   var incidenttype = req.session.data['incidentType']
 
-  if (size == 'small'){
-      res.redirect(incidenttype+'/other-information')
+  if (size == 'larger'){
+      res.redirect(incidenttype+'/area')
   }
   else {
-      res.redirect(incidenttype+'/area')
+      res.redirect(incidenttype+'/other-information')
   }
 })
 
