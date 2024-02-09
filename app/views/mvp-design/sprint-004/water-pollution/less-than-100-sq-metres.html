@@ -1,0 +1,56 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  Is the pollution cover less than around 100 square metres – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../../still-small-or-large-response" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukRadios({
+          name: "pollution-size",
+          fieldset: {
+            legend: {
+              html: "Does the pollution cover less than around 100 square metres (sq m)?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "Answer based on what you've seen. We'll check the exact size, if needed."
+          },
+          items: [
+          {
+            value: "small",
+            text: "Yes"
+          },
+          {
+            value: "larger",
+            text: "No, it covers more than 100 sq m"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "no-dunno",
+            text: "You do not know"
+          }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

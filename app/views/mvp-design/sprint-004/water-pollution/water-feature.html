@@ -20,14 +20,12 @@
             id: "other-source",
             name: "other-source",
             spellcheck: false,
-            classes: "govuk-!-width-two-third",
+            classes: "govuk-!-width-two-thirds",
             label: {
               text: "Give details"
             }
           }) }}
           {% endset -%}
-
-
 
         {{ govukRadios({
           name: "pollution-watertype",
@@ -61,7 +59,10 @@
             },
             {
               value: "water feature",
-              text: "Something else"
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
             },
             {
               divider: "or"
