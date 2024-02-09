@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Is the pollution cover less than around 100 square metres – {{ serviceName }} – GOV.UK Prototype Kit
+  Does the pollution cover an area less than 100 square metres in size – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -17,13 +17,13 @@
           name: "pollution-size",
           fieldset: {
             legend: {
-              html: "Does the pollution cover less than around 100 square metres?",
+              html: "Does the pollution cover an area less than 100 square metres in size?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "Answer based on what you've seen. We'll check the exact size, if needed."
+            text: "Estimate as best you can, about the pollution you've actually seen."
           },
           items: [
           {
@@ -32,7 +32,7 @@
           },
           {
             value: "larger",
-            text: "No, it covers a wider area"
+            text: "No, it spreads over a larger area"
           },
           {
             divider: "or"

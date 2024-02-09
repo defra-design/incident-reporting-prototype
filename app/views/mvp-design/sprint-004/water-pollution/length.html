@@ -1,20 +1,20 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  How far along the {{ data['pollution-watertype']}} does the pollution stretch? – {{ serviceName }} – GOV.UK Prototype Kit
+  "How far along the river does the pollution spread – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
       <form class="form" action="width" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
+
         {{ govukRadios({
-          name: "waterquality-extent",
+          name: "pollution-length",
           fieldset: {
             legend: {
               html: "How far along the river does the pollution spread?",
@@ -23,7 +23,7 @@
             }
           },
           hint: {
-            text: "Answer based on what you've seen. We'll check if it has spread further, if needed."
+            text: "Estimate as best you can. We'll check the exact spread if needed."
           },
           items: [
           {
