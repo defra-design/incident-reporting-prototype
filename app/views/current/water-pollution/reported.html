@@ -11,9 +11,8 @@
 
       <form class="form" action="../previously-reported" method="post">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
-        <input type="hidden" id="incidentType" name="incidentType" value="waterquality">
         {{ govukRadios({
-          classes: "govuk-radios--inline",
+          classes: "govuk-radios",
           name: "reported",
           fieldset: {
             legend: {

@@ -455,7 +455,14 @@ router.post('/location-mapping-pinpoint-smells', function (req, res) {
 
 router.post('/location-mapping-option', function (req, res) {
   console.log(`OSGB point from map: ${req.session.data['point']}`)
-  res.redirect('water-pollution/extent')
+  var source = req.session.data['pollution-watertype']
+
+  if (source.includes("sea") || source.includes("lake")) {
+      res.redirect('water-pollution/more-than-100-sq-metres')
+  }
+  else {
+      res.redirect('water-pollution/more-than-10-metres')
+  }
 })
 
 //agent
