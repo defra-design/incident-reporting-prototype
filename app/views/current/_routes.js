@@ -15,8 +15,8 @@ router.post('/incident-type-answer', function (req, res) {
   else if (incidenttype == "flooding"){
       res.redirect('flooding/flood-risk')
   }
-  else if (incidenttype == "waterquality"){
-      res.redirect('waterquality/watertype')
+  else if (incidenttype == "water-pollution"){
+      res.redirect('water-pollution/watertype')
   }
   else if (incidenttype == "blockage"){
       res.redirect('blockage/river')
@@ -89,11 +89,11 @@ router.post('/pollution-source-answer', function (req, res) {
     var source = req.session.data['pollution-watertype']
 
     if (source.includes("sea")){
-        res.redirect('waterquality/extent-sea')
+        res.redirect('water-pollution/extent-sea')
     }
     else
     {
-    res.redirect("waterquality/extent")
+    res.redirect("water-pollution/extent")
     }
   })
 
@@ -103,10 +103,10 @@ router.post('/extent-small-or-large', function (req, res) {
       var extent = req.session.data['pollution-extent']
 
       if (extent == 'small'){
-        res.redirect('waterquality/width')
+        res.redirect('water-pollution/width')
       }
       else {
-        res.redirect("waterquality/extent02")
+        res.redirect("water-pollution/extent02")
       }
     })
 
@@ -118,7 +118,7 @@ router.post('/aquaticlife-answer', function (req, res) {
     res.redirect('contact')
   }
   else {
-    res.redirect("waterquality/impact/aquaticlife02")
+    res.redirect("water-pollution/impact/aquaticlife02")
   }
 })
 
@@ -231,7 +231,7 @@ router.post('/when-seen-answer', function (req, res) {
   var incidenttype = req.session.data['incidentType']
   var check = req.session.data['when']
 
-  if (incidenttype == "waterquality"){
+  if (incidenttype == "water-pollution"){
     if ((check == "thisweek") || (check == "date")) {
       res.redirect(incidenttype+'/date')
     }
@@ -327,12 +327,6 @@ router.post('/location-map-or-desc', function (req, res) {
     else if (check == "address"){
       res.redirect(incidenttype+'/location-address-option')
     }
-    else if (check == "coordinates"){
-      res.redirect(incidenttype+'/when')
-    }
-    else if (check == "w3w"){
-      res.redirect(incidenttype+'/when')
-    }
     else {
       res.redirect(incidenttype+'/location-desc-option')
     }
@@ -410,10 +404,10 @@ router.post('/location-mapping-pinpoint-waterquality', function (req, res) {
   var check = req.session.data['location-mapping-pinpoint-waterquality']
 
   if (check == "no"){
-    res.redirect('waterquality/when')
+    res.redirect('water-pollution/when')
   }
   else {
-    res.redirect('waterquality/location-map')
+    res.redirect('water-pollution/location-map')
   }
 })
 
@@ -461,7 +455,7 @@ router.post('/location-mapping-pinpoint-smells', function (req, res) {
 
 router.post('/location-mapping-option', function (req, res) {
   console.log(`OSGB point from map: ${req.session.data['point']}`)
-  res.redirect('waterquality/extent')
+  res.redirect('water-pollution/extent')
 })
 
 //agent

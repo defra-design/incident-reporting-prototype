@@ -1,46 +1,46 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Does the pollution spread less than 10 metres – {{ serviceName }} – GOV.UK Prototype Kit
+  How large an area does the pollution cover – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="../../flow-small-or-large-response" method="post">
+
+      <form class="form" action="other-information" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
-
         {{ govukRadios({
-          name: "pollution-size",
+          name: "pollution-area",
           fieldset: {
             legend: {
-              html: "Does the pollution spread less than 10 metres along the river?",
+              html: "How large an area does the pollution cover?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "Answer based on the pollution you've actually seen."
+            text: "Estimate as best you can. We'll check the exact size if needed."
           },
           items: [
           {
-            value: "small",
-            text: "Yes"
+            value: "under500",
+            text: "100 to 500 square metres (sq m)"
           },
           {
-            value: "larger",
-            text: "No, it is over a longer stretch"
+            value: "500m",
+            text: "More than 500 sq m"
           },
-          {
-            divider: "or"
-          },
-          {
-            value: "no-dunno",
-            text: "You do not know"
-          }
+            {
+              divider: "or"
+            },
+            {
+              value: "dunno",
+              text: "You do not know"
+            }
           ]
         }) }}
 

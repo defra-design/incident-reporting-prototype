@@ -22,10 +22,8 @@
         Choose how you'd prefer to give the location.
       </div>
     <form class="form" action="../location-map-or-desc" method="post">
-      <!-- default incidentType in case skips the first page -->
-      <input type="hidden" id="incidentType" name="incidentType" value="waterquality">
 
-      {% include "../includes/location-map-desc-form.html" %}
+      {% include "../includes/select-location-method-form.html" %}
 
     </form>
 
