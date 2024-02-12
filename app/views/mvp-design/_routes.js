@@ -89,7 +89,7 @@ router.post('/flow-small-or-large-response', function (req, res) {
         res.redirect(incidenttype+'/length')
     }
     else {
-        res.redirect(incidenttype+'/width')
+        res.redirect(incidenttype+'/other-information')
     }
 })
 
