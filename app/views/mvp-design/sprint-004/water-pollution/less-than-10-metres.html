@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Is the pollution spread less than 10 metres along the river – {{ serviceName }} – GOV.UK Prototype Kit
+  Does the pollution spread less than 10 metres – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -17,13 +17,13 @@
           name: "pollution-size",
           fieldset: {
             legend: {
-              html: "Is the pollution spread less than 10 metres along the river?",
+              html: "Does the pollution spread less than 10 metres along the river?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "Estimate as best you can, about the pollution you've actually seen."
+            text: "Answer based on the pollution you've actually seen."
           },
           items: [
           {
