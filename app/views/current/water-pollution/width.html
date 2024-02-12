@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        How far across the {{ data['pollution-watertype']}} does the pollution cover?
+        Does the pollution fully cover the {{ data['pollution-watertype']}} - from bank to bank?
       </h1>
       <form class="form" action="reported" method="post">
 
@@ -23,27 +23,19 @@
           },
           items: [
           {
-            value: "all",
-            text: "Covers it fully (touches both sides)"
+            value: "yes",
+            text: "Yes, it fully covers it (touches both sides)"
           },
             {
-              value: "half",
-              text: "Half of the width or more"
-            },
-            {
-              value: "oneside",
-              text: "Less than half the width"
-            },
-            {
-              value: "onebank",
-              text: "It's only along one side"
+              value: "no",
+              text: "No"
             },
             {
               divider: "or"
             },
             {
               value: "dunno",
-              text: "You're not sure"
+              text: "You do not know"
             }
           ]
         }) }}
