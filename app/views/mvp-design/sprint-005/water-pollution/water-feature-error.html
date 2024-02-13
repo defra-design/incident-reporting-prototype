@@ -1,0 +1,100 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+   In what type of water feature is the pollution – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="../../still-or-running" method="post">
+        <!-- default incidentType in case skips the first page -->
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set otherHtml %}
+        {{ govukInput({
+          id: "other-source",
+          name: "other-source",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give details"
+          }
+        }) }}
+        {% endset -%}
+
+
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [
+          {
+            text: "Select a type of watercourse or feature, or you do not know",
+            href: "#"
+          }
+          ]
+        }) }}
+
+
+
+        {{ govukRadios({
+          name: "pollution-watertype",
+          fieldset: {
+            legend: {
+              text: "In what kind of water is the pollution?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          errorMessage: {
+            text: "Select a type of watercourse or feature, or you do not know"
+          },
+          items: [
+          {
+            value: "river",
+            text: "A river"
+          },
+            {
+              value: "lake",
+              text: "A lake or reservoir"
+            },
+            {
+              value: "sea",
+              text: "The sea"
+            },
+            {
+              value: "canal",
+              text: "A canal"
+            },
+            {
+              value: "stream",
+              text: "A smaller stream or watercourse"
+            },
+            {
+              value: "water feature",
+              text: "Something else"
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "water",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

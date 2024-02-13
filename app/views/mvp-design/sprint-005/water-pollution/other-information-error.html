@@ -1,0 +1,52 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  Describe the water pollution – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../outcomes/report-sent" method="post">
+      {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+      {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Enter a description of the pollution",
+            href: "#"
+          }
+        ]
+      }) }}
+
+      {{ govukTextarea({
+        name: "otherInfo",
+        id: "otherInfo",
+        rows: "10",
+        label: {
+          text: "Is there anything else you'd like to add (optional)?",
+          classes: "govuk-label--l",
+          isPageHeading: true
+        },
+        hint: {
+          text: "Include things like what it looks like, how much of the water it covers and where it's coming from (if known)."
+        },
+        errorMessage: {
+          text: "Enter a description of the pollution"
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Send report"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

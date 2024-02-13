@@ -1,0 +1,51 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">
+      Report water pollution
+    </h1>
+    <p>Use this service to report pollution in the sea, lakes, reservoirs, rivers or other watercourses in England.</p>
+    <p>Pollution can include:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>sewage</li>
+      <li>'run-off' from farms</li>
+      <li>discharges from industry</li>
+      <li>leaks from objects in the river, such as vehicles</li>
+    </ul>
+    <h2 class="govuk-heading-m">Before you start</h2>
+        <p>You must be able to describe the location of the pollution.</p>
+        <div class="govuk-inset-text">Do not use this service to report littering in rivers or watercourses. <a href="https://www.gov.uk/find-local-council">Contact your local council</a> instead.</div>
+    <!-- set incidentType and version in case skips the first page -->
+    <form class="form" action="water-pollution/water-feature" method="post">
+      <input type="hidden" id="incidentType" name="incidentType" value="sprint-004/water-pollution">
+
+    {{ govukButton({
+      text: "Start now",
+      isStartButton: true
+    }) }}
+    </form>
+    <h2 class="govuk-heading-l">If you cannot report online</h2>
+    <p>You can report the problem to the Environment Agency over the phone.</p>
+    <div class="contact">
+      <p>Environment Agency incident hotline<br />
+      Telephone: 0800 80 70 60<br />
+      24 hours<br />
+      <a href="https://www.gov.uk/call-charges">Find out about call charges</a></p>
+    </div>
+    <h2 class="govuk-heading-l">Other environmental problems</h2>
+    <p>How you report other problems affecting the environment depends on the type of problem it is and where it's happening. You may have to report it to:
+      <ul class="govuk-list govuk-list--bullet">
+    <li>the Environment Agency</li>
+    <li>your local council</li>
+    <li>your utilities company</li>
+    </ul>
+    <p><a href="https://www.gov.uk/report-an-environmental-incident">Report other environmental problems</a>.</p>
+  </div>
+</div>
+
+{% endblock %}
