@@ -11,28 +11,18 @@
 
       <form class="form" action="when" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
-      {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
       {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
-      {{ govukDateInput({
-        id: "date-of-incident",
-        namePrefix: "date-of-incident",
-        fieldset: {
-          legend: {
-            text: "Approximately, when did you first see water pollution here?",
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
-          }
-        }
-      }) }}
-
       {{ govukTextarea({
-        name: "more-detail",
-        id: "more-detail",
+        id: "previous-incident",
+        name: "previous-incident",
         label: {
-          text: "Would you like to give any details?",
-          classes: "govuk-label--m",
+          text: "Can you give details of other occasions there's been pollution here?",
+          classes: "govuk-label--l",
           isPageHeading: true
+        },
+        hint: {
+          text: "For example, how long ago you first noticed pollution here and how often it happens."
         }
       }) }}
 
