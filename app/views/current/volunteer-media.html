@@ -21,6 +21,7 @@
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {% set emailHtml %}
+        <p>We'll send instructions for how to send media to the contact details you left earlier.</p>
         {% endset -%}
 
         {% set phoneHtml %}
@@ -37,7 +38,7 @@
         {% endset -%}
 
         {% set contactHtml %}
-        <p>Check <strong>{{ data['contact-by-email']}}</strong> for details on how to upload files, once you have sent your report.</p>
+        <p>We'll send instructions for how to share these with us to <strong>{{ data['contact-by-email']}}</strong> after you send your report.</p>
         {% endset -%}
 
         {{ govukRadios({
@@ -49,9 +50,6 @@
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
-          },
-          hint: {
-            text: "We'll send you an email with a link to upload files after you send your report. Files must be less than 10MB in size."
           },
           items: [
             {
