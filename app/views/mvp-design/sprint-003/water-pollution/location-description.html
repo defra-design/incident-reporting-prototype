@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Describe the location - {{ serviceName }} – GOV.UK Prototype Kit
+  Where is the pollution - {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -16,8 +16,8 @@
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {{ govukTextarea({
-          name: "more-detail",
-          id: "more-detail",
+          name: "location-description",
+          id: "location-description",
           rows: "10",
           label: {
             text: "Where is the pollution?",

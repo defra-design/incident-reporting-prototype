@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Describe the location - {{ serviceName }} – GOV.UK Prototype Kit
+  Where is the pollution - {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -10,14 +10,14 @@
 
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="other-information" method="post">
+      <form class="form" action="../../still-or-running" method="post">
 
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {{ govukTextarea({
-          name: "more-detail",
-          id: "more-detail",
+          name: "location-description",
+          id: "location-description",
           rows: "10",
           label: {
             text: "Where is the pollution?",
@@ -25,7 +25,7 @@
             isPageHeading: true
           },
           hint: {
-            html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+            html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words (opens in new tab)</a> or map references."
           }
         }) }}
 
