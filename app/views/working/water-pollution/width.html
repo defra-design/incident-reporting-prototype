@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        Does the pollution fully cover the {{ data['pollution-watertype']}} - from bank to bank?
+        Does the pollution cover the whole width of the {{ data['pollution-watertype']}} (touches both banks)?
       </h1>
       <form class="form" action="reported" method="post">
 
@@ -18,13 +18,10 @@
 
         {{ govukRadios({
           name: "pollution-width",
-          hint: {
-            text: "Only answer based on what you've seen yourself. We'll check if it has spread, if needed."
-          },
           items: [
           {
             value: "yes",
-            text: "Yes, it fully covers it (touches both sides)"
+            text: "Yes, it fully covers it"
           },
             {
               value: "no",

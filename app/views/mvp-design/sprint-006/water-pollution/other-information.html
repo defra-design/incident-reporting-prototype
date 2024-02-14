@@ -1,0 +1,39 @@
+
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  Is there anything else you'd like to add – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../outcomes/report-sent" method="post">
+      {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+      {{ govukTextarea({
+        name: "otherInfo",
+        id: "otherInfo",
+        rows: "10",
+        label: {
+          text: "Is there anything else you'd like to add (optional)?",
+          classes: "govuk-label--l",
+          isPageHeading: true
+        },
+        hint: {
+          text: "For example, what you think the substance is or where it's coming from."
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Finish and send"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
