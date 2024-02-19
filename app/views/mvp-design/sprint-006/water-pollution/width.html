@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Does the pollution cover the whole width of the {{ data['pollution-watertype']}} – {{ serviceName }} – GOV.UK
+  Is the pollution across the full width of the {{ data['pollution-watertype']}} – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block content %}
@@ -17,7 +17,7 @@
           name: "pollution-width",
           fieldset: {
             legend: {
-              html:  "Does the pollution spread across the full width of the river?",
+              html:  "Is the pollution across the full width of the river?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  What can you see in or on the water – {{ serviceName }} – GOV.UK
+  What does the pollution look like – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block content %}
@@ -21,7 +21,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Describe what you can see in the water"
+              text: "Describe what you can see in or on the water"
             }
           }) }}
           {% endset -%}
@@ -30,13 +30,13 @@
           name: "waterquality-appearance",
           fieldset: {
             legend: {
-              text:  "What can you see in or on the water?",
+              text:  "What does the pollution look like?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            html: "Choose as many as you want - this can help identify what's in the water and decide how best to deal with it."
+            html: "Choose as many as you want."
           },
           items: [
           {
@@ -45,11 +45,11 @@
           },
             {
               value: "rainbow",
-              text: "A 'rainbow' film"
+              text: "A 'rainbow' film on top of the water"
             },
             {
               value: "scum",
-              text: "A foam or scum on top"
+              text: "A foam or scum"
             },
             {
               value: "other",

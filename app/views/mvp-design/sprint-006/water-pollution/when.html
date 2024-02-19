@@ -1,0 +1,52 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  When did you see the pollution – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="appearance" method="post">
+      {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
+      {% from "govuk/components/input/macro.njk" import govukInput %}
+      {{ govukDateInput({
+        id: "date-of-incident",
+        namePrefix: "date-of-incident",
+        fieldset: {
+          legend: {
+            text: "When did you see the pollution?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "For example, 27 1 2024."
+        }
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Approximate time (optional)",
+          classes: "govuk-fieldset__legend--s"
+        },
+        hint: {
+          text: "For example, 12:30pm."
+        },
+        classes: "govuk-input--width-5",
+        id: "time",
+        name: "time"
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
