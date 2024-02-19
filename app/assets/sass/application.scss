@@ -66,6 +66,21 @@
     }
 }
 
+.govuk-select--custom-time {
+    min-width: 2.5em;
+}
+.govuk-time-input__item  {
+    display: inline-block;
+    margin-right: 20px;
+    margin-bottom: 0;
+}
+
+.govuk-time-input__item__separator {
+  display: inline-block;
+  margin-right: 8px;
+  margin-bottom: 0;
+}
+
 .gem-c-heading {
     margin: 0
 }
