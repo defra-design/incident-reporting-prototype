@@ -9,8 +9,11 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        Does the pollution cover the whole width of the {{ data['pollution-watertype']}} (touches both banks)?
+        Is the pollution touching both sides or banks of the {{ data['pollution-watertype']}}?
       </h1>
+      <div id="location-hint" class="govuk-hint">
+        Give the answer that best fits, based on what you've seen.
+      </div>
       <form class="form" action="reported" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
@@ -21,12 +24,16 @@
           items: [
           {
             value: "yes",
-            text: "Yes, it fully covers it"
+            text: "Yes, you've seen it along both sides"
           },
             {
               value: "no",
-              text: "No"
+              text: "No, you've only seen it on one side"
             },
+              {
+                value: "no",
+                text: "No, it's in the middle (touches neither side)"
+              },
             {
               divider: "or"
             },
