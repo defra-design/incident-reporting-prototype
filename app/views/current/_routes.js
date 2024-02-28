@@ -465,6 +465,18 @@ router.post('/location-mapping-option', function (req, res) {
   }
 })
 
+router.post('/location-mapping-option-alt', function (req, res) {
+  console.log(`OSGB point from map: ${req.session.data['point']}`)
+  var source = req.session.data['pollution-watertype']
+
+  if (source.includes("sea") || source.includes("lake")) {
+      res.redirect('water-pollution/reported')
+  }
+  else {
+      res.redirect('water-pollution/width')
+  }
+})
+
 //agent
 
 router.post('/agent-signin', function (req, res) {

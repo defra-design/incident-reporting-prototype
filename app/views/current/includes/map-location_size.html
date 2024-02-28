@@ -1,0 +1,81 @@
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-xl">Mark the location of the pollution</h1>
+      {{ govukInput({
+        label: {
+        },
+        hint: {
+          text: "Enter a place name or postcode to search the map."
+        },
+        id: "location",
+        name: "location"
+        }) }}
+      <div class="govuk-button-group">
+        <button class="govuk-button govuk-button--secondary map-search__button" id="search-location">
+          Search
+        </button>
+        <a href="#" id="current-location">Use your current location</a>
+      </div>
+      <div class="govuk-hint">Zoom in or out using the plus and minus signs. Tap or click to drop a pin to mark the location.</div>
+      <div id="map" class="map" tabindex="0"></div>
+      <!--This hidden field holds the OSGB coordinate for the marker placed on the map-->
+      <input type="hidden" id="point" name="point" value="[]">
+      {% from "govuk/components/input/macro.njk" import govukInput %}
+
+      {{ govukRadios({
+        name: "pollution-length",
+        fieldset: {
+          legend: {
+            html: "Size of pollution",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        hint: {
+          text: "Estimate as best you can between the farthest points up or down the river where you've seen the same pollution."
+        },
+        items: [
+        {
+          value: "less-than-10",
+          text: "Under 10 metres"
+        },
+        {
+          value: "less-than-100",
+          text: "10 to 100 metres (less than 2 minutes average walk)"
+        },
+        {
+          value: "100m",
+          text: "100 to 500 metres (around 2 to 8 minutes walk)"
+        },
+        {
+          value: "500m",
+          text: "500 metres to a kilometre (around 8 to 16 minutes walk)"
+        },
+        {
+          value: "1km",
+          text: "Over a kilometre"
+        }
+        ]
+      }) }}
+      {{ govukButton({
+        text: "Continue",
+        attributes: {
+        id: "continue",
+        "data-testid": "continue"
+        }
+      }) }}
+    </div>
+  </div>
+
+{% block pageScripts %}
+<!-- Import ol via cdns -->
+<script src="https://cdn.jsdelivr.net/npm/ol@v8.2.0/dist/ol.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.10.0/proj4.js"
+  integrity="sha512-e3rsOu6v8lmVnZylXpOq3DO/UxrCgoEMqosQxGygrgHlves9HTwQzVQ/dLO+nwSbOSAecjRD7Y/c4onmiBVo6w=="
+  crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css">
+<script src="/public/javascripts/location-map.js"></script>
+
+<script>
+  initialiseMap()
+</script>
+{% endblock %}
