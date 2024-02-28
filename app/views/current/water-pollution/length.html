@@ -8,7 +8,7 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="reported" method="post">
+      <form class="form" action="width" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -17,13 +17,13 @@
           name: "pollution-length",
           fieldset: {
             legend: {
-              html: "How far along the river does the pollution spread?",
+              html: "How far along the river do you think the pollution stretches?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "Estimate as best you can. We'll check the exact distance if needed."
+            text: "Estimate the total distance between the farthest points along the river where you've seen the pollution as best you can. We'll check the exact distance if needed."
           },
           items: [
           {

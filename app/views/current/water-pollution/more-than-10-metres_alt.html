@@ -1,0 +1,56 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  Does the pollution stretch more than 10 metres along the river – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="length" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukRadios({
+          name: "pollution-size",
+          fieldset: {
+            legend: {
+              html: "Is the pollution you've seen all within a small stretch of river (less than 10 metres)?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "This means the total stretch of river affected, whether the pollution is in one patch or several."
+          },
+          items: [
+          {
+            value: "small",
+            text: "Yes"
+          },
+          {
+            value: "larger",
+            text: "No, it's spread over more than 10 metres"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "no-dunno",
+            text: "You do not know"
+          }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
