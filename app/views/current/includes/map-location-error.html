@@ -1,5 +1,16 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
+      {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+        {
+          text: "Enter a different location to search the map",
+          href: "#"
+        }
+        ]
+      }) }}
       <h1 class="govuk-heading-xl">Mark the location of the pollution</h1>
       {{ govukInput({
         label: {
@@ -7,11 +18,14 @@
         hint: {
           text: "Enter a place name or postcode to search the map."
         },
+        errorMessage: {
+          text: "Enter a different location"
+        },
         id: "location",
         name: "location"
         }) }}
       <div class="govuk-button-group">
-        <button class="govuk-button govuk-button--secondary map-search__button" id="search-location">
+        <button class="govuk-button govuk-button--secondary" id="search-location">
           Search
         </button>
         <a href="#" id="current-location">Use your current location</a>
