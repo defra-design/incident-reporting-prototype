@@ -1,0 +1,43 @@
+{% extends "../../layouts/admin-do.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+
+<div class="govuk-width-container">
+  <a href="#" class="govuk-back-link">Back</a>
+  <span class="govuk-heading-m right">Signed in as: <a href="#" class="">Fred Digence</a></span>
+  <main class="govuk-main-wrapper " id="main-content" role="main">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds-from-desktop">
+        <h1 class="govuk-heading-l">Incident type: odour<br /> Reference: EA8973779</h1>
+
+        <p>Use this to send a secure link to upload images to <strong>david.smith@emails.com</strong>.</p>
+        <p>When images are available you'll be able to see them in the report.</p>
+
+        <form class="form" action="case-images" method="post">
+        <input type="hidden" id="imagesrequested" name="imagesrequested" value="Requested">
+
+        {{ govukTextarea({
+          name: "note",
+          id: "note",
+          label: {
+            text: "Add a note for the reporter",
+            classes: "govuk-label--m"
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Send email",
+          classes: "govuk-button"
+        }) }}
+
+        </form>
+        <p><a style="text-decoration:none" href='../../outcomes/emails/GOVemail-imagerequest.html'><font color="#d4d2d2">Preview email</font></a></p>
+    </div>
+  </main>
+</div>
+
+
+{% endblock %}

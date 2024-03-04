@@ -1,0 +1,66 @@
+{% extends "../../layouts/admin.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+        <h1 class="govuk-fieldset__heading">
+          Create a report: category
+        </h1>
+      </legend>
+    </div>
+  </div>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="assign" method="post">
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+        <p><a href='#'>See guidance for categorisation</a></p>
+        {{ govukRadios({
+          classes: "govuk-radios--inline",
+          name: "category",
+          items: [
+            {
+              value: "1",
+              html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Cat 1</span>"
+            },
+            {
+              value: "2",
+              html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Cat 2</span>"
+            },
+            {
+              value: "3",
+              html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Cat 3</span>"
+            },
+            {
+              value: "4",
+              html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Cat 4</span>"
+            }
+          ]
+        }) }}
+        {{ govukTextarea({
+          name: "reason",
+          id: "reason",
+          label: {
+            text: "Reason for categorisation",
+            classes: "govuk-label--m"
+          }
+        }) }}
+
+
+        {{ govukButton({
+          text: "Coninue to assign duty officer"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
