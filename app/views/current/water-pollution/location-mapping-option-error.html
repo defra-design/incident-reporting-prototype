@@ -1,11 +1,13 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  {{ serviceName }} – GOV.UK Prototype Kit
+  {{ serviceName }} – GOV.UK Prototype Kit\
 {% endblock %}
 
+
 {% block content %}
+
 <form action="../location-mapping-option-alt" method="POST">
-  {% include "../includes/map-location_size.html" %}
+  {% include "../includes/map-location-error.html" %}
 </form>
 {% endblock %}
