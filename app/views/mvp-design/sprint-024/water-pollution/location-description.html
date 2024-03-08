@@ -1,0 +1,42 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  Where is the pollution - {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="when" method="post">
+
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukTextarea({
+          name: "location-description",
+          id: "location-description",
+          rows: "10",
+          label: {
+            text: "Where is the pollution?",
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          hint: {
+            html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words (opens new tab)</a> or map references."
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}

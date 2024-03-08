@@ -1,0 +1,56 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  Is the pollution across the full width of the {{ data['pollution-watertype']}} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="other-information" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukRadios({
+          name: "pollution-width",
+          fieldset: {
+            legend: {
+              html:  "Is the pollution across the full width of the river?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "This means it touches both sides or banks at any point."
+          },
+          items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+            {
+              value: "no",
+              text: "No"
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "dunno",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
