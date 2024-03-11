@@ -28,12 +28,15 @@
       <p>Your contact details will not be shared with anyone else. You'll only be contacted if the Environment Agency needs more information.</p>
       {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
             {{ govukInsetText({
-              text: "Do not contact the Environment Agency call centre to check we've got your report."
+              text: "Do not contact the Environment Agency hotline - they cannot give updates about your report."
             }) }}
       <!--
+      <p><a href="public-report-{{ data['incidentType']}}">See your report and track the response status online</a></p>
+      <p><a style="text-decoration:none" href='./emails/GOVemail.html'><font color="#d4d2d2">See email confirmation</font></a></p>
       <p>
         <a href="#">What did you think of this service?</a> (takes 30 seconds)
       </p> -->
+      <p><a href="/notices/feedback">Give feedback</a> on the service to help improve it.</p>
 
 
     </div>
