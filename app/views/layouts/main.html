@@ -9,9 +9,9 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {% block beforeContent %}
   {{ govukPhaseBanner({
     tag: {
-      text: "Alpha"
+      text: "Beta"
     },
-    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+    html: 'This is a new service – <a class="govuk-link" href="/notices/feedback">leave feedback</a> to help us improve it.'
   }) }}
   {{ govukBackLink({
     href: "javascript:window.history.back()",
@@ -23,15 +23,8 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 
 {% from "govuk/components/footer/macro.njk" import govukFooter %}
 {{ govukFooter({
-  navigation: [
-  {
-    width: "two-thirds",
-    columns: 3,
+  meta: {
     items: [
-      {
-        href: "/notices/accessibility",
-        text: "Accessibility"
-      },
       {
         href: "/notices/privacy",
         text: "Privacy"
@@ -39,44 +32,26 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
       {
         href: "/notices/cookies",
         text: "Cookies"
-      }
-    ]
-  },
-    {
-      title: "Prototype management",
-      width: "one-half",
-      columns: 1,
-      items: [
-        {
-      href: "/manage-prototype",
-      text: "Manage your prototype"
-    }, {
-        href: "/manage-prototype/clear-data",
-        text: "Clear data"
-      }
-      ]
-    },
-    {
-      title: "Journey links",
-      width: "one-half",
-      columns: 1,
-      items: [
+      },
       {
-        href: "/current/scenario",
-        text: "Link to scenarios"
-      }, {
-        href: "/current/outcomes/GOVemail",
-        text: "Link to Gov email - confirmation"
-      }, {
-        href: "/current/outcomes/GOVemail-action",
-        text: "Link to Gov email - action"
-      }, {
-        href: "/current/outcomes/GOVemail-noaction",
-        text: "Link to Gov email - no action"
+        href: "/notices/accessibility",
+        text: "Accessibility"
+      },
+      {
+        href: "/notices/feedback",
+        text: "Feedback"
+      },
+      {
+        href: "/manage-prototype",
+        text: "Manage your prototype"
+      },
+      {
+        href: "/manage-prototype/clear-data",
+        text: "Clears data"
       }
-      ]
-    }
-  ]
+    ],
+    visuallyHiddenTitle: "Footer links"
+  }
 }) }}
 
 {% endblock %}
