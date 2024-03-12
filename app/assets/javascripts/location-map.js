@@ -86,10 +86,10 @@
    const text = await response.text()
    const parseCapabilities = parser.read(text)
    // Delete premium OS data layers
-   delete parsedCapabilities.Contents.TileMatrixSet[0].TileMatrix[13]
-   delete parsedCapabilities.Contents.TileMatrixSet[0].TileMatrix[12]
-   delete parsedCapabilities.Contents.TileMatrixSet[0].TileMatrix[11]
-   delete parsedCapabilities.Contents.TileMatrixSet[0].TileMatrix[10]
+   delete parseCapabilities.Contents.TileMatrixSet[0].TileMatrix[13]
+   delete parseCapabilities.Contents.TileMatrixSet[0].TileMatrix[12]
+   delete parseCapabilities.Contents.TileMatrixSet[0].TileMatrix[11]
+   delete parseCapabilities.Contents.TileMatrixSet[0].TileMatrix[10]
    return ol.source.WMTS.optionsFromCapabilities(parseCapabilities, {
      layer: 'Road_27700'
    })
