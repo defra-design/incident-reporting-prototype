@@ -17,22 +17,22 @@
           name: "pollution-size",
           fieldset: {
             legend: {
-              html: "Is the pollution all in a relatively small area of water (about 100 square metres)?",
+              html: "Does the pollution spread over more than 100 square metres of the water?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "Estimate as best you can. 100 square metres would be about half a tennis court."
+            text: "This means the total area of the water that could be affected, whether the pollution is in one patch or several."
           },
           items: [
           {
-            value: "small",
-            text: "Yes"
+            value: "larger",
+            text: "Yes, it is spread over more than 100 square metres"
           },
           {
-            value: "larger",
-            text: "No, it's spread over more than 100 square metres"
+            value: "small",
+            text: "No, it's a smaller area of less than 100 square metres"
           },
           {
             divider: "or"
@@ -47,7 +47,18 @@
           {{ govukButton({
             text: "Continue"
           }) }}
-
+          <details class="govuk-details" data-module="govuk-details">
+            <summary class="govuk-details__summary">
+              <span class="govuk-details__summary-text">
+                Help with measuring
+              </span>
+            </summary>
+            <div class="govuk-details__text">
+              <p class="govuk-body govuk-caption-m govuk-hint">100 sq metres would be a 10 metre by 10 metre square. 10 metres is about the length of a double decker bus.</p>
+              <!--<img src="/public/images/bus.svg" alt="" width="100%">-->
+              <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is all in a single large patch, measure from where it starts to where it ends. If the pollution is in patches, gauge the whole area as best you can that would include all the pollution you've seen.</p>
+            </div>
+          </details>
       </form>
 
     </div>

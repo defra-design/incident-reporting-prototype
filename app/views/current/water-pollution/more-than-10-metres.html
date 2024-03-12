@@ -17,22 +17,22 @@
           name: "pollution-size",
           fieldset: {
             legend: {
-              html: "Is the pollution all in a short stretch of water (about 10 metres)?",
+              html: "Does the pollution spread more than 10 metres along the river?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "Estimate as best you can. 10 metres is about 2 to 3 car lengths."
+            text: "This means the total stretch of river affected, whether the pollution is in one patch or several."
           },
           items: [
           {
-            value: "small",
-            text: "Yes"
+            value: "larger",
+            text: "Yes, it's spread over more than 10 metres"
           },
           {
-            value: "larger",
-            text: "No, it's more than 10 metres"
+            value: "small",
+            text: "No, it's all in a short stretch of less than 10 metres"
           },
           {
             divider: "or"
@@ -43,6 +43,19 @@
           }
           ]
         }) }}
+        <details class="govuk-details" data-module="govuk-details">
+          <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">
+              Help with measuring
+            </span>
+          </summary>
+          <div class="govuk-details__text">
+            <p class="govuk-body govuk-caption-m govuk-hint">10 metres is about the length of a double decker bus.</p>
+            <!--<img src="/public/images/bus.svg" alt="" width="100%">-->
+            <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is all in a single large patch, measure from where it starts to where it ends.</p>
+            <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in patches, gauge the distance as best you can between the 2 furthest apart points you've seen pollution up or downstream.</p>
+          </div>
+        </details>
 
           {{ govukButton({
             text: "Continue"
