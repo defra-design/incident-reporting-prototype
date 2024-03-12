@@ -85,6 +85,11 @@
    const response = await fetch(url)
    const text = await response.text()
    const parseCapabilities = parser.read(text)
+   // Delete premium OS data layers
+   delete parsedCapabilities.Contents.TileMatrixSet[0].TileMatrix[13]
+   delete parsedCapabilities.Contents.TileMatrixSet[0].TileMatrix[12]
+   delete parsedCapabilities.Contents.TileMatrixSet[0].TileMatrix[11]
+   delete parsedCapabilities.Contents.TileMatrixSet[0].TileMatrix[10]
    return ol.source.WMTS.optionsFromCapabilities(parseCapabilities, {
      layer: 'Road_27700'
    })
@@ -158,7 +163,7 @@
            center: [360589, 175650],
            extent: [0, 0, 700000, 1300000],
            zoom: 1,
-           maxZoom: 11, // This is the maximum scale for OS opendata
+           maxZoom: 13,
            showFullExtent: false
          })
        })
