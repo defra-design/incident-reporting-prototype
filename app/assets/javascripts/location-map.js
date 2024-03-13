@@ -13,13 +13,6 @@
    await searchLocation()
  })
 
- locationTextBox.addEventListener('keyup', async (e) => {
-   e.preventDefault()
-   if (e.key === 'Enter') {
-     await searchLocation()
-   }
- })
-
  currentLocationButton.addEventListener('click', async (e) => {
    e.preventDefault()
    if ('geolocation' in navigator) {
@@ -31,7 +24,7 @@
  })
 
  const searchLocation = async () => {
-   const locationString = locationTextBox.value
+   const locationString = document.getElementById('location').value
    const response = await fetch(`https://api.os.uk/search/names/v1/find?query=${locationString}&key=rAupKgO6Zh51feoEpNMhxTaR6wYAOAb7&maxresults=1`)
    const data = await response.json()
    if (!data.results || data.results.length === 0) {
@@ -129,6 +122,10 @@
    map.getView().fit([point[0] - extentBuffer, point[1] - extentBuffer, point[0] + extentBuffer, point[1] + extentBuffer])
  }
 
+ const panToBbox = (bbox) => {
+  map.getView().fit(bbox)
+ }
+
  const transformPoint = (point) => {
    return ol.proj.fromLonLat(point, 'EPSG:27700')
  }
@@ -184,3 +181,85 @@
      }
    )()
  }
+
+ const initialiseAutoComplete = () => {
+  accessibleAutocomplete({
+    element: document.querySelector('#location-container'),
+    id: 'location',
+    minLength: 3,
+    autoselect: true,
+    showNoOptionsFound: false,
+    templates: {
+      suggestion: (value) => {
+        return value?.GAZETTEER_ENTRY.NAME1
+      },
+      inputValue: (value) => {
+        return value?.GAZETTEER_ENTRY.NAME1
+      }
+    },
+    source: async (query, populateResults) => {
+      console.log(`Search query: ${query}`)
+      // get results for query
+      console.log('SEARCHING')
+      const response = await fetch(`https://api.os.uk/search/names/v1/find?query=${query}&key=rAupKgO6Zh51feoEpNMhxTaR6wYAOAb7&maxResults=100&fq=LOCAL_TYPE:Postcode LOCAL_TYPE:City LOCAL_TYPE:Town LOCAL_TYPE:Village LOCAL_TYPE:Other_Settlement LOCAL_TYPE:Hamlet`)
+      // Filter results to exact string matches
+      const data = await response.json()
+      if (!data.results || data.results.length === 0) {
+        throw new Error('No location results found')
+      }
+
+      data.results.forEach(item => {
+        const resultName = item.GAZETTEER_ENTRY.NAME1.toLowerCase().replaceAll(' ', '')
+        const value = query.toLowerCase().replaceAll(' ', '')
+        if (resultName.startsWith(value)) {
+          item.GAZETTEER_ENTRY.order = 0
+        } else if (resultName.includes(value)) {
+          item.GAZETTEER_ENTRY.order = 1
+        } else {
+          item.GAZETTEER_ENTRY.order = 2
+        }
+      })
+
+      const directMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 0)
+      const fuzzyMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 1)
+      const noMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 2)
+      console.log(`directMatches: ${directMatches.length}`)
+      console.log(`fuzzyMatches: ${fuzzyMatches.length}`)
+      console.log(`noMatches: ${noMatches.length}`)
+
+      const alphabeticalComparison = (a, b) => {
+        const aName = a.GAZETTEER_ENTRY.NAME1.toLowerCase()
+        const bName = b.GAZETTEER_ENTRY.NAME1.toLowerCase()
+        if (aName < bName) {
+          return -1
+        }
+        if (aName > bName) {
+          return 1
+        }
+        return 0
+      }
+
+      directMatches.sort(alphabeticalComparison)
+      fuzzyMatches.sort(alphabeticalComparison)
+      noMatches.sort(alphabeticalComparison)
+
+      populateResults([...directMatches, ...fuzzyMatches])
+    },
+    onConfirm: (value) => {
+      if (value?.GAZETTEER_ENTRY) {
+        if(value.GAZETTEER_ENTRY.MBR_XMIN) {
+          panToBbox([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
+        } else {
+          panToPoint([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
+        }        
+      }
+    }
+  })
+
+//   document.getElementById('location').addEventListener('keyup', async (e) => {
+//    e.preventDefault()
+//    if (e.key === 'Enter') {
+//      await searchLocation()
+//    }
+//  })
+}

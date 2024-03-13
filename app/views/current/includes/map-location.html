@@ -1,15 +1,10 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-xl">Mark the location of the pollution</h1>
-      {{ govukInput({
-        label: {
-        },
-        hint: {
-          text: "Enter a place name or postcode."
-        },
-        id: "location",
-        name: "location"
-        }) }}
+      <div class="govuk-form-group">
+      <label for="location" class="govuk-label">Search for a location?</label>
+      <div id="location-container"></div>
+      </div>
       <div class="govuk-button-group">
         <button class="govuk-button govuk-button--secondary" id="search-location">
           Search
@@ -36,10 +31,14 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.10.0/proj4.js"
   integrity="sha512-e3rsOu6v8lmVnZylXpOq3DO/UxrCgoEMqosQxGygrgHlves9HTwQzVQ/dLO+nwSbOSAecjRD7Y/c4onmiBVo6w=="
   crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://alphagov.github.io/accessible-autocomplete/dist/accessible-autocomplete.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/levenshtein/1.0.5/levenshtein.min.js" integrity="sha512-33ylHAa4zDN8/pTirwhJNeRSO59Le/klF+6oEwgBMOpWpwVa4b0dNKXuzB3TrIWqI/Rff9iDczybhFPCeVGDrw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css">
+<link rel="stylesheet" href="https://alphagov.github.io/accessible-autocomplete/dist/accessible-autocomplete.min.css">
 <script src="/public/javascripts/location-map.js"></script>
 
 <script>
   initialiseMap()
+  initialiseAutoComplete()
 </script>
 {% endblock %}
