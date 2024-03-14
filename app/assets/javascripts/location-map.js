@@ -30,13 +30,14 @@
    if (!data.results || data.results.length === 0) {
      throw new Error('No location results found')
    }
-   const point = [
-     data.results[0].GAZETTEER_ENTRY.GEOMETRY_X,
-     data.results[0].GAZETTEER_ENTRY.GEOMETRY_Y,
-   ]
-   if (point && Array.isArray(point)) {
-     panToPoint(point)
-   }
+   const value = data.results[0]
+   if (value?.GAZETTEER_ENTRY) {
+    if(value.GAZETTEER_ENTRY.MBR_XMIN) {
+      panToBbox([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
+    } else {
+      panToPoint([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
+    }        
+  }
  }
 
  const getLocation = async () => {
@@ -97,7 +98,7 @@
  }
 
  const tileLoadAsync = async (tile, src) => {
-   const response = await fetch(src) //eslint-disable-line
+   const response = await fetch(src)
    if (response.ok) {
      const base64TileSource = await getBase64TileSource(await response.blob())
      tile.getImage().src = base64TileSource
@@ -107,7 +108,7 @@
  const getBase64TileSource = async blob => {
    return new Promise((resolve, reject) => {
      try {
-       const reader = new FileReader() //eslint-disable-line
+       const reader = new FileReader()
        reader.onloadend = () => {
          resolve(reader.result)
        }
@@ -182,6 +183,19 @@
    )()
  }
 
+ const getLocationName = (value) => {
+  let location = ''
+  if (value && value.GAZETTEER_ENTRY.NAME1) {
+    location = value.GAZETTEER_ENTRY.NAME1
+    if(value.GAZETTEER_ENTRY.COUNTY_UNITARY) {
+      location += ` | ${value.GAZETTEER_ENTRY.COUNTY_UNITARY}`
+    } else if (value.GAZETTEER_ENTRY.REGION) {
+      location += ` | ${value.GAZETTEER_ENTRY.REGION}`
+    }
+  }
+  return location
+}
+
  const initialiseAutoComplete = () => {
   accessibleAutocomplete({
     element: document.querySelector('#location-container'),
@@ -190,9 +204,7 @@
     autoselect: true,
     showNoOptionsFound: false,
     templates: {
-      suggestion: (value) => {
-        return value?.GAZETTEER_ENTRY.NAME1
-      },
+      suggestion: getLocationName,
       inputValue: (value) => {
         return value?.GAZETTEER_ENTRY.NAME1
       }
@@ -201,17 +213,20 @@
       console.log(`Search query: ${query}`)
       // get results for query
       console.log('SEARCHING')
-      const response = await fetch(`https://api.os.uk/search/names/v1/find?query=${query}&key=rAupKgO6Zh51feoEpNMhxTaR6wYAOAb7&maxResults=100&fq=LOCAL_TYPE:Postcode LOCAL_TYPE:City LOCAL_TYPE:Town LOCAL_TYPE:Village LOCAL_TYPE:Other_Settlement LOCAL_TYPE:Hamlet`)
+      const response = await fetch(`https://api.os.uk/search/names/v1/find?query=${query}&key=rAupKgO6Zh51feoEpNMhxTaR6wYAOAb7&maxResults=100&fq=LOCAL_TYPE:Postcode LOCAL_TYPE:City LOCAL_TYPE:Town LOCAL_TYPE:Village LOCAL_TYPE:Other_Settlement LOCAL_TYPE:Hamlet LOCAL_TYPE:Suburban_Area`)
       // Filter results to exact string matches
       const data = await response.json()
       if (!data.results || data.results.length === 0) {
         throw new Error('No location results found')
       }
 
+      // Group into starts with search term (0), contains search term (1), and no match for search term (2), also non England result (3)
       data.results.forEach(item => {
         const resultName = item.GAZETTEER_ENTRY.NAME1.toLowerCase().replaceAll(' ', '')
         const value = query.toLowerCase().replaceAll(' ', '')
-        if (resultName.startsWith(value)) {
+        if (item.GAZETTEER_ENTRY.COUNTRY && item.GAZETTEER_ENTRY.COUNTRY !== 'England') {
+          item.GAZETTEER_ENTRY.order = 3
+        } else if (resultName.startsWith(value)) {
           item.GAZETTEER_ENTRY.order = 0
         } else if (resultName.includes(value)) {
           item.GAZETTEER_ENTRY.order = 1
