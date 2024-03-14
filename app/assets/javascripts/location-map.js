@@ -25,18 +25,20 @@
 
  const searchLocation = async () => {
    const locationString = document.getElementById('location').value
-   const response = await fetch(`https://api.os.uk/search/names/v1/find?query=${locationString}&key=rAupKgO6Zh51feoEpNMhxTaR6wYAOAb7&maxresults=1`)
+   const response = await fetch(`https://api.os.uk/search/names/v1/find?query=${locationString}&key=rAupKgO6Zh51feoEpNMhxTaR6wYAOAb7&maxresults=20&fq=LOCAL_TYPE:Postcode LOCAL_TYPE:City LOCAL_TYPE:Town LOCAL_TYPE:Village LOCAL_TYPE:Other_Settlement LOCAL_TYPE:Hamlet LOCAL_TYPE:Suburban_Area`)
    const data = await response.json()
    if (!data.results || data.results.length === 0) {
      throw new Error('No location results found')
    }
-   const value = data.results[0]
+   const value = data.results.find(item => item.GAZETTEER_ENTRY.COUNTRY === 'England')
    if (value?.GAZETTEER_ENTRY) {
     if(value.GAZETTEER_ENTRY.MBR_XMIN) {
       panToBbox([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
     } else {
       panToPoint([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
     }        
+  } else {
+    throw new Error('No Location results found')
   }
  }
 
@@ -202,7 +204,7 @@
     id: 'location',
     minLength: 3,
     autoselect: true,
-    showNoOptionsFound: false,
+    showNoOptionsFound: true,
     templates: {
       suggestion: getLocationName,
       inputValue: (value) => {
@@ -237,10 +239,10 @@
 
       const directMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 0)
       const fuzzyMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 1)
-      const noMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 2)
+      // const noMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 2)
       console.log(`directMatches: ${directMatches.length}`)
       console.log(`fuzzyMatches: ${fuzzyMatches.length}`)
-      console.log(`noMatches: ${noMatches.length}`)
+      // console.log(`noMatches: ${noMatches.length}`)
 
       const alphabeticalComparison = (a, b) => {
         const aName = a.GAZETTEER_ENTRY.NAME1.toLowerCase()
@@ -254,9 +256,12 @@
         return 0
       }
 
+      // Not sure if we want to do this, but it is in acceptance criteria, 
+      // reason for not would be OS orders the results in likelihood, 
+      // ie Brighton, West Sussex, comes before Brighton, Cornwall
       directMatches.sort(alphabeticalComparison)
       fuzzyMatches.sort(alphabeticalComparison)
-      noMatches.sort(alphabeticalComparison)
+      // noMatches.sort(alphabeticalComparison)
 
       populateResults([...directMatches, ...fuzzyMatches])
     },
