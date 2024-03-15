@@ -154,6 +154,12 @@
           altShiftDragRotate: false,
           pinchRotate: false
         }),
+         controls: ol.control.defaults.defaults().extend([
+          new ol.control.ScaleLine({
+            units: 'metric',
+            minWidth: 100
+          })
+         ]),
          layers: [
            oSLayer,
            vectorLayer
