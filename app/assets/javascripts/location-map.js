@@ -228,48 +228,54 @@
         throw new Error('No location results found')
       }
 
-      // Group into starts with search term (0), contains search term (1), and no match for search term (2), also non England result (3)
-      data.results.forEach(item => {
-        const resultName = item.GAZETTEER_ENTRY.NAME1.toLowerCase().replaceAll(' ', '')
-        const value = query.toLowerCase().replaceAll(' ', '')
-        if (item.GAZETTEER_ENTRY.COUNTRY && item.GAZETTEER_ENTRY.COUNTRY !== 'England') {
-          item.GAZETTEER_ENTRY.order = 3
-        } else if (resultName.startsWith(value)) {
-          item.GAZETTEER_ENTRY.order = 0
-        } else if (resultName.includes(value)) {
-          item.GAZETTEER_ENTRY.order = 1
-        } else {
-          item.GAZETTEER_ENTRY.order = 2
-        }
+      // Strip out any non England results
+      const englandmatches = data.results.filter(item => {
+        return (item.GAZETTEER_ENTRY.COUNTRY === 'England' && item.GAZETTEER_ENTRY.NAME1.toLowerCase().replaceAll(' ', '').includes(query.toLowerCase().replaceAll(' ', '')))
       })
 
-      const directMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 0)
-      const fuzzyMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 1)
+
+      // Group into starts with search term (0), contains search term (1), and no match for search term (2), also non England result (3)
+      // data.results.forEach(item => {
+      //   const resultName = item.GAZETTEER_ENTRY.NAME1.toLowerCase().replaceAll(' ', '')
+      //   const value = query.toLowerCase().replaceAll(' ', '')
+      //   if (item.GAZETTEER_ENTRY.COUNTRY && item.GAZETTEER_ENTRY.COUNTRY !== 'England') {
+      //     item.GAZETTEER_ENTRY.order = 3
+      //   } else if (resultName.startsWith(value)) {
+      //     item.GAZETTEER_ENTRY.order = 0
+      //   } else if (resultName.includes(value)) {
+      //     item.GAZETTEER_ENTRY.order = 1
+      //   } else {
+      //     item.GAZETTEER_ENTRY.order = 2
+      //   }
+      // })
+
+      // const directMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 0)
+      // const fuzzyMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 1)
       // const noMatches = data.results.filter(item => item.GAZETTEER_ENTRY.order === 2)
-      console.log(`directMatches: ${directMatches.length}`)
-      console.log(`fuzzyMatches: ${fuzzyMatches.length}`)
+      // console.log(`directMatches: ${directMatches.length}`)
+      // console.log(`fuzzyMatches: ${fuzzyMatches.length}`)
       // console.log(`noMatches: ${noMatches.length}`)
 
-      const alphabeticalComparison = (a, b) => {
-        const aName = a.GAZETTEER_ENTRY.NAME1.toLowerCase()
-        const bName = b.GAZETTEER_ENTRY.NAME1.toLowerCase()
-        if (aName < bName) {
-          return -1
-        }
-        if (aName > bName) {
-          return 1
-        }
-        return 0
-      }
+      // const alphabeticalComparison = (a, b) => {
+      //   const aName = a.GAZETTEER_ENTRY.NAME1.toLowerCase()
+      //   const bName = b.GAZETTEER_ENTRY.NAME1.toLowerCase()
+      //   if (aName < bName) {
+      //     return -1
+      //   }
+      //   if (aName > bName) {
+      //     return 1
+      //   }
+      //   return 0
+      // }
 
       // Not sure if we want to do this, but it is in acceptance criteria, 
       // reason for not would be OS orders the results in likelihood, 
       // ie Brighton, West Sussex, comes before Brighton, Cornwall
-      directMatches.sort(alphabeticalComparison)
-      fuzzyMatches.sort(alphabeticalComparison)
+      // directMatches.sort(alphabeticalComparison)
+      // fuzzyMatches.sort(alphabeticalComparison)
       // noMatches.sort(alphabeticalComparison)
 
-      populateResults([...directMatches, ...fuzzyMatches])
+      populateResults(englandmatches)
     },
     onConfirm: (value) => {
       if (value?.GAZETTEER_ENTRY) {
