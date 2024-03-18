@@ -36,7 +36,7 @@
       panToBbox([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
     } else {
       panToPoint([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
-    }        
+    }
   } else {
     throw new Error('No Location results found')
   }
@@ -209,7 +209,7 @@
     element: document.querySelector('#location-container'),
     id: 'location',
     minLength: 3,
-    autoselect: true,
+    autoselect: false,
     showNoOptionsFound: true,
     templates: {
       suggestion: getLocationName,
@@ -268,8 +268,8 @@
       //   return 0
       // }
 
-      // Not sure if we want to do this, but it is in acceptance criteria, 
-      // reason for not would be OS orders the results in likelihood, 
+      // Not sure if we want to do this, but it is in acceptance criteria,
+      // reason for not would be OS orders the results in likelihood,
       // ie Brighton, West Sussex, comes before Brighton, Cornwall
       // directMatches.sort(alphabeticalComparison)
       // fuzzyMatches.sort(alphabeticalComparison)
@@ -283,7 +283,7 @@
           panToBbox([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
         } else {
           panToPoint([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
-        }        
+        }
       }
     }
   })
