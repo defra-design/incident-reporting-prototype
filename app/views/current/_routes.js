@@ -475,7 +475,7 @@ router.post('/location-mapping-pinpoint-smells', function (req, res) {
 
 
 
-outer.post('/location-mapping-option', function (req, res) {
+router.post('/location-mapping-option', function (req, res) {
   console.log(`OSGB point from map: ${req.session.data['point']}`)
   if (req.session.data['pollution-watertype'])
     {
