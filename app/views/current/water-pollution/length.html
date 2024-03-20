@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  How far along the river does the pollution spread – {{ serviceName }} – GOV.UK Prototype Kit
+  How big is the pollution – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -23,7 +23,7 @@
             }
           },
           hint: {
-            text: "Gauge as best you can, based on what you've seen. We'll check if needed."
+            html: "Estimate as best you can. We'll check if needed."
           },
           items: [
           {
@@ -57,7 +57,19 @@
           }) }}
 
       </form>
-
+      <details class="govuk-details" data-module="govuk-details">
+        <summary class="govuk-details__summary">
+          <span class="govuk-details__summary-text">
+            Help with measuring
+          </span>
+        </summary>
+        <div class="govuk-details__text">
+          <p class="govuk-body govuk-caption-m govuk-hint">100 sq metres would be a 10 metre by 10 metre square. 10 metres is about the length of a double decker bus.</p>
+          <!--<img src="/public/images/bus.svg" alt="" width="100%">-->
+          <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is all in a single large patch, measure from where it starts to where it ends.</p>
+          <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in patches, estimate the whole area that would include all the pollution you've seen.</p>
+        </div>
+      </details>
     </div>
   </div>
 
