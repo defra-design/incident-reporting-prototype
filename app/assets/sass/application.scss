@@ -372,9 +372,9 @@
 }
 
 #location-container {
-  display: table-cell; 
-  position: relative; 
-  vertical-align: top; 
+  display: table-cell;
+  position: relative;
+  vertical-align: top;
   width: 100%;
   input {
     z-index: 2;
@@ -383,7 +383,7 @@
 
 #search-location {
   display: table-cell;
-  position: relative; 
+  position: relative;
   vertical-align: top;
 }
 
@@ -410,3 +410,7 @@
 //////////////////////////////////////////////////
 // OS MAP STYLES END /////////////////////////////
 //////////////////////////////////////////////////
+
+.no-border {
+  border: none;
+}
