@@ -24,6 +24,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {% from "govuk/components/footer/macro.njk" import govukFooter %}
 {{ govukFooter({
   meta: {
+    visuallyHiddenTitle: "Footer links",
     items: [
       {
         href: "/notices/privacy",
@@ -50,7 +51,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
         text: "Clears data"
       }
     ],
-    visuallyHiddenTitle: "Footer links"
+    html: "<a href='length_scale' class='hidden_link'>Extent - full screen</a> <span class='hidden_link'>||</span> <a href='length_scale_mobile'  class='hidden_link'>Extent - mobile</a>"
   }
 }) }}
 
