@@ -27,11 +27,12 @@
         <li>sending someone to investigate if needed</li>
         <li>passing details of the problem to a local team or another organisation who can help</li>
       </ul>
-      <p>The online service is monitored from 9am to 5pm, Monday to Friday, not including bank holidays.</p>
       {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
             {{ govukInsetText({
-              text: "Do not contact the Environment Agency hotline - they cannot give updates about your report."
+              text: "Do not contact the Environment Agency - they cannot give updates about your report."
             }) }}
+      <p>The online service is monitored from 9am to 5pm, Monday to Friday, not including bank holidays. See how to <a href="https://www.gov.uk/report-an-environmental-incident">report environmental problems</a> outside these times.</p>
+
       <p><a href="../">Make another report</a>.</p>
       <p><a href="/notices/feedback">Give feedback</a> on the service to help improve it.</p>
     </div>
