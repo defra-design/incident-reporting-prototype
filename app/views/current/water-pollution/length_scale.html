@@ -6,6 +6,7 @@
 
 {% block content %}
   <div class="govuk-grid-row">
+    <form class="form" action="width" method="post">
     <div class="govuk-grid-column-full">
       <div class="govuk-form-group">
         <h1 class="govuk-label-wrapper">
@@ -20,7 +21,6 @@
       <div class="map-and-search-group no-border">
         <img src="/public/images/extent_full.png" alt="" width="100%">
       </div>
-      <form class="form" action="width" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
@@ -52,12 +52,6 @@
             }
           ]
         }) }}
-
-          {{ govukButton({
-            text: "Continue"
-          }) }}
-
-      </form>
     </div>
     <div class="govuk-grid-column-two-thirds">
       <details class="govuk-details" data-module="govuk-details">
@@ -73,7 +67,11 @@
           <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in patches, estimate the distance between the 2 farthest patches, up and downstream from the marker.</p>
         </div>
       </details>
+      {{ govukButton({
+        text: "Continue"
+      }) }}
     </div>
+    </form>
   </div>
 
 {% endblock %}

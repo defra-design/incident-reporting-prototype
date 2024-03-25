@@ -43,23 +43,23 @@
           }
           ]
         }) }}
-
+        <details class="govuk-details" data-module="govuk-details">
+          <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">
+              Help with measuring
+            </span>
+          </summary>
+          <div class="govuk-details__text">
+            <p class="govuk-body govuk-caption-m govuk-hint">100 sq metres would be a 10 metre by 10 metre square. 10 metres is about the length of a double decker bus.</p>
+            <img src="/public/images/bus_bg.png" alt="" width="40%">
+            <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in a single patch, estimate around the edge of the visible pollution.</p>
+            <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in patches, estimate the whole area of water that would include all the pollution you've seen.</p>
+          </div>
+        </details>
           {{ govukButton({
             text: "Continue"
           }) }}
-          <details class="govuk-details" data-module="govuk-details">
-            <summary class="govuk-details__summary">
-              <span class="govuk-details__summary-text">
-                Help with measuring
-              </span>
-            </summary>
-            <div class="govuk-details__text">
-              <p class="govuk-body govuk-caption-m govuk-hint">100 sq metres would be a 10 metre by 10 metre square. 10 metres is about the length of a double decker bus.</p>
-              <img src="/public/images/bus_bg.png" alt="" width="40%">
-              <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in a single patch, estimate around the edge of the visible pollution.</p>
-              <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in patches, estimate the whole area of water that would include all the pollution you've seen.</p>
-            </div>
-          </details>
+
       </form>
 
     </div>
