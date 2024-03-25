@@ -11,7 +11,7 @@
         }
         ]
       }) }}
-      <h1 class="govuk-heading-xl">Mark the location of the pollution</h1>
+      <h1 class="govuk-heading-l">Mark the location of the pollution</h1>
       {{ govukInput({
         label: {
         },
@@ -34,42 +34,6 @@
       <div id="map" class="map" tabindex="0"></div>
       <!--This hidden field holds the OSGB coordinate for the marker placed on the map-->
       <input type="hidden" id="point" name="point" value="[]">
-      {% from "govuk/components/input/macro.njk" import govukInput %}
-
-      {{ govukRadios({
-        name: "pollution-length",
-        fieldset: {
-          legend: {
-            html: "Size of pollution",
-            classes: "govuk-fieldset__legend--m"
-          }
-        },
-        hint: {
-          text: "Estimate as best you can between the farthest points up or down the river where you've seen the same pollution."
-        },
-        items: [
-        {
-          value: "less-than-10",
-          text: "Under 10 metres"
-        },
-        {
-          value: "less-than-100",
-          text: "10 to 100 metres (less than 2 minutes average walk)"
-        },
-        {
-          value: "100m",
-          text: "100 to 500 metres (around 2 to 8 minutes walk)"
-        },
-        {
-          value: "500m",
-          text: "500 metres to a kilometre (around 8 to 16 minutes walk)"
-        },
-        {
-          value: "1km",
-          text: "Over a kilometre"
-        }
-        ]
-      }) }}
       {{ govukButton({
         text: "Continue",
         attributes: {

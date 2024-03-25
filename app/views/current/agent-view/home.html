@@ -10,15 +10,29 @@
 <div class="govuk-grid-row">
   <span class="govuk-heading-m right">Signed in as: <a href="#" class="">Jane Doe</a></span>
   <h1 class="govuk-heading-l">
-  Recent reports
+  Your reports
   </h1>
   <div class="govuk-width-container ">
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-        {% include "./includes/table-include.html" %}
+        {% include "./includes/table-your-reports.html" %}
   </div>
+</div>
+
+<hr />
+
+<h2 class="govuk-heading-m">
+Unassigned or incomplete
+</h2>
+<div class="govuk-width-container ">
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+
+      {% include "./includes/table-all-reports.html" %}
+</div>
 </div>
 
   </div>
