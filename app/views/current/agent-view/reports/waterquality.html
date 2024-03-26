@@ -69,7 +69,7 @@
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              ICS agent working on this
+              Your name
             </dt>
             <dd class="govuk-summary-list__value">
               {{ govukInput({
@@ -85,7 +85,7 @@
           </div>
         </dl>
         <div class="copyable-group">
-        <h2 class="govuk-heading-l">Details - to be copied into NIRs</h2>
+        <h2 class="govuk-heading-l">Details - copy into NIRs</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
@@ -97,19 +97,6 @@
             <dd class="govuk-summary-list__actions">
             </dd>
           </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Name of river
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Not given
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-        </dl>
-        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
-
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
               Appearance
@@ -174,6 +161,16 @@
             <dd class="govuk-summary-list__actions">
             </dd>
           </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Other information
+            </dt>
+            <dd class="govuk-summary-list__value">
+              This has been going on for months.
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
         </dl>
         <p><a href="#">Copy details to clipboard</a></p>
         </div>
@@ -202,11 +199,7 @@
             Suggested category
           </dt>
           <dd class="govuk-summary-list__value">
-            <span class="govuk-tag govuk-tag--red govuk-body-s">Category 2</span>
-            {{govukTag({
-  text: "Inactive",
-  classes: "govuk-tag--grey"
-})}}
+            <span class="govuk-tag govuk-tag--yellow">Category 2</span>
           </dd>
           <dd class="govuk-summary-list__actions">
             <a class="govuk-link" href="edit-category">
@@ -259,7 +252,7 @@
           </ul>
         </div>
         <div class="govuk-grid-column-one-third outline">
-          <h2 class="govuk-heading-l">What to do next</h2>
+          <h2 class="govuk-heading-l">How to action this report</h2>
           {% include "../includes/instructions.html" %}
         </div>
     </div>
