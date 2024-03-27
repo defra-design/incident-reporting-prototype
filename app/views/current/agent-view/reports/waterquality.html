@@ -26,7 +26,6 @@
             <dd class="govuk-summary-list__actions">
             </dd>
           </div>
-
         </dl>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
           <div class="govuk-summary-list__row">
@@ -84,8 +83,39 @@
             </dd>
           </div>
         </dl>
+      </div>
+      <div class="govuk-grid-column-one-third outline">
+        <h2 class="govuk-heading-l">What to do with this report</h2>
+        {% include "../includes/instructions.html" %}
+      </div>
+    </div>
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds-from-desktop">
+        <h2 class="govuk-heading-l">Details</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Type of report
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Water pollution
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Suspected source
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Not given
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+        </dl>
         <div class="copyable-group">
-        <h2 class="govuk-heading-l">Details - copy into NIRs</h2>
+        <h2 class="govuk-heading-m">Description of event - copy into NIRs</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
@@ -93,6 +123,16 @@
             </dt>
             <dd class="govuk-summary-list__value">
               River
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Name of water feature
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Not given
             </dd>
             <dd class="govuk-summary-list__actions">
             </dd>
@@ -172,15 +212,11 @@
             </dd>
           </div>
         </dl>
-        <p><a href="#">Copy details section to clipboard</a></p>
+        <p><a href="#">Copy description to clipboard</a></p>
         </div>
+        <h2 class="govuk-heading-l">Location - enter into NIRs</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
-        <h2 class="govuk-heading-m">Location</h2>
-
         <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">
-            Location
-          </dt>
           <dd class="govuk-summary-list__value">
             Birmingham<br>B5 4BU<br>52°28′39.72″N 1°53′39.04″W
           </dd>
@@ -192,35 +228,44 @@
         </div>
         </dl>
 
-        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
-        <h2 class="govuk-heading-m">Category</h2>
-        <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">
-            Suggested category
-          </dt>
-          <dd class="govuk-summary-list__value">
-            <span class="govuk-tag govuk-tag--yellow">Category 2</span>
-          </dd>
-          <dd class="govuk-summary-list__actions">
-            <a class="govuk-link" href="edit-category">
-              Change<span class="govuk-visually-hidden"> status</span>
-            </a>
-          </dd>
-        </div>
-        <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">
-             Reason for categorisation
-          </dt>
-          <dd class="govuk-summary-list__value">
-            Hazardous waste <br />
-            Possible health threat
-          </dd>
-          <dd class="govuk-summary-list__actions">
-          </dd>
-        </div>
-        </dl>
+        <h2 class="govuk-heading-l">Category</h2>
+        <p class="govuk-body govuk-hint">Give the category and reason for category that you added into NIRs.</p>
         <form class="form" action="#" method="post">
-        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+          {% from "govuk/components/radios/macro.njk" import govukRadios %}
+          {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+          {{ govukRadios({
+            classes: "govuk-radios govuk-radios--inline",
+            name: "incident-category",
+            items: [
+              {
+                value: "1",
+                html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Cat 1</span>"
+              },
+              {
+                value: "2",
+                html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Cat 2</span>"
+              },
+              {
+                value: "3",
+                html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Cat 3</span>"
+              },
+              {
+                value: "4",
+                html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Cat 4</span>"
+              }
+            ]
+          }) }}
+
+          {{ govukTextarea({
+            name: "reason",
+            id: "reasn",
+            label: {
+              text: "Reason for category",
+              classes: "govuk-label--m",
+              isPageHeading: true
+            }
+          }) }}
 
         {{ govukTextarea({
           name: "note",
@@ -244,16 +289,12 @@
           }) }}
 
         </form>
-        <p>Completing will:</p>
+        <p>Marking complete will:</p>
           <ul class="govuk-list govuk-list--bullet">
              <li>save NIRs references or notes not already saved</li>
-             <li>remove the report from the list of reports</li>
+             <li>remove the report from the list of reports to be looked at</li>
              <li>mean it is not possible to make any further changes</li>
           </ul>
-        </div>
-        <div class="govuk-grid-column-one-third outline">
-          <h2 class="govuk-heading-l">What to do with this report</h2>
-          {% include "../includes/instructions.html" %}
         </div>
     </div>
   </main>

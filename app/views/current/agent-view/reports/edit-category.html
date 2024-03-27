@@ -5,7 +5,7 @@
 {% block content %}
 
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+    <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-l">
         Report EA8973780 - water pollution
       </h1>
@@ -16,7 +16,7 @@
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
         {{ govukRadios({
-          classes: "govuk-radios",
+          classes: "govuk-radios govuk-radios--inline",
           name: "incident-category",
           fieldset: {
             legend: {
@@ -48,7 +48,7 @@
           name: "reason",
           id: "reasn",
           label: {
-            text: "Reason for change",
+            text: "Reason for category",
             classes: "govuk-label--m",
             isPageHeading: true
           }
