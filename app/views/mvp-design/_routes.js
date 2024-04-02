@@ -43,24 +43,26 @@ router.post('/other-incident-type-answer', function (req, res) {
 router.post('/smell-source-answer', function (req, res) {
 
   var source = req.session.data['smell-source']
+  var incidenttype = req.session.data['incidentType']
 
   if (source == 'no'){
-    res.redirect('smells/smell-description')
+    res.redirect(incidenttype+'/smell-description')
   }
   else {
-    res.redirect("smells/reported")
+    res.redirect(incidenttype+'/reported')
   }
 })
 
 router.post('/current-answer', function (req, res) {
 
   var source = req.session.data['current']
+  var incidenttype = req.session.data['incidentType']
 
   if (source == 'no'){
-    res.redirect('smells/smell-strength-gone')
+    res.redirect(incidenttype+'/smell-strength-gone')
   }
   else {
-    res.redirect("smells/smell-strength")
+    res.redirect(incidenttype+'/smell-strength')
   }
 })
 
@@ -215,34 +217,22 @@ router.post('/recurring-answer', function (req, res) {
 
 // Location
 
-router.post('/location-map-or-desc', function (req, res) {
+router.post('/location-option-answer', function (req, res) {
 
   var incidenttype = req.session.data['incidentType']
   var risk = req.session.data['flood-or-risk']
   var check = req.session.data['location-map-or-desc']
 
-  if (incidenttype == "flooding"){
-    if (check == "map"){
-      res.redirect(incidenttype+'/'+risk+'/location-mapping-option')
-    }
-    else if (check == "address"){
-      res.redirect(incidenttype+'/'+risk+'/location-address-option')
-    }
-    else {
-      res.redirect(incidenttype+'/'+risk+'/location-desc-option')
-    }
-  }
-  else {
+
     if (check == "map"){
       res.redirect(incidenttype+'/location-map')
     }
     else if (check == "address"){
-      res.redirect(incidenttype+'/location-address-option')
+      res.redirect(incidenttype+'/location-address')
     }
     else {
       res.redirect(incidenttype+'/location-description')
     }
-  }
 })
 
 router.post('/location-do-you-know', function (req, res) {

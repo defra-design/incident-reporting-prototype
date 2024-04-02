@@ -1,0 +1,65 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="impact/daily-life" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+          {{ govukRadios({
+            classes: "govuk-radios",
+            name: "noticeable",
+            fieldset: {
+              legend: {
+                text: "How strong was the smell?",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            hint: {
+              text: "If the smell comes and goes, think only about how strong it was the last time you noticed it."
+            },
+            items: [
+              {
+                value: "strong",
+                text: "You could smell it when breathing normally"
+              },
+              {
+                value: "persistent",
+                text: "You noticed it if you breathed in deeply"
+              },
+              {
+                value: "faint",
+                text: "It was quite faint"
+              },
+              {
+                value: "veryfaint",
+                text: "It was very faint - you could only notice it if you tried"
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "do-not-know",
+                text: "You cannot remember"
+              }
+            ]
+          }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

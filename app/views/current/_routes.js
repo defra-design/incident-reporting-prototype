@@ -62,7 +62,7 @@ router.post('/smell-source-answer', function (req, res) {
   var source = req.session.data['smell-source']
 
   if (source == 'no'){
-    res.redirect('smells/smell-description')
+    res.redirect('smells/recurring')
   }
   else {
     res.redirect("smells/reported")
