@@ -53,6 +53,32 @@ router.post('/smell-source-answer', function (req, res) {
   }
 })
 
+router.post('/reported-answer', function (req, res) {
+
+  var reported = req.session.data['reported']
+  var incidenttype = req.session.data['incidentType']
+
+  if (reported == 'no'){
+    res.redirect(incidenttype+'/when-new')
+  }
+  else {
+    res.redirect(incidenttype+'/when')
+  }
+})
+
+router.post('/recurring-answer', function (req, res) {
+
+  var recurring = req.session.data['recurring']
+  var incidenttype = req.session.data['incidentType']
+
+  if (recurring == 'no'){
+    res.redirect(incidenttype+'/when-new')
+  }
+  else {
+    res.redirect(incidenttype+'/reported')
+  }
+})
+
 router.post('/current-answer', function (req, res) {
 
   var source = req.session.data['current']

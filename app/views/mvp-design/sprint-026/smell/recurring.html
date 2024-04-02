@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="reported" method="post">
+      <form class="form" action="../../recurring-answer" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
       {{ govukRadios({
@@ -17,7 +17,7 @@
         name: "recurring",
         fieldset: {
           legend: {
-            text: "Has the same smell affected you before now?",
+            text: "Have you noticed this smell before?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
@@ -25,11 +25,11 @@
         items: [
           {
             value: "yes",
-            text: "Yes, it happens regularly"
+            text: "Yes, regularly"
           },
           {
             value: "yes",
-            text: "Yes, now and then"
+            text: "Yes, occasionally"
           },
           {
             value: "no",
