@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  When did you experience the smell – {{ serviceName }} – GOV.UK Prototype Kit
+  When did the smell start – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        When did you most recently notice the smell start?
+        When did the smell start, on this occasion?
       </h1>
       <form class="form" action="current" method="post">
       {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
