@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  {{ serviceName }} – GOV.UK Prototype Kit
+  When did you first notice the smell - {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -10,28 +10,15 @@
     <div class="govuk-grid-column-two-thirds">
 
       <form class="form" action="when" method="post">
-      {% from "govuk/components/radios/macro.njk" import govukRadios %}
-      {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
-      {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
-      {{ govukDateInput({
-        id: "date-of-incident",
-        namePrefix: "date-of-incident",
-        fieldset: {
-          legend: {
-            text: "Roughly, when did you first notice the smell here?",
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
-          }
-        }
-      }) }}
+      {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
       {{ govukTextarea({
         name: "more-detail",
         id: "more-detail",
         label: {
-          text: "Would you like to give any details?",
-          classes: "govuk-label--m",
+          text: "How long has the smell been causing a problem for you?",
+          classes: "govuk-label--l",
           isPageHeading: true
         }
       }) }}

@@ -59,7 +59,7 @@ router.post('/reported-answer', function (req, res) {
   var incidenttype = req.session.data['incidentType']
 
   if (reported == 'no'){
-    res.redirect(incidenttype+'/when-new')
+    res.redirect(incidenttype+'/recurring')
   }
   else {
     res.redirect(incidenttype+'/when')
@@ -75,7 +75,7 @@ router.post('/recurring-answer', function (req, res) {
     res.redirect(incidenttype+'/when-new')
   }
   else {
-    res.redirect(incidenttype+'/reported')
+    res.redirect(incidenttype+'/past')
   }
 })
 
