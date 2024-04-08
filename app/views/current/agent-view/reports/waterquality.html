@@ -4,14 +4,13 @@
 
 {% block content %}
 
-
 <div class="govuk-width-container">
   <a href="#" class="govuk-back-link">Back</a>
   <span class="govuk-heading-m right">Signed in as: <a href="#" class="">John Doe</a></span>
   <main class="govuk-main-wrapper " id="main-content" role="main">
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds-from-desktop">
-        <h1 class="govuk-heading-l">Incident type: water pollution<br /> Reference: EA8973780</h1>
+        <h1 class="govuk-heading-l">Report of water pollution<br /> Reference: EA8973780</h1>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
@@ -82,7 +81,20 @@
             </dd>
           </div>
         </dl>
+        <h2 class="govuk-heading-l">Location</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+        <div class="govuk-summary-list__row">
+          <dd class="govuk-summary-list__value">
+            London<br>SW1A 1AA<br><strong>Grid ref:</strong> TQ 29057 79663
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="#">
+              See on map
+            </a>
+          </dd>
+        </div>
       </div>
+
       <div class="govuk-grid-column-one-third outline">
         <h2 class="govuk-heading-l">What to do with this report</h2>
         {% include "../includes/instructions.html" %}
@@ -105,7 +117,7 @@
         </dl>
         <div class="copyable-group">
         <h2 class="govuk-heading-m">Description - copy into NIRs</h2>
-        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9" id="myText">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
               Type of water
@@ -201,7 +213,7 @@
             </dd>
           </div>
         </dl>
-        <p><a href="#">Copy description to clipboard</a></p>
+        <p><a onclick="copyContent()">Copy description to clipboard</a></p>
         </div>
         <h2 class="govuk-heading-l">Location</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
@@ -216,7 +228,7 @@
           </dd>
         </div>
         </dl>
-
+        <!--
         <h2 class="govuk-heading-l">Category</h2>
         <p class="govuk-body govuk-hint">Give the category and reason for category given in NIRs.</p>
         <form class="form" action="#" method="post">
@@ -248,14 +260,16 @@
 
           {{ govukTextarea({
             name: "reason",
-            id: "reasn",
+            id: "reason",
             label: {
               text: "Reason for category",
               classes: "govuk-label--m",
               isPageHeading: true
             }
           }) }}
-
+          -->
+        <h2 class="govuk-heading-l">Note</h2>
+        <form class="form" action="#" method="post">
         {{ govukTextarea({
           name: "note",
           id: "note",
@@ -290,4 +304,18 @@
 </div>
 
 
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  let text = document.getElementById('myText').innerHTML;
+  const copyContent = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      console.log('Content copied to clipboard');
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+    }
+  }
+</script>
 {% endblock %}
