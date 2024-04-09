@@ -215,6 +215,7 @@
         </dl>
         <p><a onclick="copyContent()">Copy description to clipboard</a></p>
         </div>
+        <!-- REMOVE BELOW HERE AS ICS STAFF WILL NOT BE CATEGORISING
         <h2 class="govuk-heading-l">Location</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
         <div class="govuk-summary-list__row">
@@ -228,7 +229,6 @@
           </dd>
         </div>
         </dl>
-        <!--
         <h2 class="govuk-heading-l">Category</h2>
         <p class="govuk-body govuk-hint">Give the category and reason for category given in NIRs.</p>
         <form class="form" action="#" method="post">
@@ -267,7 +267,7 @@
               isPageHeading: true
             }
           }) }}
-          -->
+
         <h2 class="govuk-heading-l">Note</h2>
         <form class="form" action="#" method="post">
         {{ govukTextarea({
@@ -283,8 +283,8 @@
           text: "Save note",
           classes: "govuk-button--secondary"
         }) }}
-
         </form>
+        -->
         <form action="../home" method="post" novalidate>
 
           {{ govukButton({
@@ -292,11 +292,10 @@
           }) }}
 
         </form>
-        <p>Marking complete will:</p>
+        <p>Completing will:</p>
           <ul class="govuk-list govuk-list--bullet">
-             <li>save NIRs references or notes not already saved</li>
              <li>remove the report from the list of reports to be looked at</li>
-             <li>mean it is not possible to make any further changes</li>
+             <li>mean you cannot make any more changes</li>
           </ul>
         </div>
     </div>
