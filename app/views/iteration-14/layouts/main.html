@@ -1,0 +1,55 @@
+{#
+For guidance on how to use layouts see:
+https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
+#}
+
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a new service – <a class="govuk-link" href="/notices/feedback">give feedback</a> to help us improve it.'
+  }) }}
+  {{ govukBackLink({
+    href: "javascript:window.history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block footer %}
+ {{ govukFooter({
+   meta: {
+     visuallyHiddenTitle: "Footer links",
+     items: [
+       {
+         href: "/notices/privacy",
+         text: "Privacy"
+       },
+       {
+         href: "/notices/cookies",
+         text: "Cookies"
+       },
+       {
+         href: "/notices/accessibility",
+         text: "Accessibility statement"
+       },
+       {
+         href: "/notices/feedback",
+         text: "Feedback"
+       },
+       {
+         href: "/manage-prototype",
+         text: "Manage your prototype"
+       },
+       {
+         href: "/manage-prototype/clear-data",
+         text: "Clears data"
+       }
+     ],
+     html: "<a href='/current/water-pollution/length_scale' class='hidden_link'>Extent - full screen</a> <span class='hidden_link'>||</span> <a href='/current/water-pollution/length_scale_mobile'  class='hidden_link'>Extent - mobile</a>"
+   }
+ }) }}
+{% endblock %}

@@ -18,26 +18,31 @@
           name: "ea-asset",
           fieldset: {
             legend: {
-              text: "Is the smell coming from a waste site, large industry or agriculture?",
+              text: "Is the source of the smell any of the following?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
-          hint: {
-            html: "For example, damage to flood defences, or someone breaking the rules on farming regulations or waste management."
-          },
           items: [
           {
-            value: "yes",
-            text: "Yes"
+            value: "waste-site",
+            text: "A waste site, for example a landfill or recycling centre"
           },
           {
-            value: "No",
-            text: "No"
+            value: "industry",
+            text: "An industrial site or large business, for example food processing plant"
+          },
+          {
+            value: "local",
+            text: "A small business, like a restaurant"
+          },
+          {
+            value: "neighbour",
+            text: "A neighbouring property"
           },
           {
             value: "dunno",
-            text: "You're not sure"
+            text: "You do not know"
           }
 
           ]

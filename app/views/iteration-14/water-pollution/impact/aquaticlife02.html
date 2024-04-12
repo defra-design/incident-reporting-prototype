@@ -1,0 +1,58 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../../otherInfo" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+          {{ govukRadios({
+            classes: "govuk-radios",
+            name: "deadfish",
+            fieldset: {
+              legend: {
+                text: "How many dead fish have you seen?",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [
+              {
+                value: "20",
+                text: "More than 20"
+              },
+              {
+                value: "10",
+                text: "About 10 to 20"
+              },
+              {
+                value: "less",
+                text: "Less than 10"
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "dunno",
+                text: "You're not sure"
+              }
+            ]
+          }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

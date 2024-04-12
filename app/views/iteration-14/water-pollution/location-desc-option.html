@@ -1,0 +1,23 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="more-than-10-metres" method="post">
+
+        {% include "../includes/location-description-form.html" %}
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}

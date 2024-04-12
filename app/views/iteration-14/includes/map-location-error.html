@@ -1,0 +1,59 @@
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+        {
+          text: "Enter a different place name or postcode",
+          href: "#"
+        }
+        ]
+      }) }}
+      <h1 class="govuk-heading-l">Mark the location of the pollution</h1>
+      {{ govukInput({
+        label: {
+        },
+        hint: {
+          text: "Enter a place name or postcode to search the map."
+        },
+        errorMessage: {
+          text: "Enter a different place name or postcode"
+        },
+        id: "location",
+        name: "location"
+        }) }}
+      <div class="govuk-button-group">
+        <button class="govuk-button govuk-button--secondary" id="search-location">
+          Search
+        </button>
+        <a href="#" id="current-location">Use your current location</a>
+      </div>
+      <div class="govuk-hint">Zoom in or out using the plus and minus signs. Tap or click to drop a pin to mark the location.</div>
+      <div id="map" class="map" tabindex="0"></div>
+      <!--This hidden field holds the OSGB coordinate for the marker placed on the map-->
+      <input type="hidden" id="point" name="point" value="[]">
+      {{ govukButton({
+        text: "Continue",
+        attributes: {
+        id: "continue",
+        "data-testid": "continue"
+        }
+      }) }}
+    </div>
+  </div>
+
+{% block pageScripts %}
+<!-- Import ol via cdns -->
+<script src="https://cdn.jsdelivr.net/npm/ol@v8.2.0/dist/ol.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.10.0/proj4.js"
+  integrity="sha512-e3rsOu6v8lmVnZylXpOq3DO/UxrCgoEMqosQxGygrgHlves9HTwQzVQ/dLO+nwSbOSAecjRD7Y/c4onmiBVo6w=="
+  crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css">
+<script src="/public/javascripts/location-map.js"></script>
+
+<script>
+  initialiseMap()
+</script>
+{% endblock %}

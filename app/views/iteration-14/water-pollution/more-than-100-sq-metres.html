@@ -1,0 +1,68 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  Does the pollution cover more than 100 square metres or so of water – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../still-small-or-large-response" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukRadios({
+          name: "pollution-size",
+          fieldset: {
+            legend: {
+              html: "Does the pollution spread over more than 100 square metres of the water?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "This means the total area of the water that could be affected, whether the pollution is in one patch or several."
+          },
+          items: [
+          {
+            value: "larger",
+            text: "Yes, it is spread over more than 100 square metres"
+          },
+          {
+            value: "small",
+            text: "No, it's less than 100 square metres"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "no-dunno",
+            text: "You do not know"
+          }
+          ]
+        }) }}
+        <details class="govuk-details" data-module="govuk-details">
+          <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">
+              Help with measuring
+            </span>
+          </summary>
+          <div class="govuk-details__text">
+            <p class="govuk-body govuk-caption-m govuk-hint">100 sq metres would be a 10 metre by 10 metre square. 10 metres is about the length of a double decker bus.</p>
+            <img src="/public/images/bus_bg.png" alt="" width="40%">
+            <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in a single patch, estimate around the edge of the visible pollution.</p>
+            <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in patches, estimate the whole area of water that would include all the pollution you've seen.</p>
+          </div>
+        </details>
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

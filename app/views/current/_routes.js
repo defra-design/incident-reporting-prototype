@@ -62,10 +62,10 @@ router.post('/smell-source-answer', function (req, res) {
   var source = req.session.data['smell-source']
 
   if (source == 'no'){
-    res.redirect('smells/recurring')
+    res.redirect('../outcomes/contact-local-council-smell')
   }
   else {
-    res.redirect("smells/reported")
+    res.redirect('smell/smell-ea-amenity')
   }
 })
 
@@ -74,10 +74,10 @@ router.post('/current-answer', function (req, res) {
   var source = req.session.data['current']
 
   if (source == 'no'){
-    res.redirect('smells/smell-strength-gone')
+    res.redirect('smell/smell-strength-gone')
   }
   else {
-    res.redirect("smells/smell-strength")
+    res.redirect("smell/smell-strength")
   }
 })
 
@@ -239,12 +239,12 @@ router.post('/when-seen-answer', function (req, res) {
       res.redirect(incidenttype+'/appearance')
     }
   }
-  else if (incidenttype == "smells"){
+  else if (incidenttype == "smell"){
     if ((check == "thisweek") || (check == "date")) {
-      res.redirect('smells/date')
+      res.redirect('smell/date')
     }
     else {
-      res.redirect('smells/current')
+      res.redirect('smell/current')
     }
   }
   else if (incidenttype == "blockage"){
@@ -442,10 +442,10 @@ router.post('/location-do-you-know-smells', function (req, res) {
   var check = req.session.data['location-check-smells']
 
   if (check == "no"){
-    res.redirect('smells/location-mapping')
+    res.redirect('smell/location-mapping')
   }
   else {
-    res.redirect('smells/location-address')
+    res.redirect('smell/location-address')
   }
 })
 
@@ -454,10 +454,10 @@ router.post('/location-mapping-smells', function (req, res) {
   var check = req.session.data['location-mapping-smells']
 
   if (check == "no"){
-    res.redirect('smells/location-description')
+    res.redirect('smell/location-description')
   }
   else {
-    res.redirect('smells/location-address')
+    res.redirect('smell/location-address')
   }
 })
 
@@ -466,10 +466,10 @@ router.post('/location-mapping-pinpoint-smells', function (req, res) {
   var check = req.session.data['location-mapping-pinpoint-smells']
 
   if (check == "no"){
-    res.redirect('smells/when')
+    res.redirect('smell/date-and-time')
   }
   else {
-    res.redirect('smells/location-mapping-option')
+    res.redirect('smell/location-mapping-option')
   }
 })
 

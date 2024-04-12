@@ -1,0 +1,56 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        Is the pollution touching both sides or banks of the {{ data['pollution-watertype']}}?
+      </h1>
+      <div id="location-hint" class="govuk-hint">
+        It does not matter if the pollution is in separate patches.
+      </div>
+      <form class="form" action="reported" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukRadios({
+          name: "pollution-width",
+          items: [
+          {
+            value: "yes",
+            text: "Yes, you've seen it touching both sides"
+          },
+            {
+              value: "no",
+              text: "No, you've only seen it touching one side"
+            },
+              {
+                value: "no",
+                text: "No, it's in the middle (touches neither side)"
+              },
+            {
+              divider: "or"
+            },
+            {
+              value: "dunno",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

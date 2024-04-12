@@ -1,0 +1,226 @@
+{% extends "../../layouts/admin-do.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+
+<div class="govuk-width-container">
+  <a href="#" class="govuk-back-link">Back</a>
+  <span class="govuk-heading-m right">Signed in as: <a href="#" class="">Fred Digence</a></span>
+  <main class="govuk-main-wrapper " id="main-content" role="main">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds-from-desktop">
+        <h1 class="govuk-heading-l">Incident type: odour<br /> Reference: EA8973779</h1>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Date reported
+            </dt>
+            <dd class="govuk-summary-list__value">
+              19 October 2023<br>
+              14:09
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Smell first noticed
+            </dt>
+            <dd class="govuk-summary-list__value">
+              19 October 2023<br>
+              Approx time: 14:00
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Smell there at time of reporting
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Yes
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Incident category
+            </dt>
+            <dd class="govuk-summary-list__value">
+              <span class="govuk-tag govuk-tag--yellow govuk-body-s">Category 2</span>
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="edit-category">
+                Change<span class="govuk-visually-hidden"> category</span>
+              </a>
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+               Reason for categorisation
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Nuisance <br />
+              More than 30 reports in last 30 days
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              NIRs reference
+            </dt>
+            <dd class="govuk-summary-list__value">
+              1824298
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a href='#'>See in NIRS</a>
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Assigned to
+            </dt>
+            <dd class="govuk-summary-list__value">
+              fred.digence@environment-agency.gov.uk
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="#">
+                Change
+              </a>
+            </dd>
+          </div>
+        </dl>
+        <form class="form" action="../contact" method="post">
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+        {{ govukTextarea({
+          name: "note",
+          id: "note",
+          label: {
+            text: "Add a note",
+            classes: "govuk-label--m"
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Save changes",
+          classes: "govuk-button--secondary"
+        }) }}
+
+        </form>
+        <h2 class="govuk-heading-l">Report details</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Location
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Birmingham<br>B5 4BU<br>52°28′39.72″N 1°53′39.04″W
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="#">
+                See on map
+              </a>
+            </dd>
+          </div>
+        </dl>
+        <h2 class="govuk-heading-m">Odour description</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Description
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Eggy, strong smell
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Intensity
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Can smell all the time when breathing normally
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Possible source
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Whalley's Quarry
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Impact on reporter
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Windows and doors kept closed for duration<br />
+              Could not leave house
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Symptoms reported
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Nausea
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+        </dl>
+        <h2 class="govuk-heading-m">Reporter details</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Name and contact
+            </dt>
+            <dd class="govuk-summary-list__value">
+              David Smith<br>
+              Email: david.smith@emails.com
+              Phone: not given
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Images available
+            </dt>
+            <dd class="govuk-summary-list__value">
+              No
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+
+        </dl>
+        <form action="confirmation" method="post" novalidate>
+
+          {{ govukButton({
+            text: "Close report"
+          }) }}
+
+        </form>
+        <p>Closing the report will not remove it from NIRs. You can continue to manage the report in NIRs.</p>
+
+    </div>
+  </main>
+</div>
+
+
+{% endblock %}
