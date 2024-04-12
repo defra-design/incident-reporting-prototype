@@ -65,7 +65,7 @@ router.post('/smell-source-answer', function (req, res) {
     res.redirect('../outcomes/contact-local-council-smell')
   }
   else {
-    res.redirect('smell/smell-ea-amenity')
+    res.redirect('smells/smell-ea-amenity')
   }
 })
 
@@ -74,10 +74,10 @@ router.post('/current-answer', function (req, res) {
   var source = req.session.data['current']
 
   if (source == 'no'){
-    res.redirect('smell/smell-strength-gone')
+    res.redirect('smells/smell-strength-gone')
   }
   else {
-    res.redirect("smell/smell-strength")
+    res.redirect("smells/smell-strength")
   }
 })
 
@@ -241,10 +241,10 @@ router.post('/when-seen-answer', function (req, res) {
   }
   else if (incidenttype == "smell"){
     if ((check == "thisweek") || (check == "date")) {
-      res.redirect('smell/date')
+      res.redirect('smells/date')
     }
     else {
-      res.redirect('smell/current')
+      res.redirect('smells/current')
     }
   }
   else if (incidenttype == "blockage"){
@@ -442,10 +442,10 @@ router.post('/location-do-you-know-smells', function (req, res) {
   var check = req.session.data['location-check-smells']
 
   if (check == "no"){
-    res.redirect('smell/location-mapping')
+    res.redirect('smells/location-mapping')
   }
   else {
-    res.redirect('smell/location-address')
+    res.redirect('smells/location-address')
   }
 })
 
@@ -454,10 +454,10 @@ router.post('/location-mapping-smells', function (req, res) {
   var check = req.session.data['location-mapping-smells']
 
   if (check == "no"){
-    res.redirect('smell/location-description')
+    res.redirect('smells/location-description')
   }
   else {
-    res.redirect('smell/location-address')
+    res.redirect('smells/location-address')
   }
 })
 
@@ -466,10 +466,10 @@ router.post('/location-mapping-pinpoint-smells', function (req, res) {
   var check = req.session.data['location-mapping-pinpoint-smells']
 
   if (check == "no"){
-    res.redirect('smell/date-and-time')
+    res.redirect('smells/when')
   }
   else {
-    res.redirect('smell/location-mapping-option')
+    res.redirect('smells/location-mapping-option')
   }
 })
 
