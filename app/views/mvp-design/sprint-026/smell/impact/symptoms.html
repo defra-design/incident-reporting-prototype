@@ -13,10 +13,10 @@
       <form class="form" action="../other-information" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
 
           {% set otherHtml %}
-          {{ govukTextarea({
+          {{ govukInput({
             id: "other-symptoms",
             name: "other-symptoms",
             classes: "govuk-!-width-two-third",
