@@ -8,14 +8,14 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="smell-source" method="post">
+      <form class="form" action="date-and-time" method="post">
 
       {% from "govuk/components/input/macro.njk" import govukInput %}
       {% from "govuk/components/fieldset/macro.njk" import govukFieldset %}
 
       {% call govukFieldset({
         legend: {
-          text: "Enter the address",
+          text: "What is your address?",
           classes: "govuk-fieldset__legend--l",
           isPageHeading: true
         }
@@ -69,21 +69,6 @@
         }) }}
 
       {% endcall %}
-
-      {{ govukCheckboxes({
-        name: "home-address",
-        fieldset: {
-          legend: {
-            text: ""
-          }
-        },
-        items: [
-          {
-            value: "yes",
-            text: "This is your home address"
-          }
-        ]
-      }) }}
       {{ govukButton({
         text: "Continue",
         isStartButton: false

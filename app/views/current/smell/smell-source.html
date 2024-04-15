@@ -8,7 +8,6 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <!-- <form class="form" action="check-for-flood" method="post"> -->
       <form class="form" action="../smell-source-answer" method="post">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
@@ -28,13 +27,10 @@
           name: "smell-source",
           fieldset: {
             legend: {
-              text: "Do you know where the smell is coming from?",
+              text: "Do you know the name and address, or exact location of the site?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
-          },
-          hint: {
-            text: "For example, a business, site or activity you think is responsible for the smell."
           },
           items: [
             {

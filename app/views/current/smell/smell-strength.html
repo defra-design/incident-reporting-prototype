@@ -16,7 +16,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="impact/daily-life" method="post">
+      <form class="form" action="impact/effect-on-activity" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
@@ -25,30 +25,27 @@
             name: "noticeable",
             fieldset: {
               legend: {
-                text: "How noticeable is the smell this time?",
+                text: "How strong was the smell?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
             },
-            hint: {
-              text: "If the same smell has happened more than once, think only about how strong it is on this occasion."
-            },
             items: [
               {
                 value: "strong",
-                text: "You can smell it when breathing normally"
+                text: "You could smell it when breathing normally"
               },
               {
                 value: "persistent",
-                text: "You notice it if you breathe in deeply"
+                text: "You noticed it when you breathed in deeply"
               },
               {
                 value: "faint",
-                text: "It is quite faint"
+                text: "It was quite faint"
               },
               {
                 value: "veryfaint",
-                text: "It is very faint - you can only notice it if you try"
+                text: "It was very faint - you could only really notice it if you tried"
               }
             ]
           }) }}

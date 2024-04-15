@@ -12,12 +12,9 @@
       <h1 class="govuk-heading-l">
         Where did you notice the smell?
       </h1>
-      <div id="location-hint" class="govuk-hint">
-        This means where the smell is causing you a problem, for example in your home.
-      </div>
     <form class="form" action="../location-map-or-desc" method="post">
       <!-- default incidentType in case skips the first page -->
-      <input type="hidden" id="incidentType" name="incidentType" value="smells">
+      <input type="hidden" id="incidentType" name="incidentType" value="smell">
 
       {% include "../includes/select-location-method-form.html" %}
 

@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../when-seen-answer" method="post">
+      <form class="form" action="current" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
       {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
 
@@ -122,13 +122,13 @@
         name: "current",
         fieldset: {
           legend: {
-            text: "When did you notice the smell, on this occasion?",
+            text: "When did you notice the smell here?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
         hint: {
-          text: "If the same smell has happened more than once, think only about the latest occurence."
+          html: "If the smell comes and goes, this means the most recent time you noticed the smell."
         },
         items: [
           {

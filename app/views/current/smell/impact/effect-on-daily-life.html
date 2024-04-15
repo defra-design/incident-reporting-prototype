@@ -9,10 +9,10 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="daily-life-02" method="post">
+      <form class="form" action="effect-on-health" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-        {% from "govuk/components/input/macro.njk" import govukInput %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
         {% set otherHtml %}
         {{ govukInput({
@@ -27,26 +27,30 @@
         {% endset -%}
 
           {{ govukCheckboxes({
-            classes: "govuk-radios",
-            name: "distinct",
+            name: "leave",
             fieldset: {
               legend: {
-              text: "Did the smell stop you from doing any of the following, on this occasion?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
+                text: "Did any of the following happen, on this occasion?",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
               }
-            },
-            hint: {
-              text: "If the smell has now gone, think about the last time it was there."
             },
             items: [
             {
-              value: "goingoutside",
-              text: "Using parts of your own property, for example your garden"
+              value: "cover",
+              text: "You had to cover your face or nose"
+            },
+            {
+              value: "clothes",
+              text: "The smell stuck to your clothers or hair"
+            },
+            {
+              value: "windows",
+              text: "You had to keep windows and doors closed"
             },
               {
-                value: "goingelsewhere",
-                text: "Leaving your home, for example going to the shops"
+                value: "leave-area",
+                text: "You were not able to stay in your home"
               },
               {
                 value: "other",
@@ -59,12 +63,12 @@
                 divider: "or"
               },
               {
-                value: "noimpact",
+                value: "noActions",
                 text: "None of these"
               }
-
             ]
           }) }}
+
 
           {{ govukButton({
             text: "Continue"

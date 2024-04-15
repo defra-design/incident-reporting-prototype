@@ -10,27 +10,31 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="../ea-asset-answer" method="post">
+      <form class="form" action="../amenity-answer-smell" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
         {{ govukRadios({
-          name: "ea-asset",
+          name: "ea-amenity",
           fieldset: {
             legend: {
-              text: "Is the source of the smell any of the following?",
+              text: "Where is the smell coming from?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
           {
-            value: "waste-site",
+            value: "wastesite",
             text: "A waste site, for example a landfill or recycling centre"
           },
           {
             value: "industry",
             text: "An industrial site or large business, for example food processing plant"
+          },
+          {
+            value: "wastespreading",
+            text: "Agricultural spreading of waste (but not simple manure)"
           },
           {
             value: "local",
@@ -47,12 +51,6 @@
 
           ]
         }) }}
-        {% from "govuk/components/details/macro.njk" import govukDetails %}
-
-{{ govukDetails({
-  summaryText: "How to tell if the EA is responsible",
-  text: "Look for the Environment Agency name or logo, or an 'asset reference number' in the format EA/1234 on a notice nearby."
-}) }}
 
         {{ govukButton({
           text: "Continue"

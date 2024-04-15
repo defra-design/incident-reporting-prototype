@@ -1,0 +1,50 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="smell-source" method="post">
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+        {{ govukRadios({
+          name: "hotsites",
+          fieldset: {
+            legend: {
+              text: "Is the smell coming from any of the following?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "wq",
+            text: "Walley's Quarry, near Newcastle-under-lyme"
+          },
+          {
+            value: "fleetwood",
+            text: "Fleetwood Recycling centre, Lancashire"
+          },
+          {
+            value: "neither",
+            text: "Neither of these"
+          }
+
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

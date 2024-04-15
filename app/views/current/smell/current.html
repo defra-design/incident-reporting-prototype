@@ -9,16 +9,16 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../current-answer" method="post">
+      <form class="form" action="smell-strength" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
       {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
 
       {{ govukRadios({
-        classes: "govuk-radios--inline",
+        classes: "govuk-radios",
         name: "current",
         fieldset: {
           legend: {
-            text: "Is the smell still there now?",
+            text: "Has the smell gone away now?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
@@ -26,10 +26,7 @@
         items: [
           {
             value: "yes",
-            text: "Yes",
-            conditional: {
-                html: otherHtml
-                }
+            text: "Yes"
           },
           {
             value: "no",
