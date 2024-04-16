@@ -457,8 +457,12 @@ router.post('/amenity-answer-smell', function (req, res) {
     // Send user to next page
     res.redirect('smell/smell-hotsites')
   }
-  else {
+  else if (amenity == 'dunno'){
+    // Send user to next page
     res.redirect('outcomes/contact-local-council-smell')
+  }
+  else {
+    res.redirect('smell/smell-source')
   }
 })
 
