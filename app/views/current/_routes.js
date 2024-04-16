@@ -69,6 +69,18 @@ router.post('/smell-source-answer', function (req, res) {
   }
 })
 
+router.post('/smell-hotsite-answer', function (req, res) {
+
+  var source = req.session.data['hotsites']
+
+  if (source == 'no'){
+    res.redirect('smell/smell-source')
+  }
+  else {
+    res.redirect('smell/location')
+  }
+})
+
 router.post('/current-answer', function (req, res) {
 
   var source = req.session.data['current']

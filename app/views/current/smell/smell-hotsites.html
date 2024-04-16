@@ -8,7 +8,7 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="smell-source" method="post">
+      <form class="form" action="../smell-hotsite-answer" method="post">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
@@ -27,12 +27,39 @@
             text: "Walley's Quarry, near Newcastle-under-lyme"
           },
           {
-            value: "fleetwood",
-            text: "Fleetwood Recycling centre, Lancashire"
+            value: "trans",
+            text: "Transwaste South Landfill, Fleetwood"
+          },
+          {
+            value: "aycliffe",
+            text: "Aycliffe Quarry Landfill, County Durham"
+          },
+          {
+            value: "will",
+            text: "Biowise, Hull"
+          },
+          {
+            value: "bletch",
+            text: "Bletchfield Landfill, East Anglia"
+          },
+          {
+            value: "peck",
+            text: "Peckfield Landfill, near Leeds"
+          },
+          {
+            value: "pils",
+            text: "Pilsworth South Landfill, Bury"
+          },
+          {
+            value: "will",
+            text: "Staffordshire Waste recycling, Hull"
+          },
+          {
+            divider: "or"
           },
           {
             value: "neither",
-            text: "Neither of these"
+            text: "None of these"
           }
 
           ]
