@@ -46,6 +46,13 @@
                   </label>
                 </div>
 
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen3" name="choose-account" type="radio" value="scen3">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen3">
+                    Reporting a smell - amenities only
+                  </label>
+                </div>
+
                 <p>&nbsp;</p>
                 <hr/>
                 <h2 class="govuk-heading-m whitelettering">Alternative navigation / content iterations</h2>
@@ -104,6 +111,21 @@
                     Report management
                   </label>
                 </div>
+                <p>&nbsp;</p>
+                <hr/>
+                <h2 class="govuk-heading-m whitelettering">Front-end developers</h2>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen15" name="choose-account" type="radio" value="scen15">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen15">
+                    Report water pollution - delivery sprint 26
+                  </label>
+                </div>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen16" name="choose-account" type="radio" value="scen16">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen16">
+                    Report a smell - delivery sprint 26
+                  </label>
+                </div>
               <!--
                 <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="scen6" name="choose-account" type="radio" value="scen6">
@@ -140,6 +162,9 @@
             if(scen2.checked==true)
             ogdLinks.href = "index-smells";
 
+            if(scen3.checked==true)
+            ogdLinks.href = "index-smell";
+
             if(scen7.checked==true)
             ogdLinks.href = "browse";
 
@@ -163,6 +188,12 @@
 
             if(scen14.checked==true)
             ogdLinks.href = "agent-view/sign-in";
+
+            if(scen15.checked==true)
+            ogdLinks.href = "/mvp-design/sprint-026/water-pollution.html";
+
+            if(scen16.checked==true)
+            ogdLinks.href = "/mvp-design/sprint-026/smell.html";
 
           }
 
