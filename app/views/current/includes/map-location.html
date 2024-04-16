@@ -25,13 +25,25 @@
           <!--This hidden field holds the OSGB coordinate for the marker placed on the map-->
           <input type="hidden" id="point" name="point" value="[]">
         </div>
-        {{ govukButton({
-          text: "Continue",
-          attributes: {
-          id: "continue",
-          "data-testid": "continue"
-          }
-        }) }}
+        
+
+         <!-- Sticky button -->
+        <div class="sticky-container">
+          <div class="govuk-!-padding-bottom-2"></div>
+          {{ govukButton({
+            text: "Continue",
+            classes: "govuk-!-margin-bottom-0",
+            attributes: {
+              id: "continue",
+              classes: "govuk-!-margin-bottom-9",
+              "data-testid": "continue"
+              }
+          }) }}
+          <div class="govuk-!-padding-bottom-2"></div>
+        </div> 
+
+
+
     </div>
   </div>
 

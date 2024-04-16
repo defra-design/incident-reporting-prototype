@@ -4,6 +4,14 @@
 //
 
 // Add extra styles here
+
+.sticky-container {
+  background-color: white;
+  margin-top: 1rem;
+  position: sticky;
+  bottom: 0;
+}
+
 .contact {
     border-left: 1px solid #b1b4b6;
     padding-left: 15px;
