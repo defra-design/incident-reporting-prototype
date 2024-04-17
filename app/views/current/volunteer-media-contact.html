@@ -8,7 +8,7 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="outcomes/success" method="post">
+      <form class="form" action="check-answers/waterquality" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -61,7 +61,7 @@
 
 
         {{ govukButton({
-          text: "Finish and send"
+          text: "Continue"
         }) }}
 
       </form>
