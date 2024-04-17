@@ -7,26 +7,29 @@
 {% block content %}
 
   <div class="govuk-grid-row">
+
     <div class="govuk-grid-column-two-thirds">
+
       <h1 class="govuk-label-wrapper">
         <label class="govuk-label govuk-label--l" for="location">
           Does the pollution spread more than 10 metres along the river?
         </label>
       </h1>
-      <details class="govuk-details" data-module="govuk-details">
-           <summary class="govuk-details__summary">
-             <span class="govuk-details__summary-text">
-               Help with measuring
-             </span>
-           </summary>
-           <div class="govuk-details__text">
-             <p class="govuk-body govuk-caption-m govuk-hint">10 metres is about the length of a double decker bus.</p>
-             <img src="/public/images/bus_bg.png" alt="" width="40%">
-             <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in a single patch, estimate from where it starts to where it ends.</p>
-             <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in patches, estimate the distance between the 2 farthest patches.</p>
-           </div>
-         </details>
-    </div>
+
+      <details class="govuk-details govuk-!-margin-top-7 govuk-!-margin-bottom-7" data-module="govuk-details">
+        <summary class="govuk-details__summary">
+          <span class="govuk-details__summary-text">
+            Help with measuring
+          </span>
+        </summary>
+        <div class="govuk-details__text">
+          <p class="govuk-body govuk-caption-m govuk-hint">10 metres is about the length of a double decker bus.</p>
+          <img src="/public/images/bus_bg.png" alt="" width="40%">
+          <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in a single patch, estimate from where it starts to where it ends.</p>
+          <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in patches, estimate the distance between the 2 farthest patches.</p>
+        </div>
+      </details>
+
       <form class="form" action="../flow-small-or-large-response" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
@@ -51,7 +54,7 @@
             text: "You do not know"
           }
           ]
-        }) }}
+          }) }}
 
           {{ govukButton({
             text: "Continue"
