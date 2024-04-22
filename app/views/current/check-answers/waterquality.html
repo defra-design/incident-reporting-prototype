@@ -72,8 +72,8 @@
       {% else %}
       <!-- Type and location - MAP USED -->
       {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
         rows: [
-        
           {
             key: {
               text: "Type of water"
@@ -120,8 +120,8 @@
 
       <!-- Extent -->
       {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
         rows: [
-
           {
             key: {
               text: "Spreads more than 10m"
@@ -180,45 +180,93 @@
       }) }}
 
 
-        <!-- Time -->
+        <!-- When -->
         {{ govukSummaryList({
+          classes: "govuk-!-margin-bottom-0",
           rows: [
   
-            {
-              key: {
-                text: "Have you reported water pollution here before"
-              },
-              value: {
-                text: data['recurring']
-              },
-              actions: {
-                items: [
-                  {
-                    href: "#",
-                    text: "Change",
-                    visuallyHiddenText: "Have you reported water pollution here before"
-                  }
-                ]
-              }
-            } if data['recurring'],
-  
-            {
-              key: {
-                text: "When did you most recently see pollution here"
-              },
-              value: {
-                text: data['when']
-              },
-              actions: {
-                items: [
-                  {
-                    href: "#",
-                    text: "Change",
-                    visuallyHiddenText: "When did you most recently see pollution here"
-                  }
-                ]
-              }
+          {
+            key: {
+              text: "Have you reported water pollution here before"
             },
+            value: {
+              text: data['reported']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Have you reported water pollution here before"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Have you seen pollution here before now?"
+            },
+            value: {
+              text: data['recurring']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Have you seen pollution here before now?"
+                }
+              ]
+            }
+          } if data['recurring'],
+  
+          {
+            key: {
+              text: "When did you most recently see pollution here"
+            },
+            value: {
+              text: data['when']+ " at " +data['time']
+
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "When did you most recently see pollution here"
+                }
+              ]
+            }
+          } if data['time'],
+
+          {
+            key: {
+              text: "When did you see the pollution?"
+            },
+            value: {
+              text: data['incident-time-hour'] + ":" + data['incident-time-min'] + data['incident-time-ampm']
+
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "When did you see the pollution?"
+                }
+              ]
+            }
+          } if data['incident-time-hour']
+            
+          ]
+        }) }}
+
+
+        <!-- What -->
+        {{ govukSummaryList({
+          classes: "govuk-!-margin-bottom-0",
+          rows: [
             
             {
               key: {
@@ -237,7 +285,7 @@
                 ]
               }
             },
-  
+
             {
               key: {
                 text: "What do you think is in the water"
@@ -255,7 +303,7 @@
                 ]
               }
             },
-  
+
             {
               key: {
                 text: "Is there a smell"
@@ -273,7 +321,25 @@
                 ]
               }
             },
-  
+
+            {
+              key: {
+                text: "Description of smell"
+              },
+              value: {
+                text: data['smell-details']
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Change",
+                    visuallyHiddenText: "Description of smell"
+                  }
+                ]
+              }
+            } if data['smell-details'],
+
             {
               key: {
                 text: "Do you know where the pollution is coming from"
@@ -291,10 +357,28 @@
                 ]
               }
             },
-  
+
             {
               key: {
-                text: "Have you seen any dead fish nearby"
+                text: "Description of source"
+              },
+              value: {
+                text: data['source-details']
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Change",
+                    visuallyHiddenText: "Description of source"
+                  }
+                ]
+              }
+            } if data['source-details'],
+
+            {
+              key: {
+                text: "How many dead fish have you seen?"
               },
               value: {
                 text: data['deadfish']
@@ -304,14 +388,33 @@
                   {
                     href: "#",
                     text: "Change",
-                    visuallyHiddenText: "Have you seen any dead fish nearby"
+                    visuallyHiddenText: "How many dead fish have you seen?"
                   }
                 ]
               }
-            }
+            } if data['deadfish'],
+
+            {
+              key: {
+                text: "Is there anything else you'd like to add?"
+              },
+              value: {
+                text: data['otherInfo']
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Change",
+                    visuallyHiddenText: "Is there anything else you'd like to add?"
+                  }
+                ]
+              }
+            } if data['otherInfo']
+
+
           ]
         }) }}
-
 
 
       <!-- Personal details -->
