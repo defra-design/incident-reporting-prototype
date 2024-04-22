@@ -23,7 +23,10 @@
         Check your answers before sending your report
       </h1>
 
-      {{ govukSummaryList({
+
+      {% if data['more-detail'] %}
+       <!-- Type and location - DESCRIPTION USED -->
+       {{ govukSummaryList({
         rows: [
           {
             key: {
@@ -42,6 +45,53 @@
               ]
             }
           },
+
+          {
+            key: {
+              text: "Location",
+              classes: "vertical-align-top"
+            },
+            value: {
+              text: data['more-detail']
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+              {
+                href: "/current/water-pollution/select-location-method",
+                text: "Change",
+                visuallyHiddenText: "location"
+              }
+            ]
+            }
+          }
+
+          ]
+        }) }}
+
+      {% else %}
+      <!-- Type and location - MAP USED -->
+      {{ govukSummaryList({
+        rows: [
+        
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data['pollution-watertype']
+            },
+            actions: {
+              items: [
+                {
+                  href: "/current/water-pollution/watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          },
+
           {
             key: {
               text: "Location",
@@ -54,13 +104,24 @@
               classes: "vertical-align-top",
               items: [
                 {
-                  href: "/current/water-pollution/location-mapping-option",
+                  href: "/current/water-pollution/select-location-method",
                   text: "Change",
                   visuallyHiddenText: "Location"
                 }
               ]
             }
-          },
+          }
+
+          ]
+        }) }}
+      {% endif %}
+
+
+
+      <!-- Extent -->
+      {{ govukSummaryList({
+        rows: [
+
           {
             key: {
               text: "Spreads more than 10m"
@@ -78,6 +139,7 @@
               ]
             }
           },
+
           {
             key: {
               text: "Size of the pollution"
@@ -94,7 +156,8 @@
                 }
               ]
             }
-          },
+          } if data['pollution-length'],
+
           {
             key: {
               text: "Touching both sides or banks of the river"
@@ -111,129 +174,147 @@
                 }
               ]
             }
-          },
-          {
-            key: {
-              text: "Have you reported water pollution here before"
-            },
-            value: {
-              text: data['recurring']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Have you reported water pollution here before"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "When did you most recently see pollution here"
-            },
-            value: {
-              text: data['when']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "When did you most recently see pollution here"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "What does the pollution look like"
-            },
-            value: {
-              text: data['waterquality-appearance']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "What does the pollution look like"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "What do you think is in the water"
-            },
-            value: {
-              text: data['waterquality-substance']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "What do you think is in the water"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "Is there a smell"
-            },
-            value: {
-              text: data['waterquality-source']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Is there a smell"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "Do you know where the pollution is coming from"
-            },
-            value: {
-              text: data['waterquality-source-detail']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Do you know where the pollution is coming from"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "Have you seen any dead fish nearby"
-            },
-            value: {
-              text: data['deadfish']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Have you seen any dead fish nearby"
-                }
-              ]
-            }
-          }
+          }  if data['pollution-width']
+
         ]
       }) }}
 
+
+        <!-- Time -->
+        {{ govukSummaryList({
+          rows: [
+  
+            {
+              key: {
+                text: "Have you reported water pollution here before"
+              },
+              value: {
+                text: data['recurring']
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Change",
+                    visuallyHiddenText: "Have you reported water pollution here before"
+                  }
+                ]
+              }
+            } if data['recurring'],
+  
+            {
+              key: {
+                text: "When did you most recently see pollution here"
+              },
+              value: {
+                text: data['when']
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Change",
+                    visuallyHiddenText: "When did you most recently see pollution here"
+                  }
+                ]
+              }
+            },
+            
+            {
+              key: {
+                text: "What does the pollution look like"
+              },
+              value: {
+                text: data['waterquality-appearance']
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Change",
+                    visuallyHiddenText: "What does the pollution look like"
+                  }
+                ]
+              }
+            },
+  
+            {
+              key: {
+                text: "What do you think is in the water"
+              },
+              value: {
+                text: data['waterquality-substance']
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Change",
+                    visuallyHiddenText: "What do you think is in the water"
+                  }
+                ]
+              }
+            },
+  
+            {
+              key: {
+                text: "Is there a smell"
+              },
+              value: {
+                text: data['waterquality-source']
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Change",
+                    visuallyHiddenText: "Is there a smell"
+                  }
+                ]
+              }
+            },
+  
+            {
+              key: {
+                text: "Do you know where the pollution is coming from"
+              },
+              value: {
+                text: data['waterquality-source-detail']
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Change",
+                    visuallyHiddenText: "Do you know where the pollution is coming from"
+                  }
+                ]
+              }
+            },
+  
+            {
+              key: {
+                text: "Have you seen any dead fish nearby"
+              },
+              value: {
+                text: data['deadfish']
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Change",
+                    visuallyHiddenText: "Have you seen any dead fish nearby"
+                  }
+                ]
+              }
+            }
+          ]
+        }) }}
+
+
+
+      <!-- Personal details -->
       <h2 class="govuk-heading-m govuk-!-margin-top-8">Personal details</h2>
       {{ govukSummaryList({
         rows: [
@@ -255,6 +336,7 @@
               ]
             }
           },
+
           {
             key: {
               text: "Name"
@@ -272,6 +354,7 @@
               ]
             }
           },
+
           {
             key: {
               text: "Email address"
@@ -289,6 +372,7 @@
               ]
             }
           },
+
           {
             key: {
               text: "Phone number"
@@ -306,6 +390,7 @@
               ]
             }
           },
+
           {
             key: {
               text: "Do you want to send us any images or videos of the problem"
@@ -323,9 +408,9 @@
               ]
             }
           }
+
         ]
       }) }}
-
 
       <!-- <h2 class="govuk-heading-m">
         Now send your application
