@@ -9,26 +9,28 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../../aquaticlife-answer" method="post">
+      <form class="form" action="../../otherInfo" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set otherHtml %}
+        {{ govukTextarea({
+          id: "aquaticlife_details",
+          name: "aquaticlife_details",
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Describe what you've seen"
+          }
+        }) }}
+        {% endset -%}
 
         <!-- OPTIONAL LOOP FOR OTHER WATER LIFE AFFECTED IF NEEDED
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-        {% from "govuk/components/input/macro.njk" import govukInput %}
 
-          {% set otherHtml %}
-          {{ govukInput({
-            id: "other-waterquality-life",
-            name: "other-waterquality-life",
-            spellcheck: false,
-            classes: "govuk-!-width-two-third",
-            label: {
-              text: "Give details"
-            }
-          }) }}
-          {% endset -%}
+
+
 
         {% set aquaticlifedetailsHtml %}
         {{ govukCheckboxes({
@@ -66,7 +68,7 @@
             name: "deadfish",
             fieldset: {
               legend: {
-                text: "Have you seen any dead fish nearby?",
+                text: "Have you seen any dead or distressed fish or animals nearby?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
@@ -74,7 +76,10 @@
             items: [
               {
                 value: "yes",
-                text: "Yes"
+                text: "Yes",
+                conditional: {
+                    html: otherHtml
+                    }
               },
               {
                 value: "no",
