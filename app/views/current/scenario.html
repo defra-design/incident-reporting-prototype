@@ -79,50 +79,38 @@
                 <hr/>
                 <h2 class="govuk-heading-m whitelettering">Emails</h2>
                 <div class="govuk-radios__item ">
-                  <input class="govuk-radios__input" id="scen10" name="choose-account" type="radio" value="scen10">
-                  <label class="govuk-label govuk-radios__label whitelettering" for="scen10">
-                    Report received
-                  </label>
-                </div>
-                <div class="govuk-radios__item ">
-                  <input class="govuk-radios__input" id="scen11" name="choose-account" type="radio" value="scen11">
-                  <label class="govuk-label govuk-radios__label whitelettering" for="scen11">
-                    Upload evidence following reporting (email to upload screens)
-                  </label>
-                </div>
-                <div class="govuk-radios__item ">
-                  <input class="govuk-radios__input" id="scen12" name="choose-account" type="radio" value="scen12">
-                  <label class="govuk-label govuk-radios__label whitelettering" for="scen12">
-                    Problem resolved
-                  </label>
-                </div>
-                <div class="govuk-radios__item ">
-                  <input class="govuk-radios__input" id="scen13" name="choose-account" type="radio" value="scen13">
-                  <label class="govuk-label govuk-radios__label whitelettering" for="scen13">
-                    No action taken / possible
+                  <input class="govuk-radios__input" id="scen14" name="choose-account" type="radio" value="scen14">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen14">
+                    ICS report alert
                   </label>
                 </div>
                 <p>&nbsp;</p>
                 <hr/>
                 <h2 class="govuk-heading-m whitelettering">Business users and administrators</h2>
                 <div class="govuk-radios__item ">
-                  <input class="govuk-radios__input" id="scen14" name="choose-account" type="radio" value="scen14">
-                  <label class="govuk-label govuk-radios__label whitelettering" for="scen14">
-                    Report management
+                  <input class="govuk-radios__input" id="scen15" name="choose-account" type="radio" value="scen15">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen15">
+                    MVP report - for manual NIRs entry
+                  </label>
+                </div>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen16" name="choose-account" type="radio" value="scen16">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen16">
+                    Report administration - including creation
                   </label>
                 </div>
                 <p>&nbsp;</p>
                 <hr/>
                 <h2 class="govuk-heading-m whitelettering">Front-end developers</h2>
                 <div class="govuk-radios__item ">
-                  <input class="govuk-radios__input" id="scen15" name="choose-account" type="radio" value="scen15">
-                  <label class="govuk-label govuk-radios__label whitelettering" for="scen15">
+                  <input class="govuk-radios__input" id="scen17" name="choose-account" type="radio" value="scen17">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen17">
                     Report water pollution - delivery sprint 26
                   </label>
                 </div>
                 <div class="govuk-radios__item ">
-                  <input class="govuk-radios__input" id="scen16" name="choose-account" type="radio" value="scen16">
-                  <label class="govuk-label govuk-radios__label whitelettering" for="scen16">
+                  <input class="govuk-radios__input" id="scen18" name="choose-account" type="radio" value="scen18">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen18">
                     Report a smell - delivery sprint 26
                   </label>
                 </div>
@@ -174,25 +162,19 @@
             if(scen9.checked==true)
             ogdLinks.href = "index-allincidents";
 
-            if(scen10.checked==true)
-            ogdLinks.href = "outcomes/emails/GOVemail";
-
-            if(scen11.checked==true)
-            ogdLinks.href = "outcomes/emails/GOVemail-imagerequest";
-
-            if(scen12.checked==true)
-            ogdLinks.href = "outcomes/emails/GOVemail-action";
-
-            if(scen13.checked==true)
-            ogdLinks.href = "outcomes/emails/GOVemail-noaction";
-
             if(scen14.checked==true)
-            ogdLinks.href = "agent-view/sign-in";
+            ogdLinks.href = "outcomes/emails/GOVemail-ICS_notification";
 
             if(scen15.checked==true)
-            ogdLinks.href = "/mvp-design/sprint-026/water-pollution.html";
+            ogdLinks.href = "agent-view/reports/waterquality";
 
             if(scen16.checked==true)
+            ogdLinks.href = "agent-view/sign-in";
+
+            if(scen17.checked==true)
+            ogdLinks.href = "/mvp-design/sprint-026/water-pollution.html";
+
+            if(scen18.checked==true)
             ogdLinks.href = "/mvp-design/sprint-026/smell.html";
 
           }
