@@ -96,6 +96,12 @@
                 <div class="govuk-radios__item ">
                   <input class="govuk-radios__input" id="scen16" name="choose-account" type="radio" value="scen16">
                   <label class="govuk-label govuk-radios__label whitelettering" for="scen16">
+                    MVP report - location description only
+                  </label>
+                </div>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen17" name="choose-account" type="radio" value="scen17">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen17">
                     Report administration - including creation
                   </label>
                 </div>
@@ -103,14 +109,14 @@
                 <hr/>
                 <h2 class="govuk-heading-m whitelettering">Front-end developers</h2>
                 <div class="govuk-radios__item ">
-                  <input class="govuk-radios__input" id="scen17" name="choose-account" type="radio" value="scen17">
-                  <label class="govuk-label govuk-radios__label whitelettering" for="scen17">
+                  <input class="govuk-radios__input" id="scen18" name="choose-account" type="radio" value="scen18">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen18">
                     Report water pollution - delivery sprint 26
                   </label>
                 </div>
                 <div class="govuk-radios__item ">
-                  <input class="govuk-radios__input" id="scen18" name="choose-account" type="radio" value="scen18">
-                  <label class="govuk-label govuk-radios__label whitelettering" for="scen18">
+                  <input class="govuk-radios__input" id="scen19" name="choose-account" type="radio" value="scen19">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen19">
                     Report a smell - delivery sprint 26
                   </label>
                 </div>
@@ -169,12 +175,15 @@
             ogdLinks.href = "agent-view/reports/waterquality";
 
             if(scen16.checked==true)
-            ogdLinks.href = "agent-view/sign-in";
+            ogdLinks.href = "agent-view/reports/waterquality_locationdesc";
 
             if(scen17.checked==true)
-            ogdLinks.href = "/mvp-design/sprint-026/water-pollution.html";
+            ogdLinks.href = "agent-view/sign-in";
 
             if(scen18.checked==true)
+            ogdLinks.href = "/mvp-design/sprint-026/water-pollution.html";
+
+            if(scen19.checked==true)
             ogdLinks.href = "/mvp-design/sprint-026/smell.html";
 
           }
