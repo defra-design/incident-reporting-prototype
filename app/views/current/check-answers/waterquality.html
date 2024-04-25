@@ -378,7 +378,7 @@
 
             {
               key: {
-                text: "How many dead fish have you seen?"
+                text: "Have you seen any dead or distressed fish or animals nearby?"
               },
               value: {
                 text: data['deadfish']
@@ -388,11 +388,29 @@
                   {
                     href: "#",
                     text: "Change",
-                    visuallyHiddenText: "How many dead fish have you seen?"
+                    visuallyHiddenText: "Have you seen any dead or distressed fish or animals nearby?"
                   }
                 ]
               }
-            } if data['deadfish'],
+            },
+
+            {
+              key: {
+                text: "Description of animals nearby"
+              },
+              value: {
+                text: data['aquaticlife_details']
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Change",
+                    visuallyHiddenText: "Have you seen any dead or distressed fish or animals nearby?"
+                  }
+                ]
+              }
+            } if data['aquaticlife_details'],
 
             {
               key: {
