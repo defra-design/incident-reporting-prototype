@@ -10,12 +10,12 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="../amenity-answer-smell" method="post">
+      <form class="form" action="../smell-regulated-answer" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
         {{ govukRadios({
-          name: "ea-amenity",
+          name: "ea-regulated",
           fieldset: {
             legend: {
               text: "Where is the smell coming from?",
@@ -30,11 +30,11 @@
           },
           {
             value: "industry",
-            text: "An industrial site or large business, for example food processing plant"
+            text: "An industrial site, factory or large business, for example a food processing plant"
           },
           {
             value: "wastespreading",
-            text: "Agricultural spreading of waste that's not manure"
+            text: "Agricultural spreading of waste"
           },
           {
             value: "local",

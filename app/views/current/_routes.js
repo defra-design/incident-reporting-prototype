@@ -62,7 +62,7 @@ router.post('/smell-source-answer', function (req, res) {
   var source = req.session.data['smell-source']
 
   if (source == 'no'){
-    res.redirect('outcomes/contact-local-council-smell')
+    res.redirect('outcomes/la_smell_unknownsource')
   }
   else {
     res.redirect('smell/location')
@@ -461,17 +461,21 @@ router.post('/location-do-you-know-smells', function (req, res) {
   }
 })
 
-router.post('/amenity-answer-smell', function (req, res) {
+router.post('/smell-regulated-answer', function (req, res) {
 
-  var amenity = req.session.data['ea-amenity']
+  var amenity = req.session.data['ea-regulated']
 
   if (amenity == 'wastesite'){
     // Send user to next page
     res.redirect('smell/smell-hotsites')
   }
+  else if (amenity == 'neighbour' || amenity == 'local') {
+    // Send user to next page
+    res.redirect('outcomes/la_smell_localsource')
+  }
   else if (amenity == 'dunno'){
     // Send user to next page
-    res.redirect('outcomes/contact-local-council-smell')
+    res.redirect('outcomes/la_smell_unknownsource')
   }
   else {
     res.redirect('smell/smell-source')
