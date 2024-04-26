@@ -26,6 +26,8 @@ router.post('/incident-type-answer', function (req, res) {
   }
 })
 
+// ALL INCIDENTS
+
 router.post('/other-incident-type-answer', function (req, res) {
 
   var incidenttype = req.session.data['other-incident-type']
@@ -33,8 +35,35 @@ router.post('/other-incident-type-answer', function (req, res) {
   if (incidenttype == "other"){
     res.redirect('outcomes/something-else')
   }
+  else if (incidenttype == "vermin"){
+    res.redirect('other/vermin-source')
+  }
   else {
     res.redirect('other/location-map-or-desc')
+  }
+})
+
+router.post('/vermin-amenity-answer', function (req, res) {
+
+  var source = req.session.data['vermin-amenity']
+
+  if (source == 'dunno'){
+    res.redirect('outcomes/something-else')
+  }
+  else {
+    res.redirect('other/other-source-details')
+  }
+})
+
+router.post('/vermin-source-answer', function (req, res) {
+
+  var source = req.session.data['vermin-source']
+
+  if (source == 'dunno'){
+    res.redirect('outcomes/something-else')
+  }
+  else {
+    res.redirect('other/vermin-amenity')
   }
 })
 

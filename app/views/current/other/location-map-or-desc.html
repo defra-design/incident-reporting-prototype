@@ -10,11 +10,11 @@
 
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        Where did you notice the smell?
+        Where have you actually seen the {{ data['other-incident-type']}}?
       </h1>
     <form class="form" action="../location-map-or-desc" method="post">
       <!-- default incidentType in case skips the first page -->
-      <input type="hidden" id="incidentType" name="incidentType" value="smell">
+      <input type="hidden" id="incidentType" name="incidentType" value="other">
 
       {% include "../includes/select-location-method-form.html" %}
 
