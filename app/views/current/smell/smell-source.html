@@ -12,22 +12,12 @@
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
-        {% set sourcedetailsHtml %}
-        {{ govukTextarea({
-          id: "source-details",
-          name: "source-details",
-          classes: "govuk-!-width-two-third",
-          label: {
-            text: "Give as many details of the source of the smell as you can, including the name of the business and address if known."
-          }
-        }) }}
-        {% endset -%}
 
         {{ govukRadios ({
           name: "smell-source",
           fieldset: {
             legend: {
-              text: "Do you know the exact location of where the smell is coming from?",
+              text: "Do you know where the smell is coming from?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -35,10 +25,7 @@
           items: [
             {
               value: "yes",
-              text: "Yes",
-              conditional: {
-                html: sourcedetailsHtml
-              }
+              text: "Yes"
             },
             {
               value: "no",

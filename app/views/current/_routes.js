@@ -65,6 +65,18 @@ router.post('/smell-source-answer', function (req, res) {
     res.redirect('outcomes/la_smell_unknownsource')
   }
   else {
+    res.redirect('smell/smell-ea-amenity')
+  }
+})
+
+router.post('/smells-source-answer', function (req, res) {
+
+  var source = req.session.data['smell-source']
+
+  if (source == 'no'){
+    res.redirect('outcomes/la_smell_unknownsource')
+  }
+  else {
     res.redirect('smell/location')
   }
 })
@@ -74,7 +86,7 @@ router.post('/smell-hotsite-answer', function (req, res) {
   var source = req.session.data['hotsites']
 
   if (source == 'no'){
-    res.redirect('smell/smell-source')
+    res.redirect('smell/smell-source-details')
   }
   else {
     res.redirect('smell/location')
@@ -93,6 +105,63 @@ router.post('/current-answer', function (req, res) {
   }
 })
 
+//smells
+router.post('/location-do-you-know-smells', function (req, res) {
+
+  var check = req.session.data['location-check-smells']
+
+  if (check == "no"){
+    res.redirect('smells/location-mapping')
+  }
+  else {
+    res.redirect('smells/location-address')
+  }
+})
+
+router.post('/smell-regulated-answer', function (req, res) {
+
+  var amenity = req.session.data['ea-regulated']
+
+  if (amenity == 'wastesite'){
+    // Send user to next page
+    res.redirect('smell/smell-hotsites')
+  }
+  else if (amenity == 'neighbour' || amenity == 'local') {
+    // Send user to next page
+    res.redirect('outcomes/la_smell_localsource')
+  }
+  else if (amenity == 'dunno'){
+    // Send user to next page
+    res.redirect('outcomes/la_smell_unknownsource')
+  }
+  else {
+    res.redirect('smell/smell-source-details')
+  }
+})
+
+router.post('/location-mapping-smells', function (req, res) {
+
+  var check = req.session.data['location-mapping-smells']
+
+  if (check == "no"){
+    res.redirect('smells/location-description')
+  }
+  else {
+    res.redirect('smells/location-address')
+  }
+})
+
+router.post('/location-mapping-pinpoint-smells', function (req, res) {
+
+  var check = req.session.data['location-mapping-pinpoint-smells']
+
+  if (check == "no"){
+    res.redirect('smells/when')
+  }
+  else {
+    res.redirect('smells/location-mapping-option')
+  }
+})
 
 // Water quality
 
@@ -444,65 +513,6 @@ router.post('/still-small-or-large-response', function (req, res) {
   }
   else {
       res.redirect(incidenttype+'/reported')
-  }
-})
-
-
-//smells
-router.post('/location-do-you-know-smells', function (req, res) {
-
-  var check = req.session.data['location-check-smells']
-
-  if (check == "no"){
-    res.redirect('smells/location-mapping')
-  }
-  else {
-    res.redirect('smells/location-address')
-  }
-})
-
-router.post('/smell-regulated-answer', function (req, res) {
-
-  var amenity = req.session.data['ea-regulated']
-
-  if (amenity == 'wastesite'){
-    // Send user to next page
-    res.redirect('smell/smell-hotsites')
-  }
-  else if (amenity == 'neighbour' || amenity == 'local') {
-    // Send user to next page
-    res.redirect('outcomes/la_smell_localsource')
-  }
-  else if (amenity == 'dunno'){
-    // Send user to next page
-    res.redirect('outcomes/la_smell_unknownsource')
-  }
-  else {
-    res.redirect('smell/smell-source')
-  }
-})
-
-router.post('/location-mapping-smells', function (req, res) {
-
-  var check = req.session.data['location-mapping-smells']
-
-  if (check == "no"){
-    res.redirect('smells/location-description')
-  }
-  else {
-    res.redirect('smells/location-address')
-  }
-})
-
-router.post('/location-mapping-pinpoint-smells', function (req, res) {
-
-  var check = req.session.data['location-mapping-pinpoint-smells']
-
-  if (check == "no"){
-    res.redirect('smells/when')
-  }
-  else {
-    res.redirect('smells/location-mapping-option')
   }
 })
 
