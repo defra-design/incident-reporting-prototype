@@ -10,18 +10,15 @@
 
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        Where is the problem?
+        Where did you notice the smell?
       </h1>
-      <div id="location-hint" class="govuk-hint">
-        Choose how you'd prefer to give the location.
-      </div>
-      <form class="form" action="../location-map-or-desc" method="post">
-        <!-- default incidentType in case skips the first page -->
-        <input type="hidden" id="incidentType" name="incidentType" value="other">
+    <form class="form" action="../location-map-or-desc" method="post">
+      <!-- default incidentType in case skips the first page -->
+      <input type="hidden" id="incidentType" name="incidentType" value="smell">
 
-          {% include "../includes/location-map-desc-form.html" %}
+      {% include "../includes/select-location-method-form.html" %}
 
-      </form>
+    </form>
 
     </div>
 
