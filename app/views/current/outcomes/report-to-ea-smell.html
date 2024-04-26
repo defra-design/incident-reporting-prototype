@@ -1,0 +1,44 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Content page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        Report to Environment Agency
+      </h1>
+      <p>You can report this to the Environment Agency online or by phone.</p>
+      <h2 class="govuk-heading-m">Report online</h2>
+      <p>To report online you must be able to give an exact time and location of where you experienced the smell, as well as where you think it is coming from.</p>
+      <form class="form" action="../smell/smell-source-details" method="post">
+      <input type="hidden" id="incidentType" name="incidentType" value="smell">
+      {{ govukButton({
+        text: "Report now",
+        isStartButton: true
+      }) }}
+      </form>
+      <h2 class="govuk-heading-m">If you cannot report online</h2>
+      <p>You can report the incident by calling the Environment Agency incident hotline.</p>
+      <div class="govuk-inset-text">
+      <ul class="govuk-list">
+        <li>Environment Agency incident hotline</li>
+        <li>Telephone: 020 7946 0101</li>
+        <li>24 hours</li>
+      </ul>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

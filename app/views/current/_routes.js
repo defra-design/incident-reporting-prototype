@@ -38,6 +38,12 @@ router.post('/other-incident-type-answer', function (req, res) {
   else if (incidenttype == "vermin"){
     res.redirect('other/vermin-source')
   }
+  else if (incidenttype == "water-pollution"){
+    res.redirect('outcomes/report-to-ea-wp')
+  }
+  else if (incidenttype == "smell"){
+    res.redirect('before-you-start/smell-reporter')
+  }
   else {
     res.redirect('other/location-map-or-desc')
   }
@@ -55,12 +61,57 @@ router.post('/vermin-amenity-answer', function (req, res) {
   }
 })
 
+router.post('/bys-smell-amenity-answer', function (req, res) {
+
+  var amenity = req.session.data['smell-amenity']
+
+  if (amenity == 'wastesite'){
+    // Send user to next page
+    res.redirect('outcomes/report-to-ea-smell')
+  }
+  else if (amenity == 'neighbour' || amenity == 'local') {
+    // Send user to next page
+    res.redirect('outcomes/la_smell_localsource')
+  }
+  else if (amenity == 'dunno'){
+    // Send user to next page
+    res.redirect('outcomes/la_smell_unknownsource')
+  }
+  else {
+    res.redirect('outcomes/report-to-ea-smell')
+  }
+})
+
+router.post('/bys-smell-source-answer', function (req, res) {
+
+  var source = req.session.data['smell-source']
+
+  if (source == 'yes'){
+    res.redirect('before-you-start/smell-amenity')
+  }
+  else {
+    res.redirect('outcomes/la_smell_unknownsource')
+  }
+})
+
+router.post('/reporter-answer', function (req, res) {
+
+  var source = req.session.data['reporter']
+
+  if (source == 'yes'){
+    res.redirect('before-you-start/smell-source')
+  }
+  else {
+    res.redirect('outcomes/do-not-report')
+  }
+})
+
 router.post('/vermin-source-answer', function (req, res) {
 
   var source = req.session.data['vermin-source']
 
-  if (source == 'dunno'){
-    res.redirect('outcomes/something-else')
+  if (source == 'no'){
+    res.redirect('outcomes/la_vermin_unknownsource')
   }
   else {
     res.redirect('other/vermin-amenity')
