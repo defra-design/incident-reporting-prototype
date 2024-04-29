@@ -276,15 +276,15 @@
       // noMatches.sort(alphabeticalComparison)
 
       populateResults(englandmatches)
-    },
-    onConfirm: (value) => {
-      if (value?.GAZETTEER_ENTRY) {
-        if(value.GAZETTEER_ENTRY.MBR_XMIN) {
-          panToBbox([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
-        } else {
+    // },
+    // onConfirm: (value) => {
+    //  if (value?.GAZETTEER_ENTRY) {
+    //    if(value.GAZETTEER_ENTRY.MBR_XMIN) {
+    //      panToBbox([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
+    //    } else {
           panToPoint([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
-        }
-      }
+    //    }
+    //  }
     }
   })
 
