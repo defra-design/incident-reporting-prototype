@@ -83,7 +83,7 @@
 
                 {
             key: {
-              text: "Can be contacted"
+              text: "Can be contacted for more information"
             },
             value: {
               text: data['anonymous']
@@ -101,7 +101,7 @@
 
           {
             key: {
-              text: "Has images or videos"
+              text: "Images or videos available"
             },
             value: {
               text: data['media']
@@ -214,7 +214,6 @@
           ]
         }) }}
       {% endif %}
-      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the pollution</h2>
       <!-- Extent -->
       {{ govukSummaryList({
         classes: "govuk-!-margin-bottom-0",
@@ -257,7 +256,7 @@
 
           {
             key: {
-              text: "Seen on both sides of the water"
+              text: "On both sides of the river"
             },
             value: {
               text: data['pollution-width']
@@ -275,47 +274,11 @@
 
         ]
       }) }}
-
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the pollution</h2>
       <!-- When -->
       {{ govukSummaryList({
         classes: "govuk-!-margin-bottom-0",
         rows: [
-
-        {
-          key: {
-            text: "Previously reported"
-          },
-          value: {
-            text: data['reported']
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "Have you reported water pollution here before"
-              }
-            ]
-          }
-        },
-
-        {
-          key: {
-            text: "Previously seen at this location"
-          },
-          value: {
-            text: data['recurring']
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "Have you seen pollution here before now?"
-              }
-            ]
-          }
-        } if data['recurring'],
 
         {
           key: {
@@ -472,7 +435,7 @@
 
           {
             key: {
-              text: "Dead or distressed fish or animals"
+              text: "Dead or distressed fish or animals nearby"
             },
             value: {
               text: data['deadfish']
@@ -505,6 +468,42 @@
               ]
             }
           } if data['aquaticlife_details'],
+
+          {
+            key: {
+              text: "Previously reported"
+            },
+            value: {
+              text: data['reported']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Have you reported water pollution here before"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Previously seen at this location"
+            },
+            value: {
+              text: data['recurring']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Have you seen pollution here before now?"
+                }
+              ]
+            }
+          } if data['recurring'],
 
           {
             key: {
