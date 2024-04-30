@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Check your answers template – {{ serviceName }} – GOV.UK Prototype Kit
+  Check your answers – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
@@ -23,7 +23,7 @@
         Check your answers before sending your report
       </h1>
 
-      <h2 class="govuk-heading-m govuk-!-margin-top-8">Personal details</h2>
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Your details</h2>
       {{ govukSummaryList({
         rows: [
 
@@ -83,7 +83,7 @@
 
                 {
             key: {
-              text: "Can we contact you for more information if needed"
+              text: "Can be contacted"
             },
             value: {
               text: data['anonymous']
@@ -101,7 +101,7 @@
 
           {
             key: {
-              text: "Do you want to send us any images or videos of the problem"
+              text: "Has images or videos"
             },
             value: {
               text: data['media']
@@ -121,7 +121,7 @@
       }) }}
 
 
-      <h2 class="govuk-heading-m govuk-!-margin-top-8">Report details</h2>
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Location of pollution</h2>
       {% if data['more-detail'] %}
        <!-- Type and location - DESCRIPTION USED -->
        {{ govukSummaryList({
@@ -214,14 +214,14 @@
           ]
         }) }}
       {% endif %}
-
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the pollution</h2>
       <!-- Extent -->
       {{ govukSummaryList({
         classes: "govuk-!-margin-bottom-0",
         rows: [
           {
             key: {
-              text: "Spreads more than 10m"
+              text: "More than 10m in size"
             },
             value: {
               text: data['pollution-size']
@@ -239,7 +239,7 @@
 
           {
             key: {
-              text: "Size of the pollution"
+              text: "Size (estimated)"
             },
             value: {
               text: data['pollution-length']
@@ -257,7 +257,7 @@
 
           {
             key: {
-              text: "Touching both sides or banks of the river"
+              text: "Seen on both sides of the water"
             },
             value: {
               text: data['pollution-width']
@@ -267,7 +267,7 @@
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "Touching both sides or banks of the river"
+                  visuallyHiddenText: "Pollution touches both sides or banks of the river"
                 }
               ]
             }
@@ -283,7 +283,7 @@
 
         {
           key: {
-            text: "Have you reported water pollution here before"
+            text: "Previously reported"
           },
           value: {
             text: data['reported']
@@ -301,7 +301,7 @@
 
         {
           key: {
-            text: "Have you seen pollution here before now?"
+            text: "Previously seen at this location"
           },
           value: {
             text: data['recurring']
@@ -319,7 +319,7 @@
 
         {
           key: {
-            text: "When did you most recently see pollution here"
+            text: "Date and time when pollution seen"
           },
           value: {
             text: data['when']+ " at " +data['time']
@@ -338,7 +338,7 @@
 
         {
           key: {
-            text: "When did you see the pollution?"
+            text: "Date and time when pollution seen"
           },
           value: {
             text: data['incident-time-hour'] + ":" + data['incident-time-min'] + data['incident-time-ampm']
@@ -354,17 +354,17 @@
             ]
           }
         } if data['incident-time-hour']
-          
+
         ]
       }) }}
 
       <!-- What -->
       {{ govukSummaryList({
         rows: [
-          
+
           {
             key: {
-              text: "What does the pollution look like"
+              text: "Appearance"
             },
             value: {
               text: data['waterquality-appearance']
@@ -382,7 +382,7 @@
 
           {
             key: {
-              text: "What do you think is in the water"
+              text: "Suspected substance"
             },
             value: {
               text: data['waterquality-substance']
@@ -400,7 +400,7 @@
 
           {
             key: {
-              text: "Is there a smell"
+              text: "Smell"
             },
             value: {
               text: data['waterquality-source']
@@ -418,7 +418,7 @@
 
           {
             key: {
-              text: "Description of smell"
+              text: "Smell description"
             },
             value: {
               text: data['smell-details']
@@ -436,7 +436,7 @@
 
           {
             key: {
-              text: "Do you know where the pollution is coming from"
+              text: "Source of pollution"
             },
             value: {
               text: data['waterquality-source-detail']
@@ -454,7 +454,7 @@
 
           {
             key: {
-              text: "Description of source"
+              text: ""
             },
             value: {
               text: data['source-details']
@@ -472,7 +472,7 @@
 
           {
             key: {
-              text: "Have you seen any dead or distressed fish or animals nearby?"
+              text: "Dead or distressed fish or animals"
             },
             value: {
               text: data['deadfish']
@@ -490,7 +490,7 @@
 
           {
             key: {
-              text: "Description of animals nearby"
+              text: ""
             },
             value: {
               text: data['aquaticlife_details']
@@ -508,7 +508,7 @@
 
           {
             key: {
-              text: "Is there anything else you'd like to add?"
+              text: "Other information"
             },
             value: {
               text: data['otherInfo']

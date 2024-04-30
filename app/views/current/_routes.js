@@ -576,7 +576,7 @@ router.post('/flow-small-or-large-response', function (req, res) {
     var size = req.session.data['pollution-size']
     var incidenttype = req.session.data['incidentType']
 
-    if (size == 'larger'){
+    if (size == 'Yes'){
         res.redirect(incidenttype+'/length')
     }
     else {
