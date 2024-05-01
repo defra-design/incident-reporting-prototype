@@ -18,6 +18,7 @@
    if ('geolocation' in navigator) {
      const location = await getLocation()
      panToPoint(transformPoint(location), 1000)
+     dropPin(transformPoint(location))
    } else {
      console.log('Geolocation not found in browser')
    }
@@ -175,20 +176,24 @@
        })
 
        map.on('click', (e) => {
-         vectorSource.clear()
-         const point = new ol.geom.Point(e.coordinate)
-         const marker = new ol.Feature({
-           type: 'marker',
-           geometry: point
-         })
-         vectorSource.addFeature(marker)
-         pointElement.value = JSON.stringify(e.coordinate)
-         continueButton.removeAttribute('disabled')
-         continueButton.classList.remove('govuk-button--disabled')
-         continueButton.setAttribute('aria-disabled', 'false')
+        dropPin(e.coordinate)
        })
      }
    )()
+ }
+
+ const dropPin = (coordinate) => {
+    vectorSource.clear()
+    const point = new ol.geom.Point(coordinate)
+    const marker = new ol.Feature({
+      type: 'marker',
+      geometry: point
+    })
+    vectorSource.addFeature(marker)
+    pointElement.value = JSON.stringify(coordinate)
+    continueButton.removeAttribute('disabled')
+    continueButton.classList.remove('govuk-button--disabled')
+    continueButton.setAttribute('aria-disabled', 'false')
  }
 
  const getLocationName = (value) => {
