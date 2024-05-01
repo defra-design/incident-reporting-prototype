@@ -1,0 +1,56 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Content page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        Report this problem to your council or using the Environment Agency incident hotline.
+      </h1>
+
+      <p>Report these type of problems directly to your local council:</p>
+      <ul class="govuk-list govuk-list--bullet">
+      <li><a href="https://www.gov.uk/report-flooding-burst-water-mains">burst water mains</a></li>
+      <li><a href="https://www.gov.uk/report-dangerous-building-structure">dangerous buildings or structures</a></li>
+      <li>
+      <a href="https://www.gov.uk/report-flood-cause">flooding from streams, smaller rivers or other water courses</a></li>
+      <li><a href="https://www.gov.uk/report-flytipping">fly-tipping</a></li>
+      <li><a href="https://www.gov.uk/report-litter">a litter problem</a></li>
+      <li><a href="https://www.gov.uk/report-noise-pollution-to-council">noise</a></li>
+      <li><a href="https://www.gov.uk/report-pest-problem">pest nuisances</a></li>
+      <li><a href="https://www.gov.uk/report-syringes">discarded syringes</a></li>
+      </ul>
+      <h2 class="govuk-heading-m">What to report to the Environment Agency</h2>
+      <p>Report these type of problems to the Environmental Agency over the phone, including:</p>
+        <ul class="govuk-list govuk-list--bullet">
+      <li>dead fish</li>
+      <li>incidents at waste sites</li>
+      <li>poaching or illegal fishing</li>
+      <li>pollution</li>
+      <li>flooding or risk of flooding from major rivers or the sea</li>
+      <li>damage or major changes to rivers, including water level or flow</li>
+      <li>people taking water illegally</li>
+      </ul>
+      <div class="govuk-inset-text">
+      <ul class="govuk-list">
+        <li>Environment Agency incident hotline</li>
+        <li>Telephone: 020 7946 0101</li>
+        <li>24 hours</li>
+      </ul>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

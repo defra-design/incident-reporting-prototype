@@ -1,0 +1,75 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="daily-life-02" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set otherHtml %}
+        {{ govukInput({
+          id: "other-daily-life-impact",
+          name: "other-daily-life-impact",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give details of the event"
+          }
+        }) }}
+        {% endset -%}
+
+          {{ govukCheckboxes({
+            classes: "govuk-radios",
+            name: "distinct",
+            fieldset: {
+              legend: {
+              text: "Has the smell stopped you from doing any of the following, on this occasion?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [
+            {
+              value: "goingoutside",
+              text: "Using parts of your own property, including your garden"
+            },
+              {
+                value: "leavinghome",
+                text: "Going out of your house, for example going to the shops"
+              },
+                {
+                  value: "goingelsewhere",
+                  text: "Going to an event, for example a football match or concert",
+                  conditional: {
+                      html: otherHtml
+                      }
+                },
+              {
+                divider: "or"
+              },
+              {
+                value: "noimpact",
+                text: "None of these"
+              }
+
+            ]
+          }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

@@ -246,8 +246,7 @@ router.post('/recurring-answer', function (req, res) {
 router.post('/location-option-answer', function (req, res) {
 
   var incidenttype = req.session.data['incidentType']
-  var risk = req.session.data['flood-or-risk']
-  var check = req.session.data['location-map-or-desc']
+  var check = req.session.data['location-method']
 
 
     if (check == "map"){

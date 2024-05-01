@@ -1,0 +1,39 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  GOV.UK page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      Report of water pollution - reference EAJ2123F
+    </h1>
+
+    <p>The Environment Agency is currently investigating a report of water pollution in the {{ data['water-name']}} near to <strong>{{ data['address-town']}}{{ data['town']}}</strong>, reported on <span id='date-time'></span></p>
+    <hr />
+    <br />
+    <p><strong>Current status:</strong> in review, action to be decided</p>
+    <hr />
+    <br />
+    <p>The Environment Agency will update this page when they have decided the appropriate action to take.</p>
+    <p>You can bookmark this page or take a note of the website address if you want to track this incident.</p>
+  </div>
+</div>
+
+<script>
+var dt = new Date();
+var today = new Date();
+var dd = String(today.getDate()).padStart(2, '0');
+var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+var yyyy = today.getFullYear();
+
+today = dd + '/' + mm + '/' + yyyy;
+
+document.getElementById('date-time').innerHTML=today;
+</script>
+
+{% endblock %}

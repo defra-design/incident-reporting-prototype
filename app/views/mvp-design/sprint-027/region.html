@@ -1,0 +1,62 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="index" method="post">
+        <!-- default incidentType in case skips the first page -->
+        <input type="hidden" id="incidentType" name="incidentType" value="waterquality">
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+
+        {{ govukRadios({
+          name: "pollution-watertype",
+          fieldset: {
+            legend: {
+              text: "Which region are you reporting pollution in?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "brum",
+              text: "Birmingham"
+            },
+            {
+              value: "broads",
+              text: "The Broads (Norfolk and Suffolk)"
+            },
+            {
+              value: "devon",
+              text: "Devon"
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "none",
+              text: "Somewhere else"
+            }
+          ]
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
