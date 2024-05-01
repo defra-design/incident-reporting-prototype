@@ -1,5 +1,5 @@
  // This code is throw away prototype stuff btw a lot of caveats. Keys in use are free OS open data keys that can be generated from OS datahub.
- let token, map
+ let token, map, autoCompleteValue
  const locationSearchButton = document.getElementById('search-location')
  const locationTextBox = document.getElementById('location')
  const currentLocationButton = document.getElementById('current-location')
@@ -10,7 +10,11 @@
  ///// Events
  locationSearchButton.addEventListener('click', async (e) => {
    e.preventDefault()
-   await searchLocation()
+   if (autoCompleteValue) {
+    panToOSValue(autoCompleteValue)
+   } else {
+    await searchLocation()
+   }   
  })
 
  currentLocationButton.addEventListener('click', async (e) => {
@@ -209,6 +213,18 @@
   return location
 }
 
+const panToOSValue = (value) => {
+  if (value) {
+    if (value?.GAZETTEER_ENTRY) {
+      if(value.GAZETTEER_ENTRY.MBR_XMIN) {
+        panToBbox([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
+      } else {
+         panToPoint([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
+      }
+    }
+  }
+}
+
  const initialiseAutoComplete = () => {
   accessibleAutocomplete({
     element: document.querySelector('#location-container'),
@@ -223,6 +239,7 @@
       }
     },
     source: async (query, populateResults) => {
+      autoCompleteValue = undefined
       console.log(`Search query: ${query}`)
       // get results for query
       console.log('SEARCHING')
@@ -281,13 +298,18 @@
       // noMatches.sort(alphabeticalComparison)
 
       populateResults(englandmatches)
-    // },
-    // onConfirm: (value) => {
+    },
+    onConfirm: (value) => {
+      if (!value) { 
+        panToOSValue(autoCompleteValue)
+      } else {
+        autoCompleteValue = value
+      }
     //  if (value?.GAZETTEER_ENTRY) {
     //    if(value.GAZETTEER_ENTRY.MBR_XMIN) {
     //      panToBbox([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
     //    } else {
-          panToPoint([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
+    //       panToPoint([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
     //    }
     //  }
     }
