@@ -6,30 +6,36 @@
       titleText: "There is a problem",
       errorList: [
       {
+        text: "Mark a location by clicking or tapping on the map",
+        href: "#"
+      },
+      {
         text: "Enter a search term, for example a nearby town, city or postcode",
         href: "#"
       },
       {
         text: "Enter a different search term, for example a nearby town, city or postcode",
         href: "#"
-      },
-      {
-        text: "Tap or click the map to mark a location",
-        href: "#"
       }
       ]
     }) }}
-    <div class="govuk-form-group">
+    <div class="govuk-form-group govuk-form-group--error">
       <h1 class="govuk-label-wrapper">
         <label class="govuk-label govuk-label--l" for="location">
           Mark the location of the pollution
         </label>
       </h1>
       <p class="govuk-body">Tap or click on the map to drop a pin.</p>
+      <p id="passport-issued-error" class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span> Mark a location by clicking or tapping on the map
+      </p>
     </div>
       <div class="map-and-search-group">
         <div class="search-group">
           <label for="location" class="govuk-label">Search for a town, city or postcode in England</label>
+          <p id="passport-issued-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Enter a search term, for example a nearby town, city or postcode
+          </p>
           <p><a href="#" id="current-location">Use your current location</a></p>
             <div class="search-box-and-button">
               <div id="location-container"></div>
