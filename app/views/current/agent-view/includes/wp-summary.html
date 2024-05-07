@@ -1,0 +1,223 @@
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Reporter"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Name"
+      },
+      value: {
+        html: "David Smith"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy",
+            visuallyHiddenText: "name"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Phone number"
+      },
+      value: {
+        html: "Not given"
+      }
+    },
+    {
+      key: {
+        text: "Email"
+      },
+      value: {
+        html: "david.smith@email.com"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy",
+            visuallyHiddenText: "reporter email"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Location of incident"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Open in easimaps",
+          visuallyHiddenText: ""
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Postcode"
+      },
+      value: {
+        html: "W4 2UG"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy",
+            visuallyHiddenText: "postcode"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Grid reference"
+      },
+      value: {
+        html: "TQ 21587 77372"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy",
+            visuallyHiddenText: "grid reference"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Details"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Copy to clipboard",
+          visuallyHiddenText: ""
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Type of potential incident"
+      },
+      value: {
+        html: "Water pollution"
+      }
+    },
+    {
+      key: {
+        text: "Type of water"
+      },
+      value: {
+        html: "River"
+      }
+    },
+    {
+      key: {
+        text: "Appearance"
+      },
+      value: {
+        html: "Cloudy or grey water<br />
+              A 'rainbow' film"
+      }
+    },
+    {
+      key: {
+        text: "Substance"
+      },
+      value: {
+        html: "Oil"
+      }
+    },
+    {
+      key: {
+        text: "Smell"
+      },
+      value: {
+        html: "Yes <br/>
+              'Like petrol'"
+      }
+    },
+    {
+      key: {
+        text: "Suspected source"
+      },
+      value: {
+        html: "'Leak or spill from boat'"
+      }
+    },
+    {
+      key: {
+        text: "Extent of pollution"
+      },
+      value: {
+        html: "Length: 10m to 100m<br />
+              Width: on one bank"
+      }
+    },
+    {
+      key: {
+        text: "Fish or other wildlife affected"
+      },
+      value: {
+        html: "No"
+      }
+    },
+    {
+      key: {
+        text: "Other information"
+      },
+      value: {
+        html: "'This is a regular occurence from the boats moored here'"
+      }
+    }
+  ]
+}) }}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Date of incident"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        html: "10 October 2023"
+      }
+    },
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: "14:00"
+      }
+    }
+  ]
+}) }}
