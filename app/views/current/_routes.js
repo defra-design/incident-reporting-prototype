@@ -210,7 +210,7 @@ router.post('/smell-regulated-answer', function (req, res) {
     // Send user to next page
     res.redirect('outcomes/la_smell_localsource')
   }
-  else if (amenity == 'dunno'){
+  else if (amenity == 'unknown'){
     // Send user to next page
     res.redirect('outcomes/la_smell_unknownsource')
   }
