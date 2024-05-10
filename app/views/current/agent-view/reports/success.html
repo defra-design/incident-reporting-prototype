@@ -1,0 +1,29 @@
+{% extends "../../layouts/admin.html" %}
+
+{% block pageTitle %}
+  Report completed – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {{ govukPanel({
+        titleText: "Report complete"
+      }) }}
+      <p>You can close this window.</p>
+      <p>Remember to move the email alert for this report to the 'done' folder.</p>
+      <!--
+      <p><a href="public-report-{{ data['incidentType']}}">See your report and track the response status online</a></p>
+      <p><a style="text-decoration:none" href='./emails/GOVemail.html'><font color="#d4d2d2">See email confirmation</font></a></p>
+      <p>
+        <a href="#">What did you think of this service?</a> (takes 30 seconds)
+      </p> -->
+      <p><a href="/notices/feedback">Give feedback</a> on the service to help improve it.</p>
+
+
+    </div>
+  </div>
+
+{% endblock %}
