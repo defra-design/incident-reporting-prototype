@@ -26,6 +26,35 @@
           }) }}
           {% endset -%}
 
+
+          {% set liquidHtml %}
+          {{ govukRadios({
+            classes: "govuk-radios",
+            name: "recurring",
+            fieldset: {
+              legend: {
+                text: "Liquidised?",
+                isPageHeading: false,
+                classes: "govuk-fieldset__legend--m"
+              }
+            },
+            items: [
+              {
+                value: "y",
+                text: "Yes"
+              },
+              {
+                value: "n",
+                text: "No"
+              },
+              {
+                value: "p",
+                text: "Partially"
+              }
+            ]
+          }) }}
+          {% endset -%}
+
         {{ govukCheckboxes({
           name: "waterquality-substance",
           fieldset: {
@@ -41,7 +70,10 @@
           items: [
           {
             value: "sewage",
-            text: "Sewage"
+            text: "Shit",
+            conditional: {
+                html: liquidHtml
+                }
           },
             {
               value: "chemical",
