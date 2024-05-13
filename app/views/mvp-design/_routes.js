@@ -117,7 +117,7 @@ router.post('/flow-small-or-large-response', function (req, res) {
         res.redirect(incidenttype+'/length')
     }
     else {
-        res.redirect(incidenttype+'/other-information')
+        res.redirect(incidenttype+'/effect-on-wildlife')
     }
 })
 
