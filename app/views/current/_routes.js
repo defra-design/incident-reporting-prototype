@@ -157,7 +157,7 @@ router.post('/smells-source-answer', function (req, res) {
     res.redirect('outcomes/la_smell_unknownsource')
   }
   else {
-    res.redirect('smell/location')
+    res.redirect('smells/smell-description')
   }
 })
 
@@ -204,7 +204,7 @@ router.post('/smell-regulated-answer', function (req, res) {
 
   if (amenity == 'wastesite'){
     // Send user to next page
-    res.redirect('smell/smell-hotsites')
+    res.redirect('smell/smell-source-details')
   }
   else if (amenity == 'neighbour' || amenity == 'local') {
     // Send user to next page
