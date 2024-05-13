@@ -1,0 +1,71 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  How big is the pollution – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <div class="govuk-form-group">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="location">
+            How big is the pollution?
+          </label>
+        </h1>
+        <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-6" data-module="govuk-details">
+             <summary class="govuk-details__summary">
+               <span class="govuk-details__summary-text">
+                 Help with measuring
+               </span>
+             </summary>
+             <div class="govuk-details__text">
+               <img src="/public/images/length-help-measuring.png" alt="" width="75%">
+  
+             </div>
+           </details>
+      </div>
+      <form class="form" action="width" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukRadios({
+          name: "pollution-length",
+          items: [
+          {
+            value: "less-than-100",
+            text: "10 to 100 metres"
+          },
+          {
+            value: "100m",
+            text: "100 to 500 metres"
+          },
+          {
+            value: "500m",
+            text: "500 metres to a kilometre"
+          },
+          {
+            value: "1km",
+            text: "Over a kilometre"
+          },
+            {
+              divider: "or"
+            },
+            {
+              value: "dunno",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

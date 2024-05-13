@@ -1,0 +1,63 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  How big is the pollution – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <div class="govuk-form-group">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="location">
+            How big is the pollution?
+          </label>
+        </h1>
+        <div id="waste-hint" class="govuk-hint">
+          Estimate as best you can. We'll check if needed.
+        </div>
+
+        <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-6" data-module="govuk-details">
+             <summary class="govuk-details__summary">
+               <span class="govuk-details__summary-text">
+                Help with measuring
+               </span>
+             </summary>
+             <div class="govuk-details__text">
+               <img src="/public/images/area-help-measuring.png" alt="" width="75%">
+  
+             </div>
+           </details>
+      </div>
+      <form class="form" action="width" method="post">
+        {{ govukRadios({
+        name: "pollution-area",
+        items: [
+        {
+          value: "under500",
+          text: "100 to 500 square metres (sq m)"
+        },
+        {
+          value: "500m",
+          text: "More than 500 sq m"
+        },
+          {
+            divider: "or"
+          },
+          {
+            value: "dunno",
+            text: "You do not know"
+          }
+        ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
