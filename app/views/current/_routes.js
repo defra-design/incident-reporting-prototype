@@ -572,30 +572,20 @@ router.post('/location-mapping-pinpoint-waterquality', function (req, res) {
   }
 })
 
-router.post('/flow-small-or-large-response', function (req, res) {
+router.post('/small-or-large-response', function (req, res) {
     var size = req.session.data['pollution-size']
     var incidenttype = req.session.data['incidentType']
 
-    if (size == 'Yes'){
+    if (size == 'longer'){
         res.redirect(incidenttype+'/length')
     }
+    else if (size == 'larger'){
+          res.redirect(incidenttype+'/area')
+    }
     else {
-        res.redirect(incidenttype+'/width')
+        res.redirect(incidenttype+'/reported')
     }
 })
-
-router.post('/still-small-or-large-response', function (req, res) {
-  var size = req.session.data['pollution-size']
-  var incidenttype = req.session.data['incidentType']
-
-  if (size == 'larger'){
-      res.redirect(incidenttype+'/area')
-  }
-  else {
-      res.redirect(incidenttype+'/reported')
-  }
-})
-
 
 
 router.post('/location-mapping-option', function (req, res) {

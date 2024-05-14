@@ -8,46 +8,44 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="../still-small-or-large-response" method="post">
-
-      <h1 class="govuk-label-wrapper">
-          <label class="govuk-label govuk-label--l" for="location">
-            Does the pollution spread over more than 100 square metres of the water?
-          </label>
-        </h1>
-        <div id="waste-hint" class="govuk-hint">
-          This means the total area of the water that contains pollution, whether the pollution is in one patch or several.
-        </div>
-
-        <details class="govuk-details" data-module="govuk-details">
-          <summary class="govuk-details__summary">
-            <span class="govuk-details__summary-text">
-              Help with measuring
-            </span>
-          </summary>
-          <div class="govuk-details__text">
-            <p class="govuk-body govuk-caption-m">100 square metres is about the area taken up by 3 buses parked side by side.</p>
-            <img src="/public/images/3-buses.svg" alt="" width="55%" class="govuk-!-margin-bottom-4">
-            <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the area of water that would include all the pollution you've seen, including gaps between patches.</p>
-          </div>
-        </details>
+      <form class="form" action="../../small-or-large-response" method="post">
+        <h1 class="govuk-label-wrapper">
+            <label class="govuk-label govuk-label--l" for="location">
+              Is the pollution less than 100 square metres in size?
+            </label>
+          </h1>
+          <details class="govuk-details" data-module="govuk-details">
+            <summary class="govuk-details__summary">
+              <span class="govuk-details__summary-text">
+                Help with estimating area
+              </span>
+            </summary>
+            <div class="govuk-details__text">
+              <p class="govuk-body govuk-caption-m">100 square metres is about the area taken up by 3 buses parked side by side.</p>
+              <img src="/public/images/3-buses.svg" alt="" width="55%" class="govuk-!-margin-bottom-4">
+              <p class="govuk-body govuk-caption-m">Base your answer only on the pollution you've actually seen.</p>
+              <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the area of water that would include all the pollution you've seen, including gaps between patches.</p>
+            </div>
+          </details>
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {{ govukRadios({
           name: "pollution-size",
           items: [
           {
-            value: "larger",
-            text: "Yes, it is spread over more than 100 square metres"
+            value: "small",
+            text: "Yes"
           },
           {
-            value: "small",
-            text: "No, it's less than 100 square metres"
+            value: "larger",
+            text: "No, it spreads over a larger area"
           },
           {
             divider: "or"
           },
           {
-            value: "no-dunno",
+            value: "unknown",
             text: "You do not know"
           }
           ]
