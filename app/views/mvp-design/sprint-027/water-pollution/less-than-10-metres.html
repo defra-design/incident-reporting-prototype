@@ -9,22 +9,33 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <form class="form" action="../../flow-small-or-large-response" method="post">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="location">
+            Is the pollution all within a 10 metre stretch of the river?
+          </label>
+        </h1>
+        <div id="size-hint" class="govuk-hint">
+          Base your answer only on the pollution you've actually seen.
+        </div>
+        <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-6" data-module="govuk-details">
+          <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">
+              Help with estimating size
+            </span>
+          </summary>
+          <div class="govuk-details__text">
+            <p class="govuk-body govuk-caption-m">10 metres is about the length of a double decker bus.</p>
+            <img src="/public/images/bus_bg.png" alt="" width="40%">
+            <p class="govuk-body govuk-caption-m">If the pollution is in a single patch, estimate from where it starts to where it ends.</p>
+            <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the distance between the 2 farthest patches.</p>
+          </div>
+        </details>
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {{ govukRadios({
           name: "pollution-size",
-          fieldset: {
-            legend: {
-              html: "Does the pollution spread less than 10 metres along the river?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
-            }
-          },
-          hint: {
-            text: "Answer based on the pollution you've actually seen."
-          },
           items: [
           {
             value: "small",

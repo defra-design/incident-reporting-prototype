@@ -9,22 +9,31 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <form class="form" action="../../still-small-or-large-response" method="post">
-
+        <h1 class="govuk-label-wrapper">
+            <label class="govuk-label govuk-label--l" for="location">
+              Is the pollution less than 100 square metres in size?
+            </label>
+          </h1>
+          <div id="size-hint" class="govuk-hint">
+            Base your answer only on the pollution you've actually seen.
+          </div>
+          <details class="govuk-details" data-module="govuk-details">
+            <summary class="govuk-details__summary">
+              <span class="govuk-details__summary-text">
+                Help with estimating area
+              </span>
+            </summary>
+            <div class="govuk-details__text">
+              <p class="govuk-body govuk-caption-m">100 square metres is about the area taken up by 3 buses parked side by side.</p>
+              <img src="/public/images/3-buses.svg" alt="" width="55%" class="govuk-!-margin-bottom-4">
+              <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the area of water that would include all the pollution you've seen, including gaps between patches.</p>
+            </div>
+          </details>
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {{ govukRadios({
           name: "pollution-size",
-          fieldset: {
-            legend: {
-              html: "Does the pollution cover an area less than 100 square metres in size?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
-            }
-          },
-          hint: {
-            text: "Answer based on the pollution you've actually seen."
-          },
           items: [
           {
             value: "small",
