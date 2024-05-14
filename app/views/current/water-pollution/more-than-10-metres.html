@@ -11,7 +11,7 @@
       <form class="form" action="../small-or-large-response" method="post">
         <h1 class="govuk-label-wrapper">
           <label class="govuk-label govuk-label--l" for="location">
-            Is the pollution all within a 10 metre stretch of the river?
+            Does the pollution spread more than 10 metres along the {{data['pollution-watertype']}}?
           </label>
         </h1>
         <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-6" data-module="govuk-details">
@@ -21,8 +21,8 @@
             </span>
           </summary>
           <div class="govuk-details__text">
-            <p class="govuk-body govuk-caption-m">10 metres is about the length of a double decker bus.</p>
-            <img src="/public/images/bus.svg" class="govuk-!-margin-top-2 govuk-!-margin-bottom-4" alt="a double decker bus" width="40%">
+            <p class="govuk-body govuk-caption-m">10 metres is about the length of a double-decker bus.</p>
+            <img src="/public/images/bus.svg" class="govuk-!-margin-top-2 govuk-!-margin-bottom-4" alt="A double-decker bus" width="40%">
             <p class="govuk-body govuk-caption-m">Base your answer only on the pollution you've actually seen.</p>
             <p class="govuk-body govuk-caption-m">If the pollution is in a single patch, estimate from where it starts to where it ends.</p>
             <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the distance between the 2 farthest apart patches.</p>
@@ -36,12 +36,12 @@
           name: "pollution-size",
           items: [
           {
-            value: "small",
+            value: "longer",
             text: "Yes"
           },
           {
-            value: "longer",
-            text: "No, it is over a longer stretch"
+            value: "small",
+            text: "No"
           },
           {
             divider: "or"

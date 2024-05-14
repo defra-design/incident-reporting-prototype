@@ -11,7 +11,7 @@
       <form class="form" action="../small-or-large-response" method="post">
         <h1 class="govuk-label-wrapper">
             <label class="govuk-label govuk-label--l" for="location">
-              Is the pollution less than 100 square metres in size?
+              Is the pollution more than 100 square metres in size?
             </label>
           </h1>
           <details class="govuk-details" data-module="govuk-details">
@@ -21,8 +21,8 @@
               </span>
             </summary>
             <div class="govuk-details__text">
-              <p class="govuk-body govuk-caption-m">100 square metres is about the area taken up by 3 buses parked side by side.</p>
-              <img src="/public/images/3-buses.svg" alt="3 double decker buses" width="55%" class="govuk-!-margin-bottom-4">
+              <p class="govuk-body govuk-caption-m">100 square metres is about the same area taken up by 3 double-decker buses parked side by side.</p>
+              <img src="/public/images/3-buses.svg" alt="3 double-decker buses" width="55%" class="govuk-!-margin-bottom-4">
               <p class="govuk-body govuk-caption-m">Base your answer only on the pollution you've actually seen.</p>
               <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the area of water that would include all the pollution you've seen, including gaps between patches.</p>
             </div>
@@ -34,12 +34,12 @@
           name: "pollution-size",
           items: [
           {
-            value: "small",
+            value: "larger",
             text: "Yes"
           },
           {
-            value: "larger",
-            text: "No, it spreads over a larger area"
+            value: "small",
+            text: "No"
           },
           {
             divider: "or"
