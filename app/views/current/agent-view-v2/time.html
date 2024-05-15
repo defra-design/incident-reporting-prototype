@@ -31,31 +31,120 @@
     {# -------- end subnav checklist -------- #}
 
     <div class="subnav-checklist-content-container">
-      {# -------- content -------- #}
-      <form method="post" novalidate>
-        {{ govukRadios({
-          name: "create-time",
-          fieldset: {
-            legend: {
-              text: pageName,
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6"
-            }
-          },
-          value: data['create-time'],
-          items: [
-          {
-            value: "today",
-            text: "Today"
-          }
-          ]
-        }) }}
+    {# -------- content -------- #}
 
-        {{ govukButton({
-          text: "Save type"
-        }) }}
-      </form>
-    </div>
+    {% set timeinput %}
+    {{ govukInput({
+      id: "create-time-approxtime",
+      name: "create-time-approxtime",
+      classes: "govuk-!-width-one-third",
+      label: {
+        text: "Approximate time (optional)"
+      },
+      hint: {
+        text: "For example, 9:30am or 2:55pm."
+      }
+    }) }}
+    {% endset -%}
+
+    <form method="post" novalidate>
+      {{ govukRadios({
+        name: "create-time",
+        fieldset: {
+          legend: {
+            text: pageName,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6"
+          }
+        },
+        value: data['create-time'],
+        items: [
+        {
+          value: "today",
+          text: "Today",
+            conditional: {
+          html: timeinput
+        }
+        },
+         {
+          value: "yesterday",
+          text: "Yesterday",
+            conditional: {
+          html: timeinput
+        }
+        },
+         {
+          value: "inlastweek",
+          text: "In the last week"
+        },
+         {
+          value: "beforethen",
+          text: "Before then"
+        },
+        {
+          divider: "or"
+        },
+        {
+          value: "notknown",
+          text: "Not known"
+        }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "create-time-reported-previously",
+        fieldset: {
+          legend: {
+            text: "Have you reported an incident here before?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        value: data['create-time-reported-previously'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "create-time-noticed-previously",
+        fieldset: {
+          legend: {
+            text: "Have you noticed an incident here before?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        value: data['create-time-noticed-previously'],
+        items: [
+          {
+            value: "yes-regularly",
+            text: "Yes, it happens regularly"
+          },
+          {
+            value: "yes-occasionally",
+            text: "Yes, now and then"
+          },
+          {
+            value: "no",
+            text: "No, this is the first time"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save answers"
+      }) }}
+    </form>
+
+  </div>
       
   </div>
   {% endblock %}
