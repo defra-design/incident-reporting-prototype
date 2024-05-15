@@ -1,0 +1,100 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Location of incident" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Create an environmental problem report",
+    serviceUrl: "/",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+     
+  {% block content %}
+
+  <div class="subnav-checklist-flex-container">
+
+    <div class="subnav-checklist-nav-container">
+      {# -------- subnav checklist -------- #}
+      <div class="subnav-checklist-row subnav-checklist-row-first-item">
+      <p class="govuk-body govuk-!-margin-bottom-0 subnav-checklist-section-active"><a href="/current/agent-view-v2/type" class="govuk-link govuk-link--no-visited-state">Incident type</a></p>
+        {% if data['create-type'] %}
+        <span class="subnav-checklist-checkbox-checked"></span>
+        {% else %}
+        <span class="subnav-checklist-checkbox-unchecked"></span>
+        {% endif %}
+      </div>
+
+      <div class="subnav-checklist-row">
+      <p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v2/description" class=" govuk-link govuk-link--no-visited-state">Incident description</a></p>
+       {% if data['create-description-status'] %}
+        <span class="subnav-checklist-checkbox-checked"></span>
+        {% else %}
+        <span class="subnav-checklist-checkbox-unchecked"></span>
+        {% endif %}
+      </div>
+    
+      <div class="subnav-checklist-row">
+        <p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v2/reporter" class="govuk-link govuk-link--no-visited-state">Reporter</a></p>
+        {% if ((data['create-reporter-name']) and (data['create-reporter-email']) and (data['create-reporter-phone']) or (data['create-reporter-decline'])) and (data['create-reporter-contact']) and (data['create-reporter-photos']) %}
+        <span class="subnav-checklist-checkbox-checked"></span>
+        {% else %}
+        <span class="subnav-checklist-checkbox-unchecked"></span>
+        {% endif %}
+      </div>
+
+       <div class="subnav-checklist-row">
+        <p class="govuk-body govuk-!-margin-bottom-0 subnav-checklist-section-active"><b>Location of incident</b></p>
+        {% if (data['create-location']) %}
+        <span class="subnav-checklist-checkbox-checked"></span>
+        {% else %}
+        <span class="subnav-checklist-checkbox-unchecked"></span>
+        {% endif %}
+      </div>
+      {# -------- end subnav checklist -------- #}
+    </div>
+
+    <div class="subnav-checklist-content-container">
+      
+      {# -------- content -------- #}
+      <form action="../location-mapping-option" method="POST">
+      {% include "../includes/map-location-agent.html" %}
+      </form>
+
+      <div class="govuk-!-padding-bottom-6"></div>
+
+      <form action="../location-mapping-option" method="POST">
+      {% include "../includes/location-description-form-agent.html" %}
+      </form>
+
+      <form method="post" novalidate>
+        {{ govukButton({
+          text: "Save location"
+        }) }}
+      </form>
+  
+    </div>
+      
+  </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+

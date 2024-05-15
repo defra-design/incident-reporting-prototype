@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Subnav checklist" %}
+{% set pageName = "Incident description" %}
 
 {% block header %}
   {{ govukHeader({
@@ -61,7 +61,7 @@
           name: "create-description",
           rows: "12",
           label: {
-            text: "Incident description",
+            text: pageName,
             isPageHeading: true,
             classes: "govuk-label--l"
           },

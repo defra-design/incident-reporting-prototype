@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Subnav checklist" %}
+{% set pageName = "Reporter" %}
 
 {% block header %}
   {{ govukHeader({
@@ -57,7 +57,7 @@
 
       {% call govukFieldset({
         legend: {
-          text: "Reporter",
+          text: pageName,
           classes: "govuk-fieldset__legend--l",
           isPageHeading: true
         }
