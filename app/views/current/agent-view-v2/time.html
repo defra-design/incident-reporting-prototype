@@ -1,0 +1,76 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Time of incident" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Create an environmental problem report",
+    serviceUrl: "/",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+     
+  {% block content %}
+
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist/incident-type.html" %}
+    {% include "../includes/subnav-checklist/incident-description.html" %}
+    {% include "../includes/subnav-checklist/reporter.html" %}
+    {% include "../includes/subnav-checklist/location.html" %}
+    {% include "../includes/subnav-checklist/incident-time-active.html" %}
+    </div>
+    {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+      {# -------- content -------- #}
+      <form method="post" novalidate>
+        {{ govukRadios({
+          name: "create-time",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6"
+            }
+          },
+          value: data['create-time'],
+          items: [
+          {
+            value: "today",
+            text: "Today"
+          }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Save type"
+        }) }}
+      </form>
+    </div>
+      
+  </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
