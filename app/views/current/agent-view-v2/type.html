@@ -1,0 +1,137 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Subnav checklist" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Create an environmental problem report",
+    serviceUrl: "/",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+     
+  {% block content %}
+
+  <div class="subnav-checklist-flex-container">
+
+    <div class="subnav-checklist-nav-container">
+      {# -------- subnav checklist -------- #}
+      <div class="subnav-checklist-row subnav-checklist-row-first-item">
+      <p class="govuk-body govuk-!-margin-bottom-0 subnav-checklist-section-active"><b>Incident type</b></p>
+        {% if data['create-type'] %}
+        <span class="subnav-checklist-checkbox-checked"></span>
+        {% else %}
+        <span class="subnav-checklist-checkbox-unchecked"></span>
+        {% endif %}
+      </div>
+
+      <div class="subnav-checklist-row">
+      <p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v2/description" class=" govuk-link govuk-link--no-visited-state">Incident description</a></p>
+       {% if data['create-description-status'] %}
+        <span class="subnav-checklist-checkbox-checked"></span>
+        {% else %}
+        <span class="subnav-checklist-checkbox-unchecked"></span>
+        {% endif %}
+      </div>
+    
+      <div class="subnav-checklist-row">
+        <p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v2/reporter" class="govuk-link govuk-link--no-visited-state">Reporter</a></p>
+        {% if ((data['create-reporter-name']) and (data['create-reporter-email']) and (data['create-reporter-phone']) or (data['create-reporter-decline'])) and (data['create-reporter-contact']) and (data['create-reporter-photos']) %}
+        <span class="subnav-checklist-checkbox-checked"></span>
+        {% else %}
+        <span class="subnav-checklist-checkbox-unchecked"></span>
+        {% endif %}
+      </div>
+      {# -------- end subnav checklist -------- #}
+    </div>
+
+    <div class="subnav-checklist-content-container">
+      {# -------- content -------- #}
+      <form method="post" novalidate>
+        {{ govukRadios({
+          name: "create-type",
+          fieldset: {
+            legend: {
+              text: "Incident type",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6"
+            }
+          },
+          value: data['create-type'],
+          items: [
+          {
+            value: "smell",
+            text: "An unpleasant smell"
+          },
+          {
+            value: "water-pollution",
+            text: "Water pollution, including sewage"
+          },
+          {
+            value: "vermin",
+            text: "Vermin problem, for example rats or flies"
+          },
+          {
+            value: "damage",
+            text: "Deliberate damage to nature"
+          },
+          {
+            value: "invasive",
+            text: "An invasive species"
+          },
+          {
+            value: "littering",
+            text: "Litter"
+          },
+          {
+            value: "beach",
+            text: "Pollution on a beach"
+          },
+          {
+            value: "radioactive",
+            text: "Suspected radiation"
+          },
+          {
+            value: "mud",
+            text: "Problem with mud"
+          },
+          {
+            value: "traffic",
+            text: "Road traffic"
+          },
+          {
+            value: "reservoir",
+            text: "A problem in or with a reservoir"
+          }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Save type"
+        }) }}
+      </form>
+    </div>
+      
+  </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+

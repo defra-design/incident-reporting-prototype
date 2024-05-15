@@ -1,0 +1,62 @@
+.subnav-checklist-page-container
+{
+  max-width: 1100px;
+  margin-right: auto;
+  margin-left: auto;
+  @include govuk-responsive-padding(3, "left");
+  @include govuk-responsive-padding(3, "right");
+}
+
+.subnav-checklist-flex-container {
+  @include govuk-responsive-padding(2, "top");
+  display: flex;
+}
+
+.subnav-checklist-nav-container {
+  min-width: 240px;
+  @include govuk-responsive-padding(9, "right");
+}
+
+.subnav-checklist-content-container {
+  width: auto;
+  width: 100%;
+  @include govuk-responsive-padding(6, "left");
+}
+
+.subnav-checklist-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  align-content: center;
+  border-bottom: 1px solid govuk-colour("mid-grey");
+  padding-bottom: govuk-spacing(4);
+  padding-top: govuk-spacing(4);
+}  
+
+.subnav-checklist-row-first-item {
+  padding-top: govuk-spacing(0);
+}    
+
+.subnav-checklist-section-active {
+  color: govuk-colour("blue");
+}
+
+.subnav-checklist-checkbox-checked {
+  border: 1px solid govuk-colour("blue");
+  background-color: govuk-colour("blue");
+  background-image:url('/public/images/check-mark.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.subnav-checklist-checkbox-unchecked {
+  border: 1px solid govuk-colour("blue");
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
