@@ -18,6 +18,8 @@
      
   {% block content %}
 
+  {{ data | log }}
+
   <div class="subnav-checklist-flex-container">
 
     <div class="subnav-checklist-nav-container">
@@ -51,7 +53,7 @@
 
        <div class="subnav-checklist-row">
         <p class="govuk-body govuk-!-margin-bottom-0 subnav-checklist-section-active"><b>Location of incident</b></p>
-        {% if (data['create-location']) %}
+        {% if (data['point']) or (data['create-location-description']) %}
         <span class="subnav-checklist-checkbox-checked"></span>
         {% else %}
         <span class="subnav-checklist-checkbox-unchecked"></span>
@@ -62,22 +64,31 @@
 
     <div class="subnav-checklist-content-container">
       
-      {# -------- content -------- #}
-      <form action="../location-mapping-option" method="POST">
-      {% include "../includes/map-location-agent.html" %}
-      </form>
+    {# -------- content -------- #}
+    <form method="post" novalidate>
+    {% include "../includes/map-location-agent.html" %}
 
-      <div class="govuk-!-padding-bottom-6"></div>
+    <div class="govuk-!-padding-bottom-6"></div>
 
-      <form action="../location-mapping-option" method="POST">
-      {% include "../includes/location-description-form-agent.html" %}
-      </form>
+    {{ govukTextarea({
+      name: "create-location-description",
+      id: "create-location-description",
+      rows: "10",
+      label: {
+        text: "Describe the location",
+        classes: "govuk-label--m"
+      },
+      hint: {
+        html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+      },
+      value: data['create-location-description']
+    }) }}
 
-      <form method="post" novalidate>
-        {{ govukButton({
-          text: "Save location"
-        }) }}
-      </form>
+    {{ govukButton({
+      text: "Save location"
+    }) }}
+    
+    </form>
   
     </div>
       

@@ -28,8 +28,7 @@
   flex-direction: row;
   flex-wrap: nowrap;
   justify-content: space-between;
-  align-items: center;
-  align-content: center;
+  align-items: top;
   border-bottom: 1px solid govuk-colour("mid-grey");
   padding-bottom: govuk-spacing(4);
   padding-top: govuk-spacing(4);
@@ -39,24 +38,26 @@
   padding-top: govuk-spacing(0);
 }    
 
-.subnav-checklist-section-active {
-  color: govuk-colour("blue");
-}
-
 .subnav-checklist-checkbox-checked {
   border: 1px solid govuk-colour("blue");
   background-color: govuk-colour("blue");
   background-image:url('/public/images/check-mark.svg');
   background-repeat: no-repeat;
   background-position: center;
-  width: 20px;
-  height: 20px;
+  min-width: 1rem;
+  height: 1rem;
+  padding: 2px;
   margin: 0;
 }
 
 .subnav-checklist-checkbox-unchecked {
   border: 1px solid govuk-colour("blue");
-  width: 20px;
-  height: 20px;
+  min-width: 1rem;
+  height: 1rem;
+  padding: 2px;
   margin: 0;
+}
+
+.subnav-checklist-section-active {
+  color: govuk-colour("blue");
 }
