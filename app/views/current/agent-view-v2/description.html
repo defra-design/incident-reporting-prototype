@@ -19,46 +19,15 @@
   {% block content %}
 
   <div class="subnav-checklist-flex-container">
-
-    <div class="subnav-checklist-nav-container">
-      {# -------- subnav checklist -------- #}
-      <div class="subnav-checklist-row subnav-checklist-row-first-item">
-      <p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v2/type" class=" govuk-link govuk-link--no-visited-state">Incident type</a></p>
-      {% if data['create-type'] %}
-        <span class="subnav-checklist-checkbox-checked"></span>
-        {% else %}
-        <span class="subnav-checklist-checkbox-unchecked"></span>
-        {% endif %}
-      </div>
-
-      <div class="subnav-checklist-row">
-      <p class="govuk-body govuk-!-margin-bottom-0 subnav-checklist-section-active"><b>Incident description</b></p>
-        {% if data['create-description-status'] %}
-        <span class="subnav-checklist-checkbox-checked"></span>
-        {% else %}
-        <span class="subnav-checklist-checkbox-unchecked"></span>
-        {% endif %}
-      </div>
     
-      <div class="subnav-checklist-row">
-        <p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v2/reporter" class="govuk-link govuk-link--no-visited-state">Reporter</a></p>
-        {% if ((data['create-reporter-name']) and (data['create-reporter-email']) and (data['create-reporter-phone']) or (data['create-reporter-decline'])) and (data['create-reporter-contact']) and (data['create-reporter-photos']) %}
-        <span class="subnav-checklist-checkbox-checked"></span>
-        {% else %}
-        <span class="subnav-checklist-checkbox-unchecked"></span>
-        {% endif %}
-      </div>
-
-      <div class="subnav-checklist-row">
-        <p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v2/location" class="govuk-link govuk-link--no-visited-state">Location of incident</a></p>
-        {% if (data['create-location']) %}
-        <span class="subnav-checklist-checkbox-checked"></span>
-        {% else %}
-        <span class="subnav-checklist-checkbox-unchecked"></span>
-        {% endif %}
-      </div>
-      {# -------- end subnav checklist -------- #}
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist/incident-type.html" %}
+    {% include "../includes/subnav-checklist/incident-description-active.html" %}
+    {% include "../includes/subnav-checklist/reporter.html" %}
+    {% include "../includes/subnav-checklist/location.html" %}
     </div>
+    {# -------- end subnav checklist -------- #}
 
     <div class="subnav-checklist-content-container">
       {# -------- content -------- #}
