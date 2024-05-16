@@ -23,19 +23,220 @@
   }) }}
 {% endblock %}
 
-  {% block content %}
+{% block content %}
 
-  <div class="subnav-checklist-flex-container">
+{# -------------------- INCIDENT TYPE -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Incident type"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Change",
+          visuallyHiddenText: "incident type"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Incident type"
+      },
+      value: {
+        html: "Water pollution, including sewage"
+      }
+    }
+  ]
+}) }}
 
-    {# -------- content --------#}
-    <h1 class="govuk-heading-l">{{pageName}}</h1>
+{# -------------------- INCIDENT DESCRIPTION -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Incident description"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Change",
+          visuallyHiddenText: "incident description"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Incident description"
+      },
+      value: {
+        html: "Content that the user enters"
+      }
+    }
+  ]
+}) }}
 
-      
-  </div>
-  {% endblock %}
+{# -------------------- REPORTER -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Reporter"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Change",
+          visuallyHiddenText: "reporter details"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Name"
+      },
+      value: {
+        html: "Bob"
+      }
+    },
+    {
+      key: {
+        text: "Phone number"
+      },
+      value: {
+        html: "not given"
+      }
+    },
+    {
+      key: {
+        text: "Email address"
+      },
+      value: {
+        html: "bob@bob.com"
+      }
+    },
+    {
+      key: {
+        text: "Consent to contact"
+      },
+      value: {
+        html: "yes"
+      }
+    },
+    {
+      key: {
+        text: "Images or photos"
+      },
+      value: {
+        html: "yes"
+      }
+    }
+  ]
+}) }}
 
-  </main>
-  </div>
+{# -------------------- LOCATION OF INCIDENT -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Location of incident"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Change",
+          visuallyHiddenText: "location of incident"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Pin"
+      },
+      value: {
+        html: "pin dropped location or image?"
+      }
+    },
+    {
+      key: {
+        text: "Location desicription"
+      },
+      value: {
+        html: "not given"
+      }
+    }
+  ]
+}) }}
+
+{# -------------------- TIME OF INCIDENT -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Time of incident"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Change",
+          visuallyHiddenText: "time of incident"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        html: "16th May 2024"
+      }
+    },
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: "2pm"
+      }
+    },
+    {
+      key: {
+        text: "Reported an incident before"
+      },
+      value: {
+        html: "no"
+      }
+    },
+    {
+      key: {
+        text: "Noticed an incident before"
+      },
+      value: {
+        html: "yes"
+      }
+    }
+  ]
+}) }}
+
+{{ govukButton({
+  text: "Submit report"
+}) }}
+
+{% endblock %}
+
+</main>
+</div>
 {% endblock %}
 
 
