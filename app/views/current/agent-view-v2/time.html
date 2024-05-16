@@ -1,0 +1,189 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Time of incident" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Create an environmental problem report",
+    serviceUrl: "/",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+<div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+     
+  {% block content %}
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist/incident-type.html" %}
+    {% include "../includes/subnav-checklist/incident-description.html" %}
+    {% include "../includes/subnav-checklist/reporter.html" %}
+    {% include "../includes/subnav-checklist/location.html" %}
+    {% include "../includes/subnav-checklist/incident-time-active.html" %}
+    {{ govukButton({
+      text: "Submit report",
+      href: "submit",
+      classes: "govuk-button--secondary govuk-!-margin-top-6"
+    }) }}
+    </div>
+    {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+
+      {{ data | log }}
+
+      {# -------- content -------- #}
+      <form method="post" novalidate>
+
+      {% set todaytimeHtml %}
+      {{ govukInput({
+        id: "create-time-todaytime",
+        name: "create-time-todaytime",
+        classes: "govuk-input--width-5",
+        value: data['create-time-todaytime'],
+        label: {
+          text: "Approximate time (optional)"
+        },
+        hint: {
+          text: "For example, 9:30am or 2:55pm."
+        }
+      }) }}
+      {% endset -%}
+
+      {% set yesterdaytimeHtml %}
+      {{ govukInput({
+        id: "create-time-yesterdaytime",
+        name: "create-time-yesterdaytime",
+        classes: "govuk-input--width-5",
+        value: data['create-time-yesterdaytime'],
+        label: {
+          text: "Approximate time (optional)"
+        },
+        hint: {
+          text: "For example, 9:30am or 2:55pm."
+        }
+      }) }}
+      {% endset -%}
+
+      {{ govukRadios({
+        name: "create-time",
+        fieldset: {
+          legend: {
+            text: pageName,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6"
+          }
+        },
+        value: data['create-time'],
+        items: [
+        {
+          value: "today",
+          text: "Today",
+            conditional: {
+          html: todaytimeHtml
+        }
+        },
+          {
+          value: "yesterday",
+          text: "Yesterday",
+            conditional: {
+          html: yesterdaytimeHtml
+        }
+        },
+          {
+          value: "inlastweek",
+          text: "In the last week"
+        },
+          {
+          value: "beforethen",
+          text: "Before then"
+        },
+        {
+          divider: "or"
+        },
+        {
+          value: "notknown",
+          text: "Not known"
+        }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "create-time-reported-previously",
+        fieldset: {
+          legend: {
+            text: "Have you reported an incident here before?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        value: data['create-time-reported-previously'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "create-time-noticed-previously",
+        fieldset: {
+          legend: {
+            text: "Have you noticed an incident here before?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        value: data['create-time-noticed-previously'],
+        items: [
+          {
+            value: "yes-regularly",
+            text: "Yes, it happens regularly"
+          },
+          {
+            value: "yes-occasionally",
+            text: "Yes, now and then"
+          },
+          {
+            value: "no",
+            text: "No, this is the first time"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save answers"
+      }) }}
+    
+      </form>
+
+    </div>
+      
+  </div>
+  {% endblock %}
+
+  </main>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+

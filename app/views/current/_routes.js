@@ -632,4 +632,16 @@ router.post('/agent-signin', function (req, res) {
   }
 })
 
+//agent view v2
+
+router.post("/agent-view-v2/description", (req, res) => {
+  if (req.body.hasOwnProperty("complete")) {
+    req.session.data['create-description-status'] = true;
+  } else {
+    req.session.data['create-description-status'] = false;
+  }
+  res.redirect("description");
+});
+
+
 module.exports = router

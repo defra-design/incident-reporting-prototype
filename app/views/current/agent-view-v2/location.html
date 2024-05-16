@@ -1,0 +1,86 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Location of incident" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Create an environmental problem report",
+    serviceUrl: "/",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+     
+  {% block content %}
+
+  {{ data | log }}
+
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist/incident-type.html" %}
+    {% include "../includes/subnav-checklist/incident-description.html" %}
+    {% include "../includes/subnav-checklist/reporter.html" %}
+    {% include "../includes/subnav-checklist/location-active.html" %}
+    {% include "../includes/subnav-checklist/incident-time.html" %}
+    {{ govukButton({
+      text: "Submit report",
+      href: "submit",
+      classes: "govuk-button--secondary govuk-!-margin-top-6"
+    }) }}
+    </div>
+    {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+      
+    {# -------- content -------- #}
+    <form method="post" novalidate>
+    {% include "../includes/map-location-agent.html" %}
+
+    <div class="govuk-!-padding-bottom-6"></div>
+
+    {{ govukTextarea({
+      name: "create-location-description",
+      id: "create-location-description",
+      rows: "10",
+      label: {
+        text: "Describe the location",
+        classes: "govuk-label--m"
+      },
+      hint: {
+        html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+      },
+      value: data['create-location-description']
+    }) }}
+
+    {{ govukButton({
+      text: "Save location"
+    }) }}
+    
+    </form>
+  
+    </div>
+      
+  </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,50 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Submit report" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Create an environmental problem report",
+    serviceUrl: "/",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+     
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+  {% block content %}
+
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- content --------#}
+    <h1 class="govuk-heading-l">{{pageName}}</h1>
+
+      
+  </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
