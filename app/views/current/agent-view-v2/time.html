@@ -13,11 +13,10 @@
 {% endblock %}
 
 {% block main %}
-  <div class="subnav-checklist-page-container">
+<div class="subnav-checklist-page-container">
   <main class="govuk-main-wrapper" id="main-content" role="main">
      
   {% block content %}
-
   <div class="subnav-checklist-flex-container">
 
     {# -------- subnav checklist -------- #}
@@ -27,27 +26,51 @@
     {% include "../includes/subnav-checklist/reporter.html" %}
     {% include "../includes/subnav-checklist/location.html" %}
     {% include "../includes/subnav-checklist/incident-time-active.html" %}
+    {{ govukButton({
+      text: "Submit report",
+      href: "submit",
+      classes: "govuk-button--secondary govuk-!-margin-top-6"
+    }) }}
     </div>
     {# -------- end subnav checklist -------- #}
 
     <div class="subnav-checklist-content-container">
-    {# -------- content -------- #}
 
-    {% set timeinput %}
-    {{ govukInput({
-      id: "create-time-approxtime",
-      name: "create-time-approxtime",
-      classes: "govuk-!-width-one-third",
-      label: {
-        text: "Approximate time (optional)"
-      },
-      hint: {
-        text: "For example, 9:30am or 2:55pm."
-      }
-    }) }}
-    {% endset -%}
+      {{ data | log }}
 
-    <form method="post" novalidate>
+      {# -------- content -------- #}
+      <form method="post" novalidate>
+
+      {% set todaytimeHtml %}
+      {{ govukInput({
+        id: "create-time-todaytime",
+        name: "create-time-todaytime",
+        classes: "govuk-input--width-5",
+        value: data['create-time-todaytime'],
+        label: {
+          text: "Approximate time (optional)"
+        },
+        hint: {
+          text: "For example, 9:30am or 2:55pm."
+        }
+      }) }}
+      {% endset -%}
+
+      {% set yesterdaytimeHtml %}
+      {{ govukInput({
+        id: "create-time-yesterdaytime",
+        name: "create-time-yesterdaytime",
+        classes: "govuk-input--width-5",
+        value: data['create-time-yesterdaytime'],
+        label: {
+          text: "Approximate time (optional)"
+        },
+        hint: {
+          text: "For example, 9:30am or 2:55pm."
+        }
+      }) }}
+      {% endset -%}
+
       {{ govukRadios({
         name: "create-time",
         fieldset: {
@@ -63,21 +86,21 @@
           value: "today",
           text: "Today",
             conditional: {
-          html: timeinput
+          html: todaytimeHtml
         }
         },
-         {
+          {
           value: "yesterday",
           text: "Yesterday",
             conditional: {
-          html: timeinput
+          html: yesterdaytimeHtml
         }
         },
-         {
+          {
           value: "inlastweek",
           text: "In the last week"
         },
-         {
+          {
           value: "beforethen",
           text: "Before then"
         },
@@ -142,15 +165,16 @@
       {{ govukButton({
         text: "Save answers"
       }) }}
-    </form>
+    
+      </form>
 
-  </div>
+    </div>
       
   </div>
   {% endblock %}
 
   </main>
-  </div>
+</div>
 {% endblock %}
 
 

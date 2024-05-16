@@ -29,6 +29,11 @@
     {% include "../includes/subnav-checklist/reporter.html" %}
     {% include "../includes/subnav-checklist/location-active.html" %}
     {% include "../includes/subnav-checklist/incident-time.html" %}
+    {{ govukButton({
+      text: "Submit report",
+      href: "submit",
+      classes: "govuk-button--secondary govuk-!-margin-top-6"
+    }) }}
     </div>
     {# -------- end subnav checklist -------- #}
 

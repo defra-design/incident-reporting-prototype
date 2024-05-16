@@ -27,12 +27,17 @@
     {% include "../includes/subnav-checklist/reporter-active.html" %}
     {% include "../includes/subnav-checklist/location.html" %}
     {% include "../includes/subnav-checklist/incident-time.html" %}
+    {{ govukButton({
+      text: "Submit report",
+      href: "submit",
+      classes: "govuk-button--secondary govuk-!-margin-top-6"
+    }) }}
     </div>
     {# -------- end subnav checklist -------- #}
 
     <div class="subnav-checklist-content-container">
       {# -------- content -------- #}
-      <form method="post" novaliReporterdate>
+      <form method="post" novalidate>
 
       {% call govukFieldset({
         legend: {
@@ -133,8 +138,6 @@
       {{ govukButton({
         text: "Save reporter"
       }) }}
-
-
 
       </form>
     </div>
