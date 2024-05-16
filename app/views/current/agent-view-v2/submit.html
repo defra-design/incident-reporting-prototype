@@ -144,6 +144,10 @@
 }) }}
 
 {# -------------------- LOCATION OF INCIDENT -------------------- #}
+{% set locationMap %}
+<img src="/public/images/map-CYA.png" alt="" width="75%">
+{% endset %}
+
 {{ govukSummaryList({
   card: {
     title: {
@@ -165,9 +169,9 @@
         text: "Pin"
       },
       value: {
-        html: "pin dropped location or image?"
+      html: locationMap
       }
-    },
+    } if data.point,
     {
       key: {
         text: "Location description"
@@ -209,9 +213,17 @@
         text: "Time"
       },
       value: {
-        html: data['create-time-approxtime']
+        html: data['create-time-todaytime']
       }
-    },
+    } if (data['create-time'] == "today"),
+        {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-yesterdaytime']
+      }
+    } if (data['create-time'] == "yesterday"),
     {
       key: {
         text: "Reported an incident before"
