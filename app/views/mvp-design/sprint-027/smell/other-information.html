@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  Is there anything else you'd like to add – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -15,6 +15,7 @@
       {{ govukTextarea({
         name: "otherInfo",
         id: "otherInfo",
+        rows: "10",
         label: {
           text: "Is there anything else you'd like to add (optional)?",
           classes: "govuk-label--l",
@@ -23,7 +24,7 @@
       }) }}
 
       {{ govukButton({
-        text: "Continue"
+        text: "Finish and send"
       }) }}
 
       </form>
