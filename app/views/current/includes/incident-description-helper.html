@@ -1,19 +1,26 @@
 
   <div id="more-detail-hint" class="govuk-hint">
     {% if (data['create-type']=='smell') %}
-    <span>What does it smell like?<br />
-    How strong is the smell (can you smell it when breathing normally, all the time)?<br />
-    Has the smell stopped you from doing anything?<br />
-    How long has the smell been going on?</span>
+      Can you describe the smell?<br />
+      Do you know where the smell is coming from?<br />
+      If from agricultural activity (land spreading) is there a risk of the material getting into water?<br/>
+      Where is the smell coming from (name of site)?<br />
+      When did you first notice the smell (on this occasion)?<br />
+      Can you notice the smell when breathing normally?<br />
+      Are you having to keep windows and doors closed?<br />
+      Is the smell sticking to clothing and hair?<br />
+      Has the smell stopped you from doing anything (for example, going outside or using your garden)?<br />
+      Have you had to cover your face or nose?<br />
+      Has the smell made you leave the area where it is?
     {% elseif (data['create-type']=='Water-pollution') %}
-    <span>What is the pollution (for example oil or milk, or a description)?<br />
-If the pollution is fuel, what kind of fuel is it (if caller is unsure then list 'fuel')?<br />
-What does it look like (for example colour)?<br />
-Does it have a smell?<br />
-How big is the pollution (length or area)?<br />
-Are there any distressed or dead fish or wildlife?<br />
-Where is the pollution coming from?<br />
-How long has it been happening?</span>
+      What is the pollution (for example oil or milk, or a description)?<br />
+      If the pollution is fuel, what kind of fuel is it (if caller is unsure then list 'fuel')?<br />
+      What does it look like (for example colour)?<br />
+      Does it have a smell?<br />
+      How big is the pollution (length or area)?<br />
+      Are there any distressed or dead fish or wildlife?<br />
+      Where is the pollution coming from?<br />
+      How long has it been happening?
     {% else %}
     <p><a href="https://defra.sharepoint.com/teams/Team3360/SitePages/Pollution-in-a-watercourse.aspx" target="_new">Open the knowledge base</a>.</p>
     {% endif %}
