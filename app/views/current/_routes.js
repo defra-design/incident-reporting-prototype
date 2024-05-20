@@ -641,7 +641,11 @@ router.post("/agent-view-v2/description", (req, res) => {
     req.session.data['create-description-status'] = false;
   }
   res.redirect("description");
-});
+})
 
+router.get("/agent-view-v2/new-report", (req, res) => {
+    req.session.data = null
+res.redirect('type');
+});
 
 module.exports = router
