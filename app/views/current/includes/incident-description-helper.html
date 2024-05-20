@@ -1,20 +1,8 @@
 
-  <div id="more-detail-hint" class="govuk-hint">
-    {% if (data['create-type']=='smell') %}
-      Can you describe the smell?<br />
-      Do you know where the smell is coming from?<br />
-      If from agricultural activity (land spreading) is there a risk of the material getting into water?<br/>
-      Where is the smell coming from (name of site)?<br />
-      When did you first notice the smell (on this occasion)?<br />
-      Can you notice the smell when breathing normally?<br />
-      Are you having to keep windows and doors closed?<br />
-      Is the smell sticking to clothing and hair?<br />
-      Has the smell stopped you from doing anything (for example, going outside or using your garden)?<br />
-      Have you had to cover your face or nose?<br />
-      Has the smell made you leave the area where it is?
-    {% elseif (data['create-type']=='Water-pollution') %}
-      What is the pollution (for example oil or milk, or a description)?<br />
-      If the pollution is fuel, what kind of fuel is it (if caller is unsure then list 'fuel')?<br />
+  <div id="incident-description-hint" class="govuk-hint">
+    {% if (data['create-type']=='Water-pollution') %}
+      What is the pollution (for example oil or milk)?<br />
+      If fuel, what kind of fuel is it?<br />
       What does it look like (for example colour)?<br />
       Does it have a smell?<br />
       How big is the pollution (length or area)?<br />

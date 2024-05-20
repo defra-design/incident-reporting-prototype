@@ -1,0 +1,53 @@
+
+
+    {{ govukTextarea({
+      name: "create-description",
+      id: "create-description",
+      label: {
+        text: "Description of the smell",
+        classes: "govuk-label--m"
+      },
+      hint: {
+        text: "Ask: what is the smell like? Has it happened before? If the smell is agricultural and from land spreading, could it get in any water nearby? "
+      },
+      value: data['create-description']
+    }) }}
+
+    {{ govukTextarea({
+      name: "smell-source",
+      id: "smell-source",
+      label: {
+        text: "Source of smell",
+        classes: "govuk-label--m"
+      },
+      hint: {
+        text: "Ask: do you know the name and address of the business or site responsible? (The customer must identify a regulated site. Otherwise refer customer to their local council.)"
+      },
+      value: data['smell-source']
+    }) }}
+
+    {{ govukTextarea({
+      name: "smell-strength",
+      id: "smell-strength",
+      label: {
+        text: "Strength of smell",
+        classes: "govuk-label--m"
+      },
+      hint: {
+        text: "Ask: can you smell the smell when breathing normally? Do you have to keep doors and windows closed? Does it stick to your clothes or hair? Have you had to cover your nose and mouth?"
+      },
+      value: data['smell-strength']
+    }) }}
+
+    {{ govukTextarea({
+      name: "smell-impact",
+      id: "smell-impact",
+      label: {
+        text: "Impact of the smell",
+        classes: "govuk-label--m"
+      },
+      hint: {
+        text: "Ask: have you not been able to use your garden? Have you had to cancel or not attend any events? Have you been forced to avoid or leave the area of the smell? Has it caused any illness?"
+      },
+      value: data['smell-impact']
+    }) }}

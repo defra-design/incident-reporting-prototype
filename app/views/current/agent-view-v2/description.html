@@ -45,8 +45,12 @@
               Incident description
             </label>
           </h1>
-          {% include "../includes/incident-description-helper.html" %}
-          <textarea class="govuk-textarea" id="create-description name="create-description" rows="12" aria-describedby="incident-description-hint"></textarea>
+          {% if (data['create-type']=='Odour') %}
+            {% include "../includes/agent-odour-report-form.html" %}
+          {% else %}
+            {% include "../includes/incident-description-helper.html" %}
+            <textarea class="govuk-textarea" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+          {% endif %}
         </div>
 
         <div class="govuk-button-group">
