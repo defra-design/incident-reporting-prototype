@@ -26,17 +26,17 @@
           }) }}
           {% endset -%}
 
+          {% set otherHtml %}
+
+          {% endset -%}
         {{ govukCheckboxes({
           name: "waterquality-substance",
           fieldset: {
             legend: {
-              text:  "What do you think is in the water?",
+              text:  "What do you think the pollution is?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
-          },
-          hint: {
-            html: "This can help us locate where the pollution may be coming from and decide how to deal with it."
           },
           items: [
           {
@@ -57,7 +57,7 @@
             },
             {
               value: "other",
-              text: "Another substance",
+              text: "Something else",
               conditional: {
                   html: otherHtml
                   }
