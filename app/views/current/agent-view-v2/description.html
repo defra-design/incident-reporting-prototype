@@ -15,11 +15,11 @@
 {% block main %}
   <div class="subnav-checklist-page-container">
   <main class="govuk-main-wrapper" id="main-content" role="main">
-     
+
   {% block content %}
 
   <div class="subnav-checklist-flex-container">
-    
+
     {# -------- subnav checklist -------- #}
     <div class="subnav-checklist-nav-container">
     {% include "../includes/subnav-checklist/incident-type.html" %}
@@ -37,31 +37,25 @@
 
     <div class="subnav-checklist-content-container">
       {# -------- content -------- #}
-      
-      <form method="post" novalidate>
 
-        {{ govukTextarea({
-          id: "create-description",
-          name: "create-description",
-          rows: "12",
-          label: {
-            text: pageName,
-            isPageHeading: true,
-            classes: "govuk-label--l"
-          },
-          hint: {
-            text: "Hint text depending on type"
-          },
-          value: data['create-description']
-        }) }}
+      <form method="post" novalidate>
+        <div class="govuk-form-group">
+          <h1 class="govuk-label-wrapper">
+            <label class="govuk-label govuk-label--l" for="more-detail">
+              Incident description
+            </label>
+          </h1>
+          {% include "../includes/incident-description-helper.html" %}
+          <textarea class="govuk-textarea" id="create-description name="create-description" rows="12" aria-describedby="incident-description-hint"></textarea>
+        </div>
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Save description",
+            text: "Description complete",
             name: "complete"
           }) }}
           {{ govukButton({
-            text: "Save as draft",
+            text: "Save and return later",
             name: "save",
             classes: "govuk-button--secondary"
           }) }}
@@ -74,8 +68,3 @@
   </main>
   </div>
 {% endblock %}
-
-
-
-
-

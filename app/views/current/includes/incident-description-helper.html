@@ -1,0 +1,20 @@
+
+  <div id="more-detail-hint" class="govuk-hint">
+    {% if (data['create-type']=='smell') %}
+    <span>What does it smell like?<br />
+    How strong is the smell (can you smell it when breathing normally, all the time)?<br />
+    Has the smell stopped you from doing anything?<br />
+    How long has the smell been going on?</span>
+    {% elseif (data['create-type']=='Water-pollution') %}
+    <span>What is the pollution (for example oil or milk, or a description)?<br />
+If the pollution is fuel, what kind of fuel is it (if caller is unsure then list 'fuel')?<br />
+What does it look like (for example colour)?<br />
+Does it have a smell?<br />
+How big is the pollution (length or area)?<br />
+Are there any distressed or dead fish or wildlife?<br />
+Where is the pollution coming from?<br />
+How long has it been happening?</span>
+    {% else %}
+    <p><a href="https://defra.sharepoint.com/teams/Team3360/SitePages/Pollution-in-a-watercourse.aspx" target="_new">Open the knowledge base</a>.</p>
+    {% endif %}
+  </div>
