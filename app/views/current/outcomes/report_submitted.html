@@ -1,0 +1,28 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Confirmation page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {{ govukPanel({
+        titleText: "Report submitted",
+        html: "This incident has been added to NIRs<br/> Reference WP-8927346"
+      }) }}
+      <!--
+
+      <p><a style="text-decoration:none" href='./emails/GOVemail.html'><font color="#d4d2d2">See email confirmation</font></a></p>
+      <p>
+        <a href="#">What did you think of this service?</a> (takes 30 seconds)
+      </p> -->
+      <p><a href="../agent-view-v2/type">Start another report</a></p>
+
+
+    </div>
+  </div>
+
+{% endblock %}

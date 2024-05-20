@@ -15,7 +15,7 @@
 {% block main %}
   <div class="subnav-checklist-page-container">
   <main class="govuk-main-wrapper" id="main-content" role="main">
-     
+
   {% block content %}
 
   <div class="subnav-checklist-flex-container">
@@ -75,14 +75,14 @@
         },
         classes: "govuk-input--width-10 govuk-!-margin-bottom-3",
         value: data['create-reporter-phone']
-      }) }}    
+      }) }}
 
       {{ govukCheckboxes({
         name: "create-reporter-decline",
         items: [
           {
             value: "create-reporter-decline",
-            text: "Declined to give contact information, or only partial information given"
+            text: "Reporter did not give contact information, or only partial information given"
           }
         ],
         values: data['create-reporter-decline']
@@ -146,8 +146,3 @@
   </main>
   </div>
 {% endblock %}
-
-
-
-
-

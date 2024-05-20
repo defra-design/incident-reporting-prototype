@@ -15,7 +15,7 @@
 {% block main %}
 <div class="subnav-checklist-page-container">
   <main class="govuk-main-wrapper" id="main-content" role="main">
-     
+
   {% block content %}
   <div class="subnav-checklist-flex-container">
 
@@ -119,7 +119,7 @@
         name: "create-time-reported-previously",
         fieldset: {
           legend: {
-            text: "Have you reported an incident here before?",
+            text: "Have you reported this problem before?",
             classes: "govuk-fieldset__legend--m"
           }
         },
@@ -141,7 +141,7 @@
         name: "create-time-noticed-previously",
         fieldset: {
           legend: {
-            text: "Have you noticed an incident here before?",
+            text: "Have you noticed this problem at this location before?",
             classes: "govuk-fieldset__legend--m"
           }
         },
@@ -165,25 +165,14 @@
       {{ govukButton({
         text: "Save answers"
       }) }}
-    
+
       </form>
 
     </div>
-      
+
   </div>
   {% endblock %}
 
   </main>
 </div>
 {% endblock %}
-
-
-
-
-
-
-
-
-
-
-

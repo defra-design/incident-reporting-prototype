@@ -15,7 +15,7 @@
 {% block main %}
   <div class="subnav-checklist-page-container">
   <main class="govuk-main-wrapper" id="main-content" role="main">
-     
+
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
@@ -246,7 +246,8 @@
 
 
 {{ govukButton({
-  text: "Submit report"
+  text: "Submit report",
+  href: "../outcomes/report_submitted"
 }) }}
 </div>
 {% endblock %}
@@ -254,14 +255,3 @@
 </main>
 </div>
 {% endblock %}
-
-
-
-
-
-
-
-
-
-
-
