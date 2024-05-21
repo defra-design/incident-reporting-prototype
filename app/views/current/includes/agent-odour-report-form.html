@@ -8,7 +8,8 @@
         classes: "govuk-label--m"
       },
       hint: {
-        text: "Ask: what is the smell like? If the smell is agricultural and from land spreading, could it get in any water nearby? "
+        html: "What's the smell like?<br />
+        If agricultural and from land spreading, could it get in any water nearby?"
       },
       value: data['create-description']
     }) }}
@@ -21,7 +22,8 @@
         classes: "govuk-label--m"
       },
       hint: {
-        text: "Ask: do you know the name and address of the business or site responsible? (The customer must identify a regulated site. Otherwise refer customer to their local council.)"
+        html: "Where is the smell coming from (name the business or site responsible)?<br />
+         <strong>Note:</strong> Check if a regulated site or amenity. Otherwise refer caller to their local council."
       },
       value: data['smell-source']
     }) }}
@@ -34,7 +36,8 @@
         classes: "govuk-label--m"
       },
       hint: {
-        text: "Ask: can you smell the smell when breathing normally? Do you have to keep doors and windows closed? Does it stick to your clothes or hair? Have you had to cover your nose and mouth?"
+        html: "Can you smell the smell when breathing normally outside (odour rating 3)?<br />
+        Does it stick to your clothes or hair (4)?<br />Have you had to keep doors and windows closed? (4)<br />Do you have to hold your breath or cover your nose (6)?"
       },
       value: data['smell-strength']
     }) }}
@@ -47,7 +50,10 @@
         classes: "govuk-label--m"
       },
       hint: {
-        text: "Ask: have you not been able to use your garden? Have you had to cancel or not attend any events? Have you been forced to avoid or leave the area of the smell? Has it caused any illness?"
+        html: "Have you not been able to use your garden (odour rating 5)?<br />
+        Have you had to cancel any events or activities?<br />
+        Have you been forced to avoid or leave the area of the smell (6)?<br/>
+        Has it made anyone ill (6)?"
       },
       value: data['smell-impact']
     }) }}
