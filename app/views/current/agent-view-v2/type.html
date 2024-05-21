@@ -37,6 +37,9 @@
 
     <div class="subnav-checklist-content-container">
       {# -------- content -------- #}
+      {% set blockageHtml %}
+        <p><a href='location'>Check the location first</a> - this must be on a "main" river in England.</p>
+      {% endset %}
       <form method="post" novalidate>
         {{ govukRadios({
           name: "create-type",
@@ -59,7 +62,10 @@
           },
           {
             value: "blockage",
-            text: "Blockage in a watercourse"
+            text: "Blockage in a watercourse",
+            conditional: {
+              html: blockageHtml
+            }
           },
           {
             value: "flood",
