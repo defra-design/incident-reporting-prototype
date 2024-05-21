@@ -8,8 +8,16 @@
       How big is the pollution (length or area)?<br />
       Are there any distressed or dead fish or wildlife?<br />
       Where is the pollution coming from?<br />
-      How long has it been happening?
+      <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/Pollution-in-a-watercourse.aspx" target="_new">Open the knowledge base</a>
+    {% elseif (data['create-type']=='blockage') %}
+      What is causing the blockage?<br />
+      Is water building up behind the blockage?<br />
+      Is there a risk of flooding (if so, how soon may it flood)?<br />
+      <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/https://defra.sharepoint.com/teams/Team3360/SitePages/Blockage-in-a-watercourse.aspx" target="_new">Open the knowledge base</a>
+    {% elseif (data['create-type']=='vermin') %}
+
+      <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/https://defra.sharepoint.com/teams/Team3360/SitePages/Vermin,-pest-and-fly-infestations.aspx" target="_new">Open the knowledge base</a>
     {% else %}
-    <p><a href="https://defra.sharepoint.com/teams/Team3360/SitePages/Pollution-in-a-watercourse.aspx" target="_new">Open the knowledge base</a>.</p>
+    <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" target="_new">Open the knowledge base</a>.
     {% endif %}
   </div>
