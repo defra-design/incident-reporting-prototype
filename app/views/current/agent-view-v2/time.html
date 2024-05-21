@@ -5,7 +5,7 @@
 {% block header %}
   {{ govukHeader({
     homepageUrl: "/",
-    serviceName: "Create an environmental problem report",
+    serviceName: "Report an environmental problem: create a report",
     serviceUrl: "/",
     classes: "govuk-header__container--full-width",
     containerClasses: "subnav-checklist-page-container"
@@ -27,7 +27,7 @@
     {% include "../includes/subnav-checklist/location.html" %}
     {% include "../includes/subnav-checklist/incident-time-active.html" %}
     {{ govukButton({
-      text: "Submit report",
+      text: "Check and submit",
       href: "submit",
       classes: "govuk-button--secondary govuk-!-margin-top-6"
     }) }}

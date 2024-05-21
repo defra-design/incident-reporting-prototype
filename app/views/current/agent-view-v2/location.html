@@ -5,7 +5,7 @@
 {% block header %}
   {{ govukHeader({
     homepageUrl: "/",
-    serviceName: "Create an environmental problem report",
+    serviceName: "Report an environmental problem: create a report",
     serviceUrl: "/",
     classes: "govuk-header__container--full-width",
     containerClasses: "subnav-checklist-page-container"
@@ -15,7 +15,7 @@
 {% block main %}
   <div class="subnav-checklist-page-container">
   <main class="govuk-main-wrapper" id="main-content" role="main">
-     
+
   {% block content %}
 
   {{ data | log }}
@@ -30,7 +30,7 @@
     {% include "../includes/subnav-checklist/location-active.html" %}
     {% include "../includes/subnav-checklist/incident-time.html" %}
     {{ govukButton({
-      text: "Submit report",
+      text: "Check and submit",
       href: "submit",
       classes: "govuk-button--secondary govuk-!-margin-top-6"
     }) }}
@@ -38,7 +38,7 @@
     {# -------- end subnav checklist -------- #}
 
     <div class="subnav-checklist-content-container">
-      
+
     {# -------- content -------- #}
     <form method="post" novalidate>
     {% include "../includes/map-location-agent.html" %}
@@ -62,25 +62,14 @@
     {{ govukButton({
       text: "Save location"
     }) }}
-    
+
     </form>
-  
+
     </div>
-      
+
   </div>
   {% endblock %}
 
   </main>
   </div>
 {% endblock %}
-
-
-
-
-
-
-
-
-
-
-
