@@ -45,6 +45,18 @@
 
     <div class="govuk-!-padding-bottom-6"></div>
 
+    {% if (data['create-type']=='blockage') %}
+        {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+        {% set html %}
+        <p class="govuk-notification-banner__heading">
+          Blockage must be on a main river or advise caller to contact their council.
+          <a class="govuk-notification-banner__link" href="https://defra.sharepoint.com/teams/Team3360/SitePages/https://defra.sharepoint.com/teams/Team3360/SitePages/easimap.aspx" target="_new">Check if a main river on easimap</a>.
+        {% endset %}
+        {{ govukNotificationBanner({
+        html: html
+        }) }}
+    {% endif %}
+
     {{ govukTextarea({
       name: "create-location-description",
       id: "create-location-description",
