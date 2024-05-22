@@ -11,11 +11,22 @@
       <div class="govuk-form-group">
         <h1 class="govuk-label-wrapper">
           <label class="govuk-label govuk-label--l" for="location">
-            How far along the {{data['pollution-watertype']}} does the pollution spread?
+            How big is the pollution?
           </label>
         </h1>
+        <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-6" data-module="govuk-details">
+             <summary class="govuk-details__summary">
+               <span class="govuk-details__summary-text">
+                 Help with measuring
+               </span>
+             </summary>
+             <div class="govuk-details__text">
+               <img src="/public/images/length-help-measuring.png" alt="" width="75%">
+  
+             </div>
+           </details>
       </div>
-      <form class="form" action="reported" method="post">
+      <form class="form" action="width" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}

@@ -6,63 +6,58 @@
 
 {% block content %}
 
+
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+      <div class="govuk-form-group">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="location">
+            How big is the pollution?
+          </label>
+        </h1>
+        <div id="waste-hint" class="govuk-hint">
+          Estimate as best you can. We'll check if needed.
+        </div>
 
-      <form class="form" action="reported" method="post">
-
-        {% from "govuk/components/radios/macro.njk" import govukRadios %}
-        {% from "govuk/components/input/macro.njk" import govukInput %}
+        <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-6" data-module="govuk-details">
+             <summary class="govuk-details__summary">
+               <span class="govuk-details__summary-text">
+                Help with measuring
+               </span>
+             </summary>
+             <div class="govuk-details__text">
+               <img src="/public/images/area-help-measuring.svg" alt="" width="65%">
+  
+             </div>
+           </details>
+      </div>
+      <form class="form" action="width" method="post">
         {{ govukRadios({
-          name: "pollution-area",
-          fieldset: {
-            legend: {
-              html: "How big is the pollution?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
-            }
-          },
-          hint: {
-            text: "Estimate as best you can. We'll check if needed."
-          },
-          items: [
+        name: "pollution-area",
+        items: [
+        {
+          value: "under500",
+          text: "100 to 500 square metres (sq m)"
+        },
+        {
+          value: "500m",
+          text: "More than 500 sq m"
+        },
           {
-            value: "under500",
-            text: "100 to 500 square metres (sq m)"
+            divider: "or"
           },
           {
-            value: "500m",
-            text: "More than 500 sq m"
-          },
-            {
-              divider: "or"
-            },
-            {
-              value: "dunno",
-              text: "You do not know"
-            }
-          ]
+            value: "dunno",
+            text: "You do not know"
+          }
+        ]
         }) }}
-        <details class="govuk-details" data-module="govuk-details">
-          <summary class="govuk-details__summary">
-            <span class="govuk-details__summary-text">
-              Help with measuring
-            </span>
-          </summary>
-          <div class="govuk-details__text">
-            <p class="govuk-body govuk-caption-m govuk-hint">100 sq metres would be a 10 metre by 10 metre square. 10 metres is about the length of a double decker bus.</p>
-            <img src="/public/images/bus_bg.png" alt="">
-            <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is all in a single large patch, measure from where it starts to where it ends.</p>
-            <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in patches, estimate the whole area of water that would include all the pollution you've seen.</p>
-          </div>
-        </details>
-          {{ govukButton({
-            text: "Continue"
-          }) }}
 
+        {{ govukButton({
+          text: "Continue"
+        }) }}
       </form>
 
     </div>
   </div>
-
 {% endblock %}
