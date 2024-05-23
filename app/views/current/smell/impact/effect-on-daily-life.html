@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  How did the smell affect what you could do – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -12,7 +12,7 @@
       <form class="form" action="effect-on-health" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {% set otherHtml %}
         {{ govukInput({
@@ -27,30 +27,37 @@
         {% endset -%}
 
           {{ govukCheckboxes({
-            name: "leave",
+            classes: "govuk-checkboxes",
+            name: "distinct",
             fieldset: {
               legend: {
-                text: "Did any of the following happen, on this occasion?",
-                isPageHeading: true,
-                classes: "govuk-fieldset__legend--l"
+              text: "How did the smell affect what you could do?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
               }
             },
             items: [
             {
-              value: "cover",
-              text: "You had to cover your face or nose"
-            },
-            {
-              value: "clothes",
-              text: "The smell stuck to your clothers or hair"
-            },
-            {
               value: "windows",
-              text: "You had to keep windows and doors closed"
+              text: "You had to keep windows or doors closed"
+            },
+            {
+              value: "goingoutside",
+              text: "You could not use parts of your property, for example your garden"
             },
               {
-                value: "leave-area",
-                text: "You were not able to stay in your home"
+                value: "goingelsewhere",
+                text: "You put off doing something, for example going to the shops",
+                conditional: {
+                    html: otherHtml
+                    }
+              },
+              {
+                value: "cancel-event",
+                text: "You had to cancel, or could not attend, an event",
+                conditional: {
+                    html: otherHtml
+                    }
               },
               {
                 value: "other",
@@ -63,13 +70,12 @@
                 divider: "or"
               },
               {
-                value: "noActions",
-                text: "None of these",
-                behaviour: "exclusive"
+                value: "noimpact",
+                text: "None of these"
               }
+
             ]
           }) }}
-
 
           {{ govukButton({
             text: "Continue"

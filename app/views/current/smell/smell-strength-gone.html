@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  How strong was the smell – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -11,30 +11,42 @@
 
       <form class="form" action="impact/daily-life" method="post">
 
-        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/radios/macro.njk" import govukCheckboxes %}
 
-          {{ govukRadios({
+          {{ govukCheckboxes({
             classes: "govuk-radios",
             name: "noticeable",
             fieldset: {
               legend: {
-                text: "How noticeable was the smell this time?",
+                text: "How strong was the smell this time?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
             },
             items: [
-              {
-                value: "strong",
+            {
+              value: "intolerable",
+              text: "Intolerable - you had to leave the area of the smell"
+            },
+            {
+              value: "very-strong",
+              text: "So strong you had to cover your face and nose"
+            },
+            {
+              value: "strong",
+              text: "You could smell it on your clothes and hair"
+            },
+            {
+                value: "noticeable",
                 text: "You could smell it when breathing normally"
               },
               {
                 value: "persistent",
-                text: "You noticed it if you breathed in deeply"
+                text: "You could only smell it occsaionally or when you took a deep breath"
               },
               {
                 value: "faint",
-                text: "It was quite faint"
+                text: "Faint - you only noticed it if you tried"
               },
               {
                 value: "veryfaint",
