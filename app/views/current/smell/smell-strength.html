@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  How strong was the smell – {{ serviceName }} – GOV.UK Prototype Kit
+  How strong is the smell – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -9,36 +9,44 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="impact/effect-on-activity" method="post">
+      <form class="form" action="impact/daily-life" method="post">
 
-        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 
-          {{ govukRadios({
-            classes: "govuk-radios",
+          {{ govukCheckboxes({
+            classes: "govuk-checkboxes",
             name: "noticeable",
             fieldset: {
               legend: {
-                text: "How strong was the smell?",
+                text: "How strong is the smell this time?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
             },
             items: [
+            {
+              value: "intolerable",
+              text: "Intolerable - you have had to leave the area"
+            },
+            {
+              value: "very-strong",
+              text: "So strong you have to cover your face and nose"
+            },
+            {
+              value: "strong",
+              text: "You can smell it on your clothes and hair"
+            },
               {
-                value: "strong",
-                text: "You could smell it when breathing normally"
+                value: "noticeable",
+                text: "You can smell it when breathing normally"
               },
               {
                 value: "persistent",
-                text: "You noticed it when you breathed in deeply"
-              },
-              {
-                value: "faint",
-                text: "It was quite faint"
+                text: "You can only smell it occasionally or when you breathe in deeply"
               },
               {
                 value: "veryfaint",
-                text: "It was very faint - you could only really notice it if you tried"
+                text: "Faint - you can only smell it occasionally or if you try"
               }
             ]
           }) }}
