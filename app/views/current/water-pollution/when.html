@@ -8,7 +8,19 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
+      <div class="govuk-form-group">
+        <h1 class="govuk-label-wrapper">
+          {% if (data['reported']=='no') or (data['recurring']=='no') %}
+          <label class="govuk-label govuk-label--l" for="when">
+            When did you see the pollution?
+          </label>
+          {% else %}
+          <label class="govuk-label govuk-label--l" for="when">
+            When did you most recently see pollution here?
+          </label>
+          {% endif %}
+        </h1>
+      </div>
       <form class="form" action="../when-seen-answer" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
       {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
@@ -53,13 +65,6 @@
       {{ govukRadios({
         classes: "govuk-radios",
         name: "when",
-        fieldset: {
-          legend: {
-            text: "When did you most recently see pollution here?",
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
-          }
-        },
         items: [
           {
             value: "today",
