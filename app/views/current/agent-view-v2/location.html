@@ -39,8 +39,8 @@
 
     <div class="subnav-checklist-content-container">
 
-    {# -------- incident warning -------- #}
-      {% if (data['create-type']=='blockage') %}
+    {# -------- incident warning - notification banner -------- #}
+      {# {% if (data['create-type']=='blockage') %}
           {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
           {% set html %}
           <p class="govuk-notification-banner__heading">
@@ -50,8 +50,9 @@
           {{ govukNotificationBanner({
           html: html
           }) }}
-      {% endif %}
+      {% endif %} #}
     {# -------- end incident warning  -------- #}
+
 
     {# -------- content -------- #}
     <form method="post" novalidate>
