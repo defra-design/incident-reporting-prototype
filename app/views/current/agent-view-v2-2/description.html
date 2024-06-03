@@ -1,0 +1,74 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Incident description" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v2/type",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+  {% block content %}
+
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist/incident-type.html" %}
+    {% include "../includes/subnav-checklist/incident-description-active.html" %}
+    {% include "../includes/subnav-checklist/reporter.html" %}
+    {% include "../includes/subnav-checklist/location.html" %}
+    {% include "../includes/subnav-checklist/incident-time.html" %}
+    {{ govukButton({
+      text: "Check and submit",
+      href: "submit",
+      classes: "govuk-button--secondary govuk-!-margin-top-6"
+    }) }}
+    </div>
+    {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+      {# -------- content -------- #}
+
+      <form method="post" novalidate>
+        <div class="govuk-form-group">
+          <h1 class="govuk-label-wrapper">
+            <label class="govuk-label govuk-label--l" for="more-detail">
+              Incident description
+            </label>
+          </h1>
+          {% if (data['create-type']=='Odour') %}
+            {% include "../includes/agent-odour-report-form.html" %}
+          {% else %}
+            {% include "../includes/incident-description-helper.html" %}
+            <textarea class="govuk-textarea" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+          {% endif %}
+        </div>
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Description complete",
+            name: "complete"
+          }) }}
+          {{ govukButton({
+            text: "Save and return later",
+            name: "save",
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+      </form>
+    </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}
