@@ -8,6 +8,7 @@
           </label>
         </h1>
 
+        {% if (data['create-type']=='blockage') %}
         {% set insetHtml %}
         <p class="govuk-body">If the blockage is not on a main river, do not record an incident in NIRs. Advise the caller to contact their council.</p>
         <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/https://defra.sharepoint.com/teams/Team3360/SitePages/easimap.aspx" target="_new" class="govuk-link">Check for main rivers using easimap.</a>
@@ -17,7 +18,7 @@
           html: insetHtml,
           classes: "app-inset-text"
         }) }}
-
+        {% endif %}
       </div>
         <div class="map-and-search-group">
           <div class="search-group">
