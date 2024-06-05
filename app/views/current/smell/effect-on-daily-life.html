@@ -31,7 +31,7 @@
             name: "distinct",
             fieldset: {
               legend: {
-              text: "How did the smell affect what you could do?",
+              text: "Did you have to take any of the following actions because of the smell?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
               }
@@ -39,22 +39,26 @@
             items: [
             {
               value: "windows",
-              text: "You had to keep windows or doors closed"
+              text: "Leave the area of the smell"
+            },
+            {
+              value: "windows",
+              text: "Keep windows or doors closed"
             },
             {
               value: "goingoutside",
-              text: "You could not use parts of your property, for example your garden"
+              text: "Avoid using parts of your property, for example your garden"
             },
               {
                 value: "goingelsewhere",
-                text: "You put off doing something, for example going to the shops",
+                text: "Put off doing something, for example going to the shops",
                 conditional: {
                     html: otherHtml
                     }
               },
               {
                 value: "cancel-event",
-                text: "You had to cancel, or could not attend, an event",
+                text: "Cancel, or not attend an event",
                 conditional: {
                     html: otherHtml
                     }

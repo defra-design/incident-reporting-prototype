@@ -149,6 +149,18 @@ router.post('/smell-source-answer', function (req, res) {
   }
 })
 
+router.post('/source-details-answer', function (req, res) {
+
+  var response = req.session.data['smell-details']
+
+  if (response == 'no'){
+    res.redirect('outcomes/la_smell_unknownsource')
+  }
+  else {
+    res.redirect('smell/location')
+  }
+})
+
 router.post('/smells-source-answer', function (req, res) {
 
   var source = req.session.data['smell-source']

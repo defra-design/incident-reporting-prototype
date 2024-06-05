@@ -9,7 +9,6 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-
       <form class="form" action="../smell-regulated-answer" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
@@ -18,7 +17,7 @@
           name: "ea-regulated",
           fieldset: {
             legend: {
-              text: "What type of place is the smell coming from?",
+              text: "What type of place or activity is the smell coming from?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -30,15 +29,15 @@
           },
           {
             value: "industry",
-            text: "An industrial site, factory or large business, for example a food processing plant"
+            text: "A large industrial site, factory or business, for example a food processing plant"
           },
           {
             value: "wastespreading",
-            text: "Agricultural spreading of waste"
+            text: "Agricultural site or activity, for example muck spreading"
           },
           {
             value: "local",
-            text: "A small business, like a restaurant"
+            text: "A small local business, like a restaurant"
           },
           {
             value: "neighbour",

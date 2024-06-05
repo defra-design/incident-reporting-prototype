@@ -9,18 +9,12 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="location" method="post">
+      <form class="form" action="../source-details-answer" method="post">
       {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
       {% from "govuk/components/input/macro.njk" import govukInput %}
       {% from "govuk/components/fieldset/macro.njk" import govukFieldset %}
 
-      {% call govukFieldset({
-        legend: {
-          text: "Can you give details of where the smell is coming from?",
-          classes: "govuk-fieldset__legend--l",
-          isPageHeading: true
-        }
-      }) %}
+      {% set detailsHtml %}
 
         {{ govukInput({
           label: {
@@ -33,7 +27,7 @@
 
         {{ govukInput({
           label: {
-            text: 'Street and number (if possible)'
+            text: 'Street and number (if known)'
           },
           id: "address-line-2",
           name: "address-line-2",
@@ -52,7 +46,7 @@
 
         {{ govukInput({
           label: {
-            text: "Postcode"
+            text: "Postcode (if known)"
           },
           classes: "govuk-input--width-10",
           id: "address-postcode",
@@ -69,8 +63,36 @@
             isPageHeading: true
           }
         }) }}
+      {% endset %}
 
-      {% endcall %}
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "smell-details",
+        fieldset: {
+          legend: {
+            text: "Can you give details about the source of the smell?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "For example, an address or name of the business responsible or an exact description of the location."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            conditional: {
+                html: detailsHtml
+                }
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
       {{ govukButton({
         text: "Continue",
         isStartButton: false
