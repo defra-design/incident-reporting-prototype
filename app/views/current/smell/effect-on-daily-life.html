@@ -31,14 +31,14 @@
             name: "distinct",
             fieldset: {
               legend: {
-              text: "Did you have to take any of the following actions because of the smell?",
+              text: "Did you have to do any of the following because of the smell?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
               }
             },
             items: [
             {
-              value: "windows",
+              value: "leave",
               text: "Leave the area of the smell"
             },
             {
@@ -58,7 +58,7 @@
               },
               {
                 value: "cancel-event",
-                text: "Cancel, or not attend an event",
+                text: "Cancel, or not attend an event or planned activity",
                 conditional: {
                     html: otherHtml
                     }
