@@ -13,8 +13,8 @@
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 
-          {{ govukRadios({
-            classes: "govuk-radios",
+          {{ govukCheckboxes({
+            classes: "govuk-Checkboxes",
             name: "noticeable",
             fieldset: {
               legend: {
@@ -24,13 +24,21 @@
               }
             },
             items: [
+            {
+              value: "vstrong",
+              text: "So strong you have to hold your breath and move away from it"
+            },
+              {
+                value: "strong",
+                text: "Noticeable all the time"
+              },
               {
                 value: "noticeable",
-                text: "You can smell it when breathing normally"
+                text: "You smell it when breathing normally, outside"
               },
               {
                 value: "persistent",
-                text: "You can only smell it occasionally or when you breathe in deeply"
+                text: "You only smell it if you breathe in deeply, occasionally"
               },
               {
                 value: "veryfaint",
