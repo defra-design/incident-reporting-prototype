@@ -8,21 +8,20 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
+      <h1 class="govuk-heading-l">
+        {% if (data['current']=='yes') %}
+        How strong is the smell?
+        {% else %}
+        How strong was the smell?
+        {% endif %}
+      </h1>
       <form class="form" action="effect-on-daily-life" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 
           {{ govukCheckboxes({
             classes: "govuk-Checkboxes",
-            name: "noticeable",
-            fieldset: {
-              legend: {
-                text: "How strong is the smell?",
-                isPageHeading: true,
-                classes: "govuk-fieldset__legend--l"
-              }
-            },
+            name: "intensity",
             items: [
             {
               value: "vstrong",
