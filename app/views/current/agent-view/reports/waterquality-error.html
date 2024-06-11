@@ -12,11 +12,11 @@
           titleText: "There is a problem",
           errorList: [
           {
-            text: "Select yes if you've added this report to NIRs",
+            text: "Select yes if you've added this report to NIRS",
             href: "#nirsEntry"
           },
           {
-            text: "Check the NIRs number is correct - there is already a report with the same number",
+            text: "Check the NIRS number is correct - there is already a report with the same number",
             href: "#nirs-reference"
           }
           ]
@@ -40,10 +40,10 @@
             spellcheck: false,
             classes: "govuk-!-width-one-third",
             errorMessage: {
-              text: "Check the NIRs number is correct - there is already a report with the same number"
+              text: "Check the NIRS number is correct - there is already a report with the same number"
             },
             label: {
-              text: "NIRs reference number"
+              text: "NIRS reference number"
             }
           }) }}
           {% endset -%}
@@ -68,11 +68,11 @@
           id: "nirsEntry",
           name: "nirsEntry",
           errorMessage: {
-            text: "Select yes if you've added this report to NIRs"
+            text: "Select yes if you've added this report to NIRS"
           },
           fieldset: {
             legend: {
-              text: "Added to NIRs?",
+              text: "Added to NIRS?",
               classes: "govuk-fieldset__legend--l"
             }
           },
@@ -109,7 +109,7 @@
         </div>
         </dl>
         <h2 class="govuk-heading-l">Category</h2>
-        <p class="govuk-body govuk-hint">Give the category and reason for category given in NIRs.</p>
+        <p class="govuk-body govuk-hint">Give the category and reason for category given in NIRS.</p>
         <form class="form" action="#" method="post">
           {% from "govuk/components/radios/macro.njk" import govukRadios %}
           {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
