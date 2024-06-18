@@ -15,7 +15,7 @@
         How strong was the smell?
         {% endif %}
       </h1>
-      <form class="form" action="effect-on-daily-life" method="post">
+      <form class="form" action="inside" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 
@@ -23,25 +23,21 @@
             classes: "govuk-Checkboxes",
             name: "intensity",
             items: [
-            {
-              value: "vstrong",
-              text: "So strong you have to hold your breath and move away from it"
-            },
               {
-                value: "strong",
-                text: "Noticeable all the time"
+                value: "vfaint",
+                text: "Faint - you only notice it occasionally or on the wind"
               },
               {
                 value: "noticeable",
-                text: "You smell it when breathing normally, outside"
+                text: "Noticeable - you can smell it when breathing normally on entering the area, but it may fade"
               },
               {
-                value: "persistent",
-                text: "You only smell it if you breathe in deeply, occasionally"
+                value: "strong",
+                text: "Strong - you notice it all the time and it does not fade"
               },
               {
-                value: "veryfaint",
-                text: "Faint - you can only smell it if you try"
+                value: "vstrong",
+                text: "Very strong - you have to get away from the smell"
               }
             ]
           }) }}
