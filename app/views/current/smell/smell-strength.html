@@ -17,10 +17,10 @@
       </h1>
       <form class="form" action="inside" method="post">
 
-        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
           {{ govukCheckboxes({
-            classes: "govuk-Checkboxes",
+            classes: "govuk-Radios",
             name: "intensity",
             items: [
               {
@@ -29,11 +29,11 @@
               },
               {
                 value: "noticeable",
-                text: "Noticeable - you can smell it when breathing normally on entering the area, but it may fade"
+                text: "Noticeable - you can smell it when breathing normally, but can manage"
               },
               {
                 value: "strong",
-                text: "Strong - you notice it all the time and it does not fade"
+                text: "Strong - you notice it all the time"
               },
               {
                 value: "vstrong",
