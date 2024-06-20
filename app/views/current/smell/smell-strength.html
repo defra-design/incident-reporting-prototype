@@ -19,7 +19,7 @@
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
-          {{ govukCheckboxes({
+          {{ govukRadios({
             classes: "govuk-Radios",
             name: "intensity",
             items: [
@@ -29,11 +29,11 @@
               },
               {
                 value: "noticeable",
-                text: "Noticeable - you can smell it when breathing normally, but can manage"
+                text: "Distinct - you can smell it when breathing normally, and when entering the area"
               },
               {
                 value: "strong",
-                text: "Strong - you notice it all the time"
+                text: "Strong - it's noticebale all the time, you cannot ignore it"
               },
               {
                 value: "vstrong",
