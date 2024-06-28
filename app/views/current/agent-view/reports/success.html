@@ -7,23 +7,19 @@
 {% block content %}
 
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full-from-desktop">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Report complete</h1>
+      <p>This report has been marked complete. You can no longer make any changes. </p>
+      <p>Make sure the email linking to this report is moved to the 'done' folder.</p>
+      <p>You can <a href="#">close this window</a></p>
 
-      {{ govukPanel({
-        titleText: "Report complete"
-      }) }}
-      <p>You can close this window.</p>
-      <p>Remember to move the email alert for this report to the 'done' folder.</p>
+    </div>
       <!--
       <p><a href="public-report-{{ data['incidentType']}}">See your report and track the response status online</a></p>
       <p><a style="text-decoration:none" href='./emails/GOVemail.html'><font color="#d4d2d2">See email confirmation</font></a></p>
       <p>
         <a href="#">What did you think of this service?</a> (takes 30 seconds)
       </p> -->
-      <p><a href="/notices/feedback">Give feedback</a> on the service to help improve it.</p>
-
-
-    </div>
   </div>
 
 {% endblock %}
