@@ -135,53 +135,57 @@ router.post('/flood-source-answer', function (req, res) {
     }
   })
 
-// SMELLS
+// SMELL REMIT
 
 router.post('/smell-source-answer', function (req, res) {
 
   var source = req.session.data['smell-source']
+  var incidenttype = req.session.data['incidentType']
 
   if (source == 'no'){
     res.redirect('outcomes/la_smell_unknownsource')
   }
   else {
-    res.redirect('smell/smell-ea-amenity')
+    res.redirect(incidenttype+'/smell-ea-amenity')
   }
 })
 
 router.post('/source-details-answer', function (req, res) {
 
   var response = req.session.data['smell-details']
+  var incidenttype = req.session.data['incidentType']
 
   if (response == 'no'){
     res.redirect('outcomes/la_smell_unknownsource')
   }
   else {
-    res.redirect('smell/location')
+    res.redirect(incidenttype+'/location')
   }
 })
 
 router.post('/smells-source-answer', function (req, res) {
 
   var source = req.session.data['smell-source']
+  var incidenttype = req.session.data['incidentType']
 
   if (source == 'no'){
     res.redirect('outcomes/la_smell_unknownsource')
   }
   else {
-    res.redirect('smells/smell-description')
+    res.redirect(incidenttype+'/smell-description')
   }
 })
 
 router.post('/smell-hotsite-answer', function (req, res) {
 
   var source = req.session.data['hotsites']
+  var incidenttype = req.session.data['incidentType']
 
   if (source == 'no'){
     res.redirect('smell/smell-source-details')
   }
   else {
-    res.redirect('smell/location')
+    res.redirect(incidenttype+'/location')
   }
 })
 
@@ -197,7 +201,6 @@ router.post('/current-answer', function (req, res) {
   }
 })
 
-//smells
 router.post('/location-do-you-know-smells', function (req, res) {
 
   var check = req.session.data['location-check-smells']
@@ -213,12 +216,9 @@ router.post('/location-do-you-know-smells', function (req, res) {
 router.post('/smell-regulated-answer', function (req, res) {
 
   var amenity = req.session.data['ea-regulated']
-
-  if (amenity == 'wastesite'){
-    // Send user to next page
-    res.redirect('smell/smell-source-details')
-  }
-  else if (amenity == 'neighbour' || amenity == 'local') {
+  var incidenttype = req.session.data['incidentType']
+  
+  if (amenity == 'neighbour' || amenity == 'local') {
     // Send user to next page
     res.redirect('outcomes/la_smell_localsource')
   }
@@ -227,7 +227,7 @@ router.post('/smell-regulated-answer', function (req, res) {
     res.redirect('outcomes/la_smell_unknownsource')
   }
   else {
-    res.redirect('smell/smell-source-details')
+    res.redirect(incidenttype+'/smell-source-details')
   }
 })
 

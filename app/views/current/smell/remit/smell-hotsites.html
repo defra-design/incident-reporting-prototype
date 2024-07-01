@@ -1,0 +1,77 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../smell-hotsite-answer" method="post">
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+        {{ govukRadios({
+          name: "hotsites",
+          fieldset: {
+            legend: {
+              text: "Are you reporting on any of these sites?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "wq",
+            text: "Walley's Quarry, near Newcastle-under-lyme"
+          },
+          {
+            value: "trans",
+            text: "Transwaste South Landfill, Fleetwood"
+          },
+          {
+            value: "aycliffe",
+            text: "Aycliffe Quarry Landfill, County Durham"
+          },
+          {
+            value: "will",
+            text: "Biowise, Hull"
+          },
+          {
+            value: "bletch",
+            text: "Bletchfield Landfill, East Anglia"
+          },
+          {
+            value: "peck",
+            text: "Peckfield Landfill, near Leeds"
+          },
+          {
+            value: "pils",
+            text: "Pilsworth South Landfill, Bury"
+          },
+          {
+            value: "will",
+            text: "Staffordshire Waste recycling, Hull"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "no",
+            text: "None of these"
+          }
+
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
