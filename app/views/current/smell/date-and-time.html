@@ -8,7 +8,13 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
+      <h1 class="govuk-heading-l">
+        {% if (data['recurring']=='yes') %}
+        When did you first notice the smell, on this occasion?
+        {% else %}
+        When did you first notice the smell?
+        {% endif %}
+      </h1>
       <form class="form" action="current" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
       {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
@@ -120,16 +126,6 @@
       {{ govukRadios({
         classes: "govuk-radios",
         name: "current",
-        fieldset: {
-          legend: {
-            text: "When did you notice the smell here?",
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
-          }
-        },
-        hint: {
-          html: "If the smell comes and goes, this means the most recent time you noticed the smell."
-        },
         items: [
           {
             value: "today",
