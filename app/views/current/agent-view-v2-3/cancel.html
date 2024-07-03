@@ -1,0 +1,38 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Cancel report" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v2/type",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+{% block content %}
+<div class="subnav-submit-page-container">
+
+<h1 class="govuk-heading-l">{{pageName}}</h1>
+
+<p class="govuk-body">This will delete all the data that has been entered.</p>
+
+{{ govukButton({
+  text: "Cancel report",
+  href: "new-report", 
+  classes: "govuk-button--warning"
+}) }}
+
+</div>
+{% endblock %}
+
+
+</main>
+</div>
+{% endblock %}

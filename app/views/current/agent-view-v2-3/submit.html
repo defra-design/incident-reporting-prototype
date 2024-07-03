@@ -1,0 +1,270 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Check and submit report" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v2/type",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="subnav-submit-page-container">
+
+<div class="subnav-submit-button-container">
+  <div>
+    <h1 class="govuk-heading-l">{{pageName}}</h1>
+  </div>
+  <div>
+    {{ govukButton({
+    text: "Submit report",
+    href: "report_submitted"
+    }) }}
+  </div>
+</div>
+
+{# -------------------- INCIDENT DESCRIPTION -------------------- #}
+<div class="govuk-summary-card">
+  <div class="govuk-summary-card__title-wrapper">
+    <h2 class="govuk-summary-card__title">
+      Incident description
+    </h2>
+    <ul class="govuk-summary-card__actions">
+      <li class="govuk-summary-card__action">
+        <a class="govuk-link" href="description">Change<span class="govuk-visually-hidden"> incident description</span></a>
+      </li>
+    </ul>
+  </div>
+  <div class="govuk-summary-card__content">
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dd class="govuk-summary-list__value">
+          {{data['create-description']}}<br />
+        </dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+{# -------------------- INCIDENT TYPE -------------------- #}
+<div class="govuk-summary-card">
+  <div class="govuk-summary-card__title-wrapper">
+    <h2 class="govuk-summary-card__title">
+      Incident type
+    </h2>
+    <ul class="govuk-summary-card__actions">
+      <li class="govuk-summary-card__action">
+        <a class="govuk-link" href="type">Change<span class="govuk-visually-hidden"> incident type</span></a>
+      </li>
+    </ul>
+  </div>
+  <div class="govuk-summary-card__content">
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dd class="govuk-summary-list__value">
+          {{data['create-type']}}
+        </dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+{# -------------------- REPORTER -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Reporter"
+    },
+    actions: {
+      items: [
+        {
+          href: "reporter",
+          text: "Change",
+          visuallyHiddenText: "reporter details"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "First name"
+      },
+      value: {
+        html: data['create-reporter-first-name']
+      }
+    },
+  {
+      key: {
+        text: "Last name"
+      },
+      value: {
+        html: data['create-reporter-last-name']
+      }
+    },
+    {
+      key: {
+        text: "Phone number"
+      },
+      value: {
+        html: data['create-reporter-phone']
+      }
+    },
+    {
+      key: {
+        text: "Email address"
+      },
+      value: {
+        html: data['create-reporter-email']
+      }
+    },
+    {
+      key: {
+        text: "Date notified"
+      },
+      value: {
+        html: data['create-date-notified']
+      }
+    },
+    {
+      key: {
+        text: "Consent to contact"
+      },
+      value: {
+        html: data['create-reporter-contact']
+      }
+    },
+    {
+      key: {
+        text: "Images or photos"
+      },
+      value: {
+        html: data['create-reporter-photos']
+      }
+    }
+  ]
+}) }}
+
+{# -------------------- LOCATION OF INCIDENT -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Location of incident"
+    },
+    actions: {
+      items: [
+        {
+          href: "location",
+          text: "Change",
+          visuallyHiddenText: "location of incident"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "National grid reference"
+      },
+      value: {
+        html: data['create-location-gridref']
+      }
+    } if data['create-location-gridref'],
+    {
+      key: {
+        text: "Location description"
+      },
+      value: {
+        html: data['create-location-description']
+      }
+    } if data['create-location-description']
+  ]
+}) }}
+
+{# -------------------- DATE REPORTED -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Date observed"
+    },
+    actions: {
+      items: [
+        {
+          href: "date",
+          text: "Change",
+          visuallyHiddenText: "time of incident"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        html: data['create-time']
+      }
+    },
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-todaytime']
+      }
+    } if (data['create-time'] == "today"),
+        {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-yesterdaytime']
+      }
+    } if (data['create-time'] == "yesterday"),
+    {
+      key: {
+        text: "Reported an incident before"
+      },
+      value: {
+        html: data['create-time-reported-previously']
+      }
+    },
+    {
+      key: {
+        text: "Noticed an incident before"
+      },
+      value: {
+        html: data['create-time-noticed-previously']
+
+      }
+    }
+  ]
+}) }}
+
+
+{{ govukButton({
+  text: "Submit report",
+  href: "report_submitted"
+}) }}
+</div>
+{% endblock %}
+
+</main>
+</div>
+{% endblock %}
