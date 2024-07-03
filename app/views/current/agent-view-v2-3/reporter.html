@@ -1,0 +1,225 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Reporter" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v2-3/description",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+  {% block content %}
+
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist/incident-description.html" %}
+    {% include "../includes/subnav-checklist/incident-type.html" %}
+    {% include "../includes/subnav-checklist/reporter-active.html" %}
+    {% include "../includes/subnav-checklist/location.html" %}
+    {% include "../includes/subnav-checklist/incident-date.html" %}
+    {{ govukButton({
+      text: "Check and submit",
+      href: "submit",
+      classes: "govuk-button govuk-!-margin-top-6"
+    }) }}
+    {{ govukButton({
+      text: "Cancel report",
+      href: "cancel",
+      classes: "govuk-button--secondary"
+    }) }}
+    </div>
+    {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+      {# -------- content -------- #}
+      <form method="post" novalidate>
+
+      {% call govukFieldset({
+        legend: {
+          text: pageName,
+          classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-5",
+          isPageHeading: true
+        }
+      }) %}
+
+      {{ govukInput({
+        id: "create-reporter-first-name",
+        name: "create-reporter-first-name",
+        label: {
+          text: "First name"
+        },
+        classes: "govuk-!-width-three-quarters",
+        value: data['create-reporter-first-name']
+      }) }}
+
+       {{ govukInput({
+        id: "create-reporter-last-name",
+        name: "create-reporter-last-name",
+        label: {
+          text: "Last name"
+        },
+        classes: "govuk-!-width-three-quarters",
+        value: data['create-reporter-last-name']
+      }) }}
+
+      {{ govukInput({
+        id: "create-reporter-email",
+        name: "create-reporter-email",
+        label: {
+          text: "Email"
+        },
+        classes: "govuk-!-width-three-quarters",
+        value: data['create-reporter-email']
+      }) }}
+
+      {{ govukInput({
+        id: "create-reporter-phone",
+        name: "create-reporter-phone",
+        label: {
+          text: "Phone number"
+        },
+        classes: "govuk-input--width-10 govuk-!-margin-bottom-3",
+        value: data['create-reporter-phone']
+      }) }}
+
+      {{ govukCheckboxes({
+        name: "create-reporter-decline",
+        items: [
+          {
+            value: "create-reporter-decline",
+            text: "Reporter did not give contact information, or only partial information given"
+          }
+        ],
+        values: data['create-reporter-decline']
+      }) }}
+
+      {% endcall %}
+
+      <div class="govuk-!-padding-bottom-3"></div>
+
+
+      {# ------------- Date notified ------------- #}
+      {% set earlierDateHtml %}
+      {{ govukDateInput({
+        id: "create-date-notified-earlierdate",
+        namePrefix: "create-date-notified-earlierdate",
+        fieldset: {
+          legend: {
+            text: "Date"
+          }
+        }
+      }) }}
+      {{ govukInput({
+        id: "create-date-notified-earliertime",
+        name: "create-date-notified-earliertime",
+        classes: "govuk-input--width-5",
+        value: data['create-date-notified-earliertime'],
+        label: {
+          text: "Approximate time (optional)"
+        },
+        hint: {
+          text: "For example, 9:30am or 2:55pm."
+        }
+      }) }}
+      {% endset -%}
+
+      {{ govukRadios({
+        name: "create-date-notified",
+        fieldset: {
+          legend: {
+            text: "Date notified",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        hint: {
+          text: "When the reporter notified us about the incident"
+        },
+        value: data['create-date-notified'],
+        items: [
+        {
+          value: "now",
+          text: "Now"
+        },
+        {
+          value: "another-time",
+          text: "An earlier date",
+          conditional: {
+          html: earlierDateHtml
+          }
+        }
+      ]
+      }) }}
+      {# ------------- end Date notified ------------- #}
+
+
+      <div class="govuk-!-padding-bottom-3"></div>
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "create-reporter-contact",
+        fieldset: {
+          legend: {
+            text: "Can be contacted if needed",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        value: data['create-reporter-contact'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes — check phone or email"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      <div class="govuk-!-padding-bottom-3"></div>
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "create-reporter-photos",
+        fieldset: {
+          legend: {
+            text: "Has photos or videos of problem",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        value: data['create-reporter-photos'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes — check email"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save",
+        name: "save",
+        classes: "govuk-button"
+      }) }}
+
+      </form>
+    </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}

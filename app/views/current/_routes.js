@@ -660,4 +660,11 @@ router.get("/agent-view-v2/new-report", (req, res) => {
 res.redirect('type');
 });
 
+//agent view v2-3
+
+router.get("/agent-view-v2-3/new-report", (req, res) => {
+    req.session.data = null
+res.redirect('description');
+});
+
 module.exports = router

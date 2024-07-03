@@ -1,0 +1,89 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Location of incident" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v2-3/description",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+  {% block content %}
+
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist/incident-description.html" %}
+    {% include "../includes/subnav-checklist/incident-type.html" %}
+    {% include "../includes/subnav-checklist/reporter.html" %}
+    {% include "../includes/subnav-checklist/location-active.html" %}
+    {% include "../includes/subnav-checklist/incident-date.html" %}
+    {{ govukButton({
+      text: "Check and submit",
+      href: "submit",
+      classes: "govuk-button govuk-!-margin-top-6"
+    }) }}
+    {{ govukButton({
+      text: "Cancel report",
+      href: "cancel",
+      classes: "govuk-button--secondary"
+    }) }}
+    </div>
+    {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+
+    {# -------- content -------- #}
+    <form method="post" novalidate>
+
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-5">{{pageName}}</h1>
+
+    {{ govukInput({
+      name: "create-location-gridref",
+      id: "create-location-gridref",
+      label: {
+        text: "National grid reference"
+      },
+      classes: "govuk-input--width-10",
+      value: data['create-location-gridref']
+    }) }}
+
+    {{ govukTextarea({
+      name: "create-location-description",
+      id: "create-location-description",
+      rows: "8",
+      label: {
+        text: "Describe the location (optional)",
+        classes: "govuk-label--m"
+      },
+      hint: {
+        html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+      },
+      value: data['create-location-description']
+    }) }}
+
+      {{ govukButton({
+        text: "Save",
+        name: "save",
+        classes: "govuk-button"
+      }) }}
+
+    </form>
+
+    </div>
+
+  </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}
