@@ -6,7 +6,7 @@
   {{ govukHeader({
     homepageUrl: "/",
     serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/",
+    serviceUrl: "/current/agent-view-v2-3/description",
     classes: "govuk-header__container--full-width",
     containerClasses: "subnav-checklist-page-container"
   }) }}
@@ -45,7 +45,7 @@
     {# -------- content -------- #}
     <form method="post" novalidate>
 
-    <h1 class="govuk-heading-l">{{pageName}}</h1>
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-5">{{pageName}}</h1>
 
     {{ govukInput({
       name: "create-location-gridref",

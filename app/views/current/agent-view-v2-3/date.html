@@ -6,7 +6,7 @@
   {{ govukHeader({
     homepageUrl: "/",
     serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v2/type",
+    serviceUrl: "/current/agent-view-v2-3/description",
     classes: "govuk-header__container--full-width",
     containerClasses: "subnav-checklist-page-container"
   }) }}
@@ -144,6 +144,8 @@
         ]
       }) }}
 
+      <div class="govuk-!-padding-bottom-3"></div>
+
       {{ govukRadios({
         classes: "govuk-radios",
         name: "create-time-reported-previously",
@@ -165,6 +167,8 @@
           }
         ]
       }) }}
+
+    <div class="govuk-!-padding-bottom-3"></div>
 
       {{ govukRadios({
         classes: "govuk-radios",

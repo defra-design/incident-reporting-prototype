@@ -6,7 +6,7 @@
   {{ govukHeader({
     homepageUrl: "/",
     serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v2/type",
+    serviceUrl: "/current/agent-view-v2-3/description",
     classes: "govuk-header__container--full-width",
     containerClasses: "subnav-checklist-page-container"
   }) }}
@@ -46,7 +46,7 @@
       <form method="post" novalidate>
         <div class="govuk-form-group">
           <h1 class="govuk-label-wrapper">
-            <label class="govuk-label govuk-label--l" for="more-detail">
+            <label class="govuk-label govuk-label--l govuk-!-margin-bottom-5" for="more-detail">
               Incident description
             </label>
           </h1>
@@ -57,12 +57,6 @@
         </div>
 
         <div class="govuk-button-group">
-          {# {{ govukButton({
-            text: "Description complete",
-            name: "complete"
-          }) }} #}
-          {# <p class="govuk-body"><a href="#" class="govuk-link govuk-link--no-visited-state">Save description</a></p> #}
-
           {{ govukButton({
             text: "Save",
             name: "save",

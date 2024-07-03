@@ -6,7 +6,7 @@
   {{ govukHeader({
     homepageUrl: "/",
     serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v2/type",
+    serviceUrl: "/current/agent-view-v2-3/description",
     classes: "govuk-header__container--full-width",
     containerClasses: "subnav-checklist-page-container"
   }) }}
@@ -47,7 +47,7 @@
       {% call govukFieldset({
         legend: {
           text: pageName,
-          classes: "govuk-fieldset__legend--l",
+          classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-5",
           isPageHeading: true
         }
       }) %}
@@ -104,13 +104,15 @@
       }) }}
 
       {% endcall %}
-      <div class="govuk-!-padding-bottom-6"></div>
+
+      <div class="govuk-!-padding-bottom-3"></div>
 
 
-      {% set anotherTimeHtml %}
+      {# ------------- Date notified ------------- #}
+      {% set earlierDateHtml %}
       {{ govukDateInput({
-        id: "date-of-incident",
-        namePrefix: "date-of-incident",
+        id: "create-date-notified-earlierdate",
+        namePrefix: "create-date-notified-earlierdate",
         fieldset: {
           legend: {
             text: "Date"
@@ -118,10 +120,10 @@
         }
       }) }}
       {{ govukInput({
-        id: "create-time-yesterdaytime",
-        name: "create-time-yesterdaytime",
+        id: "create-date-notified-earliertime",
+        name: "create-date-notified-earliertime",
         classes: "govuk-input--width-5",
-        value: data['create-time-yesterdaytime'],
+        value: data['create-date-notified-earliertime'],
         label: {
           text: "Approximate time (optional)"
         },
@@ -148,15 +150,19 @@
           value: "now",
           text: "Now"
         },
-          {
+        {
           value: "another-time",
           text: "An earlier date",
-            conditional: {
-          html: anotherTimeHtml
+          conditional: {
+          html: earlierDateHtml
           }
         }
       ]
       }) }}
+      {# ------------- end Date notified ------------- #}
+
+
+      <div class="govuk-!-padding-bottom-3"></div>
 
       {{ govukRadios({
         classes: "govuk-radios",
@@ -179,6 +185,8 @@
           }
         ]
       }) }}
+
+      <div class="govuk-!-padding-bottom-3"></div>
 
       {{ govukRadios({
         classes: "govuk-radios",
