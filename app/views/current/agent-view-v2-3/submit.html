@@ -196,7 +196,7 @@
   ]
 }) }}
 
-{# -------------------- DATE REPORTED -------------------- #}
+{# -------------------- DATE OBSERVED -------------------- #}
 {{ govukSummaryList({
   card: {
     title: {
@@ -207,12 +207,14 @@
         {
           href: "date",
           text: "Change",
-          visuallyHiddenText: "time of incident"
+          visuallyHiddenText: "Date observed"
         }
       ]
     }
   },
   rows: [
+
+
     {
       key: {
         text: "Date"
@@ -220,7 +222,18 @@
       value: {
         html: data['create-time']
       }
-    },
+    } if ((data['create-time'] == "Today") or (data['create-time'] == "Yesterday") or (data['create-time'] == "Not known")),
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        html: data['create-time-otherdate-day'] + " " + data['create-time-otherdate-month'] + " " + data['create-time-otherdate-year']
+      }
+    } if (data['create-time'] == "Before then"),
+
+
     {
       key: {
         text: "Time"
@@ -228,23 +241,28 @@
       value: {
         html: data['create-time-todaytime']
       }
-    } if (data['create-time'] == "today"),
-        {
+    } if ((data['create-time'] == "Today") and data['create-time-todaytime']),
+
+    {
       key: {
         text: "Time"
       },
       value: {
         html: data['create-time-yesterdaytime']
       }
-    } if (data['create-time'] == "yesterday"),
+    } if ((data['create-time'] == "Yesterday") and data['create-time-yesterdaytime']),
+
     {
       key: {
-        text: "Reported an incident before"
+        text: "Time"
       },
       value: {
-        html: data['create-time-reported-previously']
+        html: data['create-time-othertime']
       }
-    },
+    } if ((data['create-time'] == "Before then") and (data['create-time-othertime'])),
+
+
+
     {
       key: {
         text: "Noticed an incident before"
