@@ -112,12 +112,31 @@
       {% set earlierDateHtml %}
       {{ govukDateInput({
         id: "create-date-notified-earlierdate",
-        namePrefix: "create-date-notified-earlierdate",
         fieldset: {
           legend: {
             text: "Date"
           }
-        }
+        },
+        items: [
+          {
+            name: "create-date-notified-day",
+            label: "Day",
+            value: data['create-date-notified-day'],
+            classes: "govuk-input--width-2"
+          },
+          {
+            name: "create-date-notified-month",
+            label: "Month",
+            value: data['create-date-notified-month'],
+            classes: "govuk-input--width-2"
+          },
+          {
+            name: "create-date-notified-year",
+            label: "Year",
+            value: data['create-date-notified-year'],
+            classes: "govuk-input--width-4"
+          }
+        ]    
       }) }}
       {{ govukInput({
         id: "create-date-notified-earliertime",
@@ -125,7 +144,7 @@
         classes: "govuk-input--width-5",
         value: data['create-date-notified-earliertime'],
         label: {
-          text: "Approximate time (optional)"
+          text: "Time"
         },
         hint: {
           text: "For example, 9:30am or 2:55pm."
@@ -142,17 +161,17 @@
           }
         },
         hint: {
-          text: "When the reporter notified us about the incident"
+          text: "When the reporter contacted us about the incident, for example if sent by email earlier"
         },
         value: data['create-date-notified'],
         items: [
         {
-          value: "now",
-          text: "Now"
+          value: "Now",
+          text: "Now (by phone)"
         },
         {
-          value: "another-time",
-          text: "An earlier date",
+          value: "Another time",
+          text: "Earlier",
           conditional: {
           html: earlierDateHtml
           }
@@ -176,11 +195,11 @@
         value: data['create-reporter-contact'],
         items: [
           {
-            value: "yes",
+            value: "Yes",
             text: "Yes — check phone number or email provided"
           },
           {
-            value: "no",
+            value: "No",
             text: "No"
           }
         ]
@@ -200,11 +219,11 @@
         value: data['create-reporter-photos'],
         items: [
           {
-            value: "yes",
+            value: "Yes",
             text: "Yes — check email provided"
           },
           {
-            value: "no",
+            value: "No",
             text: "No"
           }
         ]
