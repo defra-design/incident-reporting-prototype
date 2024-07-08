@@ -18,6 +18,8 @@
 
   {% block content %}
 
+  {{ data | log }}
+
   <div class="subnav-checklist-flex-container">
 
     {# -------- subnav checklist -------- #}
@@ -42,9 +44,6 @@
 
     <div class="subnav-checklist-content-container">
       {# -------- content -------- #}
-      {% set blockageHtml %}
-        <p>Check the location before recording an incident - this must be on a "main" river in England.</p>
-      {% endset %}
       <form method="post" novalidate>
         {{ govukRadios({
           name: "create-type",
@@ -66,39 +65,15 @@
             text: "Water pollution, including sewage"
           },
           {
-            value: "Blockage",
-            text: "Blockage in a watercourse",
-            conditional: {
-              html: blockageHtml
-            }
+            value: "Blockage in a watercourse",
+            text: "Blockage in a watercourse"
           },
           {
-            value: "Flood",
-            text: "Flooding or flood risk"
-          },
-          {
-            value: "Vermin",
-            text: "Vermin problem, for example rats or flies"
-          },
-          {
-            value: "Damage",
-            text: "Deliberate damage to nature"
-          },
-          {
-            value: "Invasive species",
-            text: "An invasive species"
-          },
-          {
-            value: "Littering",
-            text: "Litter"
-          },
-          {
-            value: "Mud",
-            text: "Problem with mud"
+            divider: "or"
           },
           {
             value: "Other",
-            text: "Something else"
+            text: "Another type"
           }
           ]
         }) }}

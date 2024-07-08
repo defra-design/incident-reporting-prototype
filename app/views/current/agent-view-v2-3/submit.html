@@ -24,6 +24,9 @@
 {% endblock %}
 
 {% block content %}
+
+{{ data | log }}
+
 <div class="subnav-submit-page-container">
 
 <div class="subnav-submit-button-container">
@@ -76,13 +79,22 @@
   <div class="govuk-summary-card__content">
     <dl class="govuk-summary-list">
       <div class="govuk-summary-list__row">
+
+      {% if (data['create-type'] == "Odour") or (data['create-type'] == "Water pollution") or (data['create-type'] == "Blockage in a watercourse") %}
         <dd class="govuk-summary-list__value">
-          {{data['create-type']}}
+          {{ (data['create-type']) }}
         </dd>
+      {% else %}
+        <dd class="govuk-summary-list__value">
+          {{ (data['create-type-other']) }}
+        </dd>
+      {% endif %}
+
       </div>
     </dl>
   </div>
 </div>
+
 
 {# -------------------- REPORTER -------------------- #}
 {{ govukSummaryList({
@@ -307,7 +319,17 @@
   text: "Submit report",
   href: "report_submitted"
 }) }}
+
+<div class="govuk-!-padding-bottom-3"></div>
+
+{{ govukButton({
+  text: "Cancel report",
+  href: "cancel", 
+  classes: "govuk-button--warning"
+}) }}
+
 </div>
+
 {% endblock %}
 
 </main>

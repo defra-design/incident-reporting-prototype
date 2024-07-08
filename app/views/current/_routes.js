@@ -667,4 +667,14 @@ router.get("/agent-view-v2-3/new-report", (req, res) => {
 res.redirect('description');
 });
 
+router.post("/agent-view-v2-3/type", (req, res) => {
+  var incidenttype = req.session.data['create-type']
+  if (incidenttype == "Other"){
+    res.redirect('type-another')
+  }
+  else {
+    res.redirect('type')
+  }
+});
+
 module.exports = router
