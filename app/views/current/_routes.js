@@ -644,9 +644,9 @@ router.post('/agent-signin', function (req, res) {
   }
 })
 
-//agent view v2
+//agent view v2-2
 
-router.post("/agent-view-v2/description", (req, res) => {
+router.post("/agent-view-v2-2/description", (req, res) => {
   if (req.body.hasOwnProperty("complete")) {
     req.session.data['create-description-status'] = true;
   } else {
@@ -655,7 +655,7 @@ router.post("/agent-view-v2/description", (req, res) => {
   res.redirect("description");
 })
 
-router.get("/agent-view-v2/new-report", (req, res) => {
+router.get("/agent-view-v2-2/new-report", (req, res) => {
     req.session.data = null
 res.redirect('type');
 });

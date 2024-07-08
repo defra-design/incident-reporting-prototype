@@ -108,7 +108,8 @@
       value: {
         html: data['create-reporter-first-name']
       }
-    },
+    } if data['create-reporter-first-name'],
+
   {
       key: {
         text: "Last name"
@@ -116,7 +117,8 @@
       value: {
         html: data['create-reporter-last-name']
       }
-    },
+    } if data['create-reporter-last-name'],
+
     {
       key: {
         text: "Phone number"
@@ -124,7 +126,8 @@
       value: {
         html: data['create-reporter-phone']
       }
-    },
+    } if data['create-reporter-phone'],
+
     {
       key: {
         text: "Email address"
@@ -132,7 +135,9 @@
       value: {
         html: data['create-reporter-email']
       }
-    },
+    } if data['create-reporter-email'],
+
+
     {
       key: {
         text: "Date notified"
@@ -140,7 +145,28 @@
       value: {
         html: data['create-date-notified']
       }
-    },
+    } if (data['create-date-notified'] == "Now"),
+
+    {
+      key: {
+        text: "Date notified"
+      },
+      value: {
+        html: data['create-date-notified-day'] + " " + data['create-date-notified-month'] + " " + data['create-date-notified-year']
+      }
+    } if (data['create-date-notified'] == "Another time"),
+
+
+    {
+      key: {
+        text: "Time notified"
+      },
+      value: {
+        html: data['create-date-notified-earliertime']
+      }
+    } if ((data['create-date-notified'] == "Another time") and (data['create-date-notified-earliertime'])),
+
+    
     {
       key: {
         text: "Consent to contact"
@@ -149,6 +175,7 @@
         html: data['create-reporter-contact']
       }
     },
+
     {
       key: {
         text: "Images or photos"
@@ -196,7 +223,7 @@
   ]
 }) }}
 
-{# -------------------- DATE REPORTED -------------------- #}
+{# -------------------- DATE OBSERVED -------------------- #}
 {{ govukSummaryList({
   card: {
     title: {
@@ -207,12 +234,14 @@
         {
           href: "date",
           text: "Change",
-          visuallyHiddenText: "time of incident"
+          visuallyHiddenText: "Date observed"
         }
       ]
     }
   },
   rows: [
+
+
     {
       key: {
         text: "Date"
@@ -220,7 +249,18 @@
       value: {
         html: data['create-time']
       }
-    },
+    } if ((data['create-time'] == "Today") or (data['create-time'] == "Yesterday") or (data['create-time'] == "Not known")),
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        html: data['create-time-otherdate-day'] + " " + data['create-time-otherdate-month'] + " " + data['create-time-otherdate-year']
+      }
+    } if (data['create-time'] == "Before then"),
+
+
     {
       key: {
         text: "Time"
@@ -228,23 +268,28 @@
       value: {
         html: data['create-time-todaytime']
       }
-    } if (data['create-time'] == "today"),
-        {
+    } if ((data['create-time'] == "Today") and data['create-time-todaytime']),
+
+    {
       key: {
         text: "Time"
       },
       value: {
         html: data['create-time-yesterdaytime']
       }
-    } if (data['create-time'] == "yesterday"),
+    } if ((data['create-time'] == "Yesterday") and data['create-time-yesterdaytime']),
+
     {
       key: {
-        text: "Reported an incident before"
+        text: "Time"
       },
       value: {
-        html: data['create-time-reported-previously']
+        html: data['create-time-othertime']
       }
-    },
+    } if ((data['create-time'] == "Before then") and (data['create-time-othertime'])),
+
+
+
     {
       key: {
         text: "Noticed an incident before"
