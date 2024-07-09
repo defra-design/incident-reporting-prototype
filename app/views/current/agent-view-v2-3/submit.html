@@ -70,7 +70,9 @@
   ]
 }) }}
 
-{# -------------------- INCIDENT TYPE -------------------- #}
+
+{% if data['create-type'] == "Odour" or (data['create-type'] == "Water pollution") or (data['create-type'] == "Blockage in a watercourse") %}
+{# -------------------- INCIDENT TYPE (MAIN) -------------------- #}
 {{ govukSummaryList({
   card: {
     title: {
@@ -82,7 +84,7 @@
           href: "type",
           text: "Change",
           visuallyHiddenText: "incident description"
-        }
+        } 
       ]
     }
   },
@@ -94,17 +96,41 @@
       value: {
         html: data['create-type']
       }
-    } if (data['create-type'] == "Odour") or (data['create-type'] == "Water pollution") or (data['create-type'] == "Blockage in a watercourse"),
+    }
+  ]
+})
+}} 
+{% else %}
+{# -------------------- INCIDENT TYPE (OTHERS) -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Incident type"
+    },
+    actions: {
+      items: [
+        {
+          href: "type-showall",
+          text: "Change",
+          visuallyHiddenText: "incident description"
+        } 
+      ]
+    }
+  },
+  rows: [
     {
       key: {
         classes: "remove-key"
       },
       value: {
-        html: data['create-type-other']
+        html: data['create-type']
       }
-    } if (data['create-type'] == "Other")
+    }
   ]
-}) }}
+})
+}} 
+{% endif %}
+
 
 {# -------------------- REPORTER -------------------- #}
 {{ govukSummaryList({
@@ -329,13 +355,11 @@
   text: "Submit report",
   href: "report_submitted"
 }) }}
-
-<div class="govuk-!-padding-bottom-3"></div>
-
+<br>
 {{ govukButton({
   text: "Cancel report",
-  href: "cancel", 
-  classes: "govuk-button--warning"
+  href: "cancel",
+  classes: "govuk-button--secondary"
 }) }}
 
 </div>

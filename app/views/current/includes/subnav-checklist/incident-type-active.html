@@ -1,6 +1,6 @@
 <div class="subnav-checklist-row">
 <p class="govuk-body govuk-!-margin-bottom-0 subnav-checklist-section-active"><b>Incident type</b></p>
-  {% if (data['create-type'] == "Odour") or (data['create-type'] == "Water pollution") or (data['create-type'] == "Blockage in a watercourse") or data['create-type-other'] %}
+  {% if data['create-type'] %}
   <span class="subnav-checklist-checkbox-checked"></span>
   {% else %}
   <span class="subnav-checklist-checkbox-unchecked"></span>

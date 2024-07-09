@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Other incident type" %}
+{% set pageName = "Incident type" %}
 
 {% block header %}
   {{ govukHeader({
@@ -44,16 +44,10 @@
 
     <div class="subnav-checklist-content-container">
 
-    {{ govukBackLink({
-      text: "Back",
-      href: "type"
-    }) }}
-    <div class="govuk-!-padding-bottom-3"></div>
-
       {# -------- content -------- #}
       <form method="post" novalidate>
         {{ govukRadios({
-          name: "create-type-other",
+          name: "create-type",
           fieldset: {
             legend: {
               text: pageName,
@@ -61,8 +55,20 @@
               classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6"
             }
           },
-          value: data['create-type-other'],
+          value: data['create-type'],
           items: [
+          {
+            value: "Odour",
+            text: "Odour (report of unpleasant smell)"
+          },
+          {
+            value: "Water pollution",
+            text: "Water pollution, including sewage"
+          },
+          {
+            value: "Blockage in a watercourse",
+            text: "Blockage in a watercourse"
+          },
           {
             value: "Abstraction",
             text: "Abstraction/low levels"
@@ -186,10 +192,12 @@
             value: "Other",
             text: "Other"
           }
-
-          
           ]
         }) }}
+
+        <div class="govuk-!-padding-bottom-0"></div>
+        <p><a href="type" class="govuk-link">Hide all incident types</a></p>
+        <div class="govuk-!-padding-bottom-5"></div>
 
         {{ govukButton({
           text: "Save",
