@@ -1,0 +1,112 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Incident type" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v2/type",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+  {% block content %}
+
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist-v2-2/incident-type-active.html" %}
+    {% include "../includes/subnav-checklist-v2-2/incident-description.html" %}
+    {% include "../includes/subnav-checklist-v2-2/reporter.html" %}
+    {% include "../includes/subnav-checklist-v2-2/location.html" %}
+    {% include "../includes/subnav-checklist-v2-2/incident-time.html" %}
+    {{ govukButton({
+      text: "Check and submit",
+      href: "submit",
+      classes: "govuk-button--secondary govuk-!-margin-top-6"
+    }) }}
+    </div>
+    {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+      {# -------- content -------- #}
+      {% set blockageHtml %}
+        <p>Check the location before recording an incident - this must be on a "main" river in England.</p>
+      {% endset %}
+      <form method="post" novalidate>
+        {{ govukRadios({
+          name: "create-type",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6"
+            }
+          },
+          value: data['create-type'],
+          items: [
+          {
+            value: "Odour",
+            text: "Odour (report of unpleasant smell)"
+          },
+          {
+            value: "Water-pollution",
+            text: "Water pollution, including sewage"
+          },
+          {
+            value: "blockage",
+            text: "Blockage in a watercourse",
+            conditional: {
+              html: blockageHtml
+            }
+          },
+          {
+            value: "flood",
+            text: "Flooding or flood risk"
+          },
+          {
+            value: "vermin",
+            text: "Vermin problem, for example rats or flies"
+          },
+          {
+            value: "damage",
+            text: "Deliberate damage to nature"
+          },
+          {
+            value: "invasive",
+            text: "An invasive species"
+          },
+          {
+            value: "littering",
+            text: "Litter"
+          },
+          {
+            value: "mud",
+            text: "Problem with mud"
+          },
+          {
+            value: "other",
+            text: "Something else"
+          }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Save type"
+        }) }}
+      </form>
+    </div>
+
+  </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}

@@ -1,0 +1,314 @@
+{% extends "../../layouts/admin.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <a href="#" class="govuk-back-link">Back</a>
+  <main class="govuk-main-wrapper " id="main-content" role="main">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds-from-desktop">
+        <h1 class="govuk-heading-l">Report of water pollution<br /> 2:09pm, 12 October 2023 </h1>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Reporter name and contact
+            </dt>
+            <dd class="govuk-summary-list__value">
+              David Smith<br>
+              Email: david.smith@emails.com
+              Phone: not given
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+        </dl>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Date of report
+            </dt>
+            <dd class="govuk-summary-list__value">
+              12 October 2023<br>
+              14:09
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Date pollution seen
+            </dt>
+            <dd class="govuk-summary-list__value">
+              10 October 2023<br>
+              Approx time: 14:00
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              NIRS reference
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ govukInput({
+                id: "other-source",
+                name: "other-source",
+                spellcheck: false,
+                classes: "govuk-!-width-two-third"
+              }) }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a href='#'>Save</a>
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Your name
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ govukInput({
+                id: "other-source",
+                name: "other-source",
+                spellcheck: false,
+                classes: "govuk-!-width-two-third"
+              }) }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a href='#'>Save</a>
+            </dd>
+          </div>
+        </dl>
+        <h2 class="govuk-heading-l">Location of pollution</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+        <div class="govuk-summary-list__row">
+          <dd class="govuk-summary-list__value">
+            <strong>Grid ref:</strong> TQ 21587 77372<br>
+            <strong>Nearest postcode:</strong> London<br> W4 2UG
+          </dd>
+        </div>
+      </div>
+
+      <div class="govuk-grid-column-one-third outline">
+        <h2 class="govuk-heading-l">What to do with this report</h2>
+        {% include "../includes/instructions.html" %}
+      </div>
+    </div>
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds-from-desktop">
+        <h2 class="govuk-heading-l">Report details</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Type of report
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Water pollution
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+        </dl>
+        <div class="copyable-group">
+        <h2 class="govuk-heading-m">Description - copy into NIRS</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9" id="myText">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Type of water
+            </dt>
+            <dd class="govuk-summary-list__value">
+              River
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Name of water feature
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Not given
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Appearance
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Cloudy or grey water<br>
+              A 'rainbow' film
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Substances (suspected)
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Oil
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Smell
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Yes<br />
+              Petrol
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Possible source
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Boat fuel spill
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Extent of pollution
+            </dt>
+            <dd class="govuk-summary-list__value">
+              <strong>Length:</strong> 10m to 100m <br />
+              <strong>Width:</strong> along one bank
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Dead fish reported
+            </dt>
+            <dd class="govuk-summary-list__value">
+              No
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Other information
+            </dt>
+            <dd class="govuk-summary-list__value">
+              This is a regular occurence from the boats here
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+        </dl>
+        <p><a onclick="copyContent()">Copy description to clipboard</a></p>
+        </div>
+        <!-- REMOVE BELOW HERE AS ICS STAFF WILL NOT BE CATEGORISING
+        <h2 class="govuk-heading-l">Location</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+        <div class="govuk-summary-list__row">
+          <dd class="govuk-summary-list__value">
+            Birmingham<br>B5 4BU<br>52°28′39.72″N 1°53′39.04″W
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="#">
+              See on map
+            </a>
+          </dd>
+        </div>
+        </dl>
+        <h2 class="govuk-heading-l">Category</h2>
+        <p class="govuk-body govuk-hint">Give the category and reason for category given in NIRS.</p>
+        <form class="form" action="#" method="post">
+          {% from "govuk/components/radios/macro.njk" import govukRadios %}
+          {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+          {{ govukRadios({
+            classes: "govuk-radios govuk-radios--inline",
+            name: "incident-category",
+            items: [
+              {
+                value: "1",
+                html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Cat 1</span>"
+              },
+              {
+                value: "2",
+                html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Cat 2</span>"
+              },
+              {
+                value: "3",
+                html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Cat 3</span>"
+              },
+              {
+                value: "4",
+                html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Cat 4</span>"
+              }
+            ]
+          }) }}
+
+          {{ govukTextarea({
+            name: "reason",
+            id: "reason",
+            label: {
+              text: "Reason for category",
+              classes: "govuk-label--m",
+              isPageHeading: true
+            }
+          }) }}
+
+        <h2 class="govuk-heading-l">Note</h2>
+        <form class="form" action="#" method="post">
+        {{ govukTextarea({
+          name: "note",
+          id: "note",
+          label: {
+            text: "Add a note",
+            classes: "govuk-label--m"
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Save note",
+          classes: "govuk-button--secondary"
+        }) }}
+        </form>
+        -->
+        <form action="../home" method="post" novalidate>
+
+          {{ govukButton({
+            text: "Complete and close"
+          }) }}
+
+        </form>
+        <p>Completing will:</p>
+          <ul class="govuk-list govuk-list--bullet">
+             <li>remove the report from the list of reports to be looked at</li>
+             <li>mean you cannot make any more changes</li>
+          </ul>
+        </div>
+    </div>
+  </main>
+</div>
+
+
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  let text = document.getElementById('myText').innerHTML;
+  const copyContent = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      console.log('Content copied to clipboard');
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+    }
+  }
+</script>
+{% endblock %}

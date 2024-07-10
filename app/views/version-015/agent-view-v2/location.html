@@ -1,0 +1,90 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Location of incident" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+  {% block content %}
+
+  {{ data | log }}
+
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist-v2-2/incident-type.html" %}
+    {% include "../includes/subnav-checklist-v2-2/incident-description.html" %}
+    {% include "../includes/subnav-checklist-v2-2/reporter.html" %}
+    {% include "../includes/subnav-checklist-v2-2/location-active.html" %}
+    {% include "../includes/subnav-checklist-v2-2/incident-time.html" %}
+    {{ govukButton({
+      text: "Check and submit",
+      href: "submit",
+      classes: "govuk-button--secondary govuk-!-margin-top-6"
+    }) }}
+    </div>
+    {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+
+    {# -------- incident warning - notification banner -------- #}
+      {# {% if (data['create-type']=='blockage') %}
+          {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+          {% set html %}
+          <p class="govuk-notification-banner__heading">
+            If the blockage is not on a "main" river, do not record an incident in NIRs. Advise the caller to contact their council.
+            <a class="govuk-notification-banner__link" href="https://defra.sharepoint.com/teams/Team3360/SitePages/https://defra.sharepoint.com/teams/Team3360/SitePages/easimap.aspx" target="_new">Check for main rivers using easimap</a>.
+          {% endset %}
+          {{ govukNotificationBanner({
+          html: html
+          }) }}
+      {% endif %} #}
+    {# -------- end incident warning  -------- #}
+
+
+    {# -------- content -------- #}
+    <form method="post" novalidate>
+    {% include "../includes/map-location-agent.html" %}
+
+    <div class="govuk-!-padding-bottom-6"></div>
+
+    {{ govukTextarea({
+      name: "create-location-description",
+      id: "create-location-description",
+      rows: "10",
+      label: {
+        text: "Describe the location",
+        classes: "govuk-label--m"
+      },
+      hint: {
+        html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+      },
+      value: data['create-location-description']
+    }) }}
+
+    {{ govukButton({
+      text: "Save location"
+    }) }}
+
+    </form>
+
+    </div>
+
+  </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}

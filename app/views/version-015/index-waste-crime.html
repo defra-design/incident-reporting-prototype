@@ -1,0 +1,60 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block beforeContent %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report illegal handling, management or disposal of waste
+    </h1>
+
+      <p>Report "waste crime" to Crimestoppers. Waste crime includes:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>running a waste site without an <a rel="external" href="https://environment.data.gov.uk/public-register/view/search-waste-operations">environmental permit</a></li>
+        <li>large scale waste dumping (such as lorries dumping rubbish)</li>
+        <li>illegally exporting waste, including broken vehicles</li>
+        <li>transporting waste without a <a rel="external" href="https://environment.data.gov.uk/public-register/view/search-waste-carriers-brokers">waste carrier registration</a>
+      </li>
+        <li>illegal burial or burning of waste</li>
+        <li>fly-tipping 75 litres or more of <a href="https://www.gov.uk/dispose-hazardous-waste">hazardous waste</a>
+      </li>
+        <li>dumping a skip load or more of asbestos</li>
+      </ul>
+      <div class="govuk-inset-text">Do not report small amounts of dumped rubbish ("fly-tipping") to Crimestoppers -
+      <a href="https://www.gov.uk/report-flytipping">report fly-tipping directly to your local council</a> instead.</div>
+
+
+      <div class="contact">
+      <p>Crimestoppers  <br>
+      <a href="https://crimestoppers-uk.org/give-information/give-information-online/">Report crime online</a><br>
+      Telephone: 0800 555 111<br>
+      24-hour service<br>
+      <a href="/call-charges">Find out about call charges</a></p>
+      </div>
+      <p>You do not need to leave your personal details when you report.</p>
+      <h2 class="govuk-heading-m">If someone dumps waste on your land</h2>
+
+      <p>Any waste on your land is your responsibility, even if dumped without your permission. You could be fined up to £200 if you do not <a href="/dispose-household-waste">dispose of waste properly</a>.</p>
+
+      <p>If there’s a risk to the environment or human health, call the Environment Agency hotline.</p>
+
+      <div class="contact">
+      <p>Environment Agency incident hotline <br>
+      Telephone: 0800 80 70 60 <br>
+      24-hour service <br>
+      <a href="/call-charges">Find out about call charges</a></p>
+      </div>
+
+      {% include "./includes/index-other-incidents.html" %}
+
+  </div>
+</div>
+
+{% endblock %}

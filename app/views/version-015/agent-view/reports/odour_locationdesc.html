@@ -1,0 +1,289 @@
+{% extends "../../layouts/admin.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <a href="#" class="govuk-back-link">Back</a>
+  <span class="govuk-heading-m right">Signed in as: <a href="#" class="">John Doe</a></span>
+  <main class="govuk-main-wrapper " id="main-content" role="main">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds-from-desktop">
+        <h1 class="govuk-heading-l">Report of odour<br /> Reference: EA8973783</h1>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Reporter name and contact details
+            </dt>
+            <dd class="govuk-summary-list__value">
+              David Smith<br>
+              Email: david.smith@emails.com
+              Phone: 07791365484
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+        </dl>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Date reported
+            </dt>
+            <dd class="govuk-summary-list__value">
+              11 April 2024<br>
+              14:09
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Date smell noticed
+            </dt>
+            <dd class="govuk-summary-list__value">
+              10 April 2024<br>
+              Approx time: 14:00
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              NIRS reference
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ govukInput({
+                id: "other-source",
+                name: "other-source",
+                spellcheck: false,
+                classes: "govuk-!-width-two-third"
+              }) }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a href='#'>Save</a>
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Your name
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ govukInput({
+                id: "other-source",
+                name: "other-source",
+                spellcheck: false,
+                classes: "govuk-!-width-two-third"
+              }) }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a href='#'>Save</a>
+            </dd>
+          </div>
+        </dl>
+        <h2 class="govuk-heading-l">Smell source</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+        <div class="govuk-summary-list__row">
+          <dd class="govuk-summary-list__value">
+            Shepherds Grove Ind. Estate, Stanton near Bury St Edmund's
+          </dd>
+          <dd class="govuk-summary-list__actions">
+          </dd>
+        </div>
+        </dl>
+        <h2 class="govuk-heading-l">Location smell noticed</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+        <div class="govuk-summary-list__row">
+          <dd class="govuk-summary-list__value">
+            4 Wyken Road, <br />
+            Stanton<br />
+            Bury St Edmunds <br />
+            IP31 2DN<br />
+            Reporter's home: Yes
+          </dd>
+          <dd class="govuk-summary-list__actions">
+          </dd>
+        </div>
+      </div>
+
+      <div class="govuk-grid-column-one-third outline">
+        <h2 class="govuk-heading-l">What to do with this report</h2>
+        {% include "../includes/instructions.html" %}
+      </div>
+    </div>
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds-from-desktop">
+        <h2 class="govuk-heading-l">Report details</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Type of report
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Odour
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+        </dl>
+        <div class="copyable-group">
+        <h2 class="govuk-heading-m">Description - copy into NIRS</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9" id="myText">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Description
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Eggy, strong smell
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Intensity
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Can smell all the time when breathing normally
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Impact on reporter
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Windows and doors kept closed<br />
+              Could not use garden
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Symptoms reported
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Nausea
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Other information
+            </dt>
+            <dd class="govuk-summary-list__value">
+              The smell is pungent. Happens regularly.
+            </dd>
+            <dd class="govuk-summary-list__actions">
+            </dd>
+          </div>
+        </dl>
+
+        <p><a onclick="copyContent()">Copy description to clipboard</a></p>
+        </div>
+        <!-- REMOVE BELOW HERE AS ICS STAFF WILL NOT BE CATEGORISING
+        <h2 class="govuk-heading-l">Location</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+        <div class="govuk-summary-list__row">
+          <dd class="govuk-summary-list__value">
+            Birmingham<br>B5 4BU<br>52°28′39.72″N 1°53′39.04″W
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="#">
+              See on map
+            </a>
+          </dd>
+        </div>
+        </dl>
+        <h2 class="govuk-heading-l">Category</h2>
+        <p class="govuk-body govuk-hint">Give the category and reason for category given in NIRS.</p>
+        <form class="form" action="#" method="post">
+          {% from "govuk/components/radios/macro.njk" import govukRadios %}
+          {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+          {{ govukRadios({
+            classes: "govuk-radios govuk-radios--inline",
+            name: "incident-category",
+            items: [
+              {
+                value: "1",
+                html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Cat 1</span>"
+              },
+              {
+                value: "2",
+                html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Cat 2</span>"
+              },
+              {
+                value: "3",
+                html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Cat 3</span>"
+              },
+              {
+                value: "4",
+                html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Cat 4</span>"
+              }
+            ]
+          }) }}
+
+          {{ govukTextarea({
+            name: "reason",
+            id: "reason",
+            label: {
+              text: "Reason for category",
+              classes: "govuk-label--m",
+              isPageHeading: true
+            }
+          }) }}
+
+        <h2 class="govuk-heading-l">Note</h2>
+        <form class="form" action="#" method="post">
+        {{ govukTextarea({
+          name: "note",
+          id: "note",
+          label: {
+            text: "Add a note",
+            classes: "govuk-label--m"
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Save note",
+          classes: "govuk-button--secondary"
+        }) }}
+        </form>
+        -->
+        <form action="../home" method="post" novalidate>
+
+          {{ govukButton({
+            text: "Complete and close"
+          }) }}
+
+        </form>
+        <p>Completing will:</p>
+          <ul class="govuk-list govuk-list--bullet">
+             <li>remove the report from the list of reports to be looked at</li>
+             <li>mean you cannot make any more changes</li>
+          </ul>
+        </div>
+    </div>
+  </main>
+</div>
+
+
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  let text = document.getElementById('myText').innerHTML;
+  const copyContent = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      console.log('Content copied to clipboard');
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+    }
+  }
+</script>
+{% endblock %}

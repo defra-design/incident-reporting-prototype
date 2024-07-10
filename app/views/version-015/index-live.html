@@ -1,0 +1,45 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+{% block beforeContent %}
+
+{% endblock %}
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report an environmental incident
+    </h1>
+    <p>It's quicker and easier to report most problems in your environment online, or directly to your local council or utilities company.</p>
+    <p>Find out how to <a href="browse">report different environmental problems</a>.</p>
+
+<h2 class="govuk-heading-l">Reporting incidents to the Environment Agency</h2>
+<p>You can report major incidents or emergencies using the Environment Agency incident hotline.</p>
+<p>You can also use the hotline to report problems with sites or businesses you know are regulated by the Environment Agency, including whistleblowing.</p>
+
+<div class="contact">
+  <p>Environment Agency incident hotline<br />
+  Telephone: 0800 80 70 60<br />
+  24 hours<br />
+  <a href="https://www.gov.uk/call-charges">Find out about call charges</a></p>
+</div>
+
+<h2 class="govuk-heading-l">Problems handled by councils or utilities company</h2>
+<p>It's quicker to report the following problems directly to your local council:</p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a href="/report-flooding-burst-water-mains">burst water mains</a></li>
+<li><a href="/report-dangerous-building-structure">dangerous buildings or structures</a></li>
+<li><a href="/report-syringes">discarded syringes</a></li>
+<li><a href="/report-flytipping">fly-tipping</a></li>
+<li><a href="/report-litter">a litter problem</a></li>
+<li><a href="/report-noise-pollution-to-council">noise</a></li>
+<li><a href="/report-pest-problem">pest nuisances</a></li>
+</ul>
+  </div>
+
+</div>
+
+
+{% endblock %}

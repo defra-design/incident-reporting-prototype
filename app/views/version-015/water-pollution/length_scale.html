@@ -1,0 +1,77 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  How big is the pollution – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <form class="form" action="width" method="post">
+    <div class="govuk-grid-column-full">
+      <div class="govuk-form-group">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--xl" for="location">
+            How big is the pollution?
+          </label>
+        </h1>
+        <div id="location-hint" class="govuk-hint">
+          Use the scale and map image to help you answer.
+        </div>
+      </div>
+      <div class="map-and-search-group no-border">
+        <img src="/public/images/extent_full.png" alt="" width="100%">
+      </div>
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+        {{ govukRadios({
+          name: "pollution-length",
+          items: [
+          {
+            value: "less-than-100",
+            text: "10 to 100 metres"
+          },
+          {
+            value: "100m",
+            text: "100 to 500 metres"
+          },
+          {
+            value: "500m",
+            text: "500 metres to a kilometre"
+          },
+          {
+            value: "1km",
+            text: "Over a kilometre"
+          },
+            {
+              divider: "or"
+            },
+            {
+              value: "dunno",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+    </div>
+    <div class="govuk-grid-column-two-thirds">
+      <details class="govuk-details" data-module="govuk-details">
+        <summary class="govuk-details__summary">
+          <span class="govuk-details__summary-text">
+            Help with measuring
+          </span>
+        </summary>
+        <div class="govuk-details__text">
+          <p class="govuk-body govuk-caption-m govuk-hint">10 metres is about the length of a double decker bus.</p>
+          <img src="/public/images/bus_bg.png" alt="" width="40%">
+          <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in a single patch, estimate from where it starts to where it ends.</p>
+          <p class="govuk-body govuk-caption-m govuk-hint">If the pollution is in patches, estimate the distance between the 2 farthest patches, up and downstream from the marker.</p>
+        </div>
+      </details>
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    </div>
+    </form>
+  </div>
+
+{% endblock %}

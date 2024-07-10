@@ -1,0 +1,84 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="smell-desc" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "substance",
+            name: "substance",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set otherHtml %}
+
+          {% endset -%}
+        {{ govukCheckboxes({
+          name: "waterquality-substance",
+          fieldset: {
+            legend: {
+              text:  "What do you think the pollution is?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "sewage",
+            text: "Sewage"
+          },
+            {
+              value: "chemical",
+              text: "Oil or petrol"
+            },
+            {
+              value: "rural",
+              text: "Agricultural waste, for example from muck spreading"
+            },
+            {
+              value: "refuse",
+              text: "Rubbish or refuse"
+            },
+            {
+              value: "other",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "Unknown",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="location-map-or-desc" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set otherHtml %}
+          {{ govukInput({
+            id: "other-source",
+            name: "other-source",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set defenceHtml %}
+          {{ govukInput({
+            id: "defenceMore",
+            name: "defenceMore",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of the problem"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set blockHtml %}
+          {{ govukInput({
+            id: "block",
+            name: "block",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of what's in the river"
+            }
+          }) }}
+          {% endset -%}
+
+        {{ govukCheckboxes({
+          name: "flood-cause",
+          fieldset: {
+            legend: {
+              text: "What's the problem?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "blockage",
+            text: "There's a large object in the river",
+            conditional: {
+                html: blockHtml
+                }
+          },
+          {
+            value: "pollution",
+            text: "The water is polluted"
+          },
+          {
+            value: "flood",
+            text: "Flooding"
+          },
+          {
+            value: "high-water",
+            text: "The water level is very high"
+          },
+            {
+              value: "banks-damage",
+              text: "The banks or flood defences are damaged"
+            },
+              {
+                value: "fishing",
+                text: "Someone fishing illegally"
+              },
+            {
+              value: "other",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

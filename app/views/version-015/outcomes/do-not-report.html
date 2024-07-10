@@ -1,0 +1,36 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Content page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        You should not report this problem
+      </h1>
+      <p>Only report problems with the environment if you:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>have experienced them yourself</li>
+        <li>are reporting on behalf of someone who cannot report it themselves</li>
+      </ul>
+      <p>Reporting problems you have not seen or which do not affect you personally can delay us understanding the problem and responding to it.</p>
+      <p>We will already know about and do not need to be alerted to problems if they:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>appear on social media</li>
+        <li>appear on news outlets</li>
+      </ul>
+    </div>
+  </div>
+
+{% endblock %}

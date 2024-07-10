@@ -1,0 +1,30 @@
+{% extends "../../layouts/admin.html" %}
+
+{% block pageTitle %}
+  Report unavailable – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Report unavailable</h1>
+      <p>You cannot see this report. This usually means you or a colleague has already reviewed the report and either:
+      <ul class="govuk-list govuk-list--bullet">
+        <li>created an incident in NIRS</li>
+        <li>marked it as not to be added to NIRS</li>
+      </ul>
+      <p>If you've followed a link in an email, make sure the email is in the 'done' folder.</p>
+      <!--
+      <p><a href="public-report-{{ data['incidentType']}}">See your report and track the response status online</a></p>
+      <p><a style="text-decoration:none" href='./emails/GOVemail.html'><font color="#d4d2d2">See email confirmation</font></a></p>
+      <p>
+        <a href="#">What did you think of this service?</a> (takes 30 seconds)
+
+      <p><a href="/notices/feedback">Give feedback</a> on the service to help improve it.</p>
+      -->
+
+    </div>
+  </div>
+
+{% endblock %}

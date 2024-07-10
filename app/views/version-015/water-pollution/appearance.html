@@ -1,0 +1,78 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  What can you see in or on the water – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="substance" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-appearance",
+            name: "other-appearance",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Describe what you can see in or on the water"
+            }
+          }) }}
+          {% endset -%}
+
+        {{ govukCheckboxes({
+          name: "waterquality-appearance",
+          fieldset: {
+            legend: {
+              text:  "What does the pollution look like?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            html: "Choose as many as you want."
+          },
+          items: [
+          {
+            value: "cloudy",
+            text: "Cloudy or grey water"
+          },
+            {
+              value: "rainbow",
+              text: "A 'rainbow' film on top of the water"
+            },
+            {
+              value: "scum",
+              text: "A foam or scum"
+            },
+            {
+              value: "sludge",
+              text: "A black sludge"
+            },
+            {
+              value: "other",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

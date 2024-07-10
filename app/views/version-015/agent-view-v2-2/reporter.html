@@ -1,0 +1,148 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Reporter" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v2/type",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+  {% block content %}
+
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist-v2-2/incident-type.html" %}
+    {% include "../includes/subnav-checklist-v2-2/incident-description.html" %}
+    {% include "../includes/subnav-checklist-v2-2/reporter-active.html" %}
+    {% include "../includes/subnav-checklist-v2-2/location.html" %}
+    {% include "../includes/subnav-checklist-v2-2/incident-time.html" %}
+    {{ govukButton({
+      text: "Check and submit",
+      href: "submit",
+      classes: "govuk-button--secondary govuk-!-margin-top-6"
+    }) }}
+    </div>
+    {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+      {# -------- content -------- #}
+      <form method="post" novalidate>
+
+      {% call govukFieldset({
+        legend: {
+          text: pageName,
+          classes: "govuk-fieldset__legend--l",
+          isPageHeading: true
+        }
+      }) %}
+
+      {{ govukInput({
+        id: "create-reporter-name",
+        name: "create-reporter-name",
+        label: {
+          text: "Name"
+        },
+        classes: "govuk-!-width-three-quarters",
+        value: data['create-reporter-name']
+      }) }}
+
+      {{ govukInput({
+        id: "create-reporter-email",
+        name: "create-reporter-email",
+        label: {
+          text: "Email"
+        },
+        classes: "govuk-!-width-three-quarters",
+        value: data['create-reporter-email']
+      }) }}
+
+      {{ govukInput({
+        id: "create-reporter-phone",
+        name: "create-reporter-phone",
+        label: {
+          text: "Phone number"
+        },
+        classes: "govuk-input--width-10 govuk-!-margin-bottom-3",
+        value: data['create-reporter-phone']
+      }) }}
+
+      {{ govukCheckboxes({
+        name: "create-reporter-decline",
+        items: [
+          {
+            value: "create-reporter-decline",
+            text: "Reporter did not give contact information, or only partial information given"
+          }
+        ],
+        values: data['create-reporter-decline']
+      }) }}
+
+      {% endcall %}
+      <div class="govuk-!-padding-bottom-6"></div>
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "create-reporter-contact",
+        fieldset: {
+          legend: {
+            text: "Can be contacted if needed",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        value: data['create-reporter-contact'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes — check phone or email"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "create-reporter-photos",
+        fieldset: {
+          legend: {
+            text: "Has photos or videos of problem",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        value: data['create-reporter-photos'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes — check email"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save reporter"
+      }) }}
+
+      </form>
+    </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}

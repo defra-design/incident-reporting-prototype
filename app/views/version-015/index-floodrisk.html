@@ -1,0 +1,41 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% set incidentType="flooding" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report a problem with a main river, the sea or on the coast
+    </h1>
+    <p>You can report the following issues online:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+    <li>blockages in main rivers</li>
+    <li>damage to river banks or flood defences</li>
+    <li>problems with water and flood management systems (such as sluices or weirs)</li>
+    <li>localised flooding from main rivers or the sea</li>
+    </ul>
+    <form class="form" action="floodrisk/feature" method="post">
+    <!-- default incidentType in case skips the first page -->
+    <input type="hidden" id="incidentType" name="incidentType" value="floodrisk">
+    {{ govukButton({
+    text: "Start now",
+    isStartButton: true
+    }) }}
+    </form>
+
+    {% include "./includes/index-other-ways-to-report.html" %}
+
+    {% include "./includes/index-other-flooding.html" %}
+
+    {% include "./includes/index-other-incidents.html" %}
+
+  </div>
+</div>
+
+{% endblock %}
