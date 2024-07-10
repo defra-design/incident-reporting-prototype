@@ -1,0 +1,66 @@
+{% extends "../../layouts/admin.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-l">
+        Report EA8973780 - water pollution
+      </h1>
+      <p><span class="govuk-tag govuk-tag--red govuk-body-s">Category 1</span>
+      <form class="form" action="waterquality" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+        {{ govukRadios({
+          classes: "govuk-radios govuk-radios--inline",
+          name: "incident-category",
+          fieldset: {
+            legend: {
+              html: "New category of incident",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "1",
+              html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Category 1</span>"
+            },
+            {
+              value: "2",
+              html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Category 2</span>"
+            },
+            {
+              value: "3",
+              html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Category 3</span>"
+            },
+            {
+              value: "4",
+              html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Category 4</span>"
+            }
+          ]
+        }) }}
+
+        {{ govukTextarea({
+          name: "reason",
+          id: "reasn",
+          label: {
+            text: "Reason for category",
+            classes: "govuk-label--m",
+            isPageHeading: true
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Confirm and return to report"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
