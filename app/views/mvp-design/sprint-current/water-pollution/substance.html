@@ -1,7 +1,7 @@
-{% extends "../layouts/main.html" %}
+{% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  What do you think the pollution is – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -26,9 +26,6 @@
           }) }}
           {% endset -%}
 
-          {% set otherHtml %}
-
-          {% endset -%}
         {{ govukCheckboxes({
           name: "waterquality-substance",
           fieldset: {
