@@ -1,0 +1,82 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="symptoms" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+        {% set otherHtml %}
+        {{ govukInput({
+          id: "other-daily-life-impact",
+          name: "other-daily-life-impact",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Describe what happened"
+          }
+        }) }}
+        {% endset -%}
+
+          {{ govukCheckboxes({
+            name: "leave",
+            fieldset: {
+              legend: {
+                text: "Have any of the following happened, on this occasion?",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [
+            {
+              value: "cover",
+              text: "You had to cover your face or nose"
+            },
+            {
+              value: "clothes",
+              text: "The smell stuck to your clothers or hair"
+            },
+            {
+              value: "windows",
+              text: "You had to keep your windows and doors closed"
+            },
+              {
+                value: "leave-area",
+                text: "You had to move out of your home because of the smell"
+              },
+              {
+                value: "other",
+                text: "Something else",
+                conditional: {
+                    html: otherHtml
+                    }
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "noActions",
+                text: "None of these"
+              }
+            ]
+          }) }}
+
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

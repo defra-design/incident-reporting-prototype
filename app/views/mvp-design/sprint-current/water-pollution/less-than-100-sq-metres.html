@@ -1,0 +1,63 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  Does the pollution cover an area less than 100 square metres in size – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../../still-small-or-large-response" method="post">
+        <h1 class="govuk-label-wrapper">
+            <label class="govuk-label govuk-label--l" for="location">
+              Does the pollution cover an area less than 100 square metres in size?
+            </label>
+          </h1>
+          <details class="govuk-details" data-module="govuk-details">
+            <summary class="govuk-details__summary">
+              <span class="govuk-details__summary-text">
+                Help with estimating area
+              </span>
+            </summary>
+            <div class="govuk-details__text">
+              <p class="govuk-body govuk-caption-m">100 square metres is about the same area taken up by 3 double-decker buses parked side by side.</p>
+              <img src="/public/images/3-buses.svg" alt="3 double-decker buses" width="55%" class="govuk-!-margin-bottom-4">
+              <p class="govuk-body govuk-caption-m">Base your answer only on the pollution you've actually seen.</p>
+              <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the area of water that would include all the pollution you've seen, including gaps between patches.</p>
+            </div>
+          </details>
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukRadios({
+          name: "pollution-size",
+          items: [
+          {
+            value: "small",
+            text: "Yes"
+          },
+          {
+            value: "larger",
+            text: "No, it covers a larger area"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "no-dunno",
+            text: "You do not know"
+          }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

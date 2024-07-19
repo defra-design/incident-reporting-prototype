@@ -1,0 +1,62 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  Have you seen any dead or distressed fish or animals nearby – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="other-information" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set detailsHtml %}
+        {{ govukTextarea({
+          id: "wildlife_details",
+          name: "wildlife_details",
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give details about what you've seen, including the type and number of fish or animals affected"
+          }
+        }) }}
+        {% endset -%}
+
+          {{ govukRadios({
+            classes: "govuk-radios",
+            name: "deadfish",
+            fieldset: {
+              legend: {
+                text: "Have you seen any dead or distressed fish or animals nearby?",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [
+              {
+                value: "Yes",
+                text: "Yes",
+                conditional: {
+                    html: detailsHtml
+                    }
+              },
+              {
+                value: "No",
+                text: "No"
+              }
+            ]
+          }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
