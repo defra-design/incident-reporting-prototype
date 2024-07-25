@@ -12,7 +12,13 @@
     <h1 class="govuk-heading-xl">
       Report a smell
     </h1>
-    <p>Use this service to report unpleasant, persistent smells from industry and businesses - including rubbish tips, recycling centres or other waste management activities.</p>
+    <p>Use this service to report unpleasant, persistent smells from industry and businesses.
+      <p>This includes smells from:</p>
+      <ul class="govuk-list govuk-list--bullet">
+       <li>rubbish tips</li>
+       <li>recycling centres</li>
+       <li>other waste management activities</li>
+      </ul>
     <div class="govuk-inset-text">
     Do not use this service to report nuisance smells from your neighbours, domestic rubbish or small local businesses, such as restaurants. <a href="https://www.gov.uk/guidance/nuisance-smells-how-councils-deal-with-complaints">Report these to your local council's environmental health department</a>.
     </div>
@@ -26,9 +32,6 @@
     </ul>
 
     {% include "./includes/index-personal-details.html" %}
-
-    <p>If you have already reported the smell then you can report it again, if it has happened again.</p>
-
 
     <form class="form" action="smell/smell-source" method="post">
     <input type="hidden" id="incidentType" name="incidentType" value="smell">
