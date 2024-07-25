@@ -57,7 +57,13 @@
                 <div class="govuk-radios__item ">
                   <input class="govuk-radios__input" id="scen17" name="choose-account" type="radio" value="scen17">
                   <label class="govuk-label govuk-radios__label whitelettering" for="scen17">
-                    Create a report
+                    Create a report – version 2
+                  </label>
+                </div>
+                <div class="govuk-radios__item ">
+                  <input class="govuk-radios__input" id="scen19" name="choose-account" type="radio" value="scen17">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen17">
+                    Create a report – version 3.1
                   </label>
                 </div>
                 <p>&nbsp;</p>
@@ -110,6 +116,9 @@
 
             if(scen17.checked==true)
             ogdLinks.href = "agent-view-v2-3/description";
+
+            if(scen19.checked==true)
+            ogdLinks.href = "agent-view-v3-1/description";
 
             if(scen18.checked==true)
             ogdLinks.href = "/mvp-design/sprint-031/sign-in.html";
