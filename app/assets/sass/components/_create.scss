@@ -1,4 +1,6 @@
 
-.float-right-gen {
-  // float: right;
+.button-container {
+	display: flex;
+	justify-content: flex-end;
+  padding: govuk-spacing(0);
 }
