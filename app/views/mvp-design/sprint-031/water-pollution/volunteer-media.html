@@ -30,7 +30,7 @@
         {% endset -%}
 
         {% set contactHtml %}
-        <p>We'll email you with details on where to send these, if they're needed.</p>
+        <p>We'll send a message to <strong>{{ data['contact-by-email']}}</strong> with details on where to send these, if needed.</p>
         {% endset -%}
 
         {{ govukRadios({
