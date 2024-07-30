@@ -17,6 +17,8 @@
 
 {% block content %}
 
+  {{ data | log }}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -34,7 +36,7 @@
     {{ xGovukSecondaryNavigation({
       visuallyHiddenTitle: "Secondary menu",
       items: [{
-        text: "Incident details",
+        text: "Incident description",
         href: "#",
         current: true
       }, {
