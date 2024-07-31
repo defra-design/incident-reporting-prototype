@@ -14,9 +14,9 @@
   }) }}
 {% endblock %}
 
-
 {% block content %}
 
+{# NAVIGATION and buttons #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -35,26 +35,26 @@
       visuallyHiddenTitle: "Secondary menu",
       items: [{
         text: "Incident description",
-        href: "#",
         current: true
       }, {
         text: "Reporter",
-        href: "#"
+        href: "reporter"
       }, {
         text: "Location of incident",
-        href: "#"
+        href: "location"
       }, {
         text: "Date observed",
-        href: "#"
+        href: "date"
       }]
     }) }}
 
-    <h1 class="govuk-heading-l govuk-!-margin-top-7">{{ pageName }}</h1>
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
   </div>
 </div>
 
-
 <div class="govuk-grid-row">
+
+  {# Text area #}
   <div class="govuk-grid-column-two-thirds">
     <form method="post" novalidate>
       <div class="govuk-form-group">
@@ -63,12 +63,13 @@
           <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
         </p>
 
-        <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+        <textarea class="govuk-textarea govuk-!-margin-bottom-4" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
 
       </div>
     </form>
   </div>
 
+  {# Radios #}
   <div class="govuk-grid-column-one-third">
     <div class="govuk-!-padding-bottom-7"></div>
       {{ govukRadios({
