@@ -16,7 +16,7 @@
 
 {% block content %}
 
-{# NAVIGATION and buttons #}
+{# NAVIGATION #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -31,28 +31,140 @@
       }) }}
     </div>
 
+    {% if not data['create-type'] %}
     {{ xGovukSecondaryNavigation({
-      visuallyHiddenTitle: "Secondary menu",
-      items: [{
-        text: "Incident details",
-        href: "details"
-      }, {
-        text: "Reporter",
-        href: "reporter"
+    visuallyHiddenTitle: "Secondary menu",
+    items: [
+    {
+    text: "Incident details",
+    href: "details" 
+    },
 
-      }, {
-        text: "Location of incident",
-        href: "location"
-      }, {
-        text: "Date observed",
-        current: true
-      }]
+    {
+    text: "Reporter",
+    current: true
+    }, 
+
+    {
+    text: "Location of incident",
+    href: "location"
+    }, 
+
+    {
+    text: "Date observed",
+    href: "date"
+    }
+    ]
     }) }}
+
+    {% elif data['create-type'] == "Water pollution" %}
+    {{ xGovukSecondaryNavigation({
+    visuallyHiddenTitle: "Secondary menu",
+    items: [
+    {
+    text: "Incident details",
+    href: "questions-waterpoll" 
+    },
+
+    {
+    text: "Reporter",
+    current: true
+    }, 
+
+    {
+    text: "Location of incident",
+    href: "location"
+    }, 
+
+    {
+    text: "Date observed",
+    href: "date"
+    }
+    ]
+    }) }}
+
+    {% elif data['create-type'] == "Odour" %}
+    {{ xGovukSecondaryNavigation({
+    visuallyHiddenTitle: "Secondary menu",
+    items: [
+    {
+    text: "Incident details",
+    href: "questions-odour" 
+    },
+
+    {
+    text: "Reporter",
+    current: true
+    }, 
+
+    {
+    text: "Location of incident",
+    href: "location"
+    }, 
+
+    {
+    text: "Date observed",
+    href: "date"
+    }
+    ]
+    }) }}
+    {% elif data['create-type'] == "Blockage in a watercourse" %}
+    {{ xGovukSecondaryNavigation({
+    visuallyHiddenTitle: "Secondary menu",
+    items: [
+    {
+    text: "Incident details",
+    href: "questions-blockage" 
+    },
+
+    {
+    text: "Reporter",
+    current: true
+    }, 
+
+    {
+    text: "Location of incident",
+    href: "location"
+    }, 
+
+    {
+    text: "Date observed",
+    href: "date"
+    }
+    ]
+    }) }}
+
+    {% else %}
+    {{ xGovukSecondaryNavigation({
+    visuallyHiddenTitle: "Secondary menu",
+    items: [
+    {
+    text: "Incident details",
+    href: "questions-generic" 
+    },
+
+    {
+    text: "Reporter",
+    current: true
+    }, 
+
+    {
+    text: "Location of incident",
+    href: "location"
+    }, 
+
+    {
+    text: "Date observed",
+    href: "date"
+    }
+    ]
+    }) }}
+    {% endif %}
 
   </div>
 </div>
 
-
+{# CONTENT #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -65,7 +177,7 @@
       }
     }) %}
 
-{# Today #}
+  {# Today #}
   {% set todaytimeHtml %}
   {{ govukInput({
     id: "create-time-todaytime",
@@ -142,7 +254,7 @@
   {% endset -%}
 
 
-{# RADIOS #}
+  {# RADIOS #}
   {{ govukRadios({
     classes: "govuk-radios--small",
     name: "create-time",
@@ -180,7 +292,7 @@
   }) }}
 
 
-<div class="govuk-!-padding-bottom-3"></div>
+  <div class="govuk-!-padding-bottom-3"></div>
 
   {{ govukRadios({
     classes: "govuk-radios--small",

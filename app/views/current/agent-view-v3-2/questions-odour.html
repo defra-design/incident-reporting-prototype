@@ -1,6 +1,6 @@
 {% extends "../layouts/create-main.html" %}
 
-{% set pageName = "Do you know where the smell is coming from?" %}
+{% set pageName = "Incident type – Odour" %}
 
 {% block pageTitle %}
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
@@ -16,7 +16,7 @@
 
 {% block content %}
 
-{# NAVIGATION and buttons #}
+{# NAVIGATION #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -51,25 +51,28 @@
   </div>
 </div>
 
+{# INCIDENT TYPE #}
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
+  <div class="govuk-grid-column-full">  
+    <div class="type-container">
 
-  {# Incident type #}
-  <div class="link-right">
-    <div>
-      <span class="govuk-caption-l govuk-!-padding-top-7">Incident type</span>
-      <h1 class="govuk-heading-l">Odour</h1>
-    </div>
+      <div>
+        <span class="govuk-caption-l govuk-!-padding-top-7">Incident type</span>
+        <h1 class="govuk-heading-l">{{ data['create-type']}}</h1>
+      </div>
+
       <div class="govuk-!-margin-top-9">
         <br>
         <p class="govuk-body"><a href="details" class="govuk-link">Change incident type</a></p>
       </div>
+
+    </div>
   </div>
+</div>
 
 
-
-
-
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">  
 
 
   </div>
