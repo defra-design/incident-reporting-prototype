@@ -1,0 +1,92 @@
+{% extends "../layouts/create-main.html" %}
+
+{% set pageName = "Do you know where the smell is coming from?" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v3-2/details"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{# NAVIGATION and buttons #}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <div class="button-container">
+      {{ govukButton({
+        text: "Cancel report",
+        classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
+      }) }}
+      {{ govukButton({
+        text: "Check report",
+          classes: "govuk-!-margin-bottom-0"
+      }) }}
+    </div>
+
+    {{ xGovukSecondaryNavigation({
+      visuallyHiddenTitle: "Secondary menu",
+      items: [{
+        text: "Incident details",
+        current: true
+      }, {
+        text: "Reporter",
+        href: "reporter"
+      }, {
+        text: "Location of incident",
+        href: "location"
+      }, {
+        text: "Date observed",
+        href: "date"
+      }]
+    }) }}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+  {# Incident type #}
+  <div class="link-right">
+    <div>
+      <span class="govuk-caption-l govuk-!-padding-top-7">Incident type</span>
+      <h1 class="govuk-heading-l">Odour</h1>
+    </div>
+      <div class="govuk-!-margin-top-9">
+        <br>
+        <p class="govuk-body"><a href="details" class="govuk-link">Change incident type</a></p>
+      </div>
+  </div>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+
+    <form method="post" novalidate>
+      <div class="govuk-form-group">
+
+        <p class="govuk-body">
+          <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
+        </p>
+
+        <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+
+      </div>
+    </form>
+
+
+  </div>
+</div>
+
+
+{% endblock %}

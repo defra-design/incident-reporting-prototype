@@ -2,9 +2,29 @@
 .button-container {
 	display: flex;
 	justify-content: flex-end;
-  padding: govuk-spacing(0);
+    padding: govuk-spacing(0);
 }
 
 .govuk-main-wrapper {
 	padding-top: 16px;
+}
+
+.link-right {
+	display: flex;
+	justify-content: space-between;
+  	padding: govuk-spacing(0);
+}
+
+.details-row {
+	// border-top: 1px solid #b1b4b6;
+	border-bottom: 1px solid #b1b4b6;
+	padding-top: govuk-spacing(3);
+	margin-top: govuk-spacing(1);
+}
+
+.answer-row {
+	// border-top: 1px solid #b1b4b6;
+	border-bottom: 1px solid #b1b4b6;
+	padding-top: govuk-spacing(3);
+	margin-top: govuk-spacing(1);
 }

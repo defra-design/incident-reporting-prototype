@@ -681,4 +681,21 @@ router.post("/agent-view-v2-3/type", (req, res) => {
   }
 });
 
+//agent view v3-2
+
+router.post("/agent-view-v3-2/details", (req, res) => {
+
+var incidenttype = req.session.data['create-type']
+
+if (incidenttype == "Water pollution"){
+  res.redirect('questions-waterpoll.html')
+}
+else if (incidenttype == "Odour"){
+  res.redirect('questions-odour.html')
+}
+else {
+  res.redirect('questions-generic.html')
+}
+});
+
 module.exports = router
