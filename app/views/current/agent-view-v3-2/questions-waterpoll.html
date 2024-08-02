@@ -63,22 +63,49 @@
 
       <div class="govuk-!-margin-top-9">
         <br>
-        <p class="govuk-body"><a href="details" class="govuk-link">Change incident type</a></p>
+        <p class="govuk-body"><a href="details" class="govuk-link govuk-link--no-visited-state">Change incident type</a></p>
       </div>
 
     </div>
   </div>
 </div>
 
-
+{# QUESTION SET #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">  
 
-  {# Incident row #}
-  <div class="details-row">
+  <div class="question-list--top"></div>
+
+  <section class="question-list--answered">
+    <div>
+      <p class="govuk-body">
+      In what kind of water is the pollution?
+      </p>
+    </div>
+    <div>
+      <p class="govuk-body"><a href="#" class="govuk-link--no-visited-state">
+      Change answer
+      </a></p>
+    </div>
+  </section>
+
+  <div class="question-list--current">
+
+    {% set somethingElseHtml %}
+    {{ govukInput({
+      id: "Somethingelse",
+      classes: "govuk-!-width-three-quarters",
+      name: "Somethingelse",
+      label: {
+        text: "Give details"
+      },
+      value: data.somethingelse
+    }) }}
+    {% endset %}
+
     {{ govukRadios({
       name: "q1",
-      classes: "govuk-radios--small",
+      classes: "govuk-radios--small govuk-!-margin-bottom-0",
       fieldset: {
         legend: {
           text: "In what kind of water is the pollution?",
@@ -92,37 +119,71 @@
           text: "A river"
         },
         {
-          value: "Lake",
+          value: "Lake or reservoir",
           text: "A lake or reservoir"
         },
         {
           value: "Sea",
           text: "The sea"
+        },
+        {
+          value: "Canal",
+          text: "A canal"
+        },
+        {
+          value: "Smaller stream or watercourse",
+          text: "A smaller stream or watercourse"
+        },
+        {
+          value: "Something else",
+          text: "Something else",
+          conditional: {
+          html: somethingElseHtml
+          }
+        },
+        {
+        divider: "or"
+        },
+        {
+          value: "Not known",
+          text: "You do not know"
         }
-
       ]
+    }) }}
+
+    {{ govukButton({
+      text: "Next question"
     }) }}
 
   </div>
 
-  {# Incident row #}
-  <div class="details-row">
-    <div class="link-right">
-    <p class="govuk-body">What do you think the pollution is?</p>
-    <p class="govuk-body"><a href="#" class="govuk-link">Change</a></p>
+  <section class="question-list--unanswered">
+      <div>
+        <p class="govuk-body">
+        What do you think the pollution is?
+        </p>
+      </div>
+      <div>
+        <p class="govuk-body"><a href="#" class="govuk-link--no-visited-state">
+        Show question
+        </a></p>
+      </div>
+  </section>
+  
+  <section class="question-list--unanswered">
+    <div>
+      <p class="govuk-body">
+      What does the pollution look like?
+      </p>
     </div>
-  </div>
-
- {# Incident row #}
-  <div class="details-row">
-    <div class="link-right">
-    <p class="govuk-body">What does the pollution look like?</p>
-    <p class="govuk-body"><a href="#" class="govuk-link">Change</a></p>
+    <div>
+      <p class="govuk-body"><a href="#" class="govuk-link--no-visited-state">
+      Show question
+      </a></p>
     </div>
-  </div>
+  </section>
 
   </div>
 </div>
-
 
 {% endblock %}
