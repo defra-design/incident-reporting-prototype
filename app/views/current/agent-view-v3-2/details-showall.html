@@ -16,7 +16,7 @@
 
 {% block content %}
 
-{# NAVIGATION and buttons #}
+{# NAVIGATION #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -51,17 +51,35 @@
   </div>
 </div>
 
+  {% if data.incidentTypeError %}
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      classes: "govuk-!-margin-bottom-0 govuk-!-margin-top-5",
+        errorList: [
+        {
+          text: "Select an incident type",
+          href: "#create-type"
+        }
+        ]
+    }) }}
+  {% endif %}
+
   <form method="post" novalidate>
+  <div class="govuk-!-padding-bottom-7"></div>
   {{ govukRadios({
     name: "create-type",
+    id: "create-type",
     fieldset: {
       legend: {
         text: "Incident type",
         isPageHeading: true,
-        classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6 govuk-!-padding-top-7"
+        classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6"
       }
     },
     value: data['create-type'],
+    errorMessage: {
+    text: data.incidentTypeError[0].text
+    } if data.incidentTypeError > [],
     items: [
     {
       value: "Water pollution",
@@ -210,6 +228,7 @@
     name: "save",
     classes: "govuk-button"
   }) }}
+
 </form>
 
 

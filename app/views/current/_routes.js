@@ -634,8 +634,8 @@ router.post('/location-mapping-option-alt', function (req, res) {
   }
 })
 
-
 //agent
+
 router.post('/agent-signin', function (req, res) {
 
   var user = req.session.data['user']
@@ -648,8 +648,8 @@ router.post('/agent-signin', function (req, res) {
   }
 })
 
-
 //agent view v2-2
+
 router.post("/agent-view-v2-2/description", (req, res) => {
   if (req.body.hasOwnProperty("complete")) {
     req.session.data['create-description-status'] = true;
@@ -664,8 +664,8 @@ router.get("/agent-view-v2-2/new-report", (req, res) => {
 res.redirect('type');
 });
 
-
 //agent view v2-3
+
 router.get("/agent-view-v2-3/new-report", (req, res) => {
     req.session.data = null
 res.redirect('description');
@@ -682,56 +682,66 @@ router.post("/agent-view-v2-3/type", (req, res) => {
 });
 
 
+
+
 //agent view v3-2
+
+// incident type validation and routing
 router.post("/agent-view-v3-2/details", (req, res) => {
   var incidenttype = req.session.data['create-type']
-  if (incidenttype == "Water pollution"){
-    res.redirect('questions-waterpoll.html')
-  }
-  else if (incidenttype == "Odour"){
-    res.redirect('questions-odour.html')
-  }
-  else if (incidenttype == "Blockage in a watercourse"){
-    res.redirect('questions-blockage.html')
-  }
-  else {
-    res.redirect('questions-generic.html')
+
+  if (!incidenttype){
+    req.session.data.incidentTypeError = true;
+    res.redirect('details.html')
+  }  else {
+
+    if (incidenttype == "Water pollution"){
+      res.redirect('questions-waterpoll.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else if (incidenttype == "Odour"){
+      res.redirect('questions-odour.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else if (incidenttype == "Blockage in a watercourse"){
+      res.redirect('questions-blockage.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else {
+      res.redirect('questions-generic.html')
+      req.session.data.incidentTypeError = false;
+    }
+
   }
 });
 
 router.post("/agent-view-v3-2/details-showall", (req, res) => {
   var incidenttype = req.session.data['create-type']
-  if (incidenttype == "Water pollution"){
-    res.redirect('questions-waterpoll.html')
-  }
-  else if (incidenttype == "Odour"){
-    res.redirect('questions-odour.html')
-  }
-  else if (incidenttype == "Blockage in a watercourse"){
-    res.redirect('questions-blockage.html')
-  }
-  else {
-    res.redirect('questions-generic.html')
+
+  if (!incidenttype){
+    req.session.data.incidentTypeError = true;
+    res.redirect('details-showall.html')
+  }  else {
+
+    if (incidenttype == "Water pollution"){
+      res.redirect('questions-waterpoll.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else if (incidenttype == "Odour"){
+      res.redirect('questions-odour.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else if (incidenttype == "Blockage in a watercourse"){
+      res.redirect('questions-blockage.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else {
+      res.redirect('questions-generic.html')
+      req.session.data.incidentTypeError = false;
+    }
+
   }
 });
 
-// incident type validation
-router.post("/agent-view-v3-2/details", function (req, res, next) {
-  const incidentType = req.session.data["create-type"];
-  req.session.data.incidentTypeError = [];
-
-  if (!incidentType) {
-    req.session.data.incidentTypeError.push({
-      text: "Select an incident type",
-      href: "#incidenttype",
-    });
-  }
-
-  if (req.session.data.incidentTypeError.length < 1) {
-    res.redirect("/agent-view-v3-2/questions-waterpoll.html");
-  } else {
-    next();
-  }
-});
 
 module.exports = router

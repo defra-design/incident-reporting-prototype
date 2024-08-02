@@ -51,28 +51,35 @@
   </div>
 </div>
 
-{{ data | log }}
-
-  {% if data.incidentTypeError > [] %}
+  {% if data.incidentTypeError %}
     {{ govukErrorSummary({
       titleText: "There is a problem",
-      errorList: data["create-type"]
+      classes: "govuk-!-margin-bottom-0 govuk-!-margin-top-5",
+        errorList: [
+        {
+          text: "Select an incident type",
+          href: "#create-type"
+        }
+        ]
     }) }}
   {% endif %}
 
-
-
   <form method="post" novalidate>
+  <div class="govuk-!-padding-bottom-7"></div>
   {{ govukRadios({
     name: "create-type",
+    id: "create-type",
     fieldset: {
       legend: {
         text: "Incident type",
         isPageHeading: true,
-        classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6 govuk-!-padding-top-7"
+        classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6"
       }
     },
     value: data['create-type'],
+    errorMessage: {
+    text: data.incidentTypeError[0].text
+    } if data.incidentTypeError > [],
     items: [
     {
       value: "Water pollution",
@@ -99,7 +106,7 @@
     classes: "govuk-button"
   }) }}
 
-  </form>
+</form>
 
 
   </div>
