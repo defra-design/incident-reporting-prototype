@@ -70,118 +70,148 @@
   </div>
 </div>
 
-{# QUESTION SET #}
+{# QUESTION LIST #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">  
 
-  <div class="question-list--top"></div>
+    <div class="question-list--top"></div>
 
-  <section class="question-list--answered">
-    <div>
-      <p class="govuk-body">
-      In what kind of water is the pollution?
-      </p>
-    </div>
-    <div>
-      <p class="govuk-body"><a href="#" class="govuk-link--no-visited-state">
-      Change answer
-      </a></p>
-    </div>
-  </section>
+    {% if data["create-waterpoll-watertype"] %}
 
-  <div class="question-list--current">
+      <section class="question-list--row">
+        <div>
+          <span class="question">
+            <p class="govuk-label--s">In what kind of water is the pollution?</p>
+          </span>
+          <span class="answer">
+            <p class="govuk-body"> 
+              {% if (data["create-waterpoll-watertype-other"] and data["create-waterpoll-watertype"] == "Something else") %}
+                {{ data["create-waterpoll-watertype"] }} – {{ data["create-waterpoll-watertype-other"] }}</p>
+              {% else %}
+                {{ data["create-waterpoll-watertype"] }}
+              {% endif %}
+          </span>
+        </div>
+        <span class="actions">
+            <p class="govuk-body">
+            <a href="questions-waterpoll-watertype" class="govuk-link--no-visited-state">
+              Change</a></p>
+        </span>
+      </section>
 
-    {% set somethingElseHtml %}
-    {{ govukInput({
-      id: "Somethingelse",
-      classes: "govuk-!-width-three-quarters",
-      name: "Somethingelse",
-      label: {
-        text: "Give details"
-      },
-      value: data.somethingelse
-    }) }}
-    {% endset %}
+      {% else %}
 
-    {{ govukRadios({
-      name: "q1",
-      classes: "govuk-radios--small govuk-!-margin-bottom-0",
-      fieldset: {
-        legend: {
-          text: "In what kind of water is the pollution?",
-          classes: "govuk-fieldset__legend--m"
-        }
-      },
-      value: data.q1,
-      items: [
-        {
-          value: "River",
-          text: "A river"
-        },
-        {
-          value: "Lake or reservoir",
-          text: "A lake or reservoir"
-        },
-        {
-          value: "Sea",
-          text: "The sea"
-        },
-        {
-          value: "Canal",
-          text: "A canal"
-        },
-        {
-          value: "Smaller stream or watercourse",
-          text: "A smaller stream or watercourse"
-        },
-        {
-          value: "Something else",
-          text: "Something else",
-          conditional: {
-          html: somethingElseHtml
-          }
-        },
-        {
-        divider: "or"
-        },
-        {
-          value: "Not known",
-          text: "You do not know"
-        }
-      ]
-    }) }}
+      <section class="question-list--row">
+        <div>
+          <span class="question">
+            <p class="govuk-label--s">In what kind of water is the pollution?</p>
+          </span>
+          <span class="answer">
+            <p class="govuk-body">
+            <a href="questions-waterpoll-watertype" class="govuk-link--no-visited-state">
+              Answer</a></p>
+          </span>
+        </div>
+        <span class="actions">
+            <p class="govuk-body"></p>
+        </span>
+      </section>
 
-    {{ govukButton({
-      text: "Next question"
-    }) }}
+    {% endif %}
 
-  </div>
+    {% if data["create-waterpoll-substance"] %}
 
-  <section class="question-list--unanswered">
-      <div>
-        <p class="govuk-body">
-        What do you think the pollution is?
-        </p>
-      </div>
-      <div>
-        <p class="govuk-body"><a href="#" class="govuk-link--no-visited-state">
-        Show question
-        </a></p>
-      </div>
-  </section>
-  
-  <section class="question-list--unanswered">
-    <div>
-      <p class="govuk-body">
-      What does the pollution look like?
-      </p>
-    </div>
-    <div>
-      <p class="govuk-body"><a href="#" class="govuk-link--no-visited-state">
-      Show question
-      </a></p>
-    </div>
-  </section>
+      <section class="question-list--row">
+        <div>
+          <span class="question">
+            <p class="govuk-label--s">What do you think the pollution is?</p>
+          </span>
+          <span class="answer">
+            <p class="govuk-body"> 
+               {% if (data["create-waterpoll-substance-other"] and data["create-waterpoll-substance"] == "Something else") %}
+                {{ data["create-waterpoll-substance"] }} – {{ data["create-waterpoll-substance-other"] }}</p>
+              {% else %}
+                {{ data["create-waterpoll-substance"] }}
+              {% endif %}
+          </span>
+        </div>
+        <span class="actions">
+            <p class="govuk-body">
+            <a href="questions-waterpoll-substance" class="govuk-link--no-visited-state">
+              Change</a></p>
+        </span>
+      </section>
+
+      {% else %}
+
+      <section class="question-list--row">
+        <div>
+          <span class="question">
+            <p class="govuk-label--s">What do you think the pollution is?</p>
+          </span>
+          <span class="answer">
+            <p class="govuk-body">
+            <a href="questions-waterpoll-substance" class="govuk-link--no-visited-state">
+              Answer</a></p>
+          </span>
+        </div>
+        <span class="actions">
+            <p class="govuk-body"></p>
+        </span>
+      </section>
+
+    {% endif %}
+
+    {% if data["create-waterpoll-appearance"] %}
+
+      <section class="question-list--row">
+        <div>
+          <span class="question">
+            <p class="govuk-label--s">What does the pollution look like?</p>
+          </span>
+          <span class="answer">
+            <p class="govuk-body"> 
+               {% if (data["create-waterpoll-appearance"] and data["create-waterpoll-substance"] == "Something else") %}
+                {{ data["create-waterpoll-substance"] }} – {{ data["create-waterpoll-appearance"] }}</p>
+              {% else %}
+                {{ data["create-waterpoll-substance"] }}
+              {% endif %}
+          </span>
+        </div>
+        <span class="actions">
+            <p class="govuk-body">
+            <a href="questions-waterpoll-appearance" class="govuk-link--no-visited-state">
+              Change</a></p>
+        </span>
+      </section>
+
+      {% else %}
+
+      <section class="question-list--row">
+        <div>
+          <span class="question">
+            <p class="govuk-label--s">What does the pollution look like?</p>
+          </span>
+          <span class="answer">
+            <p class="govuk-body">
+            <a href="questions-waterpoll-appearance" class="govuk-link--no-visited-state">
+              Answer</a></p>
+          </span>
+        </div>
+        <span class="actions">
+            <p class="govuk-body"></p>
+        </span>
+      </section>
+
+    {% endif %}
+
+
+{# Does the pollution spread less than 10 metres along the watercourse? #}
+{# 2nd size question if answer = no #}
+
+{# Have you seen any dead or distressed fish or animals nearby? #}
+
+{# Is there anything else you'd like to add? #}
 
   </div>
 </div>
