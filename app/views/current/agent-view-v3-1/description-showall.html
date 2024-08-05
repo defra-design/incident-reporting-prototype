@@ -1,7 +1,7 @@
 {% extends "../layouts/create-main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  Incident description – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% set pageName = "Incident description" %}
@@ -28,7 +28,8 @@
       }) }}
       {{ govukButton({
         text: "Check report",
-          classes: "govuk-!-margin-bottom-0"
+        href: "check",
+        classes: "govuk-!-margin-bottom-0"
       }) }}
     </div>
 

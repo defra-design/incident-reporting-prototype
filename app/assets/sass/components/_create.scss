@@ -47,18 +47,28 @@
 		display: inline-block;
 		margin-bottom: 0;
 	}
-  }
+}
   
-  .question-list--row:active,
-  .question-list--row:hover {
+.question-list--row:active,
+.question-list--row:hover {
 	background-color: #f3f2f1;
-  }
-  
-  .question-list--row a::after {
+}
+
+.question-list--row a::after {
 	content: "";
 	position: absolute;
 	left: 0;
 	top: 0;
 	right: 0;
 	bottom: 0;
-  }
+}
+
+// check and submit report
+.govuk-summary-card__title-wrapper {
+	background-color: white;
+	border-bottom: 1px solid #b1b4b6;
+}
+
+.govuk-summary-card__title {
+	font-size: 1.4rem;
+}
