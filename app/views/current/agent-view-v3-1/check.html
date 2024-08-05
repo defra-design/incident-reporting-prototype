@@ -28,6 +28,42 @@
 
 <h1 class="govuk-heading-l govuk-!-padding-top-4">{{pageName}}</h1>
 
+  {% set incidenttypeHtml %}
+  <div>
+    <span class="govuk-caption-m">Incident type</span>
+    <h1 class="govuk-heading-m">Water pollution</h1>
+  </div>
+  {% endset %}
+
+  {# -------------------- INCIDENT DESCRIPTION -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-3",
+      title: {
+        html: incidenttypeHtml
+      },
+      actions: {
+        items: [
+          {
+            href: "description",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="description" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            visuallyHiddenText: "reporter details"
+          }
+        ]
+      }
+    },
+    rows: [
+      {
+        key: {
+          text: "Incident description"
+        },
+        value: {
+          html: '<p class="govuk-body govuk-!-margin-bottom-0">Soil runoff possibly from forestry operation, river looks brown-greyish and has a scum. <br>Several dead fish</p>' | nl2br
+        }
+      }
+    ]
+  }) }}
+
   {# -------------------- REPORTER -------------------- #}
   {{ govukSummaryList({
     card: {
@@ -135,15 +171,15 @@
   {# -------------------- LOCATION -------------------- #}
   {{ govukSummaryList({
     card: {
-    classes: "govuk-!-margin-bottom-3",
+    classes: "govuk-!-margin-bottom-6",
       title: {
         text: "Location"
       },
       actions: {
         items: [
           {
-            href: "reporter",
-            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="reporter" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            href: "location",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
             visuallyHiddenText: "reporter details"
           }
         ]
@@ -155,7 +191,7 @@
           text: "National grid reference"
         },
         value: {
-          html: data['create-reporter-location']
+          html: data['create-location']
         }
       }
     ]
