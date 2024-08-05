@@ -664,7 +664,8 @@ router.get("/agent-view-v2-2/new-report", (req, res) => {
 res.redirect('type');
 });
 
-//agent view v2-3
+
+// ---------- agent view v2.3 ----------
 
 router.get("/agent-view-v2-3/new-report", (req, res) => {
     req.session.data = null
@@ -682,9 +683,15 @@ router.post("/agent-view-v2-3/type", (req, res) => {
 });
 
 
+// ---------- agent view v3.1 ----------
+
+router.get("/agent-view-v3-1/new-report", (req, res) => {
+  req.session.data = null
+res.redirect('description');
+});
 
 
-//agent view v3-2
+// ---------- agent view v3-2 ----------
 
 // incident type validation and routing
 router.post("/agent-view-v3-2/details", (req, res) => {
@@ -742,6 +749,8 @@ router.post("/agent-view-v3-2/details-showall", (req, res) => {
 
   }
 });
+
+
 
 
 module.exports = router
