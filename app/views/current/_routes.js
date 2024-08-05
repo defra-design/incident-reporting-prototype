@@ -693,6 +693,12 @@ res.redirect('description');
 
 // ---------- agent view v3-2 ----------
 
+// cancel report button
+router.get("/agent-view-v3-2/new-report", (req, res) => {
+  req.session.data = null
+res.redirect('details');
+});
+
 // incident type validation and routing
 router.post("/agent-view-v3-2/details", (req, res) => {
   var incidenttype = req.session.data['create-type']
