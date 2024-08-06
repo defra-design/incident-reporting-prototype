@@ -56,47 +56,48 @@
 
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
+<div class="govuk-grid-column-full">
 
-  <form method="post" novalidate>
-    {% call govukFieldset({
-      legend: {
-        text: pageName,
-        classes: "govuk-fieldset__legend--l govuk-!-padding-top-7",
-        isPageHeading: true
-      }
-    }) %}
 
-{# Today #}
-  {% set todaytimeHtml %}
-  {{ govukInput({
-    id: "create-time-todaytime",
-    name: "create-time-todaytime",
-    classes: "govuk-input--width-5",
-    value: data['create-time-todaytime'],
-    label: {
-      text: "Approximate time (optional)"
-    },
-    hint: {
-      text: "For example, 9:30am or 2:55pm."
+<form method="post" novalidate>
+  {% call govukFieldset({
+    legend: {
+      text: pageName,
+      classes: "govuk-fieldset__legend--l govuk-!-padding-top-7",
+      isPageHeading: true
     }
-  }) }}
+  }) %}
+
+  {# Today #}
+  {% set todaytimeHtml %}
+    {{ govukInput({
+      id: "create-time-todaytime",
+      name: "create-time-todaytime",
+      classes: "govuk-input--width-5",
+      value: data['create-time-todaytime'],
+      label: {
+        text: "Approximate time (optional)"
+      },
+      hint: {
+        text: "For example, 9:30am or 2:55pm."
+      }
+    }) }}
   {% endset -%}
 
   {# Yesterday #}
   {% set yesterdaytimeHtml %}
-  {{ govukInput({
-    id: "create-time-yesterdaytime",
-    name: "create-time-yesterdaytime",
-    classes: "govuk-input--width-5",
-    value: data['create-time-yesterdaytime'],
-    label: {
-      text: "Approximate time (optional)"
-    },
-    hint: {
-      text: "For example, 9:30am or 2:55pm."
-    }
-  }) }}
+    {{ govukInput({
+      id: "create-time-yesterdaytime",
+      name: "create-time-yesterdaytime",
+      classes: "govuk-input--width-5",
+      value: data['create-time-yesterdaytime'],
+      label: {
+        text: "Approximate time (optional)"
+      },
+      hint: {
+        text: "For example, 9:30am or 2:55pm."
+      }
+    }) }}
   {% endset -%}
 
   {# Before then #}
@@ -128,23 +129,23 @@
         classes: "govuk-input--width-4"
       }
     ]
-  }) }}
-  {{ govukInput({
-    id: "create-time-othertime",
-    name: "create-time-othertime",
-    classes: "govuk-input--width-5",
-    value: data['create-time-othertime'],
-    label: {
-      text: "Approximate time (optional)"
-    },
-    hint: {
-      text: "For example, 9:30am or 2:55pm."
-    }
-  }) }}
+    }) }}
+    {{ govukInput({
+      id: "create-time-othertime",
+      name: "create-time-othertime",
+      classes: "govuk-input--width-5",
+      value: data['create-time-othertime'],
+      label: {
+        text: "Approximate time (optional)"
+      },
+      hint: {
+        text: "For example, 9:30am or 2:55pm."
+      }
+    }) }}
   {% endset -%}
 
 
-{# RADIOS #}
+  {# Date observed radios #}
   {{ govukRadios({
     classes: "govuk-radios--small",
     name: "create-time",
@@ -181,9 +182,9 @@
     ]
   }) }}
 
+  <div class="govuk-!-padding-bottom-3"></div>
 
-<div class="govuk-!-padding-bottom-3"></div>
-
+  {# Previously noticed radios #}
   {{ govukRadios({
     classes: "govuk-radios--small",
     name: "test",
@@ -210,10 +211,10 @@
     ]
   }) }}
 
-  </form>
-  {% endcall %}
-  
-  </div>
+{% endcall %}
+</form>
+
+</div>
 </div>
 
 {% endblock %}

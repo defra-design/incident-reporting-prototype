@@ -58,6 +58,8 @@
 
     <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
 
+    <form id="create-location">
+
     {{ govukInput({
       name: "create-location-gridref",
       id: "create-location-gridref",
@@ -80,6 +82,8 @@
       },
       value: data['create-location-description']
     }) }}
+
+    </form>
   
   </div>
 </div>

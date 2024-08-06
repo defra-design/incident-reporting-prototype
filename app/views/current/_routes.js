@@ -686,7 +686,8 @@ router.post("/agent-view-v2-3/type", (req, res) => {
 // ---------- agent view v3.1 ----------
 
 router.get("/agent-view-v3-1/new-report", (req, res) => {
-  req.session.data = null
+  req.session.data = null;
+  localStorage.clear();
 res.redirect('description');
 });
 
@@ -695,7 +696,8 @@ res.redirect('description');
 
 // cancel report button
 router.get("/agent-view-v3-2/new-report", (req, res) => {
-  req.session.data = null
+  req.session.data = null;
+  localStorage.clear();
 res.redirect('details');
 });
 

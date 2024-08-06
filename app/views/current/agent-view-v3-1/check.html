@@ -197,10 +197,17 @@
     ]
   }) }}
 
-  {{ govukButton({
-    text: "Submit report",
-    href: "submit-report" 
-  }) }}
+  <div class="govuk-button-group">
+    {{ govukButton({
+      text: "Submit report",
+      href: "report-submitted"
+    }) }}
+    {{ govukButton({
+      text: "Cancel report",
+      href: "cancel",
+      classes: "govuk-button--secondary govuk-!-margin-right-5"
+    }) }}
+  </div>
 
 </div>
 </div>

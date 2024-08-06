@@ -57,52 +57,56 @@
 <div class="govuk-grid-row">
 
   {# Text area #}
-  <div class="govuk-grid-column-two-thirds">
-    <form method="post" novalidate>
-      <div class="govuk-form-group">
+  <form id="create-description">
+    <div class="govuk-grid-column-two-thirds">
+      <form method="post" novalidate>
+        <div class="govuk-form-group">
 
-        <p class="govuk-body">
-          <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
-        </p>
+          <p class="govuk-body">
+            <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
+          </p>
 
-        <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+          <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
 
-      </div>
-    </form>
-  </div>
+        </div>
+      </form>
+    </div>
+  </form>
 
   {# Radios #}
-  <div class="govuk-grid-column-one-third">
-    <div class="govuk-!-padding-bottom-7"></div>
-    {{ govukRadios({
-      classes: "govuk-radios--small",
-      name: "create-type",
-      fieldset: {
-        legend: {
-          text: "Incident type",
-          classes: "govuk-fieldset__legend--m govuk-!-margin-bottom-2"
+  <form id="create-type">
+    <div class="govuk-grid-column-one-third">
+      <div class="govuk-!-padding-bottom-7"></div>
+      {{ govukRadios({
+        classes: "govuk-radios--small",
+        name: "create-type",
+        fieldset: {
+          legend: {
+            text: "Incident type",
+            classes: "govuk-fieldset__legend--m govuk-!-margin-bottom-2"
+          }
+        },
+        value: data['create-type'],
+        items: [
+        {
+          value: "Water pollution",
+          text: "Water pollution, including sewage"
+        },
+        {
+          value: "Odour",
+          text: "Odour (unpleasant smell)"
+        },
+        {
+          value: "Blockage in a watercourse",
+          text: "Blockage in a watercourse"
         }
-      },
-      value: data['create-type'],
-      items: [
-      {
-        value: "Water pollution",
-        text: "Water pollution, including sewage"
-      },
-      {
-        value: "Odour",
-        text: "Odour (unpleasant smell)"
-      },
-      {
-        value: "Blockage in a watercourse",
-        text: "Blockage in a watercourse"
-      }
-      ]
-    }) }}
+        ]
+      }) }}
 
-    <p><a href="description-showall" class="govuk-link">Show all incident types</a></p>
-    <div class="govuk-!-padding-bottom-5"></div>
-  </div>
+      <p><a href="description-showall" class="govuk-link">Show all incident types</a></p>
+      <div class="govuk-!-padding-bottom-5"></div>
+    </div>
+  </form>
 
 </div>
 
