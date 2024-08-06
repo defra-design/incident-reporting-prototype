@@ -23,7 +23,7 @@
     <div class="button-container">
       {{ govukButton({
         text: "Cancel report",
-        href: "cancel",
+        href: "cancelreport",
         classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
       }) }}
       {{ govukButton({
@@ -58,30 +58,30 @@
 
     <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
 
-    <form id="create-location">
+    <form id="create-v3-1-location">
 
-    {{ govukInput({
-      name: "create-location-gridref",
-      id: "create-location-gridref",
-      label: {
-        text: "National grid reference"
-      },
-      classes: "govuk-input--width-10",
-      value: data['create-location-gridref']
-    }) }}
+      {{ govukInput({
+        name: "create-location-gridref",
+        id: "create-location-gridref",
+        label: {
+          text: "National grid reference"
+        },
+        classes: "govuk-input--width-10",
+        value: data['create-location-gridref']
+      }) }}
 
-    {{ govukTextarea({
-      name: "create-location-description",
-      id: "create-location-description",
-      rows: "6",
-      label: {
-        text: "Location description (optional)"
-      },
-      hint: {
-        html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
-      },
-      value: data['create-location-description']
-    }) }}
+      {{ govukTextarea({
+        name: "create-location-description",
+        id: "create-location-description",
+        rows: "6",
+        label: {
+          text: "Location description (optional)"
+        },
+        hint: {
+          html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+        },
+        value: data['create-location-description']
+      }) }}
 
     </form>
   

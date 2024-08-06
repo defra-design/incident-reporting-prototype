@@ -23,7 +23,7 @@
     <div class="button-container">
       {{ govukButton({
         text: "Cancel report",
-        href: "../cancel",
+        href: "../cancelreport",
         classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
       }) }}
       {{ govukButton({
@@ -76,54 +76,55 @@
     }) }}
     {% endset -%}
 
-    <form method="post">
-    {{ govukRadios({
-      name: "create-waterpoll-watertype",
-      classes: "govuk-radios--small",
-      fieldset: {
-        legend: {
-          text: pageName,
-          classes: "govuk-fieldset__legend--l"
-        }
-      },
-      value: data["create-waterpoll-watertype"],
-      items: [
-        {
-          value: "A river",
-          text: "A river"
-        },
-        {
-          value: "A lake or reservoir",
-          text: "A lake or reservoir"
-        },
-        {
-          value: "The sea",
-          text: "The sea"
-        },
-        {
-          value: "A canal",
-          text: "A canal"
-        },
-        {
-          value: "A smaller stream or watercourse",
-          text: "A smaller stream or watercourse"
-        },
-        {
-          value: "Something else",
-          text: "Something else",
-          conditional: {
-          html: somethingelseHtml
+    <form id="create-v3-2-waterpoll-watertype">
+      {{ govukRadios({
+        name: "create-waterpoll-watertype",
+        classes: "govuk-radios--small",
+        fieldset: {
+          legend: {
+            text: pageName,
+            classes: "govuk-fieldset__legend--l"
           }
         },
-        {
-          divider: "or"
-        },
-        {
-          value: "You do not know",
-          text: "You do not know"
-        }
-      ]
-    }) }}
+        value: data["create-waterpoll-watertype"],
+        items: [
+          {
+            value: "A river",
+            text: "A river"
+          },
+          {
+            value: "A lake or reservoir",
+            text: "A lake or reservoir"
+          },
+          {
+            value: "The sea",
+            text: "The sea"
+          },
+          {
+            value: "A canal",
+            text: "A canal"
+          },
+          {
+            value: "A smaller stream or watercourse",
+            text: "A smaller stream or watercourse"
+          },
+          {
+            value: "Something else",
+            text: "Something else",
+            conditional: {
+            html: somethingelseHtml
+            }
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "You do not know",
+            text: "You do not know"
+          }
+        ]
+      }) }}
+
 
     <div class="govuk-button-group">
     <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="substance">

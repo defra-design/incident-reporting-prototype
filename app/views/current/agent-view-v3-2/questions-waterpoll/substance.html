@@ -23,7 +23,7 @@
     <div class="button-container">
       {{ govukButton({
         text: "Cancel report",
-        href: "../cancel",
+        href: "../cancelreport",
         classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
       }) }}
       {{ govukButton({
@@ -76,50 +76,50 @@
     }) }}
     {% endset -%}
 
-    <form method="post">
-    {{ govukRadios({
-      name: "create-waterpoll-substance",
-      classes: "govuk-radios--small",
-      fieldset: {
-        legend: {
-          text: pageName,
-          classes: "govuk-fieldset__legend--l"
-        }
-      },
-      value: data["create-waterpoll-substance"],
-      items: [
-        {
-          value: "Sewage",
-          text: "Sewage"
-        },
-        {
-          value: "Oil or petrol",
-          text: "Oil or petrol"
-        },
-        {
-          value: "Agricultural waste, for example from muck spreading",
-          text: "Agricultural waste, for example from muck spreading"
-        },
-        {
-          value: "Rubbish or refuse",
-          text: "Rubbish or refuse"
-        },
-        {
-          value: "Something else",
-          text: "Something else",
-          conditional: {
-          html: somethingelseHtml
+    <form id="create-v3-2-waterpoll-substance">
+      {{ govukRadios({
+        name: "create-waterpoll-substance",
+        classes: "govuk-radios--small",
+        fieldset: {
+          legend: {
+            text: pageName,
+            classes: "govuk-fieldset__legend--l"
           }
         },
-        {
-          divider: "or"
-        },
-        {
-          value: "You do not know",
-          text: "You do not know"
-        }
-      ]
-    }) }}
+        value: data["create-waterpoll-substance"],
+        items: [
+          {
+            value: "Sewage",
+            text: "Sewage"
+          },
+          {
+            value: "Oil or petrol",
+            text: "Oil or petrol"
+          },
+          {
+            value: "Agricultural waste, for example from muck spreading",
+            text: "Agricultural waste, for example from muck spreading"
+          },
+          {
+            value: "Rubbish or refuse",
+            text: "Rubbish or refuse"
+          },
+          {
+            value: "Something else",
+            text: "Something else",
+            conditional: {
+            html: somethingelseHtml
+            }
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "You do not know",
+            text: "You do not know"
+          }
+        ]
+      }) }}
 
     <div class="govuk-button-group">
     <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="appearance">
@@ -130,7 +130,7 @@
     View all questions
     </button>
     </div>
-
+  </form>
 
   </div>
 </div>

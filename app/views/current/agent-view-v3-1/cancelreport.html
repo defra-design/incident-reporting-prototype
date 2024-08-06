@@ -16,31 +16,28 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back",
-    href: "javascript:window.history.back()"
-  }) }}
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
 {% endblock %}
 
 {% block content %}
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
+<div class="govuk-grid-column-two-thirds">
+ 
 
-    <h1 class="govuk-heading-l govuk-!-padding-top-4">{{pageName}}</h1>
+<h1 class="govuk-heading-l"> {{ pageName }} </h1>
 
-    <p class="govuk-body">This will delete all the data that has been entered.</p>
+<p class="govuk-body">This will delete all the data that has been entered.</p>
 
-    {{ govukButton({
-      text: "Cancel report",
-      href: "new-report", 
-      classes: "govuk-button--warning"
-    }) }}
+<form novalidate method="post">
+  <button type="submit" onclick="localStorage.clear()" class="govuk-button govuk-button--warning" data-module="govuk-button">
+    Cancel report
+  </button>
+</form>
 
-  </div>
+</div>
 </div>
 
 {% endblock %}
-
-
-
-

@@ -23,7 +23,7 @@
     <div class="button-container">
       {{ govukButton({
         text: "Cancel report",
-        href: "cancel",
+        href: "cancelreport",
         classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
       }) }}
       {{ govukButton({
@@ -165,11 +165,10 @@
   </div>
 </div>
 
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-  <form method="post" novalidate>
+  <form id="create-v3-2-reporter">
 
     {% call govukFieldset({
       legend: {
@@ -356,7 +355,7 @@
 
     </div>
 
-  {% endcall %}
+    {% endcall %}
   </form>
   
   </div>

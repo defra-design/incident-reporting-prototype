@@ -23,7 +23,7 @@
     <div class="button-container">
       {{ govukButton({
         text: "Cancel report",
-        href: "../cancel",
+        href: "../cancelreport",
         classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
       }) }}
       {{ govukButton({
@@ -68,16 +68,16 @@
 
     <h2 class="govuk-heading-m">How far along the river does the pollution spread?</h2>
 
-    <form method="post">
-    <div class="govuk-button-group">
-    <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="animals">
-    Next question
-    </button>
+    <form id="create-v3-2-waterpoll-size">
+      <div class="govuk-button-group">
+      <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="animals">
+      Next question
+      </button>
 
-    <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../questions-waterpoll">
-    View all questions
-    </button>
-    </div>
+      <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../questions-waterpoll">
+      View all questions
+      </button>
+      </div>
     </form>
 
 

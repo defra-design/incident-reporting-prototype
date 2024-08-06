@@ -23,7 +23,7 @@
     <div class="button-container">
       {{ govukButton({
         text: "Cancel report",
-        href: "cancel",
+        href: "cancelreport",
         classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
       }) }}
       {{ govukButton({
@@ -57,7 +57,7 @@
 <div class="govuk-grid-row">
 
   {# Text area #}
-  <form id="create-description">
+  <form id="create-v3-1-description">
     <div class="govuk-grid-column-two-thirds">
       <form method="post" novalidate>
         <div class="govuk-form-group">
@@ -74,7 +74,7 @@
   </form>
 
   {# Radios #}
-  <form id="create-type">
+  <form id="create-v3-1-type">
     <div class="govuk-grid-column-one-third">
       <div class="govuk-!-padding-bottom-7"></div>
         {{ govukRadios({

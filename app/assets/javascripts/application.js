@@ -7,7 +7,8 @@ window.GOVUKPrototypeKit.documentReady(() => {
   // Add JavaScript here
 })
 
-// Script for autosaving - make sure form tag with unique id surrounds each form element.
+// Script for autosaving data to local storage 
+// Make sure input groups use a form tag with unique id
 document.addEventListener("DOMContentLoaded", function () {
   // Function to save form data to localStorage
   function saveFormData(form) {
