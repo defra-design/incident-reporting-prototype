@@ -33,7 +33,7 @@
   {% set incidenttypeHtml %}
   <div>
     <span class="govuk-caption-m">Incident type</span>
-    <h1 class="govuk-heading-m">Water pollution</h1>
+    <h1 class="govuk-heading-m govuk-!-margin-bottom-0">Water pollution</h1>
   </div>
   {% endset %}
 
@@ -89,82 +89,34 @@
           text: "First name"
         },
         value: {
-          html: data['create-reporter-first-name']
+          text: "Gen"
         }
-      } if data['create-reporter-first-name'],
+      },
 
     {
         key: {
           text: "Last name"
         },
         value: {
-          html: data['create-reporter-last-name']
+          text: "Heald"
         }
-      } if data['create-reporter-last-name'],
+      },
 
       {
         key: {
           text: "Phone number"
         },
         value: {
-          html: data['create-reporter-phone']
+          text: "0723456789"
         }
-      } if data['create-reporter-phone'],
+      },
 
       {
         key: {
           text: "Email address"
         },
         value: {
-          html: data['create-reporter-email']
-        }
-      } if data['create-reporter-email'],
-
-
-      {
-        key: {
-          text: "Date notified"
-        },
-        value: {
-          html: data['create-date-notified']
-        }
-      } if (data['create-date-notified'] == "Now"),
-
-      {
-        key: {
-          text: "Date notified"
-        },
-        value: {
-          html: data['create-date-notified-day'] + " " + data['create-date-notified-month'] + " " + data['create-date-notified-year']
-        }
-      } if (data['create-date-notified'] == "Another time"),
-
-
-      {
-        key: {
-          text: "Time notified"
-        },
-        value: {
-          html: data['create-date-notified-earliertime']
-        }
-      } if ((data['create-date-notified'] == "Another time") and (data['create-date-notified-earliertime'])),
-
-      
-      {
-        key: {
-          text: "Consent to contact"
-        },
-        value: {
-          html: data['create-reporter-contact']
-        }
-      },
-
-      {
-        key: {
-          text: "Images or photos"
-        },
-        value: {
-          html: data['create-reporter-photos']
+          text: "gen@emails.com"
         }
       }
     ]
@@ -193,7 +145,45 @@
           text: "National grid reference"
         },
         value: {
-          html: data['create-location']
+          text: "AB12345678"
+        }
+      }
+    ]
+  }) }}
+
+  {# -------------------- DATE OBSERVED -------------------- #}
+  {{ govukSummaryList({
+    card: {
+      title: {
+        text: "Date observed"
+      },
+      actions: {
+        items: [
+          {
+            href: "date",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            visuallyHiddenText: "date observed"
+          }
+        ]
+      }
+    },
+    rows: [
+
+      {
+        key: {
+          text: "Date"
+        },
+        value: {
+          text: "Today"
+        }
+      },
+
+      {
+        key: {
+          text: "Time"
+        },
+        value: {
+          text: "9:30am"
         }
       }
     ]

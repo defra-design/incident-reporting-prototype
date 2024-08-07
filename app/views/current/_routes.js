@@ -690,11 +690,20 @@ router.post("/agent-view-v3-1/cancelreport", (req, res) => {
 res.redirect('description');
 });
 
+router.post("/agent-view-v3-1/report-submitted", (req, res) => {
+  req.session.data = null;
+res.redirect('description');
+});
 
 // ---------- agent view v3-2 ----------
 
 // cancel report button
 router.post("/agent-view-v3-2/cancelreport", (req, res) => {
+  req.session.data = null;
+res.redirect('details');
+});
+
+router.post("/agent-view-v3-2/report-submitted", (req, res) => {
   req.session.data = null;
 res.redirect('details');
 });
