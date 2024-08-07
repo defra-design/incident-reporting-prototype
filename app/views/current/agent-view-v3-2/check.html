@@ -37,7 +37,7 @@
   </div>
   {% endset %}
 
-  {# -------------------- INCIDENT DESCRIPTION -------------------- #}
+  {# -------------------- INCIDENT DETAILS -------------------- #}
   {{ govukSummaryList({
     card: {
     classes: "govuk-!-margin-bottom-3",
@@ -57,7 +57,7 @@
     rows: [
       {
         key: {
-          text: "Incident description"
+          text: "Incident details"
         },
         value: {
           html: '<p class="govuk-body govuk-!-margin-bottom-0">Soil runoff possibly from forestry operation, river looks brown-greyish and has a scum. <br>Several dead fish</p>' | nl2br
