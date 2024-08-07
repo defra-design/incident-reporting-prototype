@@ -1,0 +1,143 @@
+{% extends "../../layouts/create-main.html" %}
+
+{% set pageName = "In what kind of water is the pollution?" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v3-2/details"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{# NAVIGATION #}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <div class="button-container">
+      {{ govukButton({
+        text: "Cancel report",
+        href: "../cancelreport",
+        classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
+      }) }}
+      {{ govukButton({
+        text: "Check report",
+          classes: "govuk-!-margin-bottom-0"
+      }) }}
+    </div>
+
+    {{ xGovukSecondaryNavigation({
+      visuallyHiddenTitle: "Secondary menu",
+      items: [{
+        text: "Incident details",
+        href: "../questions-waterpoll",        
+        current: true
+      }, {
+        text: "Reporter",
+        href: "../reporter"
+      }, {
+        text: "Location of incident",
+        href: "../location"
+      }, {
+        text: "Date observed",
+        href: "../date"
+      }]
+    }) }}
+
+  </div>
+</div>
+
+{# QUESTION #}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">  
+
+  <div class="govuk-!-margin-bottom-6"></div>
+
+    {{ govukBackLink({
+      text: "Back to all questions",
+      href: "../questions-waterpoll"
+    }) }}
+
+    {% set somethingelseHtml %}
+    {{ govukInput({
+      id: "create-waterpoll-watertype-other",
+      name: "create-waterpoll-watertype-other",
+      classes: "govuk-!-width-one-half",
+      value: data["create-waterpoll-watertype-other"],
+      label: {
+        text: "Give details"
+      }
+    }) }}
+    {% endset -%}
+
+    <form id="create-v3-2-waterpoll-watertype">
+      {{ govukRadios({
+        name: "create-waterpoll-watertype",
+        classes: "govuk-radios--small",
+        fieldset: {
+          legend: {
+            text: pageName,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        value: data["create-waterpoll-watertype"],
+        items: [
+          {
+            value: "A river",
+            text: "A river"
+          },
+          {
+            value: "A lake or reservoir",
+            text: "A lake or reservoir"
+          },
+          {
+            value: "The sea",
+            text: "The sea"
+          },
+          {
+            value: "A canal",
+            text: "A canal"
+          },
+          {
+            value: "A smaller stream or watercourse",
+            text: "A smaller stream or watercourse"
+          },
+          {
+            value: "Something else",
+            text: "Something else",
+            conditional: {
+            html: somethingelseHtml
+            }
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "You do not know",
+            text: "You do not know"
+          }
+        ]
+      }) }}
+
+
+    <div class="govuk-button-group">
+    <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="substance">
+    Next question
+    </button>
+
+    <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../questions-waterpoll">
+    View all questions
+    </button>
+    </div>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

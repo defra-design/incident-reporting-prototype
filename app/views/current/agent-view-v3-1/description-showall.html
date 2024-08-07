@@ -1,7 +1,7 @@
 {% extends "../layouts/create-main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  Incident description – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% set pageName = "Incident description" %}
@@ -14,216 +14,224 @@
   }) }}
 {% endblock %}
 
-
 {% block content %}
 
+{# NAVIGATION and buttons #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
     <div class="button-container">
       {{ govukButton({
         text: "Cancel report",
+        href: "cancelreport",
         classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
       }) }}
       {{ govukButton({
         text: "Check report",
-          classes: "govuk-!-margin-bottom-0"
+        href: "check",
+        classes: "govuk-!-margin-bottom-0"
       }) }}
     </div>
 
     {{ xGovukSecondaryNavigation({
       visuallyHiddenTitle: "Secondary menu",
       items: [{
-        text: "Incident details",
-        href: "#",
+        text: "Incident description",
         current: true
       }, {
         text: "Reporter",
-        href: "#"
+        href: "reporter"
       }, {
         text: "Location of incident",
-        href: "#"
+        href: "location"
       }, {
         text: "Date observed",
-        href: "#"
+        href: "date"
       }]
     }) }}
 
-    <h1 class="govuk-heading-l govuk-!-margin-top-7">{{ pageName }}</h1>
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
   </div>
 </div>
 
-
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <form method="post" novalidate>
-      <div class="govuk-form-group">
 
-        <p class="govuk-body">
-          <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
-        </p>
+  {# Text area #}
+  <form id="create-v3-1-description">
+    <div class="govuk-grid-column-two-thirds">
+      <form method="post" novalidate>
+        <div class="govuk-form-group">
 
-        <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+          <p class="govuk-body">
+            <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
+          </p>
 
-      </div>
-    </form>
-  </div>
+          <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
 
-  <div class="govuk-grid-column-one-third">
-    <div class="govuk-!-padding-bottom-7"></div>
-      {{ govukRadios({
-      classes: "govuk-radios--small",
-      name: "create-type",
-      fieldset: {
-        legend: {
-          text: "Incident type",
-          isPageHeading: true,
-          classes: "govuk-fieldset__legend--m govuk-!-margin-bottom-3"
+        </div>
+      </form>
+    </div>
+  </form>
+
+  {# Radios #}
+  <form id="create-v3-1-type">
+    <div class="govuk-grid-column-one-third">
+      <div class="govuk-!-padding-bottom-7"></div>
+        {{ govukRadios({
+        classes: "govuk-radios--small",
+        name: "create-type",
+        fieldset: {
+          legend: {
+            text: "Incident type",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--m govuk-!-margin-bottom-2"
+          }
+        },
+        value: data['create-type'],
+        items: [
+        {
+          value: "Water pollution",
+          text: "Water pollution, including sewage"
+        },
+        {
+          value: "Odour",
+          text: "Odour (unpleasant smell)"
+        },
+        {
+          value: "Blockage in a watercourse",
+          text: "Blockage in a watercourse"
+        },
+        {
+          value: "Abstraction",
+          text: "Abstraction/low levels"
+        },
+        {
+          value: "Alteration to a water course",
+          text: "Alteration to a water course"
+        },
+        {
+          value: "Beach pollution",
+          text: "Beach pollution"
+        },
+        {
+          value: "Burning of waste",
+          text: "Burning of waste"
+        },
+        {
+          value: "Damage to nature",
+          text: "Damage to nature"
+        },
+        {
+          value: "Dust",
+          text: "Dust"
+        },
+        {
+          value: "Fire",
+          text: "Fire"
+        },
+        {
+          value: "Fish disease",
+          text: "Fish disease"
+        },
+        {
+          value: "Fish kill",
+          text: "Fish kill"
+        },
+        {
+          value: "Flies",
+          text: "Flies"
+        },
+        {
+          value: "Flooding - external report",
+          text: "Flooding - external report"
+        },
+        {
+          value: "Flooding - internal report",
+          text: "Flooding - internal report"
+        },
+        {
+          value: "Flytipping",
+          text: "Flytipping"
+        },
+        {
+          value: "Healthy concern",
+          text: "Healthy concern"
+        },
+        {
+          value: "Illegal fishing",
+          text: "Illegal fishing"
+        },
+        {
+          value: "Illegal waste site",
+          text: "Illegal waste site"
+        },
+        {
+          value: "Invasive species",
+          text: "Invasive species"
+        },
+        {
+          value: "Land contamination",
+          text: "Land contamination"
+        },
+        {
+          value: "Litter",
+          text: "Litter"
+        },
+        {
+          value: "Mud",
+          text: "Mud"
+        },
+        {
+          value: "Navigation incident",
+          text: "Navigation incident"
+        },
+        {
+          value: "Noise",
+          text: "Noise"
+        },
+        {
+          value: "Oil and chemical spills",
+          text: "Oil and chemical spills"
+        },
+        {
+          value: "Radioactive and nuclear",
+          text: "Radioactive and nuclear"
+        },
+        {
+          value: "Reservoir incident",
+          text: "Reservoir incident"
+        },
+        {
+          value: "Road traffic collision",
+          text: "Road traffic collision"
+        },
+        {
+          value: "Suspected permit breach",
+          text: "Suspected permit breach"
+        },
+        {
+          value: "Vermin",
+          text: "Vermin"
+        },
+        {
+          value: "Waste carrier",
+          text: "Waste carrier"
+        },
+        {
+          divider: "or"
+        },
+        {
+          value: "Other",
+          text: "Other"
         }
-      },
-      value: data['create-type'],
-      items: [
-      {
-        value: "Odour",
-        text: "Odour (unpleasant smell)"
-      },
-      {
-        value: "Water pollution",
-        text: "Water pollution, including sewage"
-      },
-      {
-        value: "Blockage in a watercourse",
-        text: "Blockage in a watercourse"
-      },
-      {
-        value: "Abstraction",
-        text: "Abstraction/low levels"
-      },
-      {
-        value: "Alteration to a water course",
-        text: "Alteration to a water course"
-      },
-      {
-        value: "Beach pollution",
-        text: "Beach pollution"
-      },
-      {
-        value: "Burning of waste",
-        text: "Burning of waste"
-      },
-      {
-        value: "Damage to nature",
-        text: "Damage to nature"
-      },
-      {
-        value: "Dust",
-        text: "Dust"
-      },
-      {
-        value: "Fire",
-        text: "Fire"
-      },
-      {
-        value: "Fish disease",
-        text: "Fish disease"
-      },
-      {
-        value: "Fish kill",
-        text: "Fish kill"
-      },
-      {
-        value: "Flies",
-        text: "Flies"
-      },
-      {
-        value: "Flooding - external report",
-        text: "Flooding - external report"
-      },
-      {
-        value: "Flooding - internal report",
-        text: "Flooding - internal report"
-      },
-      {
-        value: "Flytipping",
-        text: "Flytipping"
-      },
-      {
-        value: "Healthy concern",
-        text: "Healthy concern"
-      },
-      {
-        value: "Illegal fishing",
-        text: "Illegal fishing"
-      },
-      {
-        value: "Illegal waste site",
-        text: "Illegal waste site"
-      },
-      {
-        value: "Invasive species",
-        text: "Invasive species"
-      },
-      {
-        value: "Land contamination",
-        text: "Land contamination"
-      },
-      {
-        value: "Litter",
-        text: "Litter"
-      },
-      {
-        value: "Mud",
-        text: "Mud"
-      },
-      {
-        value: "Navigation incident",
-        text: "Navigation incident"
-      },
-      {
-        value: "Noise",
-        text: "Noise"
-      },
-      {
-        value: "Oil and chemical spills",
-        text: "Oil and chemical spills"
-      },
-      {
-        value: "Radioactive and nuclear",
-        text: "Radioactive and nuclear"
-      },
-      {
-        value: "Reservoir incident",
-        text: "Reservoir incident"
-      },
-      {
-        value: "Road traffic collision",
-        text: "Road traffic collision"
-      },
-      {
-        value: "Suspected permit breach",
-        text: "Suspected permit breach"
-      },
-      {
-        value: "Vermin",
-        text: "Vermin"
-      },
-      {
-        value: "Waste carrier",
-        text: "Waste carrier"
-      },
-      {
-        divider: "or"
-      },
-      {
-        value: "Other",
-        text: "Other"
-      }
-      ]
-    }) }}
+        ]
+      }) }}
 
-    <p><a href="description" class="govuk-link">Hide all incident types</a></p>
-    <div class="govuk-!-padding-bottom-5"></div>
-  </div>
+      <p><a href="description" class="govuk-link">Hide all incident types</a></p>
+      <div class="govuk-!-padding-bottom-5"></div>
+    </div>
+  </form>
+
 </div>
 
 

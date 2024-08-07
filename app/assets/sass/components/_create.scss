@@ -1,6 +1,74 @@
+.govuk-main-wrapper {
+	padding-top: 16px;
+}
 
 .button-container {
 	display: flex;
 	justify-content: flex-end;
-  padding: govuk-spacing(0);
+    padding: govuk-spacing(0);
+}
+
+.type-container {
+	display: flex;
+	justify-content: space-between;
+  	padding: govuk-spacing(0);
+}
+
+// question-list
+.question-list--top {
+	border-bottom: 1px solid #b1b4b6;
+	height: 0;
+	padding-bottom: govuk-spacing(4);
+}
+
+.question-list--row {
+	display: flex;
+	justify-content: space-between;
+	border-bottom: 1px solid #b1b4b6;
+	padding-top: govuk-spacing(3);
+	padding-bottom: govuk-spacing(3);
+	position: relative;
+	span {
+		vertical-align: top;
+	}
+	.question > p {
+		display: inline-block;
+		min-width: 420px;
+		max-width: 420px;
+		margin-right: govuk-spacing(7);
+		margin-bottom: 0;
+	}
+	.answer > p {
+		display: inline-block;
+		max-width: 380px;
+		margin-bottom: 0;
+	}
+	.actions > p {
+		display: inline-block;
+		margin-bottom: 0;
+	}
+}
+  
+.question-list--row:active,
+.question-list--row:hover {
+	background-color: #f3f2f1;
+}
+
+.question-list--row a::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+}
+
+// check and submit report
+// .govuk-summary-card__title-wrapper {
+// 	background-color: white;
+// 	border-bottom: 1px solid #b1b4b6;
+// }
+
+.govuk-summary-card__title {
+	font-size: 1.5rem;
 }

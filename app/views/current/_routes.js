@@ -664,7 +664,8 @@ router.get("/agent-view-v2-2/new-report", (req, res) => {
 res.redirect('type');
 });
 
-//agent view v2-3
+
+// ---------- agent view v2.3 ----------
 
 router.get("/agent-view-v2-3/new-report", (req, res) => {
     req.session.data = null
@@ -680,5 +681,82 @@ router.post("/agent-view-v2-3/type", (req, res) => {
     res.redirect('type')
   }
 });
+
+
+// ---------- agent view v3.1 ----------
+
+router.post("/agent-view-v3-1/cancelreport", (req, res) => {
+  req.session.data = null;
+res.redirect('description');
+});
+
+
+// ---------- agent view v3-2 ----------
+
+// cancel report button
+router.post("/agent-view-v3-2/cancelreport", (req, res) => {
+  req.session.data = null;
+res.redirect('details');
+});
+
+// incident type validation and routing
+router.post("/agent-view-v3-2/details", (req, res) => {
+  var incidenttype = req.session.data['create-type']
+
+  if (!incidenttype){
+    req.session.data.incidentTypeError = true;
+    res.redirect('details.html')
+  }  else {
+
+    if (incidenttype == "Water pollution"){
+      res.redirect('questions-waterpoll.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else if (incidenttype == "Odour"){
+      res.redirect('questions-odour.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else if (incidenttype == "Blockage in a watercourse"){
+      res.redirect('questions-blockage.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else {
+      res.redirect('questions-generic.html')
+      req.session.data.incidentTypeError = false;
+    }
+
+  }
+});
+
+router.post("/agent-view-v3-2/details-showall", (req, res) => {
+  var incidenttype = req.session.data['create-type']
+
+  if (!incidenttype){
+    req.session.data.incidentTypeError = true;
+    res.redirect('details-showall.html')
+  }  else {
+
+    if (incidenttype == "Water pollution"){
+      res.redirect('questions-waterpoll.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else if (incidenttype == "Odour"){
+      res.redirect('questions-odour.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else if (incidenttype == "Blockage in a watercourse"){
+      res.redirect('questions-blockage.html')
+      req.session.data.incidentTypeError = false;
+    }
+    else {
+      res.redirect('questions-generic.html')
+      req.session.data.incidentTypeError = false;
+    }
+
+  }
+});
+
+
+
 
 module.exports = router

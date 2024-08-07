@@ -1,0 +1,92 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Location of incident" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v3-1/description"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{# NAVIGATION and buttons #}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <div class="button-container">
+      {{ govukButton({
+        text: "Cancel report",
+        href: "cancelreport",
+        classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
+      }) }}
+      {{ govukButton({
+        text: "Check report",
+        href: "check",
+        classes: "govuk-!-margin-bottom-0"
+      }) }}
+    </div>
+
+    {{ xGovukSecondaryNavigation({
+      visuallyHiddenTitle: "Secondary menu",
+      items: [{
+        text: "Incident description",
+        href: "description"
+      }, {
+        text: "Reporter",
+        href: "reporter"
+      }, {
+        text: "Location of incident",
+        current: true
+      }, {
+        text: "Date observed",
+        href: "date"
+      }]
+    }) }}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
+
+    <form id="create-v3-1-location">
+
+      {{ govukInput({
+        name: "create-location-gridref",
+        id: "create-location-gridref",
+        label: {
+          text: "National grid reference"
+        },
+        classes: "govuk-input--width-10",
+        value: data['create-location-gridref']
+      }) }}
+
+      {{ govukTextarea({
+        name: "create-location-description",
+        id: "create-location-description",
+        rows: "6",
+        label: {
+          text: "Location description (optional)"
+        },
+        hint: {
+          html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+        },
+        value: data['create-location-description']
+      }) }}
+
+    </form>
+  
+  </div>
+</div>
+
+
+{% endblock %}
