@@ -186,7 +186,8 @@
         text: "First name"
       },
       classes: "govuk-!-width-three-quarters",
-      value: data['create-reporter-first-name']
+      value: data['create-reporter-first-name'],
+      autocomplete: "off"
     }) }}
 
     {{ govukInput({
@@ -196,7 +197,8 @@
         text: "Last name"
       },
       classes: "govuk-!-width-three-quarters",
-      value: data['create-reporter-last-name']
+      value: data['create-reporter-last-name'],
+      autocomplete: "off"
     }) }}
 
     {{ govukInput({
@@ -206,7 +208,8 @@
         text: "Email"
       },
       classes: "govuk-!-width-three-quarters",
-      value: data['create-reporter-email']
+      value: data['create-reporter-email'],
+      autocomplete: "off"
     }) }}
 
     {{ govukInput({
@@ -216,7 +219,8 @@
         text: "Phone number"
       },
       classes: "govuk-input--width-10",
-      value: data['create-reporter-phone']
+      value: data['create-reporter-phone'],
+      autocomplete: "off"
     }) }}
 
     {{ govukCheckboxes({

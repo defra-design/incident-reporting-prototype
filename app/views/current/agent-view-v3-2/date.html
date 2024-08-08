@@ -191,7 +191,8 @@
       },
       hint: {
         text: "For example, 9:30am or 2:55pm."
-      }
+      },
+      autocomplete: "off"
     }) }}
     {% endset -%}
 
@@ -207,14 +208,15 @@
       },
       hint: {
         text: "For example, 9:30am or 2:55pm."
-      }
+      },
+      autocomplete: "off"
     }) }}
     {% endset -%}
 
     {# Before then #}
     {% set otherHtml %}
       {{ govukDateInput({
-      id: "dates[lastWashFeet]",
+      id: "create-otherdate",
       fieldset: {
         legend: {
           text: "Date"
@@ -225,19 +227,22 @@
           name: "create-time-otherdate-day",
           label: "Day",
           value: data['create-time-otherdate-day'],
-          classes: "govuk-input--width-2"
+          classes: "govuk-input--width-2",
+          autocomplete: "off"
         },
         {
           name: "create-time-otherdate-month",
           label: "Month",
           value: data['create-time-otherdate-month'],
-          classes: "govuk-input--width-2"
+          classes: "govuk-input--width-2",
+          autocomplete: "off"
         },
         {
           name: "create-time-otherdate-year",
           label: "Year",
           value: data['create-time-otherdate-year'],
-          classes: "govuk-input--width-4"
+          classes: "govuk-input--width-4",
+          autocomplete: "off"
         }
       ]
     }) }}
@@ -251,7 +256,8 @@
       },
       hint: {
         text: "For example, 9:30am or 2:55pm."
-      }
+      },
+      autocomplete: "off"
     }) }}
     {% endset -%}
 
