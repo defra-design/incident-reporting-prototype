@@ -12,7 +12,7 @@
     <h1 class="govuk-heading-xl">
       Report a smell
     </h1>
-    <p>Use this service to report unpleasant, persistent smells from industry and businesses in England.
+    <p>Use this service to report unpleasant smells from industry and businesses in England.
       <p>This includes smells from:</p>
       <ul class="govuk-list govuk-list--bullet">
        <li>rubbish tips</li>
@@ -21,7 +21,7 @@
       </ul>
 
           {% include "./includes/index-devolved-admin.html" %}
-          
+
     <h2 class="govuk-heading-m">Before you start</h2>
 
     <p>You'll need to know:</p>
@@ -35,7 +35,7 @@
     </div>
     {% include "./includes/index-personal-details.html" %}
 
-    <form class="form" action="smell/smell-source" method="post">
+    <form class="form" action="smell/smell-source-activity" method="post">
     <input type="hidden" id="incidentType" name="incidentType" value="smell">
     {{ govukButton({
       text: "Start now",

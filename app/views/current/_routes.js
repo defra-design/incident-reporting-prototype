@@ -226,10 +226,6 @@ router.post('/smell-regulated-answer', function (req, res) {
     // Send user to next page
     res.redirect('outcomes/la_smell_unknownsource')
   }
-  else if (amenity == 'wastespreading') {
-    // Send user to next page
-    res.redirect(incidenttype+'/agri-water')
-  }
   else {
     res.redirect(incidenttype+'/smell-source-details')
   }

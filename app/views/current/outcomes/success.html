@@ -10,8 +10,8 @@
     <div class="govuk-grid-column-two-thirds">
 
       {{ govukPanel({
-        titleText: "Thank you",
-        html: "We've got your report<br><br>Reference: EAJ2123F"
+        titleText: "Success",
+        html: "We've got your report"
       }) }}
 
 
@@ -25,7 +25,9 @@
         <li>sending people to investigate if necessary</li>
         <li>passing details of the problem to local teams or other organisations</li>
       </ul>
-      <p>Your contact details will not be shared with anyone else. You'll only be contacted if the Environment Agency needs more information.</p>
+      {% if data['contact'] == 'yes' %}
+      <p>We'll only contact you if we need more information. We will not share your contact details with anyone else.</p>
+      {% endif %}
       {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
             {{ govukInsetText({
               text: "Do not call the Environment Agency hotline - they cannot give updates on your report."

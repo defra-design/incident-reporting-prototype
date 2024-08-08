@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  Can we contact you for more information if needed – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -66,7 +66,7 @@
 
         {{ govukRadios({
           classes: "govuk-radios",
-          name: "anonymous",
+          name: "contact",
           fieldset: {
             legend: {
               text: "Can we contact you for more information if needed?",
