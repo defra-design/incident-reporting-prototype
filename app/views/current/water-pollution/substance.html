@@ -1,7 +1,7 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  What do you think the pollution is – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="smell-desc" method="post">
+      <form class="form" action="appearance" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -21,7 +21,8 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details"
+              text: "Give any details you can about the pollution",
+              classes: "govuk-fieldset__legend--s"
             }
           }) }}
           {% endset -%}
@@ -46,11 +47,11 @@
             },
             {
               value: "rural",
-              text: "Agricultural waste, for example from muck spreading"
+              text: "Agricultural waste, for example slurry"
             },
             {
               value: "refuse",
-              text: "Rubbish or refuse"
+              text: "General rubbish or waste"
             },
             {
               value: "other",

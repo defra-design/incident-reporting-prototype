@@ -11,7 +11,7 @@
       <form class="form" action="../small-or-large-response" method="post">
         <h1 class="govuk-label-wrapper">
           <label class="govuk-label govuk-label--l" for="location">
-            Does the pollution spread more than 10 metres along the {{data['pollution-watertype']}}?
+            Is the pollution all in a short stretch (less than 10 metres) of the {{data['pollution-watertype']}}?
           </label>
         </h1>
         <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-6" data-module="govuk-details">
@@ -36,12 +36,12 @@
           name: "pollution-size",
           items: [
           {
-            value: "longer",
+            value: "Yes",
             text: "Yes"
           },
           {
-            value: "small",
-            text: "No"
+            value: "No",
+            text: "No, it's larger than that"
           },
           {
             divider: "or"

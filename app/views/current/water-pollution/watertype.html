@@ -1,7 +1,7 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  In what type of water is the pollution – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -23,7 +23,8 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details"
+              text: "Give details of the type of water the pollution is in",
+              classes: "govuk-fieldset__legend--s"
             }
           }) }}
           {% endset -%}
@@ -35,7 +36,8 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Name of river (if known)"
+              text: "Name of river (if known)",
+              classes: "govuk-fieldset__legend--s"
             }
           }) }}
           {% endset -%}
@@ -47,7 +49,8 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Name of lake (if known)"
+              text: "Name of lake (if known)",
+              classes: "govuk-fieldset__legend--s"
             }
           }) }}
           {% endset -%}
@@ -59,7 +62,8 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Name of reservoir (if known)"
+              text: "Name of reservoir (if known)",
+              classes: "govuk-fieldset__legend--s"
             }
           }) }}
           {% endset -%}

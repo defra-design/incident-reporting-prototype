@@ -1,7 +1,7 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  When did you see the pollution – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -21,7 +21,7 @@
           {% endif %}
         </h1>
       </div>
-      <form class="form" action="../when-seen-answer" method="post">
+      <form class="form" action="substance" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
       {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
 
@@ -82,11 +82,17 @@
           },
           {
             value: "thisweek",
-            text: "In the last week"
+            text: "In the last week",
+            conditional: {
+                html: otherHtml
+                }
           },
           {
             value: "date",
-            text: "Before then"
+            text: "Before then",
+            conditional: {
+                html: otherHtml
+                }
           },
           {
             divider: "or"

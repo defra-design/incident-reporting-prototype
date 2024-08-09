@@ -16,22 +16,10 @@
           </label>
         </h1>
         <div id="size-hint" class="govuk-hint">
-          Estimate as best you can. We'll check if needed.
+          Give your best estimate, we'll check the exact size if we need to.
         </div>
-
-        <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-6" data-module="govuk-details">
-             <summary class="govuk-details__summary">
-               <span class="govuk-details__summary-text">
-                Help with measuring
-               </span>
-             </summary>
-             <div class="govuk-details__text">
-               <img src="/public/images/area-help-measuring.svg" alt="" width="65%">
-
-             </div>
-           </details>
       </div>
-      <form class="form" action="reported" method="post">
+      <form class="form" action="when" method="post">
         {{ govukRadios({
         name: "pollution-area",
         items: [

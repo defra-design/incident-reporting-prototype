@@ -1,14 +1,7 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
+  What can you see in or on the water? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -44,7 +37,7 @@
                 </h1>
               </legend>
               <div id="waste-hint" class="govuk-hint">
-                Choose as many as you want - this can help identify what's in the water and decide how best to deal with it.
+                Choose as many as you want - helps identify what's in the water and decide how best to deal with it.
               </div>
                 <div class="govuk-checkboxes" data-module="govuk-checkboxes">
                   <div class="govuk-checkboxes__item">

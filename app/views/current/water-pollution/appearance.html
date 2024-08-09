@@ -1,7 +1,7 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  What can you see in or on the water – {{ serviceName }} – GOV.UK Prototype Kit
+  What does the pollution look like – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="substance" method="post">
+      <form class="form" action="smell-desc" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -21,7 +21,8 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Describe what you can see in or on the water"
+              text: "Describe what the pollution looks like",
+              classes: "govuk-fieldset__legend--s"
             }
           }) }}
           {% endset -%}

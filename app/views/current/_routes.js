@@ -121,19 +121,6 @@ router.post('/vermin-source-answer', function (req, res) {
 
 // optional - exit loop to whether in EA remit
 
-router.post('/flood-source-answer', function (req, res) {
-
-    var source = req.session.data['flood-source']
-    var risk = req.session.data['flood-or-risk']
-
-    if (source.includes("utilities") || source.includes("minor-river") || source.includes("drains")){
-        res.redirect('outcomes/contact-local-council')
-    }
-    else
-    {
-    res.redirect("flooding/"+risk+"/location-map-or-desc")
-    }
-  })
 
 // SMELL REMIT
 
@@ -189,30 +176,6 @@ router.post('/smell-hotsite-answer', function (req, res) {
   }
 })
 
-router.post('/current-answer', function (req, res) {
-
-  var source = req.session.data['current']
-
-  if (source == 'no'){
-    res.redirect('smells/smell-strength-gone')
-  }
-  else {
-    res.redirect("smells/smell-strength")
-  }
-})
-
-router.post('/location-do-you-know-smells', function (req, res) {
-
-  var check = req.session.data['location-check-smells']
-
-  if (check == "no"){
-    res.redirect('smells/location-mapping')
-  }
-  else {
-    res.redirect('smells/location-address')
-  }
-})
-
 router.post('/smell-regulated-answer', function (req, res) {
 
   var amenity = req.session.data['ea-regulated']
@@ -231,57 +194,8 @@ router.post('/smell-regulated-answer', function (req, res) {
   }
 })
 
-router.post('/location-mapping-smells', function (req, res) {
-
-  var check = req.session.data['location-mapping-smells']
-
-  if (check == "no"){
-    res.redirect('smells/location-description')
-  }
-  else {
-    res.redirect('smells/location-address')
-  }
-})
-
-router.post('/location-mapping-pinpoint-smells', function (req, res) {
-
-  var check = req.session.data['location-mapping-pinpoint-smells']
-
-  if (check == "no"){
-    res.redirect('smells/when')
-  }
-  else {
-    res.redirect('smells/location-mapping-option')
-  }
-})
 
 // Water quality
-
-router.post('/pollution-source-answer', function (req, res) {
-
-    var source = req.session.data['pollution-watertype']
-
-    if (source.includes("sea")){
-        res.redirect('water-pollution/extent-sea')
-    }
-    else
-    {
-    res.redirect("water-pollution/extent")
-    }
-  })
-
-
-router.post('/extent-small-or-large', function (req, res) {
-
-      var extent = req.session.data['pollution-extent']
-
-      if (extent == 'small'){
-        res.redirect('water-pollution/width')
-      }
-      else {
-        res.redirect("water-pollution/extent02")
-      }
-    })
 
 router.post('/aquaticlife-answer', function (req, res) {
 
@@ -295,65 +209,7 @@ router.post('/aquaticlife-answer', function (req, res) {
   }
 })
 
-// blockages
 
-router.post('/blockage-cause-answer', function (req, res) {
-
-  var cause = req.session.data['block-cause']
-  if (cause == "blockage"){
-    res.redirect('blockage/location-map-or-desc')
-  }
-  else {
-    res.redirect('blockage/source')
-  }
-})
-
-router.post('/main-river-answer', function (req, res) {
-
-  var mainriver = req.session.data['main-river']
-
-  if (mainriver == "Yes"){
-    // Send user to next page
-    res.redirect('blockage/rivername')
-  }
-  else {
-    res.redirect('outcomes/contact-local-council-blockages')
-  }
-})
-
-router.post('/ea-asset-answer', function (req, res) {
-
-  var remit = req.session.data['ea-asset']
-
-  if (remit == "yes"){
-    // Send user to next page
-    res.redirect('blockage/cause')
-  }
-  else if (remit == "dunno"){
-    // Send user to next page
-    res.redirect('outcomes/call-us')
-  }
-  else {
-    res.redirect('outcomes/contact-local-council-blockages')
-  }
-})
-
-router.post('/flood-possibility-answer', function (req, res) {
-
-  var floodpossibility = req.session.data['flood-possibility']
-
-  if (floodpossibility == "flood"){
-    // Send user to next page
-    res.redirect('blockage/flood-risk-danger')
-  }
-  else if (floodpossibility == "yes"){
-    // Send user to next page
-    res.redirect('blockage/flood-imminence')
-  }
-  else {
-    res.redirect('blockage/otherInfo')
-  }
-})
 
 // Contact details
 
@@ -506,18 +362,6 @@ router.post('/location-map-or-desc', function (req, res) {
   }
 })
 
-router.post('/location-do-you-know', function (req, res) {
-
-  var check = req.session.data['location-check']
-
-  if (check == "no"){
-    res.redirect('location/location-mapping')
-  }
-  else {
-    res.redirect('location/location-address')
-  }
-})
-
 router.post('/location-home-or-away', function (req, res) {
 
   var incidenttype = req.session.data['incidentType']
@@ -529,43 +373,6 @@ router.post('/location-home-or-away', function (req, res) {
   }
   else {
     res.redirect(incidenttype+'/'+risk+'/location-address')
-  }
-})
-
-router.post('/location-mapping', function (req, res) {
-
-  var check = req.session.data['location-mapping']
-
-  if (check == "no"){
-    res.redirect('location/location-description')
-  }
-  else {
-    res.redirect('location/location-address')
-  }
-})
-
-router.post('/location-mapping-pinpoint', function (req, res) {
-
-  var check = req.session.data['location-mapping-pinpoint']
-
-  if (check == "no"){
-    res.redirect('location/location-end')
-  }
-  else {
-    res.redirect('location/location-mapping-option')
-  }
-})
-
-
-router.post('/location-mapping-check', function (req, res) {
-
-  var check = req.session.data['location-mapping-check']
-
-  if (check == "no"){
-    res.redirect('location/location-description')
-  }
-  else {
-    res.redirect('location/location-end')
   }
 })
 
@@ -586,16 +393,18 @@ router.post('/location-mapping-pinpoint-waterquality', function (req, res) {
 
 router.post('/small-or-large-response', function (req, res) {
     var size = req.session.data['pollution-size']
-    var incidenttype = req.session.data['incidentType']
+    var water = req.session.data['pollution-watertype']
 
-    if (size == 'longer'){
-        res.redirect(incidenttype+'/length')
+
+
+    if ((water.includes("sea") || water.includes("lake")) && size == 'No'){
+        res.redirect('water-pollution/area')
     }
-    else if (size == 'larger'){
-          res.redirect(incidenttype+'/area')
+    else if (size == 'No'){
+          res.redirect('water-pollution/length')
     }
     else {
-        res.redirect(incidenttype+'/reported')
+        res.redirect('water-pollution/when')
     }
 })
 
