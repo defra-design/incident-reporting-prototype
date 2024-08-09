@@ -58,7 +58,7 @@ router.post('/smell-regulated-answer', function (req, res) {
   var amenity = req.session.data['ea-regulated']
   var incidenttype = req.session.data['incidentType']
 
-  if (amenity == 'neighbour' || amenity == 'local') {
+  if (amenity == 'neighbour' || amenity == 'local' || amenity == 'rubbish') {
     // Send user to next page
     res.redirect(incidenttype+'/la_smell_localsource')
   }
