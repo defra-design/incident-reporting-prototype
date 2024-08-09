@@ -20,8 +20,8 @@
           label: {
             text: 'Name of person or site'
           },
-          id: "address-line-1",
-          name: "address-line-1",
+          id: "site-name",
+          name: "site-name",
           autocomplete: "address-line1"
         }) }}
 
@@ -29,9 +29,9 @@
           label: {
             text: 'Street name and number (if known)'
           },
-          id: "address-line-2",
-          name: "address-line-2",
-          autocomplete: "address-line2"
+          id: "source-address",
+          name: "source-address",
+          autocomplete: "source-address"
         }) }}
 
         {{ govukInput({
@@ -39,9 +39,9 @@
             text: "Town or city"
           },
           classes: "govuk-!-width-two-thirds",
-          id: "address-town",
-          name: "address-town",
-          autocomplete: "address-level2"
+          id: "source-town",
+          name: "source-town",
+          autocomplete: "source-town"
         }) }}
 
         {{ govukInput({
@@ -49,8 +49,8 @@
             text: "Postcode (if known)"
           },
           classes: "govuk-input--width-10",
-          id: "address-postcode",
-          name: "address-postcode",
+          id: "source-postcode",
+          name: "source-postcode",
           autocomplete: "postal-code"
         }) }}
 
