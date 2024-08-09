@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Do you want to send us any images or videos – {{ serviceName }} – GOV.UK Prototype Kit
+  Do you have any images or videos – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -22,11 +22,11 @@
           spellcheck: false,
           classes: "govuk-!-width-two-thirds",
           label: {
-            text: "Enter your email address",
-            classes: "govuk-label--m"
+            text: "Email address",
+            classes: "govuk-label--s"
           },
           hint: {
-            text: "We need this to send you instructions on how to share these with us."
+            text: "We need this to send you instructions on how to send these to us."
           }
         }) }}
         {% endset -%}
@@ -36,7 +36,7 @@
           name: "media",
           fieldset: {
             legend: {
-              text: "Do you have any images or videos of the problem you want to share with us?",
+              text: "Do you have any images or videos of the problem you can share?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

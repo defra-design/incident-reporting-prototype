@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  Do you have any images or videos of the problem you can share  – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
@@ -23,21 +23,8 @@
         {% set emailHtml %}
         {% endset -%}
 
-        {% set phoneHtml %}
-        {{ govukInput({
-          id: "contact-by-phone",
-          name: "contact-by-phone",
-          type: "tel",
-          autocomplete: "tel",
-          classes: "govuk-!-width-one-third",
-          label: {
-            text: "Phone number"
-          }
-        }) }}
-        {% endset -%}
-
         {% set contactHtml %}
-        <p>Check <strong>{{ data['contact-by-email']}}</strong> for details on how to upload files, once you have sent your report.</p>
+        <p>We'll send a message to <strong>{{ data['contact-by-email']}}</strong> with details on how to share these, if they're needed.</p>
         {% endset -%}
 
         {{ govukRadios({
@@ -45,13 +32,13 @@
           name: "media",
           fieldset: {
             legend: {
-              text: "Do you want to send us any images or videos of the problem?",
+              text: "Do you have any images or videos of the problem you can share?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "We'll send you an email with a link to upload files after you send your report. Files must be less than 10MB in size."
+            text: "You must be able to send these to us by email."
           },
           items: [
             {
