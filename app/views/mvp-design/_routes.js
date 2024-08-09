@@ -53,6 +53,49 @@ router.post('/smell-source-answer', function (req, res) {
   }
 })
 
+router.post('/smell-regulated-answer', function (req, res) {
+
+  var amenity = req.session.data['ea-regulated']
+  var incidenttype = req.session.data['incidentType']
+
+  if (amenity == 'neighbour' || amenity == 'local') {
+    // Send user to next page
+    res.redirect(incidenttype+'/la_smell_localsource')
+  }
+  else if (amenity == 'unknown'){
+    // Send user to next page
+    res.redirect(incidenttype+'/la_smell_unknownsource')
+  }
+  else {
+    res.redirect(incidenttype+'/smell-source-details')
+  }
+})
+
+router.post('/source-details-answer', function (req, res) {
+
+  var response = req.session.data['smell-details']
+  var incidenttype = req.session.data['incidentType']
+
+  if (response == 'no'){
+    res.redirect(incidenttype+'/la_smell_unknownsource')
+  }
+  else {
+    res.redirect(incidenttype+'/location')
+  }
+})
+
+router.post('/location-home-or-away', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var check = req.session.data['location-home-or-away']
+    if (check == "no"){
+      res.redirect(incidenttype+'/location-option')
+    }
+    else {
+      res.redirect(incidenttype+'/location-address')
+    }
+})
+
 router.post('/reported-answer', function (req, res) {
 
   var reported = req.session.data['reported']
@@ -89,6 +132,19 @@ router.post('/current-answer', function (req, res) {
   }
   else {
     res.redirect(incidenttype+'/smell-strength')
+  }
+})
+
+router.post('/effect-on-health-answer', function (req, res) {
+
+  var check = req.session.data['symptoms']
+  var incidenttype = req.session.data['incidentType']
+
+  if (check.includes("None")){
+    res.redirect(incidenttype+'/otherInfo')
+  }
+  else {
+    res.redirect(incidenttype+'/medical-help')
   }
 })
 

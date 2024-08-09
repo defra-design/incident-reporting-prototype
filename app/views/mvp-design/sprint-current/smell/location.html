@@ -9,12 +9,12 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../location-home-or-away" method="post">
+      <form class="form" action="../../location-home-or-away" method="post">
         <!-- default incidentType in case skips the first page -->
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
         {{ govukRadios({
-          classes: "govuk-radios--inline",
+          classes: "govuk-radios",
           name: "location-home-or-away",
           fieldset: {
             legend: {
@@ -30,7 +30,7 @@
             },
             {
               value: "no",
-              text: "No"
+              text: "No, somewhere else"
             }
           ]
         }) }}

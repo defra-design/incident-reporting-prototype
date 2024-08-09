@@ -1,0 +1,67 @@
+<form class="form" action="water-pollution" method="post">
+  {% from "govuk/components/input/macro.njk" import govukInput %}
+  {% from "govuk/components/fieldset/macro.njk" import govukFieldset %}
+  {% call govukFieldset({
+    legend: {
+      text: "Your details",
+      classes: "govuk-fieldset__legend--m"
+    }
+  }) %}
+  <p class="govuk-hint">We will only use these to contact you if there is a problem. We will not give your details to anyone else.</p>
+  {{ govukInput({
+    id: "full-name",
+    name: "full-name",
+    autocomplete: "name",
+    classes: "govuk-!-width-two-thirds",
+    spellcheck: false,
+    label: {
+      text: "Your name"
+    },
+    errorMessage: {
+      text: "Enter your name"
+    }
+  }) }}
+  {{ govukInput({
+    id: "contact-by-phone",
+    name: "contact-by-phone",
+    type: "tel",
+    autocomplete: "tel",
+    classes: "govuk-!-width-one-third",
+    label: {
+      text: "Phone number"
+    },
+    errorMessage: {
+      text: "Enter a phone number, like 01632 960 001, 07700 900 982 or +44 808 157 0192"
+    }
+  }) }}
+  {{ govukInput({
+    id: "contact-by-email",
+    name: "contact-by-email",
+    type: "email",
+    autocomplete: "email",
+    spellcheck: false,
+    classes: "govuk-!-width-two-thirds",
+    label: {
+      text: "Email address"
+    },
+    errorMessage: {
+      text: "Enter an email address in the correct format, like name@example.com"
+    }
+  }) }}
+  {% endcall %}
+  {{ govukInput({
+    id: "sign-in",
+    name: "sign-in",
+    spellcheck: false,
+    classes: "govuk-!-width-one-third",
+    label: {
+      text: "Access code"
+    },
+    errorMessage: {
+      text: "Check you have entered your access code correctly, without any spaces at the end"
+    }
+    }) }}
+  {{ govukButton({
+    text: "Sign in"
+  }) }}
+</form>

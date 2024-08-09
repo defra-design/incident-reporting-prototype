@@ -1,42 +1,43 @@
-{% extends "../../layouts/main.html" %}
+{% extends "layouts/main.html" %}
 
 {% block pageTitle %}
   How strong is the smell – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
+{% block content %}
+
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
-      <form class="form" action="impact/daily-life" method="post">
+      <h1 class="govuk-heading-l">
+        {% if (data['current']=='yes') %}
+        How strong is the smell?
+        {% else %}
+        How strong was the smell?
+        {% endif %}
+      </h1>
+      <form class="form" action="inside" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
           {{ govukRadios({
-            classes: "govuk-radios",
-            name: "noticeable",
-            fieldset: {
-              legend: {
-                text: "How strong is the smell?",
-                isPageHeading: true,
-                classes: "govuk-fieldset__legend--l"
-              }
-            },
+            classes: "govuk-Radios",
+            name: "intensity",
             items: [
               {
+                value: "vfaint",
+                text: "Faint - you only notice it occasionally or on the wind"
+              },
+              {
+                value: "noticeable",
+                text: "Distinct - you can smell it when breathing normally, on entering the area"
+              },
+              {
                 value: "strong",
-                text: "You can smell it when breathing normally"
+                text: "Strong - it's noticeable all the time, you cannot ignore it"
               },
               {
-                value: "persistent",
-                text: "You notice it if you breathe in deeply"
-              },
-              {
-                value: "faint",
-                text: "It is quite faint"
-              },
-              {
-                value: "veryfaint",
-                text: "It is very faint - you can only notice it if you try"
+                value: "vstrong",
+                text: "Very strong - you need to get away from the smell"
               }
             ]
           }) }}

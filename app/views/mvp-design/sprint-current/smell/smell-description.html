@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  How would you describe the smell – {{ serviceName }} – GOV.UK Prototype Kit
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -10,7 +10,6 @@
     <div class="govuk-grid-column-two-thirds">
 
       <form class="form" action="reported" method="post">
-
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
@@ -21,7 +20,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Describe the smell"
+              text: "Give details"
             }
           }) }}
           {% endset -%}
@@ -68,7 +67,8 @@
             },
             {
               value: "do-not-know",
-              text: "You cannot describe it"
+              text: "You cannot describe it",
+              behaviour: "exclusive"
             }
           ]
         }) }}

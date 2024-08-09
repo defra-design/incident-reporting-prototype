@@ -1,7 +1,7 @@
-{% extends "../../layouts/main.html" %}
+{% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Has the same smell caused you a problem before – {{ serviceName }} – GOV.UK Prototype Kit
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../../recurring-answer" method="post">
+      <form class="form" action="date-and-time" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
       {{ govukRadios({
@@ -17,7 +17,7 @@
         name: "recurring",
         fieldset: {
           legend: {
-            text: "Has the smell caused you a problem before?",
+            text: "Has this smell caused you problems on other occasions?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
@@ -25,7 +25,7 @@
         items: [
           {
             value: "yes",
-            text: "Yes, regularly"
+            text: "Yes, it happens often"
           },
           {
             value: "yes",

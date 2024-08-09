@@ -1,0 +1,61 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Do you have any images or videos of the problem you can share  – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="outcomes/report-sent" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set emailHtml %}
+        {% endset -%}
+
+        {% set contactHtml %}
+        <p>We'll send a message to <strong>{{ data['contact-by-email']}}</strong> with details on how to share these, if they're needed.</p>
+        {% endset -%}
+
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "media",
+          fieldset: {
+            legend: {
+              text: "Do you have any images or videos of the problem you can share?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "You must be able to send these to us by email."
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                html: contactHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
+
+        {{ govukButton({
+          text: "Submit report"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

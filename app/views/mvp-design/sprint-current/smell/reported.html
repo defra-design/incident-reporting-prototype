@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Have you reported the smell before - {{ serviceName }} – GOV.UK Prototype Kit
+  {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -9,14 +9,14 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../../reported-answer" method="post">
+      <form class="form" action="../previously-reported" method="post">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {{ govukRadios({
           classes: "govuk-radios",
           name: "reported",
           fieldset: {
             legend: {
-              text: "Have you reported the smell before?",
+              text: "Have you reported this same smell before?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -28,7 +28,7 @@
             },
             {
               value: "no",
-              text: "No, this is the first time"
+              text: "No"
             }
           ]
         }) }}

@@ -1,0 +1,86 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Has the smell directly caused any of these health issues – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="../../effect-on-health-answer" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+          {% set otherHtml %}
+          {{ govukTextarea({
+            id: "other-symptoms",
+            name: "other-symptoms",
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "What happened?"
+            }
+          }) }}
+          {% endset -%}
+
+          {{ govukCheckboxes ({
+            name: "symptoms",
+            fieldset: {
+              legend: {
+                text: "Has the smell caused you any of these health problems, on this occasion?",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [
+            {
+              value: "Headache",
+              text: "Headache"
+            },
+            {
+              value: "Watering eyes",
+              text: "Watering eyes"
+            },
+              {
+                value: "Sickness or nausea",
+                text: "Sickness or nausea"
+              },
+              {
+                value: "Mental health issues",
+                text: "Mental health issues, for example stress"
+              },
+              {
+                value: "Vomiting",
+                text: "Vomiting"
+              },
+              {
+                value: "other",
+                text: "Something else",
+                conditional: {
+                    html: otherHtml
+                    }
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "None",
+                text: "None of these",
+                behaviour: "exclusive"
+              }
+            ]
+          }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

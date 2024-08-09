@@ -1,0 +1,11 @@
+{% extends "../../layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<form action="date-and-time" method="POST">
+  {% include "../includes/map-location-error.html" %}
+</form>
+{% endblock %}

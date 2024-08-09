@@ -1,0 +1,45 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  Sign in - {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+        {
+          text: "Enter your name",
+          href: "#"
+        },
+        {
+          text: "Enter a phone number, like 01632 960 001, 07700 900 982 or +44 808 157 0192",
+          href: "#"
+        },
+        {
+          text: "Enter an email address in the correct format, like name@example.com",
+          href: "#"
+        },
+        {
+          text: "Check you have entered your access code correctly, without any spaces at the end",
+          href: "#"
+        }
+        ]
+      }) }}
+      <h1 class="govuk-heading-l">
+        Sign in
+      </h1>
+      <div class="govuk-inset-text">This service is in 'private beta'. This means we limit the number of people using it, so we can test it and make improvements, before it's available to everyone.</div>
+      <p>If you have an access code, you can use this service to report an environmental problem in England.</p>
+        {% include "./includes/sign-in-form-error.html" %}
+      <p>If you do not have an access code or your code does not work, check with the person who gave you this link.</p>
+      <p>If you were not directly given this link or want to report your problem by phone, you can <a href="https://www.gov.uk/report-an-environmental-incident">report an environmental incident</a> on GOV.UK.</p>
+    </div>
+  </div>
+
+{% endblock %}
