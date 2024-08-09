@@ -324,12 +324,31 @@ router.post('/location-home-or-away', function (req, res) {
   }
   else {
     if (check == "no"){
-      res.redirect(incidenttype+'/location-map-or-desc')
+      res.redirect(incidenttype+'/location-option')
     }
     else {
       res.redirect(incidenttype+'/location-address')
     }
   }
+})
+
+// Location
+
+router.post('/location-option-answer', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var check = req.session.data['location-method']
+
+
+    if (check == "map"){
+      res.redirect(incidenttype+'/location-map')
+    }
+    else if (check == "address"){
+      res.redirect(incidenttype+'/location-address')
+    }
+    else {
+      res.redirect(incidenttype+'/location-description')
+    }
 })
 
 router.post('/location-map-or-desc', function (req, res) {
