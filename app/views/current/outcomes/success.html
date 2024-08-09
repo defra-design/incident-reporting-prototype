@@ -10,8 +10,8 @@
     <div class="govuk-grid-column-two-thirds">
 
       {{ govukPanel({
-        titleText: "Success",
-        html: "We've got your report"
+        titleText: "Report complete",
+        html: "Reference number <br><br>EAJ2123F"
       }) }}
 
 
@@ -19,10 +19,15 @@
         What happens next
       </h2>
 
-      <p>An agent will look into the incident. This may include:
+      <p>Someone will look into the problem. This involves:</p>
       <ul class="govuk-list govuk-list--bullet">
         <li>checking for similar reports in the area</li>
-        <li>sending people to investigate if necessary</li>
+        <li>deciding how much danger to the environment is likely</li>
+        <li>deciding an appropriate response</li>
+      </ul>
+      <p>Responses may include:</p>
+      <ul>
+        <li>sending people to investigate the problem</li>
         <li>passing details of the problem to local teams or other organisations</li>
       </ul>
       {% if data['contact'] == 'yes' %}
@@ -30,7 +35,7 @@
       {% endif %}
       {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
             {{ govukInsetText({
-              text: "Do not call the Environment Agency hotline - they cannot give updates on your report."
+              text: "Do not call the Environment Agency hotline for updates on your report - they will not be able to give you any details."
             }) }}
       <!--
       <p><a href="public-report-{{ data['incidentType']}}">See your report and track the response status online</a></p>
