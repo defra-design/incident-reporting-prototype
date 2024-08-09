@@ -10,7 +10,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="../otherInfo" method="post">
+      <form class="form" action="../effect-on-health-answer" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
@@ -37,23 +37,23 @@
             },
             items: [
             {
-              value: "headache",
+              value: "Headache",
               text: "Headache"
             },
             {
-              value: "wateringeyes",
+              value: "Watering eyes",
               text: "Watering eyes"
             },
               {
-                value: "sick",
+                value: "Sickness or nausea",
                 text: "Sickness or nausea"
               },
               {
-                value: "mental-health",
+                value: "Mental health issues",
                 text: "Mental health issues, for example stress"
               },
               {
-                value: "vomit",
+                value: "Vomiting",
                 text: "Vomiting"
               },
               {
@@ -67,7 +67,7 @@
                 divider: "or"
               },
               {
-                value: "nosymptoms",
+                value: "None",
                 text: "None of these",
                 behaviour: "exclusive"
               }

@@ -378,7 +378,25 @@ router.post('/location-home-or-away', function (req, res) {
 
 // mapping for incidents
 
-//water quality
+//SMELL
+
+router.post('/effect-on-health-answer', function (req, res) {
+
+  var check = req.session.data['symptoms']
+
+  if (check.includes("None")){
+    res.redirect('otherInfo')
+  }
+  else {
+    res.redirect('smell/medical-help')
+  }
+})
+
+
+
+
+//WATER POLLUTION
+
 router.post('/location-mapping-pinpoint-waterquality', function (req, res) {
 
   var check = req.session.data['location-mapping-pinpoint-waterquality']
@@ -394,8 +412,6 @@ router.post('/location-mapping-pinpoint-waterquality', function (req, res) {
 router.post('/small-or-large-response', function (req, res) {
     var size = req.session.data['pollution-size']
     var water = req.session.data['pollution-watertype']
-
-
 
     if ((water.includes("sea") || water.includes("lake")) && size == 'No'){
         res.redirect('water-pollution/area')

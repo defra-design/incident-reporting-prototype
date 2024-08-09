@@ -18,7 +18,8 @@
 
         {{ govukInput({
           label: {
-            text: 'Name of person or site'
+            text: 'Name of person or site',
+            classes: "govuk-fieldset__legend--s"
           },
           id: "site-name",
           name: "site-name",
@@ -27,7 +28,8 @@
 
         {{ govukInput({
           label: {
-            text: 'Street name and number (if known)'
+            text: 'Street name and number (if known)',
+            classes: "govuk-fieldset__legend--s"
           },
           id: "source-address",
           name: "source-address",
@@ -36,7 +38,8 @@
 
         {{ govukInput({
           label: {
-            text: "Town or city"
+            text: "Town or city",
+            classes: "govuk-fieldset__legend--s"
           },
           classes: "govuk-!-width-two-thirds",
           id: "source-town",
@@ -46,7 +49,8 @@
 
         {{ govukInput({
           label: {
-            text: "Postcode (if known)"
+            text: "Postcode (if known)",
+            classes: "govuk-fieldset__legend--s"
           },
           classes: "govuk-input--width-10",
           id: "source-postcode",
@@ -59,7 +63,7 @@
           id: "otherInfo",
           label: {
             text: "Any other details",
-            classes: "govuk-label--m",
+            classes: "govuk-label--s",
             isPageHeading: true
           }
         }) }}
