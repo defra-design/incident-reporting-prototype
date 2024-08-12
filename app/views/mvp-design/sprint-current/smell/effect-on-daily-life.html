@@ -8,7 +8,6 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
       <form class="form" action="effect-on-health" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
@@ -20,7 +19,8 @@
           name: "other-daily-life-impact",
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Describe what happened because of the smell"
+            text: "Describe what happened",
+            classes: "govuk-fieldset__legend--s"
           }
         }) }}
         {% endset -%}
@@ -30,7 +30,7 @@
             name: "distinct",
             fieldset: {
               legend: {
-              text: "Have you had to do any of the following because of the smell?",
+              text: "Did you do any of the following because of the smell?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
               }
@@ -38,7 +38,7 @@
             items: [
             {
               value: "leave",
-              text: "Leave the area of the smell"
+              text: "Leave the area"
             },
             {
               value: "windows",
@@ -57,7 +57,7 @@
               },
               {
                 value: "cancel-event",
-                text: "Cancel, or not attend an event or planned activity",
+                text: "Cancel or not attend an event",
                 conditional: {
                     html: otherHtml
                     }
