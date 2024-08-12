@@ -5,6 +5,12 @@
 {% endblock %}
 
 {% block content %}
+{% include "../includes/map-location-error.html" %}
+<h1 class="govuk-label-wrapper">
+  <label class="govuk-label govuk-label--l" for="location">
+    Mark the location of the pollution
+  </label>
+</h1>
 <form action="date-time" method="POST">
   {% include "../includes/map-location.html" %}
 </form>
