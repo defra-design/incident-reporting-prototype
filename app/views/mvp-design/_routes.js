@@ -77,7 +77,7 @@ router.post('/source-details-answer', function (req, res) {
   var incidenttype = req.session.data['incidentType']
 
   if (response == 'no'){
-    res.redirect(incidenttype+'/la_smell_unknownsource')
+    res.redirect(incidenttype+'/contact-local-council')
   }
   else {
     res.redirect(incidenttype+'/location-home')
