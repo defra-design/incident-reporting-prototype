@@ -60,11 +60,11 @@ router.post('/smell-regulated-answer', function (req, res) {
 
   if (amenity == 'neighbour' || amenity == 'local' || amenity == 'rubbish') {
     // Send user to next page
-    res.redirect(incidenttype+'/la_smell_localsource')
+    res.redirect(incidenttype+'/report-local-council')
   }
   else if (amenity == 'unknown'){
     // Send user to next page
-    res.redirect(incidenttype+'/la_smell_unknownsource')
+    res.redirect(incidenttype+'/contact-local-council')
   }
   else {
     res.redirect(incidenttype+'/smell-source-details')
