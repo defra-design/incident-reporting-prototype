@@ -13,13 +13,37 @@
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
 
+        {% set otherHtmlPutoff %}
+        {{ govukInput({
+          id: "other-daily-life-impact",
+          name: "other-daily-life-impact",
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give details about what you put off",
+            classes: "govuk-fieldset__legend--s"
+          }
+        }) }}
+        {% endset -%}
+
+        {% set otherHtmlEvent %}
+        {{ govukInput({
+          id: "other-daily-life-impact",
+          name: "other-daily-life-impact",
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give details about the event",
+            classes: "govuk-fieldset__legend--s"
+          }
+        }) }}
+        {% endset -%}
+
         {% set otherHtml %}
         {{ govukInput({
           id: "other-daily-life-impact",
           name: "other-daily-life-impact",
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Describe what happened",
+            text: "Give details of what happened",
             classes: "govuk-fieldset__legend--s"
           }
         }) }}
@@ -52,14 +76,14 @@
                 value: "goingelsewhere",
                 text: "Put off doing something, for example going to the shops",
                 conditional: {
-                    html: otherHtml
+                    html: otherHtmlPutoff
                     }
               },
               {
                 value: "cancel-event",
                 text: "Cancel or not attend an event",
                 conditional: {
-                    html: otherHtml
+                    html: otherHtmlEvent
                     }
               },
               {
