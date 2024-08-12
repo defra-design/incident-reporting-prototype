@@ -80,7 +80,7 @@ router.post('/source-details-answer', function (req, res) {
     res.redirect(incidenttype+'/la_smell_unknownsource')
   }
   else {
-    res.redirect(incidenttype+'/location')
+    res.redirect(incidenttype+'/location-home')
   }
 })
 
