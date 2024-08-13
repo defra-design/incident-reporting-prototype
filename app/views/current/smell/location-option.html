@@ -8,6 +8,15 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        Giving the location of the problem
+      </h1>
+      <p>We need you to tell us where you can notice the smell.</p>
+      <p>You can do this by either:</p>
+      <ul class="govuk-list govuk-list--bullet">
+       <li>marking it on an online map - you'll need to be able to search the map</li>
+       <li>giving a detailed description - this can include things like a map reference, address or what 3 words reference if you want</li>
+      </ul>
       <form class="form" action="../location-option-answer" method="post">
         <!-- default incidentType in case skips the first page -->
 
@@ -20,7 +29,7 @@
                 name: "location-method",
                 fieldset: {
                   legend: {
-                    text: "How do you want to give the location where you've noticed the smell?",
+                    text: "How do you want to give the location?",
                     isPageHeading: true,
                     classes: "govuk-fieldset__legend--l"
                   }

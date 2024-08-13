@@ -370,13 +370,13 @@ router.post('/location-map-or-desc', function (req, res) {
   }
   else {
     if (check == "map"){
-      res.redirect(incidenttype+'/location-mapping-option')
+      res.redirect(incidenttype+'/location-map')
     }
     else if (check == "address"){
-      res.redirect(incidenttype+'/location-address-option')
+      res.redirect(incidenttype+'/location-address')
     }
     else {
-      res.redirect(incidenttype+'/location-desc-option')
+      res.redirect(incidenttype+'/location-description')
     }
   }
 })

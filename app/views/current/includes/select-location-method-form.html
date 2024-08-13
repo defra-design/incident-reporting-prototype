@@ -5,6 +5,13 @@
 {{ govukRadios({
   classes: "govuk-radios",
   name: "location-map-or-desc",
+  fieldset: {
+    legend: {
+      text: "How do you want to give the location?",
+      isPageHeading: true,
+      classes: "govuk-fieldset__legend--l"
+    }
+  },
   items: [
     {
       value: "map",
