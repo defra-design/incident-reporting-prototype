@@ -5,13 +5,6 @@
 {% endblock %}
 
 {% block content %}
-<!-- Include leaflet -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-<!-- Include geosearch -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet-geosearch@3.0.6/dist/geosearch.css">
-<script src="https://unpkg.com/leaflet-geosearch@3.0.6/dist/geosearch.umd.js"></script>
-
   <div class="govuk-grid-row">
 
     <div class="govuk-grid-column-two-thirds">
@@ -24,10 +17,8 @@
        <li>marking it on an online map - you'll need to be able to search the map</li>
        <li>giving a detailed description - this can include things like local landmarks, or a map reference or what 3 words reference if you want</li>
       </ul>
-    <form class="form" action="../location-map-or-desc" method="post">
-
-      {% include "../includes/select-location-method-form.html" %}
-
+    <form class="form" action="../location-option-answer" method="post">
+        {% include "../includes/select-location-method-form.html" %}
     </form>
 
     </div>
