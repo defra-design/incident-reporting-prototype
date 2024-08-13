@@ -525,15 +525,16 @@ router.post("/agent-view-v2-3/type", (req, res) => {
 
 // ---------- agent view v3.1 ----------
 
-router.post("/agent-view-v3-1/cancelreport", (req, res) => {
-  req.session.data = null;
+router.get("/agent-view-v3-1/new-report", (req, res) => {
+  req.session.data = null
 res.redirect('description');
 });
 
-router.post("/agent-view-v3-1/report-submitted", (req, res) => {
-  req.session.data = null;
-res.redirect('description');
-});
+
+// router.post("/agent-view-v3-1/report-submitted", (req, res) => {
+//   req.session.data = null;
+// res.redirect('description');
+// });
 
 
 

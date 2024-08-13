@@ -31,11 +31,13 @@
 
 <p class="govuk-body">This will delete all the data that has been entered.</p>
 
-<form novalidate method="post">
-  <button type="submit" onclick="localStorage.clear()" class="govuk-button govuk-button--warning" data-module="govuk-button">
-    Cancel report
-  </button>
-</form>
+
+{{ govukButton({
+  text: "Cancel report",
+  href: "new-report", 
+  classes: "govuk-button--warning"
+}) }}
+
 
 </div>
 </div>

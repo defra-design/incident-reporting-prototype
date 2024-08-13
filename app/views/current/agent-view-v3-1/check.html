@@ -91,7 +91,7 @@
         value: {
           text: data["create-reporter-first-name"]
         }
-      },
+      } if data["create-reporter-first-name"],
 
     {
         key: {
@@ -100,7 +100,7 @@
         value: {
           text: data["create-reporter-last-name"]
         }
-      },
+      } if data["create-reporter-last-name"],
 
       {
         key: {
@@ -109,7 +109,7 @@
         value: {
           text: data["create-reporter-phone"]
         }
-      },
+      } if data["create-reporter-phone"],
 
       {
         key: {
@@ -118,7 +118,7 @@
         value: {
           text: data["create-reporter-email"]
         }
-      },
+      } if data["create-reporter-email"],
 
       {
         key: {
@@ -134,7 +134,7 @@
         text: "Date notified by email"
       },
       value: {
-        html: (data['create-date-notified-year'] + " " + (data['create-date-notified-month'] | monthName) + " " + data['create-date-notified-day'])
+        html: (data['create-date-notified-day'] + " " + (data['create-date-notified-month'] | monthName) + " " + data['create-date-notified-year'])
       }
     } if (data['create-date-notified'] == "Email"),
 
@@ -143,7 +143,7 @@
         text: "Date notified by phone"
       },
       value: {
-        html: "today" | govukDate
+        html: "Today at " + "now" | govukTime
       }
     } if (data['create-date-notified'] == "Phone"),
 
@@ -238,7 +238,7 @@
         text: "Date"
       },
       value: {
-        html: (data['create-time-otherdate-year'] + " " + (data['create-time-otherdate-month'] | monthName) + " " + data['create-time-otherdate-day'])
+        html: (data['create-time-otherdate-day'] + " " + (data['create-time-otherdate-month'] | monthName) + " " + data['create-time-otherdate-year'])
       }
     } if (data['create-time'] == "Before then"),
 
