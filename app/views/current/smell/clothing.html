@@ -17,10 +17,9 @@
       </h1>
       <form class="form" action="effect-on-daily-life" method="post">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
-        <input type="hidden" id="incidentType" name="incidentType" value="smells">
         {{ govukRadios({
           classes: "govuk-radios",
-          name: "inside",
+          name: "clothing",
           items: [
             {
               value: "yes",
