@@ -33,7 +33,7 @@
   {% set incidenttypeHtml %}
   <div>
     <span class="govuk-caption-m">Incident type</span>
-    <h1 class="govuk-heading-m govuk-!-margin-bottom-0">Water pollution</h1>
+    <h1 class="govuk-heading-m govuk-!-margin-bottom-0">{{ data["create-type"] }}</h1>
   </div>
   {% endset %}
 
@@ -60,7 +60,7 @@
           text: "Incident description"
         },
         value: {
-          html: '<p class="govuk-body govuk-!-margin-bottom-0">Soil runoff possibly from forestry operation, river looks brown-greyish and has a scum. <br>Several dead fish</p>' | nl2br
+          html: data["create-description"] | nl2br
         }
       }
     ]
@@ -89,7 +89,7 @@
           text: "First name"
         },
         value: {
-          text: "Gen"
+          text: data["create-reporter-first-name"]
         }
       },
 
@@ -98,7 +98,7 @@
           text: "Last name"
         },
         value: {
-          text: "Heald"
+          text: data["create-reporter-last-name"]
         }
       },
 
@@ -107,7 +107,7 @@
           text: "Phone number"
         },
         value: {
-          text: "0723456789"
+          text: data["create-reporter-phone"]
         }
       },
 
@@ -116,9 +116,54 @@
           text: "Email address"
         },
         value: {
-          text: "gen@emails.com"
+          text: data["create-reporter-email"]
         }
+      },
+
+      {
+        key: {
+          text: "Anonymous report"
+        },
+        value: {
+          text: "Yes"
+        }
+      } if data["create-reporter-decline"],
+
+    {
+      key: {
+        text: "Date notified by email"
+      },
+      value: {
+        html: (data['create-date-notified-year'] + " " + (data['create-date-notified-month'] | monthName) + " " + data['create-date-notified-day'])
       }
+    } if (data['create-date-notified'] == "Email"),
+
+    {
+      key: {
+        text: "Date notified by phone"
+      },
+      value: {
+        html: "today" | govukDate
+      }
+    } if (data['create-date-notified'] == "Phone"),
+
+    {
+      key: {
+        text: "Consent to contact"
+      },
+      value: {
+        html: data['create-reporter-contact']
+      }
+    },
+
+    {
+      key: {
+        text: "Images or photos"
+      },
+      value: {
+        html: data['create-reporter-photos']
+      }
+    }
     ]
   }) }}
 
@@ -145,9 +190,19 @@
           text: "National grid reference"
         },
         value: {
-          text: "AB12345678"
+          text: data["create-location-gridref"]
         }
-      }
+      } if data["create-location-gridref"],
+
+      {
+        key: {
+          text: "Location description"
+        },
+        value: {
+          text: data["create-location-description"]
+        }
+      } if data["create-location-description"]
+
     ]
   }) }}
 
@@ -161,7 +216,7 @@
         items: [
           {
             href: "date",
-            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="date" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
             visuallyHiddenText: "date observed"
           }
         ]
@@ -169,23 +224,52 @@
     },
     rows: [
 
-      {
-        key: {
-          text: "Date"
-        },
-        value: {
-          text: "Today"
-        }
+    {
+      key: {
+        text: "Date"
       },
-
-      {
-        key: {
-          text: "Time"
-        },
-        value: {
-          text: "9:30am"
-        }
+      value: {
+        html: data['create-time']
       }
+    } if ((data['create-time'] == "Today") or (data['create-time'] == "Yesterday") or (data['create-time'] == "Not known")),
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        html: (data['create-time-otherdate-year'] + " " + (data['create-time-otherdate-month'] | monthName) + " " + data['create-time-otherdate-day'])
+      }
+    } if (data['create-time'] == "Before then"),
+
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-todaytime']
+      }
+    } if ((data['create-time'] == "Today") and data['create-time-todaytime']),
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-yesterdaytime']
+      }
+    } if ((data['create-time'] == "Yesterday") and data['create-time-yesterdaytime']),
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-othertime']
+      }
+    } if ((data['create-time'] == "Before then") and (data['create-time-othertime']))
+
     ]
   }) }}
 

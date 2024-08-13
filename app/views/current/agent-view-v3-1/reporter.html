@@ -16,6 +16,11 @@
 
 {% block content %}
 
+{{ data | log }}
+
+<div class="govuk-form-group">
+<form id="create-v3-1-reporter" method="post" action="/current/agent-view-v3-1/nav">
+
 {# NAVIGATION and buttons #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
@@ -33,22 +38,22 @@
       }) }}
     </div>
 
-    {{ xGovukSecondaryNavigation({
-      visuallyHiddenTitle: "Secondary menu",
-      items: [{
-        text: "Incident description",
-        href: "description"
-      }, {
-        text: "Reporter",
-        current: true
-      }, {
-        text: "Location of incident",
-        href: "location"
-      }, {
-        text: "Date observed",
-        href: "date"
-      }]
-    }) }}
+
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="description">
+      Incident description
+    </button>
+    <button type="submit" class="govuk-body pretendlink-currentpage govuk-!-margin-right-3" formaction="reporter">
+      Reporter
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="location">
+      Location of incident
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="date">
+      Date observed
+    </button>
+
+    <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
+  
 
   </div>
 </div>
@@ -56,7 +61,6 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-  <form id="create-v3-1-reporter">
     {% call govukFieldset({
       legend: {
         text: pageName,
@@ -126,48 +130,48 @@
 
     {# ------------- Date notified ------------- #}
     {% set earlierDateHtml %}
-    {{ govukDateInput({
-      id: "create-date-notified-earlierdate",
-      fieldset: {
-        legend: {
-          text: "Date",
-          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
-        }
-      },
-      items: [
-        {
-          name: "create-date-notified-day",
-          label: "Day",
-          value: data['create-date-notified-day'],
-          classes: "govuk-input--width-2"
+      {{ govukDateInput({
+        id: "create-date-notified-earlierdate",
+        fieldset: {
+          legend: {
+            text: "Date",
+            classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+          }
         },
-        {
-          name: "create-date-notified-month",
-          label: "Month",
-          value: data['create-date-notified-month'],
-          classes: "govuk-input--width-2"
+        items: [
+          {
+            name: "create-date-notified-day",
+            label: "Day",
+            value: data['create-date-notified-day'],
+            classes: "govuk-input--width-2"
+          },
+          {
+            name: "create-date-notified-month",
+            label: "Month",
+            value: data['create-date-notified-month'],
+            classes: "govuk-input--width-2"
+          },
+          {
+            name: "create-date-notified-year",
+            label: "Year",
+            value: data['create-date-notified-year'],
+            classes: "govuk-input--width-4"
+          }
+        ]    
+      }) }}
+      {{ govukInput({
+        id: "create-date-notified-earliertime",
+        name: "create-date-notified-earliertime",
+        classes: "govuk-input--width-5",
+        value: data['create-date-notified-earliertime'],
+        label: {
+          text: "Time",
+          classes: "govuk-fieldset__legend--s"
         },
-        {
-          name: "create-date-notified-year",
-          label: "Year",
-          value: data['create-date-notified-year'],
-          classes: "govuk-input--width-4"
+        hint: {
+          text: "For example, 9:30am or 2:55pm."
         }
-      ]    
-    }) }}
-    {{ govukInput({
-      id: "create-date-notified-earliertime",
-      name: "create-date-notified-earliertime",
-      classes: "govuk-input--width-5",
-      value: data['create-date-notified-earliertime'],
-      label: {
-        text: "Time",
-        classes: "govuk-fieldset__legend--s"
-      },
-      hint: {
-        text: "For example, 9:30am or 2:55pm."
-      }
-    }) }}
+      }) }}
     {% endset -%}
 
     {{ govukRadios({
@@ -182,12 +186,12 @@
       value: data['create-date-notified'],
       items: [
       {
-        value: "Now",
+        value: "Phone",
         checked: true,
         text: "Phone"
       },
       {
-        value: "Another time",
+        value: "Email",
         text: "Email",
         conditional: {
         html: earlierDateHtml
@@ -196,14 +200,6 @@
     ]
     }) }}
     {# ------------- end Date notified ------------- #}
-
-
-
-
-
-
-
-
 
     <div class="govuk-!-padding-bottom-3"></div>
 
@@ -256,10 +252,12 @@
     </div>
 
     {% endcall %}
-  </form>
+
   
   </div>
 </div>
 
+</form>
+<div>
 
 {% endblock %}

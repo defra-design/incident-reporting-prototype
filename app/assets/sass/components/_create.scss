@@ -63,12 +63,6 @@
 	bottom: 0;
 }
 
-// check and submit report
-// .govuk-summary-card__title-wrapper {
-// 	background-color: white;
-// 	border-bottom: 1px solid #b1b4b6;
-// }
-
 .govuk-summary-card__title {
 	font-size: 1.5rem;
 }
@@ -76,3 +70,46 @@
 .govuk-panel__title {
 	font-size: 36px;
 }
+
+.pretendlink {
+	border: 0;
+	background: none!important;
+	padding: 2px 0px 2px;
+	margin-top: 0;
+	box-shadow: none;
+	color: #1d70b8;
+	text-decoration: underline;
+	text-decoration-thickness: max(1px, .0625rem);
+	text-underline-offset: 0.1578em;
+	text-decoration-color: #1d70b8;
+	cursor: pointer;
+	  &:hover {
+		color: #003078;
+		text-decoration: underline;
+		text-decoration-thickness: max(3px, .1875rem, .12em);
+		text-decoration-skip: none;
+		text-decoration-skip-ink: none;
+		text-decoration-color: #003078;
+	  }
+	  &:focus {
+		text-decoration: none;
+		background: #ffdd00!important;
+		background-color: #ffdd00;
+		box-shadow: 0 0px #ffdd00, 0 4px #0b0c0c;
+	  }
+	  &:active {
+		color: #0b0c0c;
+		top: 0px!important;
+	  }
+  }
+
+  .pretendlink-currentpage {
+	border: 0;
+	background: none!important;
+	padding: 2px 0px 2px;
+	margin-top: 0;
+	box-shadow: none;
+	color: #0b0c0c;
+	text-decoration: none;
+  }
+

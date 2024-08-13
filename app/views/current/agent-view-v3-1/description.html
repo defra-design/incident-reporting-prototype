@@ -16,6 +16,11 @@
 
 {% block content %}
 
+{{ data | log }}
+
+<div class="govuk-form-group">
+<form id="create-v3-1-description" method="post" action="/current/agent-view-v3-1/nav">
+
 {# NAVIGATION and buttons #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
@@ -33,7 +38,24 @@
       }) }}
     </div>
 
-    {{ xGovukSecondaryNavigation({
+
+    <button type="submit" class="govuk-body pretendlink-currentpage govuk-!-margin-right-3" formaction="description">
+      Incident description
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="reporter">
+      Reporter
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="location">
+      Location of incident
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="date">
+      Date observed
+    </button>
+
+    <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
+
+
+    {# {{ xGovukSecondaryNavigation({
       visuallyHiddenTitle: "Secondary menu",
       items: [{
         text: "Incident description",
@@ -48,7 +70,7 @@
         text: "Date observed",
         href: "date"
       }]
-    }) }}
+    }) }} #}
 
     <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
   </div>
@@ -57,58 +79,52 @@
 <div class="govuk-grid-row">
 
   {# Text area #}
-  <form id="create-v3-1-description">
-    <div class="govuk-grid-column-two-thirds">
-      <form method="post" novalidate>
-        <div class="govuk-form-group">
+  <div class="govuk-grid-column-two-thirds">
 
-          <p class="govuk-body">
-            <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
-          </p>
+      <p class="govuk-body">
+        <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
+      </p>
 
-          <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+      <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
 
-        </div>
-      </form>
-    </div>
-  </form>
+  </div>
 
   {# Radios #}
-  <form id="create-v3-1-type">
-    <div class="govuk-grid-column-one-third">
-      <div class="govuk-!-padding-bottom-7"></div>
-      {{ govukRadios({
-        classes: "govuk-radios--small",
-        name: "create-type",
-        fieldset: {
-          legend: {
-            text: "Incident type",
-            classes: "govuk-fieldset__legend--m govuk-!-margin-bottom-2"
-          }
-        },
-        value: data['create-type'],
-        items: [
-        {
-          value: "Water pollution",
-          text: "Water pollution, including sewage"
-        },
-        {
-          value: "Odour",
-          text: "Odour (unpleasant smell)"
-        },
-        {
-          value: "Blockage in a watercourse",
-          text: "Blockage in a watercourse"
+  <div class="govuk-grid-column-one-third">
+    <div class="govuk-!-padding-bottom-7"></div>
+    {{ govukRadios({
+      classes: "govuk-radios--small",
+      name: "create-type",
+      fieldset: {
+        legend: {
+          text: "Incident type",
+          classes: "govuk-fieldset__legend--m govuk-!-margin-bottom-2"
         }
-        ]
-      }) }}
+      },
+      value: data['create-type'],
+      items: [
+      {
+        value: "Water pollution",
+        text: "Water pollution, including sewage"
+      },
+      {
+        value: "Odour",
+        text: "Odour (unpleasant smell)"
+      },
+      {
+        value: "Blockage in a watercourse",
+        text: "Blockage in a watercourse"
+      }
+      ]
+    }) }}
 
-      <p><a href="description-showall" class="govuk-link">Show all incident types</a></p>
-      <div class="govuk-!-padding-bottom-5"></div>
-    </div>
-  </form>
+    <p><a href="description-showall" class="govuk-link">Show all incident types</a></p>
+    <div class="govuk-!-padding-bottom-5"></div>
+  </div>
 
 </div>
 
+</form>
+<div>
 
 {% endblock %}

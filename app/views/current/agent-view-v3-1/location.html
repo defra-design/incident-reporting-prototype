@@ -16,6 +16,11 @@
 
 {% block content %}
 
+{{ data | log }}
+
+<div class="govuk-form-group">
+<form id="create-v3-1-location" method="post" action="/current/agent-view-v3-1/nav">
+
 {# NAVIGATION and buttons #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
@@ -33,22 +38,20 @@
       }) }}
     </div>
 
-    {{ xGovukSecondaryNavigation({
-      visuallyHiddenTitle: "Secondary menu",
-      items: [{
-        text: "Incident description",
-        href: "description"
-      }, {
-        text: "Reporter",
-        href: "reporter"
-      }, {
-        text: "Location of incident",
-        current: true
-      }, {
-        text: "Date observed",
-        href: "date"
-      }]
-    }) }}
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="description">
+      Incident description
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="reporter">
+      Reporter
+    </button>
+    <button type="submit" class="govuk-body pretendlink-currentpage govuk-!-margin-right-3" formaction="location">
+      Location of incident
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="date">
+      Date observed
+    </button>
+
+    <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
   </div>
 </div>
@@ -57,8 +60,6 @@
   <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
-
-    <form id="create-v3-1-location">
 
       {{ govukInput({
         name: "create-location-gridref",
@@ -83,11 +84,11 @@
         },
         value: data['create-location-description']
       }) }}
-
-    </form>
   
   </div>
 </div>
 
+</form>
+<div>
 
 {% endblock %}
