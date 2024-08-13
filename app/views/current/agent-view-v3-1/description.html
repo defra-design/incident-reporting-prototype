@@ -51,23 +51,18 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-
-    {# {{ xGovukSecondaryNavigation({
-      visuallyHiddenTitle: "Secondary menu",
-      items: [{
-        text: "Incident description",
-        current: true
-      }, {
-        text: "Reporter",
-        href: "reporter"
-      }, {
-        text: "Location of incident",
-        href: "location"
-      }, {
-        text: "Date observed",
-        href: "date"
-      }]
-    }) }} #}
+    {% if data.oneError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5",
+          errorList: [
+          {
+            text: "Enter an incident description",
+            href: "#create-description"
+          }
+          ]
+      }) }}
+    {% endif %}
 
     <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
   </div>
@@ -75,16 +70,34 @@
 
 <div class="govuk-grid-row">
 
-  {# Text area #}
+  {# Text area - ERROR #}
+  {% if data.oneError %}
   <div class="govuk-grid-column-two-thirds">
-
-      <p class="govuk-body">
-        <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
-      </p>
-
-      <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
-
+    <div class="govuk-form-group govuk-form-group--error">
+        <p class="govuk-body">
+          <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
+        </p>
+  
+        <p id="create-description-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> Enter an incident description
+        </p>
+  
+        <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+    </div>
   </div>
+  {% endif %}
+
+  {# Text area #}
+  {% if not data.oneError %}
+  <div class="govuk-grid-column-two-thirds">
+    <div class="govuk-form-group ">
+        <p class="govuk-body">
+          <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
+        </p>
+        <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+    </div>
+  </div>
+  {% endif %}
 
   {# Radios #}
   <div class="govuk-grid-column-one-third">

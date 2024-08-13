@@ -523,6 +523,9 @@ router.post("/agent-view-v2-3/type", (req, res) => {
 });
 
 
+
+
+
 // ---------- agent view v3.1 ----------
 
 router.get("/agent-view-v3-1/new-report", (req, res) => {
@@ -530,11 +533,47 @@ router.get("/agent-view-v3-1/new-report", (req, res) => {
 res.redirect('description');
 });
 
+router.post("/agent-view-v3-1/report-submitted", (req, res) => {
+  req.session.data = null
+res.redirect('description');
+});
 
-// router.post("/agent-view-v3-1/report-submitted", (req, res) => {
-//   req.session.data = null;
-// res.redirect('description');
-// });
+// on "Check report" button click:
+router.post("/agent-view-v3-1/check", (req, res) => {
+
+  let description = req.session.data["create-description"]
+
+  if ((!description) || (description = "") ){
+    res.redirect('description')
+    req.session.data.oneError = true;
+  }
+  else {
+    req.session.data.oneError = false;
+    res.redirect('check')
+  }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
