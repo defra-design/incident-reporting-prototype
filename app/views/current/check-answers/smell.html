@@ -139,7 +139,7 @@
               classes: "vertical-align-top",
               items: [
               {
-                href: "/current/water-pollution/select-location-method",
+                href: "/current/smell/location-option",
                 text: "Change",
                 visuallyHiddenText: "location"
               }
@@ -179,6 +179,63 @@
           ]
         }) }}
       {% endif %}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Suspected source</h2>
+
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
+        rows: [
+
+        {
+          key: {
+            text: "Name"
+          },
+          value: {
+            text: data['source-name']
+
+          },
+          actions: {
+            items: [
+              {
+                href: "/current/smell/source-details",
+                text: "Change",
+                visuallyHiddenText: "Source of smell"
+              }
+            ]
+          }
+        } if data['source-name'],
+
+        {
+          key: {
+            text: "Street"
+          },
+          value: {
+            text: data['source-address']
+
+          }
+        } if data['source-address'],
+
+        {
+          key: {
+            text: "Town or city"
+          },
+          value: {
+            text: data['source-town']
+
+          }
+        } if data['source-town'],
+
+        {
+          key: {
+            text: "Postcode"
+          },
+          value: {
+            text: data['source-postcode']
+
+          }
+        } if data['source-postcode']
+
+        ]
+      }) }}
 
       <h2 class="govuk-heading-m govuk-!-margin-top-8">About the smell</h2>
       <!-- When -->
@@ -188,7 +245,7 @@
 
         {
           key: {
-            text: "Date and time when pollution seen"
+            text: "Date and time smell started"
           },
           value: {
             text: data['when']+ " at " +data['time']
@@ -203,26 +260,7 @@
               }
             ]
           }
-        } if data['time'],
-
-        {
-          key: {
-            text: "Date and time when pollution seen"
-          },
-          value: {
-            text: data['incident-time-hour'] + ":" + data['incident-time-min'] + data['incident-time-ampm']
-
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "When did you see the pollution?"
-              }
-            ]
-          }
-        } if data['incident-time-hour']
+        } if data['time']
 
         ]
       }) }}
@@ -233,17 +271,17 @@
 
           {
             key: {
-              text: "Appearance"
+              text: "Strength"
             },
             value: {
-              text: data['waterquality-appearance']
+              text: data['intensity'][text]
             },
             actions: {
               items: [
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "What does the pollution look like"
+                  visuallyHiddenText: "How strong was the smell"
                 }
               ]
             }
@@ -251,17 +289,17 @@
 
           {
             key: {
-              text: "Suspected substance"
+              text: "Noticeable indoors"
             },
             value: {
-              text: data['waterquality-substance']
+              text: data['indoors']
             },
             actions: {
               items: [
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "What do you think is in the water"
+                  visuallyHiddenText: "Could you smell it indoors"
                 }
               ]
             }
@@ -269,7 +307,7 @@
 
           {
             key: {
-              text: "Smell"
+              text: "Sticks to clothing or hair"
             },
             value: {
               text: data['waterquality-source']
@@ -435,7 +473,7 @@
       <form action="/current/outcomes/success" method="post" novalidate>
 
       {{ govukButton({
-        text: "Send report"
+        text: "Finish and send report"
       }) }}
 
       </form>
