@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Has the smell directly caused any of these health issues – {{ serviceName }} – GOV.UK Prototype Kit
+  Did the smell cause any of these health problems – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -13,15 +13,15 @@
       <form class="form" action="../effect-on-health-answer" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
 
           {% set otherHtml %}
-          {{ govukTextarea({
+          {{ govukInput({
             id: "other-symptoms",
             name: "other-symptoms",
             classes: "govuk-!-width-two-third",
             label: {
-              text: "What happened?"
+              text: "Give details about the health problem"
             }
           }) }}
           {% endset -%}
@@ -30,7 +30,7 @@
             name: "symptoms",
             fieldset: {
               legend: {
-                text: "Has the smell caused you any of these health problems, on this occasion?",
+                text: "Did the smell cause any of these health problems?",
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
