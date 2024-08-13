@@ -215,7 +215,6 @@ router.post('/aquaticlife-answer', function (req, res) {
 
 router.post('/anonymous-answer', function (req, res) {
 
-  // Make a variable and give it the value from 'how-many-balls'
   var anonymous = req.session.data['anonymous']
 
   if (anonymous == "no"){
@@ -224,18 +223,6 @@ router.post('/anonymous-answer', function (req, res) {
   }
   else {
     res.redirect('outcomes/success')
-  }
-})
-
-router.post('/contact-answer', function (req, res) {
-
-  var emailaddress = req.session.data['contact-by-email']
-
-  if (emailaddress){
-    res.redirect('volunteer-media')
-  }
-  else {
-    res.redirect('volunteer-media-contact')
   }
 })
 
@@ -351,36 +338,6 @@ router.post('/location-option-answer', function (req, res) {
     }
 })
 
-router.post('/location-map-or-desc', function (req, res) {
-
-  var incidenttype = req.session.data['incidentType']
-  var risk = req.session.data['flood-or-risk']
-  var check = req.session.data['location-map-or-desc']
-
-  if (incidenttype == "flooding"){
-    if (check == "map"){
-      res.redirect(incidenttype+'/'+risk+'/location-mapping-option')
-    }
-    else if (check == "address"){
-      res.redirect(incidenttype+'/'+risk+'/location-address-option')
-    }
-    else {
-      res.redirect(incidenttype+'/'+risk+'/location-desc-option')
-    }
-  }
-  else {
-    if (check == "map"){
-      res.redirect(incidenttype+'/location-map')
-    }
-    else if (check == "address"){
-      res.redirect(incidenttype+'/location-address')
-    }
-    else {
-      res.redirect(incidenttype+'/location-description')
-    }
-  }
-})
-
 router.post('/location-home-or-away', function (req, res) {
 
   var incidenttype = req.session.data['incidentType']
@@ -395,7 +352,14 @@ router.post('/location-home-or-away', function (req, res) {
   }
 })
 
-// mapping for incidents
+router.post('/check-answers-routing', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  res.redirect('check-answers/'+incidenttype+'.html')
+})
+
+
+// incident specific routing
 
 //SMELL
 
@@ -404,7 +368,7 @@ router.post('/effect-on-health-answer', function (req, res) {
   var check = req.session.data['symptoms']
 
   if (check.includes("None")){
-    res.redirect('otherInfo')
+    res.redirect('contact')
   }
   else {
     res.redirect('smell/medical-help')
