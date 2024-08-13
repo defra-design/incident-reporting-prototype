@@ -10,7 +10,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="select-location-method" method="post">
+      <form class="form" action="location-option" method="post">
         <!-- default incidentType in case skips the first page -->
         <input type="hidden" id="incidentType" name="incidentType" value="water-pollution">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
@@ -23,8 +23,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details of the type of water the pollution is in",
-              classes: "govuk-fieldset__legend--s"
+              text: "Give details of the type of water the pollution is in"
             }
           }) }}
           {% endset -%}
@@ -36,8 +35,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Name of river (if known)",
-              classes: "govuk-fieldset__legend--s"
+              text: "Name of river (if known)"
             }
           }) }}
           {% endset -%}
@@ -49,8 +47,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Name of lake (if known)",
-              classes: "govuk-fieldset__legend--s"
+              text: "Name of lake (if known)"
             }
           }) }}
           {% endset -%}
@@ -62,8 +59,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Name of reservoir (if known)",
-              classes: "govuk-fieldset__legend--s"
+              text: "Name of reservoir (if known)"
             }
           }) }}
           {% endset -%}
