@@ -1,14 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Do you have any images or videos of the problem you can share  – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
+  Do you want to send any images or videos of the problem – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -52,7 +45,7 @@
           name: "media",
           fieldset: {
             legend: {
-              text: "Do you want to send us any images or videos of the problem?",
+              text: "Do you want to send any images or videos of the problem?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
