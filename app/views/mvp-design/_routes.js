@@ -141,7 +141,7 @@ router.post('/effect-on-health-answer', function (req, res) {
   var incidenttype = req.session.data['incidentType']
 
   if (check.includes("None")){
-    res.redirect(incidenttype+'/otherInfo')
+    res.redirect('sprint-current/contact')
   }
   else {
     res.redirect(incidenttype+'/medical-help')
