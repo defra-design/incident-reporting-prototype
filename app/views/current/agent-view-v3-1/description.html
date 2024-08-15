@@ -19,9 +19,9 @@
 {{ data | log }}
 
 <div class="govuk-form-group">
-<form id="create-v3-1-description" method="post" action="/current/agent-view-v3-1/nav">
+<form method="post">
 
-{# NAVIGATION and buttons #}
+{# Buttons, navigation and error summary #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -30,7 +30,7 @@
         Cancel report
       </button>
       
-      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="check">
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
         Check report
       </button>
     </div>
@@ -51,53 +51,58 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.oneError %}
-      {{ govukErrorSummary({
-        titleText: "There is a problem",
-        classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5",
-          errorList: [
-          {
-            text: "Enter an incident description",
-            href: "#create-description"
-          }
-          ]
-      }) }}
+    {% if data.checkReportError > [] %}
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: data.checkReportError,
+      classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+    }) }}
     {% endif %}
 
-    <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
   </div>
 </div>
 
 <div class="govuk-grid-row">
 
-  {# Text area - ERROR #}
-  {% if data.oneError %}
+  {# Textarea #}
+  {% if (not data['create-description']) and (data.checkReportError > []) %}
+
   <div class="govuk-grid-column-two-thirds">
     <div class="govuk-form-group govuk-form-group--error">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l govuk-!-margin-bottom-4 govuk-!-margin-top-7" for="create-description">
+            {{ pageName }}
+          </label>
+        </h1>
         <p class="govuk-body">
-          <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
+          <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">
+          Open the knowledge base</a>.
         </p>
-  
         <p id="create-description-error" class="govuk-error-message">
           <span class="govuk-visually-hidden">Error:</span> Enter an incident description
         </p>
-  
         <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
     </div>
   </div>
-  {% endif %}
 
-  {# Text area #}
-  {% if not data.oneError %}
+  {% else %}
+
   <div class="govuk-grid-column-two-thirds">
-    <div class="govuk-form-group ">
+    <div class="govuk-form-group">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l govuk-!-margin-bottom-4 govuk-!-margin-top-7" for="create-description">
+            {{ pageName }}
+          </label>
+        </h1>
         <p class="govuk-body">
-          <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
+          <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">
+          Open the knowledge base</a>.
         </p>
         <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
     </div>
   </div>
-  {% endif %}
+
+ {% endif %}
 
   {# Radios #}
   <div class="govuk-grid-column-one-third">
@@ -105,13 +110,17 @@
     {{ govukRadios({
       classes: "govuk-radios--small",
       name: "create-type",
+      id: "create-type",
       fieldset: {
         legend: {
           text: "Incident type",
           classes: "govuk-fieldset__legend--m govuk-!-margin-bottom-2"
         }
       },
-      value: data['create-type'],
+      value: data['create-type'], 
+      errorMessage: {
+      text: "Select an incident type"
+      } if (not data['create-type']) and (data.checkReportError),
       items: [
       {
         value: "Water pollution",

@@ -502,26 +502,36 @@ router.post("/agent-view-v3-1/report-submitted", (req, res) => {
 res.redirect('description');
 });
 
-// on "Check report" button click:
-router.post("/agent-view-v3-1/check", (req, res) => {
+
+// Validation on "Check report" button click:
+router.post("/agent-view-v3-1/checkreport", (req, res, next) => {
 
   let description = req.session.data["create-description"]
+  let type = req.session.data["create-type"]
 
-  if ((!description) || (description = "") ){
-    res.redirect('description')
-    req.session.data.oneError = true;
+  req.session.data.checkReportError = [];
+
+  if (description == "") {
+    req.session.data.checkReportError.push({
+      text: "Enter an incident description",
+      href: "#create-description",
+    });
   }
-  else {
-    req.session.data.oneError = false;
-    res.redirect('check')
+  
+  if (!type) {
+    req.session.data.checkReportError.push({
+      text: "Select an incident type",
+      href: "#create-type",
+    });
   }
+
+  if (req.session.data.checkReportError.length < 1) {
+    res.redirect("check");
+  } else {
+    next();
+  }
+
 });
-
-
-
-
-
-
 
 
 
