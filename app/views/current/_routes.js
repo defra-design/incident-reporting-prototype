@@ -504,7 +504,7 @@ res.redirect('description');
 
 
 // Validation on "Check report" button click:
-router.post("/agent-view-v3-1/checkreport", (req, res, next) => {
+router.post("/agent-view-v3-1/checkreport", (req, res) => {
 
   let description = req.session.data["create-description"]
   let type = req.session.data["create-type"]
@@ -525,13 +525,16 @@ router.post("/agent-view-v3-1/checkreport", (req, res, next) => {
     });
   }
 
-  if (req.session.data.checkReportError.length < 1) {
-    res.redirect("check");
+  if (req.session.data.checkReportError.length > []) {
+    res.redirect("description");
   } else {
-    next();
+    res.redirect("check");
   }
 
 });
+
+
+
 
 
 
