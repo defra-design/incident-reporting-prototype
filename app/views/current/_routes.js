@@ -487,9 +487,6 @@ router.post("/agent-view-v2-3/type", (req, res) => {
 });
 
 
-
-
-
 // ---------- agent view v3.1 ----------
 
 router.get("/agent-view-v3-1/new-report", (req, res) => {
@@ -502,19 +499,37 @@ router.post("/agent-view-v3-1/report-submitted", (req, res) => {
 res.redirect('description');
 });
 
+router.post("/agent-view-v3-1/description", (req, res) => {
+  let incidenttype = req.session.data["create-type"]
+
+  console.log("post!")
+
+  if ((incidenttype == "Water pollution") || (incidenttype == "Odour") || (incidenttype == "Blockage in a watercourse") ){
+    res.redirect('description')
+  }
+  else {
+    res.redirect('description-showall')
+  } 
+});
+
 // Validation on "Check report" button click:
 router.post("/agent-view-v3-1/checkreport", (req, res) => {
 
   let description = req.session.data["create-description"]
   let type = req.session.data["create-type"]
+  
   let firstName = req.session.data["create-reporter-first-name"]
   let lastName = req.session.data["create-reporter-last-name"]
   let email = req.session.data["create-reporter-email"]
   let phone = req.session.data["create-reporter-phone"]
   let anonymous = req.session.data["create-reporter-decline"]
+  let notifyMethod = req.session.data["create-method-notified"]
+  let notifyDay = req.session.data["create-date-notified-day"]
+  let notifyMonth = req.session.data["create-date-notified-month"]
+  let notifyYear = req.session.data["create-date-notified-year"]
+  let notifyTime = req.session.data["create-date-notified-time"]
   let contactConsent = req.session.data["create-reporter-contact"]
   let photos = req.session.data["create-reporter-photos"]
-
 
   req.session.data.descriptionError = [];
   req.session.data.reporterError = [];
@@ -561,6 +576,12 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
         href: "#create-reporter-phone",
       });
     }
+    if ((notifyMethod == "Email") & (!notifyDay || !notifyMonth || !notifyYear || !notifyTime)) {
+      req.session.data.reporterError.push({
+        text: "Enter the date and time the email was received",
+        href: "#create-method-notified",
+      });
+    }
     if (!contactConsent) {
       req.session.data.reporterError.push({
         text: "Select contact consent preference",
@@ -585,7 +606,6 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
 });
 
 
-
 // shows all requests in console
 router.use((req, res, next) => {    
   const log = {  
@@ -597,22 +617,6 @@ router.use((req, res, next) => {
  
 next()  
 }) 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 // ---------- agent view v3-2 ----------
@@ -684,8 +688,6 @@ router.post("/agent-view-v3-2/details-showall", (req, res) => {
 
   }
 });
-
-
 
 
 module.exports = router

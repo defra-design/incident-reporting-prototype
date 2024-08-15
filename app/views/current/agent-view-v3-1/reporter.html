@@ -176,10 +176,10 @@
         ]    
       }) }}
       {{ govukInput({
-        id: "create-date-notified-earliertime",
-        name: "create-date-notified-earliertime",
+        id: "create-date-notified-time",
+        name: "create-date-notified-time",
         classes: "govuk-input--width-5",
-        value: data['create-date-notified-earliertime'],
+        value: data['create-date-notified-time'],
         label: {
           text: "Time",
           classes: "govuk-fieldset__legend--s"
@@ -192,14 +192,21 @@
 
     {{ govukRadios({
      classes: "govuk-radios--small",
-      name: "create-date-notified",
+      name: "create-method-notified",
+      id: "create-method-notified",
       fieldset: {
         legend: {
           text: "Notified by phone or email",
           classes: "govuk-fieldset__legend--m"
         }
       },
-      value: data['create-date-notified'],
+
+      errorMessage: {
+      text: "Enter the date and time the email was received"
+      } 
+      if (data.reporterError) and (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"]) or (not data["create-date-notified-time"])),
+
+      value: data['create-method-notified'],
       items: [
       {
         value: "Phone",

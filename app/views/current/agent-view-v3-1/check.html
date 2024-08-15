@@ -37,6 +37,18 @@
   </div>
   {% endset %}
 
+  {% set changeLinkHtml %}
+    {% if ((data["create-type"] == "Water pollution") or (data["create-type"] == "Odour") or (data["create-type"] == "Blockage in a watercourse"))%}
+  
+     <p class="govuk-body govuk-!-margin-bottom-0"><a href="description" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+
+    {% else %}
+
+    <p class="govuk-body govuk-!-margin-bottom-0"><a href="description-showall" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+    
+    {% endif %}
+  {% endset %}
+
   {# -------------------- INCIDENT DESCRIPTION -------------------- #}
   {{ govukSummaryList({
     card: {
@@ -48,9 +60,9 @@
         items: [
           {
             href: "description",
-            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="description" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            html: changeLinkHtml,
             visuallyHiddenText: "reporter details"
-          }
+          } 
         ]
       }
     },
@@ -134,9 +146,9 @@
         text: "Date notified by email"
       },
       value: {
-        html: (data['create-date-notified-day'] + " " + (data['create-date-notified-month'] | monthName) + " " + data['create-date-notified-year'])
+        html: (data['create-date-notified-day'] + " " + (data['create-date-notified-month'] | monthName) + " " + data['create-date-notified-year'] + " at " + data['create-date-notified-time']) 
       }
-    } if (data['create-date-notified'] == "Email"),
+    } if (data['create-method-notified'] == "Email"),
 
     {
       key: {
@@ -145,7 +157,7 @@
       value: {
         html: "Today at " + "now" | govukTime
       }
-    } if (data['create-date-notified'] == "Phone"),
+    } if (data['create-method-notified'] == "Phone"),
 
     {
       key: {
