@@ -109,6 +109,9 @@
       },
       classes: "govuk-!-width-three-quarters",
       value: data['create-reporter-email'],
+      errorMessage: {
+      text: "Enter an email address"
+      } if (not data['create-reporter-email']) and (not data['create-reporter-decline']) and (data.reporterError),
       autocomplete: "off"
     }) }}
 
@@ -120,6 +123,9 @@
       },
       classes: "govuk-input--width-10",
       value: data['create-reporter-phone'],
+      errorMessage: {
+      text: "Enter a phone number"
+      } if (not data['create-reporter-phone']) and (not data['create-reporter-decline']) and (data.reporterError),
       autocomplete: "off"
     }) }}
 
@@ -135,10 +141,10 @@
       values: data['create-reporter-decline']
     }) }}
 
+
     <div class="govuk-!-padding-bottom-3"></div>
 
 
-    {# ------------- Date notified ------------- #}
     {% set earlierDateHtml %}
       {{ govukDateInput({
         id: "create-date-notified-earlierdate",
@@ -209,13 +215,15 @@
       }
     ]
     }) }}
-    {# ------------- end Date notified ------------- #}
+
 
     <div class="govuk-!-padding-bottom-3"></div>
+
 
     {{ govukRadios({
      classes: "govuk-radios--small",
       name: "create-reporter-contact",
+      id: "create-reporter-contact",
       fieldset: {
         legend: {
           text: "Can be contacted if needed",
@@ -223,6 +231,9 @@
         }
       },
       value: data['create-reporter-contact'],
+      errorMessage: {
+      text: "Select contact consent preference"
+      } if (not data['create-reporter-contact']) and (data.reporterError),
       items: [
         {
           value: "Yes",
@@ -247,6 +258,9 @@
         }
       },
       value: data['create-reporter-photos'],
+      errorMessage: {
+      text: "Select reporter photo option"
+      } if (not data['create-reporter-photos']) and (data.reporterError),
       items: [
         {
           value: "Yes",

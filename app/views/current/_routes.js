@@ -509,7 +509,11 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
   let type = req.session.data["create-type"]
   let firstName = req.session.data["create-reporter-first-name"]
   let lastName = req.session.data["create-reporter-last-name"]
+  let email = req.session.data["create-reporter-email"]
+  let phone = req.session.data["create-reporter-phone"]
   let anonymous = req.session.data["create-reporter-decline"]
+  let contactConsent = req.session.data["create-reporter-contact"]
+  let photos = req.session.data["create-reporter-photos"]
 
 
   req.session.data.descriptionError = [];
@@ -543,6 +547,30 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
       req.session.data.reporterError.push({
         text: "Enter a last name",
         href: "#create-reporter-last-name",
+      });
+    }
+    if (!email & !anonymous) {
+      req.session.data.reporterError.push({
+        text: "Enter an email address",
+        href: "#create-reporter-email",
+      });
+    }
+    if (!phone & !anonymous) {
+      req.session.data.reporterError.push({
+        text: "Enter a phone number",
+        href: "#create-reporter-phone",
+      });
+    }
+    if (!contactConsent) {
+      req.session.data.reporterError.push({
+        text: "Select contact consent preference",
+        href: "#create-reporter-contact",
+      });
+    }
+    if (!photos) {
+      req.session.data.reporterError.push({
+        text: "Select reporter photo option",
+        href: "#create-reporter-photos",
       });
     }
     if (req.session.data.reporterError.length > []) {
