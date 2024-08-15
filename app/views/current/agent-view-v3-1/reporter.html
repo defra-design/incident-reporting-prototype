@@ -21,7 +21,7 @@
 <div class="govuk-form-group">
 <form method="post">
 
-{# NAVIGATION and buttons #}
+{# Buttons, navigation and error summary #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -51,6 +51,13 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
   
+    {% if data.reporterError > [] %}
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: data.reporterError,
+      classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+    }) }}
+    {% endif %}
 
   </div>
 </div>
@@ -74,6 +81,9 @@
       },
       classes: "govuk-!-width-three-quarters",
       value: data['create-reporter-first-name'],
+      errorMessage: {
+      text: "Enter a first name"
+      } if (not data['create-reporter-first-name']) and (not data['create-reporter-decline']) and (data.reporterError),
       autocomplete: "off"
     }) }}
 
@@ -85,6 +95,9 @@
       },
       classes: "govuk-!-width-three-quarters",
       value: data['create-reporter-last-name'],
+      errorMessage: {
+      text: "Enter a last name"
+      } if (not data['create-reporter-last-name']) and (not data['create-reporter-decline']) and (data.reporterError),
       autocomplete: "off"
     }) }}
 

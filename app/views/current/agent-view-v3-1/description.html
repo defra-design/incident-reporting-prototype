@@ -51,10 +51,10 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.checkReportError > [] %}
+    {% if data.descriptionError > [] %}
     {{ govukErrorSummary({
       titleText: "There is a problem",
-      errorList: data.checkReportError,
+      errorList: data.descriptionError,
       classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
     }) }}
     {% endif %}
@@ -65,7 +65,7 @@
 <div class="govuk-grid-row">
 
   {# Textarea #}
-  {% if (not data['create-description']) and (data.checkReportError > []) %}
+  {% if (not data['create-description']) and (data.descriptionError > []) %}
 
   <div class="govuk-grid-column-two-thirds">
     <div class="govuk-form-group govuk-form-group--error">
@@ -106,7 +106,9 @@
 
   {# Radios #}
   <div class="govuk-grid-column-one-third">
-    <div class="govuk-!-padding-bottom-7"></div>
+    <div class="govuk-!-padding-bottom-9"></div>
+    <div class="govuk-!-padding-bottom-9"></div>
+    <div class="govuk-!-padding-bottom-4"></div>
     {{ govukRadios({
       classes: "govuk-radios--small",
       name: "create-type",
@@ -120,7 +122,7 @@
       value: data['create-type'], 
       errorMessage: {
       text: "Select an incident type"
-      } if (not data['create-type']) and (data.checkReportError),
+      } if (not data['create-type']) and (data.descriptionError),
       items: [
       {
         value: "Water pollution",
@@ -140,8 +142,6 @@
     <p><a href="description-showall" class="govuk-link">Show all incident types</a></p>
     <div class="govuk-!-padding-bottom-5"></div>
   </div>
-
-</div>
 
 </form>
 <div>

@@ -502,40 +502,73 @@ router.post("/agent-view-v3-1/report-submitted", (req, res) => {
 res.redirect('description');
 });
 
-
 // Validation on "Check report" button click:
 router.post("/agent-view-v3-1/checkreport", (req, res) => {
 
   let description = req.session.data["create-description"]
   let type = req.session.data["create-type"]
+  let firstName = req.session.data["create-reporter-first-name"]
+  let lastName = req.session.data["create-reporter-last-name"]
+  let anonymous = req.session.data["create-reporter-decline"]
 
-  req.session.data.checkReportError = [];
 
-  if (description == "") {
-    req.session.data.checkReportError.push({
+  req.session.data.descriptionError = [];
+  req.session.data.reporterError = [];
+
+  // Incident description validation
+  if (!description) {
+    req.session.data.descriptionError.push({
       text: "Enter an incident description",
       href: "#create-description",
     });
   }
-  
   if (!type) {
-    req.session.data.checkReportError.push({
+    req.session.data.descriptionError.push({
       text: "Select an incident type",
       href: "#create-type",
     });
   }
-
-  if (req.session.data.checkReportError.length > []) {
+  if (req.session.data.descriptionError.length > []) {
     res.redirect("description");
   } else {
-    res.redirect("check");
+
+    // Reporter validation
+    if (!firstName & !anonymous) {
+      req.session.data.reporterError.push({
+        text: "Enter a first name",
+        href: "#create-reporter-first-name",
+      });
+    }
+    if (!lastName & !anonymous) {
+      req.session.data.reporterError.push({
+        text: "Enter a last name",
+        href: "#create-reporter-last-name",
+      });
+    }
+    if (req.session.data.reporterError.length > []) {
+      res.redirect("reporter");
+    } 
+    else {
+      res.redirect("check");
+    }
+
   }
 
 });
 
 
 
-
+// shows all requests in console
+router.use((req, res, next) => {    
+  const log = {  
+    method: req.method,  
+    url: req.originalUrl,  
+    // data: req.session.data  
+  }  
+  console.log(JSON.stringify(log, null, 2))  
+ 
+next()  
+}) 
 
 
 
