@@ -502,8 +502,6 @@ res.redirect('description');
 router.post("/agent-view-v3-1/description", (req, res) => {
   let incidenttype = req.session.data["create-type"]
 
-  console.log("post!")
-
   if ((incidenttype == "Water pollution") || (incidenttype == "Odour") || (incidenttype == "Blockage in a watercourse") ){
     res.redirect('description')
   }
@@ -530,9 +528,11 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
   let notifyTime = req.session.data["create-date-notified-time"]
   let contactConsent = req.session.data["create-reporter-contact"]
   let photos = req.session.data["create-reporter-photos"]
+  let gridref = req.session.data["create-location-gridref"]
 
   req.session.data.descriptionError = [];
   req.session.data.reporterError = [];
+  req.session.data.locationError = [];
 
   // Incident description validation
   if (!description) {
@@ -596,13 +596,21 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
     }
     if (req.session.data.reporterError.length > []) {
       res.redirect("reporter");
-    } 
-    else {
-      res.redirect("check");
+    } else {
+
+      // Reporter validation
+      if (!gridref) {
+        req.session.data.locationError.push({
+          text: "Enter a grid reference",
+          href: "#create-location-gridref",
+        });
+      } if (req.session.data.locationError.length > []) {
+        res.redirect("location");
+      } else {
+        res.redirect("check");
+      }
     }
-
   }
-
 });
 
 
