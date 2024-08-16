@@ -21,7 +21,7 @@
 <div class="govuk-form-group">
 <form method="post">
 
-{# NAVIGATION and buttons #}
+{# Buttons, navigation and error summary #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -49,6 +49,14 @@
     </button>
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
+
+    {% if data.dateError > [] %}
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: data.dateError,
+      classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+    }) }}
+    {% endif %}
 
   </div>
 </div>
@@ -151,8 +159,9 @@
       {# Radios #}
       {{ govukRadios({
         classes: "govuk-radios--small",
-        name: "create-time",
-        value: data['create-time'],
+        name: "create-date-observed",
+        id: "create-date-observed",
+        value: data['create-date-observed'],
         items: [
         {
           value: "Today",

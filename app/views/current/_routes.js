@@ -529,10 +529,12 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
   let contactConsent = req.session.data["create-reporter-contact"]
   let photos = req.session.data["create-reporter-photos"]
   let gridref = req.session.data["create-location-gridref"]
+  let dateObserved = req.session.data["create-date-observed"]
 
   req.session.data.descriptionError = [];
   req.session.data.reporterError = [];
   req.session.data.locationError = [];
+  req.session.data.dateError = [];
 
   // Incident description validation
   if (!description) {
@@ -607,8 +609,20 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
       } if (req.session.data.locationError.length > []) {
         res.redirect("location");
       } else {
+
+        // Date validation
+        if (!dateObserved) {
+          req.session.data.dateError.push({
+            text: "Select a date",
+            href: "#create-date-observed",
+          });
+        } if (req.session.data.dateError.length > []) {
+          res.redirect("date");
+        } else {
+
         res.redirect("check");
       }
+    }
     }
   }
 });
