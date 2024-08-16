@@ -241,9 +241,9 @@
         text: "Date"
       },
       value: {
-        html: data['create-time']
+        html: data['create-date-observed']
       }
-    } if ((data['create-time'] == "Today") or (data['create-time'] == "Yesterday") or (data['create-time'] == "Not known")),
+    } if ((data['create-date-observed'] == "Today") or (data['create-date-observed'] == "Yesterday") or (data['create-date-observed'] == "Not known")),
 
     {
       key: {
@@ -252,7 +252,7 @@
       value: {
         html: (data['create-time-otherdate-day'] + " " + (data['create-time-otherdate-month'] | monthName) + " " + data['create-time-otherdate-year'])
       }
-    } if (data['create-time'] == "Before then"),
+    } if (data['create-date-observed'] == "Before then"),
 
 
     {
@@ -262,7 +262,7 @@
       value: {
         html: data['create-time-todaytime']
       }
-    } if ((data['create-time'] == "Today") and data['create-time-todaytime']),
+    } if ((data['create-date-observed'] == "Today") and data['create-time-todaytime']),
 
     {
       key: {
@@ -271,7 +271,7 @@
       value: {
         html: data['create-time-yesterdaytime']
       }
-    } if ((data['create-time'] == "Yesterday") and data['create-time-yesterdaytime']),
+    } if ((data['create-date-observed'] == "Yesterday") and data['create-time-yesterdaytime']),
 
     {
       key: {
@@ -280,7 +280,7 @@
       value: {
         html: data['create-time-othertime']
       }
-    } if ((data['create-time'] == "Before then") and (data['create-time-othertime']))
+    } if ((data['create-date-observed'] == "Before then") and (data['create-time-othertime']))
 
     ]
   }) }}
