@@ -162,6 +162,9 @@
         name: "create-date-observed",
         id: "create-date-observed",
         value: data['create-date-observed'],
+        errorMessage: {
+        text: "Select reporter photo option"
+        } if (not data['create-date-observed']) and (data.dateError > []),
         items: [
         {
           value: "Today",
