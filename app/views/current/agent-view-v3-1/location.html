@@ -76,7 +76,7 @@
         value: data['create-location-gridref'],
         errorMessage: {
         text: "Enter a grid reference"
-        } if (not data['create-location-gridref']) and (data.locationError),
+        } if (not data['create-location-gridref']) and (data.locationError > []),
         autocomplete: "off"
       }) }}
 
