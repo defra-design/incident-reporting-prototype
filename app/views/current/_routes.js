@@ -502,7 +502,7 @@ res.redirect('description');
 router.post("/agent-view-v3-1/description", (req, res) => {
   let incidenttype = req.session.data["create-type"]
 
-  if ((incidenttype == "Water pollution") || (incidenttype == "Odour") || (incidenttype == "Blockage in a watercourse") ){
+  if ((!incidenttype) || (incidenttype == "Water pollution") || (incidenttype == "Odour") || (incidenttype == "Blockage in a watercourse") ){
     res.redirect('description')
   }
   else {

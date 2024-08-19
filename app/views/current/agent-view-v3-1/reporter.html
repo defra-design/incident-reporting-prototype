@@ -85,7 +85,7 @@
       value: data['create-reporter-first-name'],
       errorMessage: {
       text: "Enter a first name"
-      } if (not data['create-reporter-first-name']) and (not data['create-reporter-decline']) and (data.reporterError),
+      } if (not data['create-reporter-first-name']) and (not data['create-reporter-decline']) and (data.reporterError > []),
       autocomplete: "off"
     }) }}
 
@@ -99,7 +99,7 @@
       value: data['create-reporter-last-name'],
       errorMessage: {
       text: "Enter a last name"
-      } if (not data['create-reporter-last-name']) and (not data['create-reporter-decline']) and (data.reporterError),
+      } if (not data['create-reporter-last-name']) and (not data['create-reporter-decline']) and (data.reporterError > []),
       autocomplete: "off"
     }) }}
 
@@ -113,7 +113,7 @@
       value: data['create-reporter-email'],
       errorMessage: {
       text: "Enter an email address"
-      } if (not data['create-reporter-email']) and (not data['create-reporter-decline']) and (data.reporterError),
+      } if (not data['create-reporter-email']) and (not data['create-reporter-decline']) and (data.reporterError > []),
       autocomplete: "off"
     }) }}
 
@@ -127,7 +127,7 @@
       value: data['create-reporter-phone'],
       errorMessage: {
       text: "Enter a phone number"
-      } if (not data['create-reporter-phone']) and (not data['create-reporter-decline']) and (data.reporterError),
+      } if (not data['create-reporter-phone']) and (not data['create-reporter-decline']) and (data.reporterError > []),
       autocomplete: "off"
     }) }}
 
@@ -214,7 +214,7 @@
       errorMessage: {
       text: "Enter the date and time the email was received"
       } 
-      if (data.reporterError) and (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"]) or (not data["create-date-notified-time"])),
+      if (data.reporterError > []) and (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"]) or (not data["create-date-notified-time"])),
 
       value: data['create-method-notified'],
       items: [
@@ -248,7 +248,7 @@
       value: data['create-reporter-contact'],
       errorMessage: {
       text: "Select contact consent preference"
-      } if (not data['create-reporter-contact']) and (data.reporterError),
+      } if (not data['create-reporter-contact']) and (data.reporterError > []),
       items: [
         {
           value: "Yes",
@@ -275,7 +275,7 @@
       value: data['create-reporter-photos'],
       errorMessage: {
       text: "Select reporter photo option"
-      } if (not data['create-reporter-photos']) and (data.reporterError),
+      } if (not data['create-reporter-photos']) and (data.reporterError > []),
       items: [
         {
           value: "Yes",
