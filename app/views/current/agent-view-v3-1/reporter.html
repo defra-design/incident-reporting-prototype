@@ -63,7 +63,9 @@
 </div>
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
+
+  {# LEFT COLUMN #}
+  <div class="govuk-grid-column-one-half">
 
     {% call govukFieldset({
       legend: {
@@ -79,7 +81,7 @@
       label: {
         text: "First name"
       },
-      classes: "govuk-!-width-three-quarters",
+      classes: "govuk-!-width-full",
       value: data['create-reporter-first-name'],
       errorMessage: {
       text: "Enter a first name"
@@ -93,7 +95,7 @@
       label: {
         text: "Last name"
       },
-      classes: "govuk-!-width-three-quarters",
+      classes: "govuk-!-width-full",
       value: data['create-reporter-last-name'],
       errorMessage: {
       text: "Enter a last name"
@@ -107,7 +109,7 @@
       label: {
         text: "Email"
       },
-      classes: "govuk-!-width-three-quarters",
+      classes: "govuk-!-width-full",
       value: data['create-reporter-email'],
       errorMessage: {
       text: "Enter an email address"
@@ -141,8 +143,16 @@
       values: data['create-reporter-decline']
     }) }}
 
+    {% endcall %} 
 
-    <div class="govuk-!-padding-bottom-3"></div>
+  </div>
+  {# /LEFT COLUMN #}
+
+  {# RIGHT COLUMN #}
+  <div class="govuk-grid-column-one-half govuk-!-padding-left-7">
+
+    <div class="govuk-!-padding-bottom-9"></div>
+    <div class="govuk-!-padding-bottom-9"></div>
 
 
     {% set earlierDateHtml %}
@@ -223,9 +233,7 @@
     ]
     }) }}
 
-
     <div class="govuk-!-padding-bottom-3"></div>
-
 
     {{ govukRadios({
      classes: "govuk-radios--small",
@@ -282,10 +290,9 @@
 
     </div>
 
-    {% endcall %}
-
-  
   </div>
+  {# /RIGHT COLUMN #}
+
 </div>
 
 </form>
