@@ -50,7 +50,7 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.dateError > [] %}
+    {% if data.dateError > [] and (not data['create-date-observed']) %}
     {{ govukErrorSummary({
       titleText: "There is a problem",
       errorList: data.dateError,

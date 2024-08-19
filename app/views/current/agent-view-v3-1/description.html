@@ -51,7 +51,7 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.descriptionError > [] %}
+    {% if (data.descriptionError > []) and (not data['create-description'] or (not data['create-type'])) %}
     {{ govukErrorSummary({
       titleText: "There is a problem",
       errorList: data.descriptionError,

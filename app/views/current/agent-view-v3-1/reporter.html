@@ -51,7 +51,21 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
   
-    {% if data.reporterError > [] %}
+
+{# {% if (data.descriptionError > []) and (not data['create-description'] or (not data['create-type'])) %} #}
+
+    {% if (data.reporterError > []) and (
+
+      (not data['create-reporter-first-name'] 
+      or 
+      (not data['create-reporter-last-name']) 
+      or 
+      (not data['create-reporter-email']) 
+      or 
+      (not data['create-reporter-phone'])) 
+      and 
+      (not data['create-reporter-decline'])) %}
+
     {{ govukErrorSummary({
       titleText: "There is a problem",
       errorList: data.reporterError,

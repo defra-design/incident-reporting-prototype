@@ -50,7 +50,7 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.locationError > [] %}
+    {% if data.locationError > [] and (not data['create-location-gridref']) %}
     {{ govukErrorSummary({
       titleText: "There is a problem",
       errorList: data.locationError,
