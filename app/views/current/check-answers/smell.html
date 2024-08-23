@@ -4,13 +4,6 @@
   Check your answers – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-    text: "Back",
-    href: "javascript:window.history.back()"
-  }) }}
-{% endblock %}
-
 {% set locationMap %}
 <img src="/public/images/map-CYA.png" alt="" width="100%">
 {% endset %}
@@ -122,6 +115,32 @@
 
 
       <h2 class="govuk-heading-m govuk-!-margin-top-8">Location of smell</h2>
+      {{ govukSummaryList({
+       classes: "govuk-!-margin-bottom-0",
+       rows: [
+         {
+           key: {
+             text: "At your home",
+             classes: "vertical-align-top"
+           },
+           value: {
+             text: data['location-home-or-away']
+           },
+           actions: {
+             classes: "vertical-align-top",
+             items: [
+             {
+               href: "/current/smell/location",
+               text: "Change",
+               visuallyHiddenText: "location"
+             }
+           ]
+           }
+         }
+
+         ]
+       }) }}
+
       {% if data['more-detail'] %}
        <!-- Type and location - DESCRIPTION USED -->
        {{ govukSummaryList({
@@ -149,6 +168,34 @@
 
           ]
         }) }}
+
+      {% elseif data['location-home-or-away']=="Yes" %}
+
+        {{ govukSummaryList({
+         classes: "govuk-!-margin-bottom-0",
+         rows: [
+           {
+             key: {
+               text: "Location",
+               classes: "vertical-align-top"
+             },
+             value: {
+               html: data['address-line-1'] + "<br/>" + data['address-line-2']  + "<br/>" + data['address-town']
+             },
+             actions: {
+               classes: "vertical-align-top",
+               items: [
+               {
+                 href: "/current/smell/location-option",
+                 text: "Change",
+                 visuallyHiddenText: "location"
+               }
+             ]
+             }
+           }
+
+           ]
+         }) }}
 
       {% else %}
       <!-- Type and location - MAP USED -->
