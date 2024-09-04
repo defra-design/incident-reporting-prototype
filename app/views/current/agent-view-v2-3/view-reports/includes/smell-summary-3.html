@@ -50,70 +50,11 @@
   ]
 }) }}
 
-{{ govukSummaryList({
-  card: {
-    title: {
-      text: "Odour source"
-    },
-    actions: {
-      items: [
-        {
-          href: "#",
-          text: "Copy to clipboard",
-          visuallyHiddenText: ""
-        }
-      ]
-    }
-  },
-  rows: [
-    {
-      key: {
-        text: "Name of site or business"
-      },
-      value: {
-        html: "Walleys Quarry landfill"
-      }
-    },
-    {
-      key: {
-        text: "Postcode"
-      },
-      value: {
-        html: "ST5 6SH"
-      }
-    },
-    {
-      key: {
-        text: "Grid reference"
-      },
-      value: {
-        html: "SJ 83079 46160"
-      }
-    },
-    {
-      key: {
-        text: "Site activity"
-      },
-      value: {
-        html: "Landfill"
-      }
-    }
-  ]
-}) }}
 
 {{ govukSummaryList({
   card: {
     title: {
-      text: "Location where odour experienced"
-    },
-    actions: {
-      items: [
-        {
-          href: "#",
-          text: "Open in easimaps",
-          visuallyHiddenText: ""
-        }
-      ]
+      text: "Location of incident"
     }
   },
   rows: [
@@ -182,7 +123,7 @@
 {{ govukSummaryList({
   card: {
     title: {
-      text: "Odour details"
+      text: "Incident details"
     },
     actions: {
       items: [
@@ -197,10 +138,21 @@
   rows: [
   {
     key: {
-      text: "Smell description"
+      text: "Source of smell"
     },
     value: {
-      html: "Rotting rubbish"
+      html: "Walleys Quarry landfill<br />
+            ST5 6SB<br />
+            Ref: EPR/DP3734DC"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Open in easimaps",
+          visuallyHiddenText: "source of smell"
+        }
+      ]
     }
   },
     {
@@ -229,7 +181,7 @@
     },
     {
       key: {
-        text: "Impact on reporter"
+        text: "Effect on reporter"
       },
       value: {
         html: "Closed windows and doors<br />
@@ -242,7 +194,15 @@
         text: "Effect on health"
       },
       value: {
-        html: "None reported"
+        html: "Nausea"
+      }
+    },
+    {
+      key: {
+        text: "Medical help needed"
+      },
+      value: {
+        html: "No"
       }
     },
     {
@@ -251,14 +211,6 @@
       },
       value: {
         html: "3"
-      }
-    },
-    {
-      key: {
-        text: "Previously reported by reporter"
-      },
-      value: {
-        html: "No"
       }
     },
     {
@@ -282,13 +234,13 @@
 {{ govukSummaryList({
   card: {
     title: {
-      text: "Date and time odour experienced"
+      text: "Date and time of incident"
     }
   },
   rows: [
     {
       key: {
-        text: "Date"
+        text: "Start date"
       },
       value: {
         html: "10 October 2023"
@@ -296,10 +248,18 @@
     },
     {
       key: {
-        text: "Time"
+        text: "Start time"
       },
       value: {
         html: "2:00pm"
+      }
+    },
+    {
+      key: {
+        text: "Smell present at time of reporting"
+      },
+      value: {
+        html: "Yes"
       }
     }
   ]
