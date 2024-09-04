@@ -21,7 +21,7 @@
             name: "other-symptoms",
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details about the health problem"
+              text: "Give details about the health problem (optional)"
             }
           }) }}
           {% endset -%}
@@ -58,7 +58,7 @@
               },
               {
                 value: "other",
-                text: "Something else",
+                text: "Something else or you'd prefer not to say",
                 conditional: {
                     html: otherHtml
                     }
