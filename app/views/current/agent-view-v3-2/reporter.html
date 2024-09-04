@@ -1,7 +1,7 @@
 {% extends "../layouts/create-main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% set pageName = "Reporter" %}
@@ -10,156 +10,66 @@
   {{ govukHeader({
     homepageUrl: "/",
     serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v3-2/details"
+    serviceUrl: "/current/agent-view-v3-1/description"
   }) }}
 {% endblock %}
 
 {% block content %}
 
-{# NAVIGATION #}
+{{ data | log }}
+
+<div class="govuk-form-group">
+<form method="post">
+
+{# Buttons, navigation and error summary #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
     <div class="button-container">
-      {{ govukButton({
-        text: "Cancel report",
-        href: "cancelreport",
-        classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
-      }) }}
-       {{ govukButton({
-        text: "Check report",
-        href: "check",
-        classes: "govuk-!-margin-bottom-0"
-      }) }}
+      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
+        Cancel report
+      </button>
+      
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
+        Check report
+      </button>
     </div>
 
-    {% if not data['create-type'] %}
-    {{ xGovukSecondaryNavigation({
-    visuallyHiddenTitle: "Secondary menu",
-    items: [
-    {
-    text: "Incident details",
-    href: "details" 
-    },
 
-    {
-    text: "Reporter",
-    current: true
-    }, 
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="description">
+      Incident description
+    </button>
+    <button type="submit" class="govuk-body pretendlink-currentpage govuk-!-margin-right-3" formaction="reporter">
+      Reporter
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="location">
+      Location of incident
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="date">
+      Date observed
+    </button>
 
-    {
-    text: "Location of incident",
-    href: "location"
-    }, 
+    <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
+  
 
-    {
-    text: "Date observed",
-    href: "date"
-    }
-    ]
-    }) }}
+{# {% if (data.descriptionError > []) and (not data['create-description'] or (not data['create-type'])) %} #}
 
-    {% elif data['create-type'] == "Water pollution" %}
-    {{ xGovukSecondaryNavigation({
-    visuallyHiddenTitle: "Secondary menu",
-    items: [
-    {
-    text: "Incident details",
-    href: "questions-waterpoll" 
-    },
+    {% if (data.reporterError > []) and (
 
-    {
-    text: "Reporter",
-    current: true
-    }, 
+      (not data['create-reporter-first-name'] 
+      or 
+      (not data['create-reporter-last-name']) 
+      or 
+      (not data['create-reporter-email']) 
+      or 
+      (not data['create-reporter-phone'])) 
+      and 
+      (not data['create-reporter-decline'])) %}
 
-    {
-    text: "Location of incident",
-    href: "location"
-    }, 
-
-    {
-    text: "Date observed",
-    href: "date"
-    }
-    ]
-    }) }}
-
-    {% elif data['create-type'] == "Odour" %}
-    {{ xGovukSecondaryNavigation({
-    visuallyHiddenTitle: "Secondary menu",
-    items: [
-    {
-    text: "Incident details",
-    href: "questions-odour" 
-    },
-
-    {
-    text: "Reporter",
-    current: true
-    }, 
-
-    {
-    text: "Location of incident",
-    href: "location"
-    }, 
-
-    {
-    text: "Date observed",
-    href: "date"
-    }
-    ]
-    }) }}
-    {% elif data['create-type'] == "Blockage in a watercourse" %}
-    {{ xGovukSecondaryNavigation({
-    visuallyHiddenTitle: "Secondary menu",
-    items: [
-    {
-    text: "Incident details",
-    href: "questions-blockage" 
-    },
-
-    {
-    text: "Reporter",
-    current: true
-    }, 
-
-    {
-    text: "Location of incident",
-    href: "location"
-    }, 
-
-    {
-    text: "Date observed",
-    href: "date"
-    }
-    ]
-    }) }}
-
-    {% else %}
-    {{ xGovukSecondaryNavigation({
-    visuallyHiddenTitle: "Secondary menu",
-    items: [
-    {
-    text: "Incident details",
-    href: "questions-generic" 
-    },
-
-    {
-    text: "Reporter",
-    current: true
-    }, 
-
-    {
-    text: "Location of incident",
-    href: "location"
-    }, 
-
-    {
-    text: "Date observed",
-    href: "date"
-    }
-    ]
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: data.reporterError,
+      classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
     }) }}
     {% endif %}
 
@@ -167,9 +77,9 @@
 </div>
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
 
-  <form id="create-v3-2-reporter">
+  {# LEFT COLUMN #}
+  <div class="govuk-grid-column-one-half">
 
     {% call govukFieldset({
       legend: {
@@ -185,8 +95,11 @@
       label: {
         text: "First name"
       },
-      classes: "govuk-!-width-three-quarters",
+      classes: "govuk-!-width-full",
       value: data['create-reporter-first-name'],
+      errorMessage: {
+      text: "Enter a first name"
+      } if (not data['create-reporter-first-name']) and (not data['create-reporter-decline']) and (data.reporterError > []),
       autocomplete: "off"
     }) }}
 
@@ -196,8 +109,11 @@
       label: {
         text: "Last name"
       },
-      classes: "govuk-!-width-three-quarters",
+      classes: "govuk-!-width-full",
       value: data['create-reporter-last-name'],
+      errorMessage: {
+      text: "Enter a last name"
+      } if (not data['create-reporter-last-name']) and (not data['create-reporter-decline']) and (data.reporterError > []),
       autocomplete: "off"
     }) }}
 
@@ -207,8 +123,11 @@
       label: {
         text: "Email"
       },
-      classes: "govuk-!-width-three-quarters",
+      classes: "govuk-!-width-full",
       value: data['create-reporter-email'],
+      errorMessage: {
+      text: "Enter an email address"
+      } if (not data['create-reporter-email']) and (not data['create-reporter-decline']) and (data.reporterError > []),
       autocomplete: "off"
     }) }}
 
@@ -220,6 +139,9 @@
       },
       classes: "govuk-input--width-10",
       value: data['create-reporter-phone'],
+      errorMessage: {
+      text: "Enter a phone number"
+      } if (not data['create-reporter-phone']) and (not data['create-reporter-decline']) and (data.reporterError > []),
       autocomplete: "off"
     }) }}
 
@@ -235,71 +157,88 @@
       values: data['create-reporter-decline']
     }) }}
 
-    <div class="govuk-!-padding-bottom-3"></div>
+    {% endcall %} 
+
+  </div>
+  {# /LEFT COLUMN #}
+
+  {# RIGHT COLUMN #}
+  <div class="govuk-grid-column-one-half govuk-!-padding-left-7">
+
+    <div class="govuk-!-padding-bottom-9"></div>
+    <div class="govuk-!-padding-bottom-9"></div>
 
 
-    {# ------------- Date notified ------------- #}
     {% set earlierDateHtml %}
-    {{ govukDateInput({
-      id: "create-date-notified-earlierdate",
-      fieldset: {
-        legend: {
-          text: "Date"
-        }
-      },
-      items: [
-        {
-          name: "create-date-notified-day",
-          label: "Day",
-          value: data['create-date-notified-day'],
-          classes: "govuk-input--width-2"
+      {{ govukDateInput({
+        id: "create-date-notified-earlierdate",
+        fieldset: {
+          legend: {
+            text: "Date",
+            classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+          }
         },
-        {
-          name: "create-date-notified-month",
-          label: "Month",
-          value: data['create-date-notified-month'],
-          classes: "govuk-input--width-2"
+        items: [
+          {
+            name: "create-date-notified-day",
+            label: "Day",
+            value: data['create-date-notified-day'],
+            classes: "govuk-input--width-2"
+          },
+          {
+            name: "create-date-notified-month",
+            label: "Month",
+            value: data['create-date-notified-month'],
+            classes: "govuk-input--width-2"
+          },
+          {
+            name: "create-date-notified-year",
+            label: "Year",
+            value: data['create-date-notified-year'],
+            classes: "govuk-input--width-4"
+          }
+        ]    
+      }) }}
+      {{ govukInput({
+        id: "create-date-notified-time",
+        name: "create-date-notified-time",
+        classes: "govuk-input--width-5",
+        value: data['create-date-notified-time'],
+        label: {
+          text: "Time",
+          classes: "govuk-fieldset__legend--s"
         },
-        {
-          name: "create-date-notified-year",
-          label: "Year",
-          value: data['create-date-notified-year'],
-          classes: "govuk-input--width-4"
+        hint: {
+          text: "For example, 9:30am or 2:55pm."
         }
-      ]    
-    }) }}
-    {{ govukInput({
-      id: "create-date-notified-earliertime",
-      name: "create-date-notified-earliertime",
-      classes: "govuk-input--width-5",
-      value: data['create-date-notified-earliertime'],
-      label: {
-        text: "Time"
-      },
-      hint: {
-        text: "For example, 9:30am or 2:55pm."
-      }
-    }) }}
+      }) }}
     {% endset -%}
 
     {{ govukRadios({
      classes: "govuk-radios--small",
-      name: "create-date-notified",
+      name: "create-method-notified",
+      id: "create-method-notified",
       fieldset: {
         legend: {
-          text: "Type of report",
+          text: "Notified by phone or email",
           classes: "govuk-fieldset__legend--m"
         }
       },
-      value: data['create-date-notified'],
+
+      errorMessage: {
+      text: "Enter the date and time the email was received"
+      } 
+      if (data.reporterError > []) and (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"]) or (not data["create-date-notified-time"])),
+
+      value: data['create-method-notified'],
       items: [
       {
-        value: "Now",
+        value: "Phone",
         checked: true,
         text: "Phone"
       },
       {
-        value: "Another time",
+        value: "Email",
         text: "Email",
         conditional: {
         html: earlierDateHtml
@@ -307,14 +246,13 @@
       }
     ]
     }) }}
-    {# ------------- end Date notified ------------- #}
-
 
     <div class="govuk-!-padding-bottom-3"></div>
 
     {{ govukRadios({
      classes: "govuk-radios--small",
       name: "create-reporter-contact",
+      id: "create-reporter-contact",
       fieldset: {
         legend: {
           text: "Can be contacted if needed",
@@ -322,6 +260,9 @@
         }
       },
       value: data['create-reporter-contact'],
+      errorMessage: {
+      text: "Select contact consent preference"
+      } if (not data['create-reporter-contact']) and (data.reporterError > []),
       items: [
         {
           value: "Yes",
@@ -334,7 +275,7 @@
       ]
     }) }}
 
-    {# <div class="govuk-!-padding-bottom-3"></div>
+    <div class="govuk-!-padding-bottom-3"></div>
 
     {{ govukRadios({
      classes: "govuk-radios--small",
@@ -346,6 +287,9 @@
         }
       },
       value: data['create-reporter-photos'],
+      errorMessage: {
+      text: "Select reporter photo option"
+      } if (not data['create-reporter-photos']) and (data.reporterError > []),
       items: [
         {
           value: "Yes",
@@ -356,15 +300,16 @@
           text: "No"
         }
       ]
-    }) }} #}
+    }) }}
 
     </div>
 
-    {% endcall %}
-  </form>
-  
   </div>
+  {# /RIGHT COLUMN #}
+
 </div>
 
+</form>
+<div>
 
 {% endblock %}

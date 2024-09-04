@@ -37,7 +37,19 @@
   </div>
   {% endset %}
 
-  {# -------------------- INCIDENT DETAILS -------------------- #}
+  {% set changeLinkHtml %}
+    {% if ((data["create-type"] == "Water pollution") or (data["create-type"] == "Odour") or (data["create-type"] == "Blockage in a watercourse"))%}
+  
+     <p class="govuk-body govuk-!-margin-bottom-0"><a href="description" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+
+    {% else %}
+
+    <p class="govuk-body govuk-!-margin-bottom-0"><a href="description-showall" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+    
+    {% endif %}
+  {% endset %}
+
+  {# -------------------- INCIDENT DESCRIPTION -------------------- #}
   {{ govukSummaryList({
     card: {
     classes: "govuk-!-margin-bottom-3",
@@ -47,20 +59,20 @@
       actions: {
         items: [
           {
-            href: "details",
-            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="details" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            href: "description",
+            html: changeLinkHtml,
             visuallyHiddenText: "reporter details"
-          }
+          } 
         ]
       }
     },
     rows: [
       {
         key: {
-          text: "Incident details"
+          text: "Incident description"
         },
         value: {
-          html: '<p class="govuk-body govuk-!-margin-bottom-0">Soil runoff possibly from forestry operation, river looks brown-greyish and has a scum. <br>Several dead fish</p>' | nl2br
+          html: data["create-description"] | nl2br
         }
       }
     ]
@@ -89,36 +101,81 @@
           text: "First name"
         },
         value: {
-          text: "Gen"
+          text: data["create-reporter-first-name"]
         }
-      },
+      } if data["create-reporter-first-name"],
 
     {
         key: {
           text: "Last name"
         },
         value: {
-          text: "Heald"
+          text: data["create-reporter-last-name"]
         }
-      },
+      } if data["create-reporter-last-name"],
 
       {
         key: {
           text: "Phone number"
         },
         value: {
-          text: "0723456789"
+          text: data["create-reporter-phone"]
         }
-      },
+      } if data["create-reporter-phone"],
 
       {
         key: {
           text: "Email address"
         },
         value: {
-          text: "gen@emails.com"
+          text: data["create-reporter-email"]
         }
+      } if data["create-reporter-email"],
+
+      {
+        key: {
+          text: "Anonymous report"
+        },
+        value: {
+          text: "Yes"
+        }
+      } if data["create-reporter-decline"],
+
+    {
+      key: {
+        text: "Date notified by email"
+      },
+      value: {
+        html: (data['create-date-notified-day'] + " " + (data['create-date-notified-month'] | monthName) + " " + data['create-date-notified-year'] + " at " + data['create-date-notified-time']) 
       }
+    } if (data['create-method-notified'] == "Email"),
+
+    {
+      key: {
+        text: "Date notified by phone"
+      },
+      value: {
+        html: "Today at " + "now" | govukTime
+      }
+    } if (data['create-method-notified'] == "Phone"),
+
+    {
+      key: {
+        text: "Consent to contact"
+      },
+      value: {
+        html: data['create-reporter-contact']
+      }
+    },
+
+    {
+      key: {
+        text: "Images or photos"
+      },
+      value: {
+        html: data['create-reporter-photos']
+      }
+    }
     ]
   }) }}
 
@@ -145,9 +202,19 @@
           text: "National grid reference"
         },
         value: {
-          text: "AB12345678"
+          text: data["create-location-gridref"]
         }
-      }
+      },
+
+      {
+        key: {
+          text: "Location description"
+        },
+        value: {
+          text: data["create-location-description"]
+        }
+      } if data["create-location-description"]
+
     ]
   }) }}
 
@@ -161,7 +228,7 @@
         items: [
           {
             href: "date",
-            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="date" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
             visuallyHiddenText: "date observed"
           }
         ]
@@ -169,23 +236,52 @@
     },
     rows: [
 
-      {
-        key: {
-          text: "Date"
-        },
-        value: {
-          text: "Today"
-        }
+    {
+      key: {
+        text: "Date"
       },
-
-      {
-        key: {
-          text: "Time"
-        },
-        value: {
-          text: "9:30am"
-        }
+      value: {
+        html: data['create-date-observed']
       }
+    } if ((data['create-date-observed'] == "Today") or (data['create-date-observed'] == "Yesterday") or (data['create-date-observed'] == "Not known")),
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        html: (data['create-time-otherdate-day'] + " " + (data['create-time-otherdate-month'] | monthName) + " " + data['create-time-otherdate-year'])
+      }
+    } if (data['create-date-observed'] == "Before then"),
+
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-todaytime']
+      }
+    } if ((data['create-date-observed'] == "Today") and data['create-time-todaytime']),
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-yesterdaytime']
+      }
+    } if ((data['create-date-observed'] == "Yesterday") and data['create-time-yesterdaytime']),
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-othertime']
+      }
+    } if ((data['create-date-observed'] == "Before then") and (data['create-time-othertime']))
+
     ]
   }) }}
 

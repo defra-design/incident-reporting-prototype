@@ -454,7 +454,9 @@ router.post('/agent-signin', function (req, res) {
   }
 })
 
-//agent view v2-2
+// -------------------------------------
+// ---------- agent view v2.2 ----------
+// -------------------------------------
 
 router.post("/agent-view-v2-2/description", (req, res) => {
   if (req.body.hasOwnProperty("complete")) {
@@ -471,7 +473,10 @@ res.redirect('type');
 });
 
 
+// -------------------------------------
 // ---------- agent view v2.3 ----------
+// -------------------------------------
+
 
 router.get("/agent-view-v2-3/new-report", (req, res) => {
     req.session.data = null
@@ -489,7 +494,9 @@ router.post("/agent-view-v2-3/type", (req, res) => {
 });
 
 
+// -------------------------------------
 // ---------- agent view v3.1 ----------
+// -------------------------------------
 
 router.get("/agent-view-v3-1/new-report", (req, res) => {
   req.session.data = null
@@ -509,7 +516,7 @@ router.post("/agent-view-v3-1/description", (req, res) => {
   }
   else {
     res.redirect('description-showall')
-  }
+  } 
 });
 
 // Validation on "Check report" button click:
@@ -517,7 +524,7 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
 
   let description = req.session.data["create-description"]
   let type = req.session.data["create-type"]
-
+  
   let firstName = req.session.data["create-reporter-first-name"]
   let lastName = req.session.data["create-reporter-last-name"]
   let email = req.session.data["create-reporter-email"]
@@ -630,34 +637,165 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
 });
 
 
-// shows all requests in console
-router.use((req, res, next) => {
-  const log = {
-    method: req.method,
-    url: req.originalUrl,
-    // data: req.session.data
+// -------------------------------------
+// ---------- agent view v3.2 ----------
+// -------------------------------------
+
+router.get("/agent-view-v3-2/new-report", (req, res) => {
+  req.session.data = null
+res.redirect('description');
+});
+
+router.post("/agent-view-v3-2/report-submitted", (req, res) => {
+  req.session.data = null
+res.redirect('description');
+});
+
+router.post("/agent-view-v3-2/description", (req, res) => {
+  let incidenttype = req.session.data["create-type"]
+
+  if ((!incidenttype) || (incidenttype == "Water pollution") || (incidenttype == "Odour") || (incidenttype == "Blockage in a watercourse") ){
+    res.redirect('description')
   }
-  console.log(JSON.stringify(log, null, 2))
+  else {
+    res.redirect('description-showall')
+  } 
+});
 
-next()
-})
+// Validation on "Check report" button click:
+router.post("/agent-view-v3-2/checkreport", (req, res) => {
+
+  let description = req.session.data["create-description"]
+  let type = req.session.data["create-type"]
+  
+  let firstName = req.session.data["create-reporter-first-name"]
+  let lastName = req.session.data["create-reporter-last-name"]
+  let email = req.session.data["create-reporter-email"]
+  let phone = req.session.data["create-reporter-phone"]
+  let anonymous = req.session.data["create-reporter-decline"]
+  let notifyMethod = req.session.data["create-method-notified"]
+  let notifyDay = req.session.data["create-date-notified-day"]
+  let notifyMonth = req.session.data["create-date-notified-month"]
+  let notifyYear = req.session.data["create-date-notified-year"]
+  let notifyTime = req.session.data["create-date-notified-time"]
+  let contactConsent = req.session.data["create-reporter-contact"]
+  let photos = req.session.data["create-reporter-photos"]
+  let gridref = req.session.data["create-location-gridref"]
+  let dateObserved = req.session.data["create-date-observed"]
+
+  req.session.data.descriptionError = [];
+  req.session.data.reporterError = [];
+  req.session.data.locationError = [];
+  req.session.data.dateError = [];
+
+  // Incident description validation
+  if (!description) {
+    req.session.data.descriptionError.push({
+      text: "Enter an incident description",
+      href: "#create-description",
+    });
+  }
+  if (!type) {
+    req.session.data.descriptionError.push({
+      text: "Select an incident type",
+      href: "#create-type",
+    });
+  }
+  if (req.session.data.descriptionError.length > []) {
+    res.redirect("description");
+  } else {
+
+    // Reporter validation
+    if (!firstName & !anonymous) {
+      req.session.data.reporterError.push({
+        text: "Enter a first name",
+        href: "#create-reporter-first-name",
+      });
+    }
+    if (!lastName & !anonymous) {
+      req.session.data.reporterError.push({
+        text: "Enter a last name",
+        href: "#create-reporter-last-name",
+      });
+    }
+    if (!email & !anonymous) {
+      req.session.data.reporterError.push({
+        text: "Enter an email address",
+        href: "#create-reporter-email",
+      });
+    }
+    if (!phone & !anonymous) {
+      req.session.data.reporterError.push({
+        text: "Enter a phone number",
+        href: "#create-reporter-phone",
+      });
+    }
+    if ((notifyMethod == "Email") & (!notifyDay || !notifyMonth || !notifyYear || !notifyTime)) {
+      req.session.data.reporterError.push({
+        text: "Enter the date and time the email was received",
+        href: "#create-method-notified",
+      });
+    }
+    if (!contactConsent) {
+      req.session.data.reporterError.push({
+        text: "Select contact consent preference",
+        href: "#create-reporter-contact",
+      });
+    }
+    if (!photos) {
+      req.session.data.reporterError.push({
+        text: "Select reporter photo option",
+        href: "#create-reporter-photos",
+      });
+    }
+    if (req.session.data.reporterError.length > []) {
+      res.redirect("reporter");
+    } else {
+
+      // Reporter validation
+      if (!gridref) {
+        req.session.data.locationError.push({
+          text: "Enter a grid reference",
+          href: "#create-location-gridref",
+        });
+      } if (req.session.data.locationError.length > []) {
+        res.redirect("location");
+      } else {
+
+        // Date validation
+        if (!dateObserved) {
+          req.session.data.dateError.push({
+            text: "Select a date",
+            href: "#create-date-observed",
+          });
+        } if (req.session.data.dateError.length > []) {
+          res.redirect("date");
+        } else {
+
+        res.redirect("check");
+      }
+    }
+    }
+  }
+});
 
 
-// ---------- agent view v3-2 ----------
-
+// -----------------------------------
+// ---------- agent view v4 ----------
+// -----------------------------------
 // cancel report button
-router.post("/agent-view-v3-2/cancelreport", (req, res) => {
+router.post("/agent-view-v4/cancelreport", (req, res) => {
   req.session.data = null;
 res.redirect('details');
 });
 
-router.post("/agent-view-v3-2/report-submitted", (req, res) => {
+router.post("/agent-view-v4/report-submitted", (req, res) => {
   req.session.data = null;
 res.redirect('details');
 });
 
 // incident type validation and routing
-router.post("/agent-view-v3-2/details", (req, res) => {
+router.post("/agent-view-v4/details", (req, res) => {
   var incidenttype = req.session.data['create-type']
 
   if (!incidenttype){
@@ -685,7 +823,7 @@ router.post("/agent-view-v3-2/details", (req, res) => {
   }
 });
 
-router.post("/agent-view-v3-2/details-showall", (req, res) => {
+router.post("/agent-view-v4/details-showall", (req, res) => {
   var incidenttype = req.session.data['create-type']
 
   if (!incidenttype){
@@ -712,6 +850,21 @@ router.post("/agent-view-v3-2/details-showall", (req, res) => {
 
   }
 });
+
+
+
+
+// shows all requests in console
+router.use((req, res, next) => {    
+  const log = {  
+    method: req.method,  
+    url: req.originalUrl,  
+    // data: req.session.data  
+  }  
+  console.log(JSON.stringify(log, null, 2))  
+ 
+next()  
+}) 
 
 
 module.exports = router
