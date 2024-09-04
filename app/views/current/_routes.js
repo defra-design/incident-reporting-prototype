@@ -366,8 +366,10 @@ router.post('/check-answers-routing', function (req, res) {
 router.post('/effect-on-health-answer', function (req, res) {
 
   var check = req.session.data['symptoms']
-
-  if (check.includes("None")){
+  if (!(check)){
+    res.redirect('contact')
+  }
+  else if (check.includes("None")){
     res.redirect('contact')
   }
   else {
@@ -507,7 +509,7 @@ router.post("/agent-view-v3-1/description", (req, res) => {
   }
   else {
     res.redirect('description-showall')
-  } 
+  }
 });
 
 // Validation on "Check report" button click:
@@ -515,7 +517,7 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
 
   let description = req.session.data["create-description"]
   let type = req.session.data["create-type"]
-  
+
   let firstName = req.session.data["create-reporter-first-name"]
   let lastName = req.session.data["create-reporter-last-name"]
   let email = req.session.data["create-reporter-email"]
@@ -629,16 +631,16 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
 
 
 // shows all requests in console
-router.use((req, res, next) => {    
-  const log = {  
-    method: req.method,  
-    url: req.originalUrl,  
-    // data: req.session.data  
-  }  
-  console.log(JSON.stringify(log, null, 2))  
- 
-next()  
-}) 
+router.use((req, res, next) => {
+  const log = {
+    method: req.method,
+    url: req.originalUrl,
+    // data: req.session.data
+  }
+  console.log(JSON.stringify(log, null, 2))
+
+next()
+})
 
 
 // ---------- agent view v3-2 ----------
