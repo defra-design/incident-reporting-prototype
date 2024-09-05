@@ -100,65 +100,67 @@
         </p>
         <textarea class="govuk-textarea govuk-!-margin-bottom-5" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
 
-      {{ govukCheckboxes({
-      classes: "govuk-checkboxes",
-      name: "create-reporter-decline",
+
+  {% set emailHtml %}
+    {{ govukDateInput({
+      id: "create-date-notified-earlierdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
       items: [
         {
-          value: "create-reporter-decline",
-          text: "Reported by email"
+          name: "create-date-notified-day",
+          label: "Day",
+          value: data['create-date-notified-day'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-notified-month",
+          label: "Month",
+          value: data['create-date-notified-month'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-notified-year",
+          label: "Year",
+          value: data['create-date-notified-year'],
+          classes: "govuk-input--width-4"
         }
-      ],
-      values: data['create-reporter-decline']
+      ]    
     }) }}
+    {{ govukInput({
+      id: "create-date-notified-time",
+      name: "create-date-notified-time",
+      classes: "govuk-input--width-5",
+      value: data['create-date-notified-time'],
+      label: {
+        text: "Time of email",
+        classes: "govuk-fieldset__legend--s"
+      },
+      hint: {
+        text: "For example, 9:30am or 2:55pm."
+      }
+    }) }}
+  {% endset -%}
 
-    <br><p class="govuk-body">[ Date/time imputs show here if email ]</p>
+{{ govukCheckboxes({
+  name: "contact",
+  items: [
+    {
+      value: "create-reporter-decline",
+      text: "Reported by email",
+      conditional: {
+        html: emailHtml
+      }
+    }
+  ]
+}) }}
 
 {# 
-    {% set earlierDateHtml %}
-      {{ govukDateInput({
-        id: "create-date-notified-earlierdate",
-        fieldset: {
-          legend: {
-            text: "Date",
-            classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
-          }
-        },
-        items: [
-          {
-            name: "create-date-notified-day",
-            label: "Day",
-            value: data['create-date-notified-day'],
-            classes: "govuk-input--width-2"
-          },
-          {
-            name: "create-date-notified-month",
-            label: "Month",
-            value: data['create-date-notified-month'],
-            classes: "govuk-input--width-2"
-          },
-          {
-            name: "create-date-notified-year",
-            label: "Year",
-            value: data['create-date-notified-year'],
-            classes: "govuk-input--width-4"
-          }
-        ]    
-      }) }}
-      {{ govukInput({
-        id: "create-date-notified-time",
-        name: "create-date-notified-time",
-        classes: "govuk-input--width-5",
-        value: data['create-date-notified-time'],
-        label: {
-          text: "Time",
-          classes: "govuk-fieldset__legend--s"
-        },
-        hint: {
-          text: "For example, 9:30am or 2:55pm."
-        }
-      }) }}
-    {% endset -%}
+    
 
  {{ govukRadios({
      classes: "govuk-radios--small",
