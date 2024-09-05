@@ -678,7 +678,7 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
   let notifyMonth = req.session.data["create-date-notified-month"]
   let notifyYear = req.session.data["create-date-notified-year"]
   let notifyTime = req.session.data["create-date-notified-time"]
-  let contactConsent = req.session.data["create-reporter-contact"]
+  // let contactConsent = req.session.data["create-reporter-contact"]
   let photos = req.session.data["create-reporter-photos"]
   let gridref = req.session.data["create-location-gridref"]
   let dateObserved = req.session.data["create-date-observed"]
@@ -736,12 +736,12 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
         href: "#create-method-notified",
       });
     }
-    if (!contactConsent) {
-      req.session.data.reporterError.push({
-        text: "Select contact consent preference",
-        href: "#create-reporter-contact",
-      });
-    }
+    // if (!contactConsent) {
+    //   req.session.data.reporterError.push({
+    //     text: "Select contact consent preference",
+    //     href: "#create-reporter-contact",
+    //   });
+    // }
     if (!photos) {
       req.session.data.reporterError.push({
         text: "Select reporter photo option",

@@ -10,7 +10,7 @@
   {{ govukHeader({
     homepageUrl: "/",
     serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v3-1/description"
+    serviceUrl: "/current/agent-view-v3-2/description"
   }) }}
 {% endblock %}
 
@@ -84,10 +84,22 @@
     {% call govukFieldset({
       legend: {
         text: pageName,
-        classes: "govuk-fieldset__legend--l govuk-!-padding-top-7",
+        classes: "govuk-fieldset__legend--l govuk-!-padding-top-7 govuk-!-padding-bottom-4",
         isPageHeading: true
       }
     }) %}
+
+    {# {{ govukCheckboxes({
+      classes: "govuk-checkboxes--small",
+      name: "create-reporter-decline",
+      items: [
+        {
+          value: "create-reporter-decline",
+          text: "Anonymous"
+        }
+      ],
+      values: data['create-reporter-decline']
+    }) }} #}
 
     {{ govukInput({
       id: "create-reporter-first-name",
@@ -145,18 +157,6 @@
       autocomplete: "off"
     }) }}
 
-    {{ govukCheckboxes({
-      classes: "govuk-checkboxes--small",
-      name: "create-reporter-decline",
-      items: [
-        {
-          value: "create-reporter-decline",
-          text: "Anonymous, or partial information given"
-        }
-      ],
-      values: data['create-reporter-decline']
-    }) }}
-
     {% endcall %} 
 
   </div>
@@ -167,115 +167,6 @@
 
     <div class="govuk-!-padding-bottom-9"></div>
     <div class="govuk-!-padding-bottom-9"></div>
-
-
-    {% set earlierDateHtml %}
-      {{ govukDateInput({
-        id: "create-date-notified-earlierdate",
-        fieldset: {
-          legend: {
-            text: "Date",
-            classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
-          }
-        },
-        items: [
-          {
-            name: "create-date-notified-day",
-            label: "Day",
-            value: data['create-date-notified-day'],
-            classes: "govuk-input--width-2"
-          },
-          {
-            name: "create-date-notified-month",
-            label: "Month",
-            value: data['create-date-notified-month'],
-            classes: "govuk-input--width-2"
-          },
-          {
-            name: "create-date-notified-year",
-            label: "Year",
-            value: data['create-date-notified-year'],
-            classes: "govuk-input--width-4"
-          }
-        ]    
-      }) }}
-      {{ govukInput({
-        id: "create-date-notified-time",
-        name: "create-date-notified-time",
-        classes: "govuk-input--width-5",
-        value: data['create-date-notified-time'],
-        label: {
-          text: "Time",
-          classes: "govuk-fieldset__legend--s"
-        },
-        hint: {
-          text: "For example, 9:30am or 2:55pm."
-        }
-      }) }}
-    {% endset -%}
-
-    {{ govukRadios({
-     classes: "govuk-radios--small",
-      name: "create-method-notified",
-      id: "create-method-notified",
-      fieldset: {
-        legend: {
-          text: "Notified by phone or email",
-          classes: "govuk-fieldset__legend--m"
-        }
-      },
-
-      errorMessage: {
-      text: "Enter the date and time the email was received"
-      } 
-      if (data.reporterError > []) and (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"]) or (not data["create-date-notified-time"])),
-
-      value: data['create-method-notified'],
-      items: [
-      {
-        value: "Phone",
-        checked: true,
-        text: "Phone"
-      },
-      {
-        value: "Email",
-        text: "Email",
-        conditional: {
-        html: earlierDateHtml
-        }
-      }
-    ]
-    }) }}
-
-    <div class="govuk-!-padding-bottom-3"></div>
-
-    {{ govukRadios({
-     classes: "govuk-radios--small",
-      name: "create-reporter-contact",
-      id: "create-reporter-contact",
-      fieldset: {
-        legend: {
-          text: "Can be contacted if needed",
-          classes: "govuk-fieldset__legend--m"
-        }
-      },
-      value: data['create-reporter-contact'],
-      errorMessage: {
-      text: "Select contact consent preference"
-      } if (not data['create-reporter-contact']) and (data.reporterError > []),
-      items: [
-        {
-          value: "Yes",
-          text: "Yes — check phone number or email provided"
-        },
-        {
-          value: "No",
-          text: "No"
-        }
-      ]
-    }) }}
-
-    <div class="govuk-!-padding-bottom-3"></div>
 
     {{ govukRadios({
      classes: "govuk-radios--small",
@@ -293,7 +184,7 @@
       items: [
         {
           value: "Yes",
-          text: "Yes — check email provided"
+          text: "Yes — email must be provided"
         },
         {
           value: "No",

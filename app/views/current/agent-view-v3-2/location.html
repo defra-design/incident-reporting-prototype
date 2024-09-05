@@ -64,8 +64,9 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7"></h1>
 
+    {% set NGRHtml %}
       {{ govukInput({
         name: "create-location-gridref",
         id: "create-location-gridref",
@@ -79,19 +80,79 @@
         } if (not data['create-location-gridref']) and (data.locationError > []),
         autocomplete: "off"
       }) }}
+    {% endset -%}
 
-      {{ govukTextarea({
-        name: "create-location-description",
-        id: "create-location-description",
-        rows: "6",
+    {% set addressHtml %}
+      {{ govukInput({
+        name: "create-location-address-postcode",
+        id: "create-location-address-postcode",
         label: {
-          text: "Location description (optional)"
+          text: "Postcode"
         },
-        hint: {
-          html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
-        },
-        value: data['create-location-description']
+        classes: "govuk-input--width-10",
+        value: data['create-location-address-postcode'],
+        errorMessage: {
+        text: "Enter a grid reference"
+        } if (not data['create-location-address-postcode']) and (data.locationError > []),
+        autocomplete: "off"
       }) }}
+      {{ govukInput({
+        name: "create-location-address-firstLine",
+        id: "create-location-address-firstLine",
+        label: {
+          text: "First line of the address"
+        },
+        classes: "govuk-input",
+        value: data['create-location-address-firstLine'],
+        errorMessage: {
+        text: "Enter a grid reference"
+        } if (not data['create-location-address-firstLine']) and (data.locationError > []),
+        autocomplete: "off"
+      }) }}
+    {% endset -%}
+
+
+    {{ govukRadios({
+      classes: "govuk-radios--small",
+      name: "contact",
+      fieldset: {
+        legend: {
+          text: pageName,
+          isPageHeading: true,
+          classes: "govuk-fieldset__legend--l"
+        }
+      },
+      items: [
+        {
+          value: "National grid reference",
+          text: "National grid reference",
+          conditional: {
+            html: NGRHtml
+          }
+        },
+        {
+          value: "Address",
+          text: "Address",
+          conditional: {
+            html: addressHtml
+          }
+        }
+      ]
+    }) }}
+
+    {{ govukTextarea({
+      name: "create-location-description",
+      id: "create-location-description",
+      rows: "6",
+      label: {
+        text: "Location description (optional)",
+        classes: "govuk-fieldset__legend--s"
+      },
+      hint: {
+        html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+      },
+      value: data['create-location-description']
+    }) }}
   
   </div>
 </div>

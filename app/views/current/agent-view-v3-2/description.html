@@ -4,13 +4,13 @@
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Incident description MVP V3.2" %}
+{% set pageName = "Incident description" %}
 
 {% block header %}
   {{ govukHeader({
     homepageUrl: "/",
     serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v3-1/description"
+    serviceUrl: "/current/agent-view-v3-2/description"
   }) }}
 {% endblock %}
 
@@ -98,9 +98,105 @@
           <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">
           Open the knowledge base</a>.
         </p>
-        <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+        <textarea class="govuk-textarea govuk-!-margin-bottom-5" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+
+      {{ govukCheckboxes({
+      classes: "govuk-checkboxes",
+      name: "create-reporter-decline",
+      items: [
+        {
+          value: "create-reporter-decline",
+          text: "Reported by email"
+        }
+      ],
+      values: data['create-reporter-decline']
+    }) }}
+
+    <br><p class="govuk-body">[ Date/time imputs show here if email ]</p>
+
+{# 
+    {% set earlierDateHtml %}
+      {{ govukDateInput({
+        id: "create-date-notified-earlierdate",
+        fieldset: {
+          legend: {
+            text: "Date",
+            classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+          }
+        },
+        items: [
+          {
+            name: "create-date-notified-day",
+            label: "Day",
+            value: data['create-date-notified-day'],
+            classes: "govuk-input--width-2"
+          },
+          {
+            name: "create-date-notified-month",
+            label: "Month",
+            value: data['create-date-notified-month'],
+            classes: "govuk-input--width-2"
+          },
+          {
+            name: "create-date-notified-year",
+            label: "Year",
+            value: data['create-date-notified-year'],
+            classes: "govuk-input--width-4"
+          }
+        ]    
+      }) }}
+      {{ govukInput({
+        id: "create-date-notified-time",
+        name: "create-date-notified-time",
+        classes: "govuk-input--width-5",
+        value: data['create-date-notified-time'],
+        label: {
+          text: "Time",
+          classes: "govuk-fieldset__legend--s"
+        },
+        hint: {
+          text: "For example, 9:30am or 2:55pm."
+        }
+      }) }}
+    {% endset -%}
+
+ {{ govukRadios({
+     classes: "govuk-radios--small",
+      name: "create-method-notified",
+      id: "create-method-notified",
+      fieldset: {
+        legend: {
+          text: "Report method",
+          classes: "govuk-fieldset__legend--m"
+        }
+      },
+
+      errorMessage: {
+      text: "Enter the date and time the email was received"
+      } 
+      if (data.reporterError > []) and (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"]) or (not data["create-date-notified-time"])),
+
+      value: data['create-method-notified'],
+      items: [
+      {
+        value: "Phone",
+        checked: true,
+        text: "Phone report"
+      },
+      {
+        value: "Email",
+        text: "Email report",
+        conditional: {
+        html: earlierDateHtml
+        }
+      }
+    ]
+    }) }} #}
+
+
     </div>
   </div>
+
 
  {% endif %}
 
