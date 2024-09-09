@@ -707,10 +707,28 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
       href: "#create-type",
     });
   }
-  if ((notifyMethod == "Email") & (!notifyDay || !notifyMonth || !notifyYear || !notifyTime)) {
+  if ((notifyMethod == "Email") & (!notifyDay)) {
     req.session.data.descriptionError.push({
-      text: "Enter the date and time the email was received",
-      href: "#create-method-notified",
+      text: "Enter the day the email was received",
+      href: "#create-date-notified-day",
+    });
+  }
+  if ((notifyMethod == "Email") & (!notifyMonth)) {
+    req.session.data.descriptionError.push({
+      text: "Enter the month the email was received",
+      href: "#create-date-notified-month",
+    });
+  }
+  if ((notifyMethod == "Email") & (!notifyYear)) {
+    req.session.data.descriptionError.push({
+      text: "Enter the year the email was received",
+      href: "#create-date-notified-year",
+    });
+  }
+  if ((notifyMethod == "Email") & (!notifyTime)) {
+    req.session.data.descriptionError.push({
+      text: "Enter the time the email was received",
+      href: "#create-date-notified-time",
     });
   }
   if (req.session.data.descriptionError.length > []) {
