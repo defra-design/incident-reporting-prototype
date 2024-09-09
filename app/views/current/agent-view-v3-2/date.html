@@ -50,7 +50,29 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.dateError > [] and (not data['create-date-observed']) %}
+    {% if data.dateError > [] and (not data['create-date-observed']) 
+    or 
+    ((data['create-date-observed'] == "Today") and (not data['create-date-observed-todaytime']))
+    or
+    ((data['create-date-observed'] == "Yesterday") and (not data['create-date-observed-yesterdaytime']))
+    or
+    ((data['create-date-observed'] == "Before then") 
+      and 
+      (
+      (not data['create-date-observed-otherdate-day']) 
+      or 
+      (not data['create-date-observed-otherdate-month'])
+      or 
+      (not data['create-date-observed-otherdate-year'])
+      )
+    ) 
+    or
+    ((data['create-date-observed'] == "Before then") 
+      and 
+      (not data['create-date-observed-otherdate-time'])
+    ) 
+    %}
+
     {{ govukErrorSummary({
       titleText: "There is a problem",
       errorList: data.dateError,
@@ -75,10 +97,13 @@
       {# Today #}
       {% set todaytimeHtml %}
         {{ govukInput({
-          id: "create-time-todaytime",
-          name: "create-time-todaytime",
+          id: "create-date-observed-todaytime",
+          name: "create-date-observed-todaytime",
           classes: "govuk-input--width-5",
-          value: data['create-time-todaytime'],
+          value: data['create-date-observed-todaytime'],
+          errorMessage: {
+            text: "Enter a time"
+            } if ((data['create-date-observed'] == "Today") and (not data['create-date-observed-todaytime'])) and (data.dateError > []),
           label: {
             text: "Approximate time (optional)"
           },
@@ -92,10 +117,13 @@
       {# Yesterday #}
       {% set yesterdaytimeHtml %}
         {{ govukInput({
-          id: "create-time-yesterdaytime",
-          name: "create-time-yesterdaytime",
+          id: "create-date-observed-yesterdaytime",
+          name: "create-date-observed-yesterdaytime",
           classes: "govuk-input--width-5",
-          value: data['create-time-yesterdaytime'],
+          value: data['create-date-observed-yesterdaytime'],
+          errorMessage: {
+            text: "Enter a time"
+            } if ((data['create-date-observed'] == "Yesterday") and (not data['create-date-observed-yesterdaytime'])) and (data.dateError > []),
           label: {
             text: "Approximate time (optional)"
           },
@@ -109,42 +137,52 @@
       {# Before then #}
       {% set otherHtml %}
         {{ govukDateInput({
-        id: "create-otherdate",
-          fieldset: {
-            legend: {
-              text: "Date",
-              classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
-            }
-          },
+        id: "create-date-observed-otherdate",
+        fieldset: {
+          legend: {
+            text: "Date",
+            classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+          }
+        },
+        errorMessage: {
+          text: "Enter a [day / month / year]"
+          } if ((data['create-date-observed'] == "Before then") and ((not data['create-date-observed-otherdate-day']) or (not data['create-date-observed-otherdate-month']) or (not data['create-date-observed-otherdate-year']))),
         items: [
           {
-            name: "create-time-otherdate-day",
+            name: "create-date-observed-otherdate-day",
+            id: "create-date-observed-otherdate-day",
             label: "Day",
-            value: data['create-time-otherdate-day'],
+            value: data['create-date-observed-otherdate-day'],
             classes: "govuk-input--width-2",
             autocomplete: "off"
           },
           {
-            name: "create-time-otherdate-month",
+            name: "create-date-observed-otherdate-month",
+            id: "create-date-observed-otherdate-month",
             label: "Month",
-            value: data['create-time-otherdate-month'],
+            value: data['create-date-observed-otherdate-month'],
             classes: "govuk-input--width-2",
             autocomplete: "off"
           },
           {
-            name: "create-time-otherdate-year",
+            name: "create-date-observed-otherdate-year",
+            id: "create-date-observed-otherdate-year",
             label: "Year",
-            value: data['create-time-otherdate-year'],
+            value: data['create-date-observed-otherdate-year'],
             classes: "govuk-input--width-4",
             autocomplete: "off"
           }
         ]
         }) }}
         {{ govukInput({
-          id: "create-time-othertime",
-          name: "create-time-othertime",
+          id: "create-date-observed-otherdate-time",
+          name: "create-date-observed-otherdate-time",
           classes: "govuk-input--width-5",
-          value: data['create-time-othertime'],
+          value: data['create-date-observed-otherdate-time'],
+        errorMessage: {
+            text: "Enter a time"
+            } if ((data['create-date-observed'] == "Before then")   
+            and (not data['create-date-observed-otherdate-time'])),
           label: {
             text: "Time (approximately)",
             classes: "govuk-fieldset__legend--s"

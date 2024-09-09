@@ -667,21 +667,27 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
 
   let description = req.session.data["create-description"]
   let type = req.session.data["create-type"]
-  
-  let firstName = req.session.data["create-reporter-first-name"]
-  let lastName = req.session.data["create-reporter-last-name"]
-  let email = req.session.data["create-reporter-email"]
-  let phone = req.session.data["create-reporter-phone"]
-  let anonymous = req.session.data["create-reporter-decline"]
   let notifyMethod = req.session.data["create-method-notified"]
   let notifyDay = req.session.data["create-date-notified-day"]
   let notifyMonth = req.session.data["create-date-notified-month"]
   let notifyYear = req.session.data["create-date-notified-year"]
   let notifyTime = req.session.data["create-date-notified-time"]
-  // let contactConsent = req.session.data["create-reporter-contact"]
+
   let photos = req.session.data["create-reporter-photos"]
+  let email = req.session.data["create-reporter-email"]
+
+  let locationChoice = req.session.data["create-locationChoice"]
   let gridref = req.session.data["create-location-gridref"]
+  let postcode = req.session.data["create-location-postcode"]
+  let firstLineAddress = req.session.data["create-location-firstLineAddress"]
+
   let dateObserved = req.session.data["create-date-observed"]
+  let todayTime = req.session.data["create-date-observed-todaytime"]
+  let yesterdayTime = req.session.data["create-date-observed-yesterdaytime"]
+  let otherdateDay = req.session.data["create-date-observed-otherdate-day"]
+  let otherdateMonth = req.session.data["create-date-observed-otherdate-month"]
+  let otherdateYear = req.session.data["create-date-observed-otherdate-year"]
+  let otherdateTime = req.session.data["create-date-observed-otherdate-time"]
 
   req.session.data.descriptionError = [];
   req.session.data.reporterError = [];
@@ -701,64 +707,53 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
       href: "#create-type",
     });
   }
+  if ((notifyMethod == "Email") & (!notifyDay || !notifyMonth || !notifyYear || !notifyTime)) {
+    req.session.data.descriptionError.push({
+      text: "Enter the date and time the email was received",
+      href: "#create-method-notified",
+    });
+  }
   if (req.session.data.descriptionError.length > []) {
     res.redirect("description");
   } else {
 
     // Reporter validation
-    if (!firstName & !anonymous) {
-      req.session.data.reporterError.push({
-        text: "Enter a first name",
-        href: "#create-reporter-first-name",
-      });
-    }
-    if (!lastName & !anonymous) {
-      req.session.data.reporterError.push({
-        text: "Enter a last name",
-        href: "#create-reporter-last-name",
-      });
-    }
-    if (!email & !anonymous) {
-      req.session.data.reporterError.push({
-        text: "Enter an email address",
-        href: "#create-reporter-email",
-      });
-    }
-    if (!phone & !anonymous) {
-      req.session.data.reporterError.push({
-        text: "Enter a phone number",
-        href: "#create-reporter-phone",
-      });
-    }
-    if ((notifyMethod == "Email") & (!notifyDay || !notifyMonth || !notifyYear || !notifyTime)) {
-      req.session.data.reporterError.push({
-        text: "Enter the date and time the email was received",
-        href: "#create-method-notified",
-      });
-    }
-    // if (!contactConsent) {
-    //   req.session.data.reporterError.push({
-    //     text: "Select contact consent preference",
-    //     href: "#create-reporter-contact",
-    //   });
-    // }
     if (!photos) {
       req.session.data.reporterError.push({
         text: "Select reporter photo option",
         href: "#create-reporter-photos",
       });
     }
+    if ((photos == "Yes") & (email == "")) {
+      req.session.data.reporterError.push({
+        text: "Enter an email address",
+        href: "#create-reporter-email",
+      });
+    }
     if (req.session.data.reporterError.length > []) {
       res.redirect("reporter");
     } else {
 
-      // Reporter validation
-      if (!gridref) {
+      // Location validation
+      if (!locationChoice) {
+        req.session.data.locationError.push({
+          text: "Select location choice",
+          href: "#create-locationChoice",
+        });
+      }
+      if ((locationChoice == "National grid reference") & (!gridref)) {
         req.session.data.locationError.push({
           text: "Enter a grid reference",
           href: "#create-location-gridref",
         });
-      } if (req.session.data.locationError.length > []) {
+      } 
+      if ((locationChoice == "Address") & ((!postcode) || (!firstLineAddress))) {
+        req.session.data.locationError.push({
+          text: "Enter an address",
+          href: "#create-location-postcode",
+        });
+      } 
+      if (req.session.data.locationError.length > []) {
         res.redirect("location");
       } else {
 
@@ -768,7 +763,45 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
             text: "Select a date",
             href: "#create-date-observed",
           });
-        } if (req.session.data.dateError.length > []) {
+        }
+        if ((dateObserved == "Today") & (!todayTime)) {
+          req.session.data.dateError.push({
+            text: "Enter a time",
+            href: "#create-date-observed-todaytime",
+          });
+        } 
+        if ((dateObserved == "Yesterday") & (!yesterdayTime)) {
+          req.session.data.dateError.push({
+            text: "Enter a time",
+            href: "#create-date-observed-yesterdaytime",
+          });
+        } 
+        if ((dateObserved == "Before then") & (!otherdateDay)) {
+          req.session.data.dateError.push({
+            text: "Enter a day",
+            href: "#create-date-observed-otherdate-day",
+          });
+        } 
+        if ((dateObserved == "Before then") & (!otherdateMonth)) {
+          req.session.data.dateError.push({
+            text: "Enter a month",
+            href: "#create-date-observed-otherdate-month",
+          });
+        } 
+        if ((dateObserved == "Before then") & (!otherdateYear)) {
+          req.session.data.dateError.push({
+            text: "Enter a year",
+            href: "#create-date-observed-otherdate-year",
+          });
+        } 
+
+        if ((dateObserved == "Before then") & (!otherdateTime)) {
+          req.session.data.dateError.push({
+            text: "Enter a time",
+            href: "#create-date-observed-otherdate-time",
+          });
+        } 
+        if (req.session.data.dateError.length > []) {
           res.redirect("date");
         } else {
 

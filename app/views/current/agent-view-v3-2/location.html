@@ -10,7 +10,7 @@
   {{ govukHeader({
     homepageUrl: "/",
     serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v3-1/description"
+    serviceUrl: "/current/agent-view-v3-2/description"
   }) }}
 {% endblock %}
 
@@ -50,7 +50,8 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.locationError > [] and (not data['create-location-gridref']) %}
+    {% if data.locationError > [] and (not data['create-locationChoice']) or ((data['create-locationChoice'] == "National grid reference") and (not data['create-location-gridref'])) or ((data['create-locationChoice'] == "Address") and ((not data['create-location-postcode']) or (not data['create-location-firstLineAddress'])))%} 
+    
     {{ govukErrorSummary({
       titleText: "There is a problem",
       errorList: data.locationError,
@@ -73,37 +74,37 @@
         classes: "govuk-input--width-10",
         value: data['create-location-gridref'],
         errorMessage: {
-        text: "Enter a grid reference"
-        } if (not data['create-location-gridref']) and (data.locationError > []),
+          text: "Enter a grid reference"
+          } if ((data['create-locationChoice'] == "National grid reference") and (not data['create-location-gridref'])) and (data.locationError > []),
         autocomplete: "off"
       }) }}
     {% endset -%}
 
     {% set addressHtml %}
       {{ govukInput({
-        name: "create-location-address-postcode",
-        id: "create-location-address-postcode",
+        name: "create-location-postcode",
+        id: "create-location-postcode",
         label: {
           text: "Postcode"
         },
         classes: "govuk-input--width-10",
-        value: data['create-location-address-postcode'],
+        value: data['create-location-postcode'],
         errorMessage: {
-        text: "Enter a grid reference"
-        } if (not data['create-location-address-postcode']) and (data.locationError > []),
+          text: "Enter a postcode"
+          } if ((data['create-locationChoice'] == "Address") and (not data['create-location-postcode'])) and (data.locationError > []),
         autocomplete: "off"
       }) }}
       {{ govukInput({
-        name: "create-location-address-firstLine",
-        id: "create-location-address-firstLine",
+        name: "create-location-firstLineAddress",
+        id: "create-location-firstLineAddress",
         label: {
           text: "First line of address"
         },
         classes: "govuk-input",
-        value: data['create-location-address-firstLine'],
+        value: data['create-location-firstLineAddress'],
         errorMessage: {
-        text: "Enter a grid reference"
-        } if (not data['create-location-address-firstLine']) and (data.locationError > []),
+          text: "Enter first line of address"
+          } if ((data['create-locationChoice'] == "Address") and (not data['create-location-firstLineAddress'])) and (data.locationError > []),
         autocomplete: "off"
       }) }}
     {% endset -%}
@@ -111,7 +112,8 @@
 
     {{ govukRadios({
       classes: "govuk-radios--small",
-      name: "contact",
+      name: "create-locationChoice",
+      id: "create-locationChoice",
       fieldset: {
         legend: {
           text: pageName,
@@ -119,6 +121,10 @@
           classes: "govuk-fieldset__legend--l"
         }
       },
+      value: data['create-locationChoice'], 
+      errorMessage: {
+        text: "Select location choice"
+        } if (not data['create-locationChoice']) and (data.locationError > []),
       items: [
         {
           value: "National grid reference",

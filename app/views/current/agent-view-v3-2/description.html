@@ -51,7 +51,7 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if (data.descriptionError > []) and (not data['create-description'] or (not data['create-type'])) %}
+    {% if (data.descriptionError > []) and (not data['create-description'] or (not data['create-type']) or (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"]) or (not data["create-date-notified-time"])))%}
     {{ govukErrorSummary({
       titleText: "There is a problem",
       errorList: data.descriptionError,
@@ -62,46 +62,49 @@
   </div>
 </div>
 
+
 <div class="govuk-grid-row">
+{# LEFT COLUMN #}
+<div class="govuk-grid-column-two-thirds">
 
-  {# Textarea #}
+  {# Textarea with error #}
   {% if (not data['create-description']) and (data.descriptionError > []) %}
-
-  <div class="govuk-grid-column-two-thirds">
-    <div class="govuk-form-group govuk-form-group--error">
-        <h1 class="govuk-label-wrapper">
-          <label class="govuk-label govuk-label--l govuk-!-margin-bottom-4 govuk-!-margin-top-7" for="create-description">
-            {{ pageName }}
-          </label>
-        </h1>
-        <p class="govuk-body">
-          <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">
-          Open the knowledge base</a>.
-        </p>
-        <p id="create-description-error" class="govuk-error-message">
-          <span class="govuk-visually-hidden">Error:</span> Enter an incident description
-        </p>
-        <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
-    </div>
+  <div class="govuk-form-group govuk-form-group--error">
+    <h1 class="govuk-label-wrapper">
+      <label class="govuk-label govuk-label--l govuk-!-margin-bottom-4 govuk-!-margin-top-7" for="create-description">
+        {{ pageName }}
+      </label>
+    </h1>
+    <p class="govuk-body">
+      <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">
+      Open the knowledge base</a>.
+    </p>
+    <p id="create-description-error" class="govuk-error-message">
+      <span class="govuk-visually-hidden">Error:</span> Enter an incident description
+    </p>
+      <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
   </div>
 
   {% else %}
 
-  <div class="govuk-grid-column-two-thirds">
-    <div class="govuk-form-group">
-        <h1 class="govuk-label-wrapper">
-          <label class="govuk-label govuk-label--l govuk-!-margin-bottom-4 govuk-!-margin-top-7" for="create-description">
-            {{ pageName }}
-          </label>
-        </h1>
-        <p class="govuk-body">
-          <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">
-          Open the knowledge base</a>.
-        </p>
-        <textarea class="govuk-textarea govuk-!-margin-bottom-5" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+  {# Textarea without error #}
+  <div class="govuk-form-group">
+    <h1 class="govuk-label-wrapper">
+      <label class="govuk-label govuk-label--l govuk-!-margin-bottom-4 govuk-!-margin-top-7" for="create-description">
+        {{ pageName }}
+      </label>
+    </h1>
+    <p class="govuk-body">
+      <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">
+      Open the knowledge base</a>.
+    </p>
+      <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+    </textarea>
+  </div>
 
+  {% endif %}
 
-  {% set emailHtml %}
+  {% set emailReportHtml %}
     {{ govukDateInput({
       id: "create-date-notified-earlierdate",
       fieldset: {
@@ -131,6 +134,7 @@
         }
       ]    
     }) }}
+    
     {{ govukInput({
       id: "create-date-notified-time",
       name: "create-date-notified-time",
@@ -146,100 +150,66 @@
     }) }}
   {% endset -%}
 
-{{ govukCheckboxes({
-  name: "contact",
-  items: [
-    {
-      value: "create-reporter-decline",
-      text: "Reported by email",
-      conditional: {
-        html: emailHtml
-      }
-    }
-  ]
-}) }}
-
-{# 
-    
-
- {{ govukRadios({
-     classes: "govuk-radios--small",
-      name: "create-method-notified",
-      id: "create-method-notified",
-      fieldset: {
-        legend: {
-          text: "Report method",
-          classes: "govuk-fieldset__legend--m"
-        }
-      },
-
-      errorMessage: {
+  {{ govukCheckboxes({
+    name: "create-method-notified",
+    id: "create-method-notified",
+    errorMessage: {
       text: "Enter the date and time the email was received"
-      } 
-      if (data.reporterError > []) and (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"]) or (not data["create-date-notified-time"])),
-
-      value: data['create-method-notified'],
-      items: [
-      {
-        value: "Phone",
-        checked: true,
-        text: "Phone report"
-      },
+      } if (data.descriptionError > []) and (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"]) or (not data["create-date-notified-time"])),
+    values: data['create-method-notified'],
+    items: [
       {
         value: "Email",
-        text: "Email report",
+        text: "Reported by email",
         conditional: {
-        html: earlierDateHtml
+          html: emailReportHtml
         }
       }
     ]
-    }) }} #}
+  }) }}
+
+</div>
 
 
-    </div>
-  </div>
+{# RIGHT COLUMN #}
+<div class="govuk-grid-column-one-third">
+  <div class="govuk-!-padding-bottom-9"></div>
+  <div class="govuk-!-padding-bottom-9"></div>
+  <div class="govuk-!-padding-bottom-4"></div>
 
-
- {% endif %}
-
-  {# Radios #}
-  <div class="govuk-grid-column-one-third">
-    <div class="govuk-!-padding-bottom-9"></div>
-    <div class="govuk-!-padding-bottom-9"></div>
-    <div class="govuk-!-padding-bottom-4"></div>
-    {{ govukRadios({
-      classes: "govuk-radios--small",
-      name: "create-type",
-      id: "create-type",
-      fieldset: {
-        legend: {
-          text: "Incident type",
-          classes: "govuk-fieldset__legend--m govuk-!-margin-bottom-2"
-        }
-      },
-      value: data['create-type'], 
-      errorMessage: {
-      text: "Select an incident type"
-      } if (not data['create-type']) and (data.descriptionError),
-      items: [
-      {
-        value: "Water pollution",
-        text: "Water pollution, including sewage"
-      },
-      {
-        value: "Odour",
-        text: "Odour (unpleasant smell)"
-      },
-      {
-        value: "Blockage in a watercourse",
-        text: "Blockage in a watercourse"
+  {{ govukRadios({
+    classes: "govuk-radios--small",
+    name: "create-type",
+    id: "create-type",
+    fieldset: {
+      legend: {
+        text: "Incident type",
+        classes: "govuk-fieldset__legend--m govuk-!-margin-bottom-2"
       }
-      ]
-    }) }}
+    },
+    value: data['create-type'], 
+    errorMessage: {
+    text: "Select an incident type"
+    } if (not data['create-type']) and (data.descriptionError),
+    items: [
+    {
+      value: "Water pollution",
+      text: "Water pollution, including sewage"
+    },
+    {
+      value: "Odour",
+      text: "Odour (unpleasant smell)"
+    },
+    {
+      value: "Blockage in a watercourse",
+      text: "Blockage in a watercourse"
+    }
+    ]
+  }) }}
 
-    <p><a href="description-showall" class="govuk-link">Show all incident types</a></p>
-    <div class="govuk-!-padding-bottom-5"></div>
-  </div>
+  <p><a href="description-showall" class="govuk-link">Show all incident types</a></p>
+  <div class="govuk-!-padding-bottom-5"></div>
+</div>
 
 </form>
 <div>
