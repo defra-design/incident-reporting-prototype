@@ -336,7 +336,14 @@
       ]
     }) }}
 
-    <p><a href="description" class="govuk-link">Hide all incident types</a></p>
+  {# <p><a href="description" class="govuk-link">Hide all incident types</a></p> #}
+
+  <form method="post">
+    <button type="submit" class="govuk-body pretendlink" formaction="description">
+      Hide all incident types
+    </button>
+  </form>
+
   <div class="govuk-!-padding-bottom-5"></div>
 </div>
 
