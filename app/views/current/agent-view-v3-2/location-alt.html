@@ -67,19 +67,19 @@
   <div class="govuk-form-group">
     <fieldset class="govuk-fieldset">
       <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-        <h1 class="govuk-fieldset__heading govuk-!-margin-bottom-4 govuk-!-margin-top-7">
+        <h1 class="govuk-fieldset__heading govuk-!-margin-bottom-0 govuk-!-margin-top-7">
           {{ pageName }}
         </h1>
       </legend>
-      <div class="govuk-radios--small" data-module="govuk-radios">
+      <div class="govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
         <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-location-gridref" name="create-location-option" type="radio" value="create-location-option" onclick="hideShowDiv(1)">
-          <label class="govuk-label govuk-radios__label" for="create-location-gridref">
+          <input class="govuk-radios__input" id="create-location-gridref" name="create-location-option" type="radio" value="create-location-option" onclick="ShowHideMe()">
+          <label class="govuk-label govuk-radios__label no-wrap" for="create-location-gridref">
             National grid reference
           </label>
         </div>
         <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-location-postcode" name="create-location-option" type="radio" value="create-location-option" onclick="hideShowDiv(2)">
+          <input class="govuk-radios__input" id="create-location-postcode" name="create-location-option" type="radio" value="create-location-option" onclick="ShowHideMe()">
           <label class="govuk-label govuk-radios__label" for="create-location-postcode">
             Address
           </label>
@@ -88,13 +88,13 @@
     </fieldset>
   </div>
 
-  <div id="divGridref" style="display: none;">
+  {# NGR input #}
+  <div id="gridRefInput" style="display: none;">
     {{ govukInput({
       name: "create-location-gridref",
       id: "create-location-gridref",
       label: {
-        text: "National grid reference",
-        classes: "govuk-fieldset__legend--s"
+        text: "National grid reference"
       },
       classes: "govuk-input--width-10",
       value: data['create-location-gridref'],
@@ -105,27 +105,26 @@
     }) }}
   </div>
 
-  <div id="divPostcode" style="display: none;">
+  {# Address input #}
+  <div id="addressInput" style="display: none;">
     {{ govukInput({
       id: "create-location-postcode",
       name: "create-location-postcode",
       label: {
-        text: "Postcode",
-        classes: "govuk-fieldset__legend--s"
+        text: "Postcode"
       },
       classes: "govuk-input--width-10",
       value: data['create-location-postcode']
     }) }}
 
     {{ govukInput({
-      id: "create-location-postcode",
-      name: "create-location-postcode",
+      id: "create-location-firstLineAddress",
+      name: "create-location-firstLineAddress",
       label: {
-        text: "First line of address",
-        classes: "govuk-fieldset__legend--s"
+        text: "First line of address"
       },
       classes: "govuk-input",
-      value: data['create-location-postcode']
+      value: data['create-location-firstLineAddress']
     }) }}
   </div>
 
@@ -153,18 +152,21 @@
 {% endblock %}
 
 {% block bodyEnd %}
-  <script>
-    function hideShowDiv(val) {
-      if(val == 1)
-      {
-        document.getElementById('divGridref').style.display="block";
-        document.getElementById('divPostcode').style.display="hide";
-      }
-      if(val == 2)
-      {
-        document.getElementById('divGridref').style.display="hide";
-        document.getElementById('divPostcode').style.display="block";
-      }
+
+<script>
+  function ShowHideMe() {
+    let gridRefInput = document.getElementById("gridRefInput");
+    let addressInput = document.getElementById("addressInput");
+
+    if(document.getElementById("create-location-gridref").checked) {
+      gridRefInput.style.display = "block";
+      addressInput.style.display = "none";
     }
-  </script>
+    else if(document.getElementById("create-location-postcode").checked) {
+      addressInput.style.display = "block";
+      gridRefInput.style.display = "none";
+    }
+  }
+</script>
+
 {% endblock %}
