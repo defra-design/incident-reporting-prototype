@@ -50,8 +50,8 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.locationError > [] and (not data['create-locationChoice']) or ((data['create-locationChoice'] == "National grid reference") and (not data['create-location-gridref'])) or ((data['create-locationChoice'] == "Address") and ((not data['create-location-postcode']) or (not data['create-location-firstLineAddress'])))%} 
-    
+    {% if data.locationError > [] and ((not data['create-locationChoice']) or ((data['create-locationChoice'] == "National grid reference") and (not data['create-location-gridref'])) or ((data['create-locationChoice'] == "Address") and ((not data['create-location-postcode']) or (not data['create-location-firstLineAddress']))))%} 
+
     {{ govukErrorSummary({
       titleText: "There is a problem",
       errorList: data.locationError,
@@ -65,102 +65,178 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7"></h1>
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
 
-    {% set NGRHtml %}
-      {{ govukInput({
-        name: "create-location-gridref",
-        id: "create-location-gridref",
-        classes: "govuk-input--width-10",
-        value: data['create-location-gridref'],
-        errorMessage: {
-          text: "Enter a grid reference"
-          } if ((data['create-locationChoice'] == "National grid reference") and (not data['create-location-gridref'])) and (data.locationError > []),
-        autocomplete: "off"
-      }) }}
-    {% endset -%}
 
-    {% set addressHtml %}
-      {{ govukInput({
-        name: "create-location-postcode",
-        id: "create-location-postcode",
-        label: {
-          text: "Postcode"
-        },
-        classes: "govuk-input--width-10",
-        value: data['create-location-postcode'],
+  {% if ((data.locationError > []) and (not data['create-locationChoice'])) %}
+  {# Choice error #}
+  <div class="govuk-!-margin-top-7"></div>
+  <div class="govuk-form-group govuk-form-group--error">
+    <fieldset class="govuk-fieldset" aria-describedby="choice-error">
+      <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+        <h1 class="govuk-fieldset__heading govuk-!-margin-bottom-0">
+          {{ pageName }}
+        </h1>
+      </legend>
+      <p id="choice-error" class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span> Select location choice
+      </p>
+      <div class="govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
+        <div class="govuk-radios__item">
+          <input class="govuk-radios__input" id="create-location-gridref" name="create-locationChoice" type="radio" value="create-location-gridref" onclick="ShowHideMe()">
+          <label class="govuk-label govuk-radios__label no-wrap" for="create-location-gridref">
+            National grid reference
+          </label>
+        </div>
+        <div class="govuk-radios__item">
+          <input class="govuk-radios__input" id="create-location-address" name="create-locationChoice" type="radio" value="create-location-address" onclick="ShowHideMe()">
+          <label class="govuk-label govuk-radios__label" for="create-location-address">
+            Address
+          </label>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+
+  {% else %}
+  {# Choice #}
+  <div class="govuk-form-group">
+    <fieldset class="govuk-fieldset">
+      <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+        <h1 class="govuk-fieldset__heading govuk-!-margin-bottom-0 govuk-!-margin-top-7">
+          {{ pageName }}
+        </h1>
+      </legend>
+      <div class="govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
+        <div class="govuk-radios__item">
+          <input class="govuk-radios__input" id="create-location-gridref" name="create-locationChoice" type="radio" value="create-location-gridref" onclick="ShowHideMe()">
+          <label class="govuk-label govuk-radios__label no-wrap" for="create-location-gridref">
+            National grid reference
+          </label>
+        </div>
+        <div class="govuk-radios__item">
+          <input class="govuk-radios__input" id="create-location-address" name="create-locationChoice" type="radio" value="create-location-address" onclick="ShowHideMe()">
+          <label class="govuk-label govuk-radios__label" for="create-location-address">
+            Address
+          </label>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+  {% endif %}
+
+  {# In Nunjucks you add value to radio group:
+
+  {{ govukRadios({
+  name: "whereDoYouLive",
+  value: data.whereDoYouLive,
+  fieldset: {
+    legend: {
+      text: "Where do you live?",
+      isPageHeading: true,
+      classes: "govuk-fieldset__legend--l"
+    }
+  },
+  items: [
+    {
+      value: "england",
+      text: "England"
+    },
+    {
+      value: "scotland",
+      text: "Scotland"
+    }
+  ]
+}) }} #}
+
+
+  {# NGR input #}
+  <div id="gridRefInput" style="display: none;">
+    {{ govukInput({
+      name: "create-location-gridref",
+      id: "create-location-gridref",
+      label: {
+        text: "National grid reference"
+      },
+      classes: "govuk-input--width-10",
+      value: data['create-location-gridref'],
+      errorMessage: {
+      text: "Enter a grid reference"
+      } if ((not "create-location-option") and (not data['create-location-gridref']) and (data.locationError > [])),
+      autocomplete: "off"
+    }) }}
+  </div>
+
+  {# Address input #}
+  <div id="addressInput" style="display: none;">
+    {{ govukInput({
+      id: "create-location-postcode",
+      name: "create-location-postcode",
+      label: {
+        text: "Postcode"
+      },
+      classes: "govuk-input--width-10",
+      value: data['create-location-postcode'],
         errorMessage: {
           text: "Enter a postcode"
           } if ((data['create-locationChoice'] == "Address") and (not data['create-location-postcode'])) and (data.locationError > []),
-        autocomplete: "off"
-      }) }}
-      {{ govukInput({
-        name: "create-location-firstLineAddress",
-        id: "create-location-firstLineAddress",
-        label: {
-          text: "First line of address"
-        },
-        classes: "govuk-input",
-        value: data['create-location-firstLineAddress'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukInput({
+      id: "create-location-firstLineAddress",
+      name: "create-location-firstLineAddress",
+      label: {
+        text: "First line of address"
+      },
+      classes: "govuk-input",
+      value: data['create-location-firstLineAddress'],
         errorMessage: {
           text: "Enter first line of address"
           } if ((data['create-locationChoice'] == "Address") and (not data['create-location-firstLineAddress'])) and (data.locationError > []),
-        autocomplete: "off"
-      }) }}
-    {% endset -%}
-
-
-    {{ govukRadios({
-      classes: "govuk-radios--small",
-      name: "create-locationChoice",
-      id: "create-locationChoice",
-      fieldset: {
-        legend: {
-          text: pageName,
-          isPageHeading: true,
-          classes: "govuk-fieldset__legend--l"
-        }
-      },
-      value: data['create-locationChoice'], 
-      errorMessage: {
-        text: "Select location choice"
-        } if (not data['create-locationChoice']) and (data.locationError > []),
-      items: [
-        {
-          value: "National grid reference",
-          text: "National grid reference",
-          conditional: {
-            html: NGRHtml
-          }
-        },
-        {
-          value: "Address",
-          text: "Address",
-          conditional: {
-            html: addressHtml
-          }
-        }
-      ]
+      autocomplete: "off"
     }) }}
+  </div>
 
-    {{ govukTextarea({
-      name: "create-location-description",
-      id: "create-location-description",
-      rows: "6",
-      label: {
-        text: "Location description (optional)",
-        classes: "govuk-fieldset__legend--s"
-      },
-      hint: {
-        html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
-      },
-      value: data['create-location-description']
-    }) }}
-  
+  {{ govukTextarea({
+    name: "create-location-description",
+    id: "create-location-description",
+    rows: "6",
+    label: {
+      text: "Location description (optional)",
+      classes: "govuk-fieldset__legend--s govuk-!-margin-top-9"
+    },
+    hint: {
+      html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+    },
+    value: data['create-location-description']
+  }) }}
+
+
   </div>
 </div>
 
 </form>
 <div>
+
+{% endblock %}
+
+{% block bodyEnd %}
+
+<script>
+  function ShowHideMe() {
+    let gridRefInput = document.getElementById("gridRefInput");
+    let addressInput = document.getElementById("addressInput");
+
+    if(document.getElementById("create-location-gridref").checked) {
+      gridRefInput.style.display = "block";
+      addressInput.style.display = "none";
+    }
+    else if(document.getElementById("create-location-address").checked) {
+      addressInput.style.display = "block";
+      gridRefInput.style.display = "none";
+    }
+  }
+</script>
 
 {% endblock %}

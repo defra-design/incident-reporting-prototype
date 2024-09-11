@@ -651,6 +651,7 @@ router.post("/agent-view-v3-2/report-submitted", (req, res) => {
 res.redirect('description');
 });
 
+
 router.post("/agent-view-v3-2/description", (req, res) => {
   let incidenttype = req.session.data["create-type"]
 
@@ -765,12 +766,18 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
           href: "#create-location-gridref",
         });
       } 
-      if ((locationChoice == "Address") & ((!postcode) || (!firstLineAddress))) {
+      if ((locationChoice == "Address") & (!postcode)) {
         req.session.data.locationError.push({
-          text: "Enter an address",
+          text: "Enter a postcode",
           href: "#create-location-postcode",
         });
       } 
+      if ((locationChoice == "Address") & (!firstLineAddress)) {
+        req.session.data.locationError.push({
+          text: "Enter first line of the address",
+          href: "#create-location-firstLineAddress",
+        });
+      }
       if (req.session.data.locationError.length > []) {
         res.redirect("location");
       } else {
@@ -910,7 +917,7 @@ router.use((req, res, next) => {
   const log = {  
     method: req.method,  
     url: req.originalUrl,  
-    // data: req.session.data  
+    data: req.session.data  
   }  
   console.log(JSON.stringify(log, null, 2))  
  
