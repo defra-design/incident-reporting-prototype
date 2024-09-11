@@ -677,7 +677,7 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
   let photos = req.session.data["create-reporter-photos"]
   let email = req.session.data["create-reporter-email"]
 
-  let locationChoice = req.session.data["create-locationChoice"]
+  let locationChoice = req.session.data["create-location-choice"]
   let gridref = req.session.data["create-location-gridref"]
   let postcode = req.session.data["create-location-postcode"]
   let firstLineAddress = req.session.data["create-location-firstLineAddress"]
@@ -757,7 +757,7 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
       if (!locationChoice) {
         req.session.data.locationError.push({
           text: "Select location choice",
-          href: "#create-locationChoice",
+          href: "#create-location-choice-gridref",
         });
       }
       if ((locationChoice == "National grid reference") & (!gridref)) {

@@ -50,7 +50,7 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.locationError > [] and ((not data['create-locationChoice']) or ((data['create-locationChoice'] == "National grid reference") and (not data['create-location-gridref'])) or ((data['create-locationChoice'] == "Address") and ((not data['create-location-postcode']) or (not data['create-location-firstLineAddress']))))%} 
+    {% if data.locationError > [] and ((not data['create-location-choice']) or ((data['create-location-choice'] == "National grid reference") and (not data['create-location-gridref'])) or ((data['create-location-choice'] == "Address") and ((not data['create-location-postcode']) or (not data['create-location-firstLineAddress']))))%} 
 
     {{ govukErrorSummary({
       titleText: "There is a problem",
@@ -68,7 +68,7 @@
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
 
-  {% if ((data.locationError > []) and (not data['create-locationChoice'])) %}
+  {% if ((data.locationError > []) and (not data['create-location-choice'])) %}
   {# Choice error #}
   <div class="govuk-!-margin-top-7"></div>
   <div class="govuk-form-group govuk-form-group--error">
@@ -83,14 +83,14 @@
       </p>
       <div class="govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
         <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-location-gridref" name="create-locationChoice" type="radio" value="create-location-gridref" onclick="ShowHideMe()">
-          <label class="govuk-label govuk-radios__label no-wrap" for="create-location-gridref">
+          <input class="govuk-radios__input" id="create-location-choice-gridref" name="create-location-choice" type="radio" value="create-location-choice-gridref" onclick="ShowHideMe()">
+          <label class="govuk-label govuk-radios__label no-wrap" for="create-location-choice-gridref">
             National grid reference
           </label>
         </div>
         <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-location-address" name="create-locationChoice" type="radio" value="create-location-address" onclick="ShowHideMe()">
-          <label class="govuk-label govuk-radios__label" for="create-location-address">
+          <input class="govuk-radios__input" id="create-location-choice-address" name="create-location-choice" type="radio" value="create-location-choice-address" onclick="ShowHideMe()">
+          <label class="govuk-label govuk-radios__label" for="create-location-choice-address">
             Address
           </label>
         </div>
@@ -109,13 +109,13 @@
       </legend>
       <div class="govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
         <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-location-gridref" name="create-locationChoice" type="radio" value="create-location-gridref" onclick="ShowHideMe()">
+          <input class="govuk-radios__input" id="create-location-choice-gridref" name="create-location-choice" type="radio" value="create-location-choice-gridref" onclick="ShowHideMe()">
           <label class="govuk-label govuk-radios__label no-wrap" for="create-location-gridref">
             National grid reference
           </label>
         </div>
         <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-location-address" name="create-locationChoice" type="radio" value="create-location-address" onclick="ShowHideMe()">
+          <input class="govuk-radios__input" id="create-location-choice-address" name="create-location-choice" type="radio" value="create-location-choice-address" onclick="ShowHideMe()">
           <label class="govuk-label govuk-radios__label" for="create-location-address">
             Address
           </label>
@@ -125,9 +125,9 @@
   </div>
   {% endif %}
 
-  {# In Nunjucks you add value to radio group:
+{# In Nunjucks you add value to radio group:
 
-  {{ govukRadios({
+{{ govukRadios({
   name: "whereDoYouLive",
   value: data.whereDoYouLive,
   fieldset: {
@@ -161,8 +161,8 @@
       classes: "govuk-input--width-10",
       value: data['create-location-gridref'],
       errorMessage: {
-      text: "Enter a grid reference"
-      } if ((not "create-location-option") and (not data['create-location-gridref']) and (data.locationError > [])),
+        text: "Enter a grid reference"
+        } if ((not "create-location-choice") and (not data['create-location-gridref']) and (data.locationError > [])),
       autocomplete: "off"
     }) }}
   </div>
@@ -179,7 +179,7 @@
       value: data['create-location-postcode'],
         errorMessage: {
           text: "Enter a postcode"
-          } if ((data['create-locationChoice'] == "Address") and (not data['create-location-postcode'])) and (data.locationError > []),
+          } if ((data['create-location-choice'] == "Address") and (not data['create-location-postcode'])) and (data.locationError > []),
       autocomplete: "off"
     }) }}
 
@@ -193,7 +193,7 @@
       value: data['create-location-firstLineAddress'],
         errorMessage: {
           text: "Enter first line of address"
-          } if ((data['create-locationChoice'] == "Address") and (not data['create-location-firstLineAddress'])) and (data.locationError > []),
+          } if ((data['create-location-choice'] == "Address") and (not data['create-location-firstLineAddress'])) and (data.locationError > []),
       autocomplete: "off"
     }) }}
   </div>
@@ -228,11 +228,11 @@
     let gridRefInput = document.getElementById("gridRefInput");
     let addressInput = document.getElementById("addressInput");
 
-    if(document.getElementById("create-location-gridref").checked) {
+    if(document.getElementById("create-location-choice-gridref").checked) {
       gridRefInput.style.display = "block";
       addressInput.style.display = "none";
     }
-    else if(document.getElementById("create-location-address").checked) {
+    else if(document.getElementById("create-location-choice-address").checked) {
       addressInput.style.display = "block";
       gridRefInput.style.display = "none";
     }
