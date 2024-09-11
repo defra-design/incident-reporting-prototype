@@ -96,27 +96,27 @@
         </legend>
         <div class="govuk-radios--small" data-module="govuk-radios">
           <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="create-date-observed-todaytime" name="create-date-observed" type="radio" value="create-date-observed-todaytime" onclick="ShowHideMe()">
-            <label class="govuk-label govuk-radios__label" for="create-date-observed-todaytime">
+            <input class="govuk-radios__input" id="create-date-observed-choice-todaytime" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-todaytime" onclick="ShowHideMe()">
+            <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-todaytime">
               Today
             </label>
           </div>
           <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="create-date-observed-yesterdaytime" name="create-date-observed" type="radio" value="create-date-observed-yesterdaytime" onclick="ShowHideMe()">
-            <label class="govuk-label govuk-radios__label" for="create-date-observed-yesterdaytime">
+            <input class="govuk-radios__input" id="create-date-observed-choice-yesterdaytime" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-yesterdaytime" onclick="ShowHideMe()">
+            <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-yesterdaytime">
               Yesterday
             </label>
           </div>
           <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="create-date-observed-otherdate" name="create-date-observed" type="radio" value="create-date-observed-otherdate" onclick="ShowHideMe()">
-            <label class="govuk-label govuk-radios__label" for="create-date-observed-otherdate">
+            <input class="govuk-radios__input" id="create-date-observed-choice-otherdate" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-otherdate" onclick="ShowHideMe()">
+            <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-otherdate">
               Before then
             </label>
           </div>
           <div class="govuk-radios__divider">or</div>
           <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="create-date-observed-notknown" name="create-date-observed" type="radio" value="Not known" onclick="ShowHideMe()">
-            <label class="govuk-label govuk-radios__label" for="create-date-observed-notknown">
+            <input class="govuk-radios__input" id="create-date-observed-choice-notknown" name="create-date-observed-choice" type="radio" value="Not known" onclick="ShowHideMe()">
+            <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-notknown">
               Not known
             </label>
           </div>
@@ -248,22 +248,22 @@
     let yesterdayTimeInput = document.getElementById("yesterdayTimeInput");
     let otherDateTimeInput = document.getElementById("otherDateTimeInput");
 
-    if(document.getElementById("create-date-observed-todaytime").checked) {
+    if(document.getElementById("create-date-observed-choice-todaytime").checked) {
       todayTimeInput.style.display = "block";
       yesterdayTimeInput.style.display = "none";
       otherDateTimeInput.style.display = "none";
     }
-    if(document.getElementById("create-date-observed-yesterdaytime").checked) {
+    if(document.getElementById("create-date-observed-choice-yesterdaytime").checked) {
       todayTimeInput.style.display = "none";
       yesterdayTimeInput.style.display = "block";
       otherDateTimeInput.style.display = "none";
     }
-    if(document.getElementById("create-date-observed-otherdate").checked) {
+    if(document.getElementById("create-date-observed-choice-otherdate").checked) {
       todayTimeInput.style.display = "none";
       yesterdayTimeInput.style.display = "none";
       otherDateTimeInput.style.display = "block";
     }
-    else if(document.getElementById("create-date-observed-notknown").checked) {
+    else if(document.getElementById("create-date-observed-choice-notknown").checked) {
       todayTimeInput.style.display = "none";
       yesterdayTimeInput.style.display = "none";
       otherDateTimeInput.style.display = "none";
