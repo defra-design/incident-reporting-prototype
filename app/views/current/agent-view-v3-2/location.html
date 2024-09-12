@@ -109,13 +109,13 @@
       </legend>
       <div class="govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
         <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-location-choice-gridref" name="create-location-choice" type="radio" value="create-location-choice-gridref" onclick="ShowHideMe()">
+          <input class="govuk-radios__input" id="create-location-choice-gridref" name="create-location-choice" type="radio" value="create-location-choice-gridref" onclick="ShowHideMe()" {% if data['create-location-choice'] === 'create-location-choice-gridref' %}checked{% endif %}>
           <label class="govuk-label govuk-radios__label no-wrap" for="create-location-choice-gridref">
             National grid reference
           </label>
         </div>
         <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-location-choice-address" name="create-location-choice" type="radio" value="create-location-choice-address" onclick="ShowHideMe()">
+          <input class="govuk-radios__input" id="create-location-choice-address" name="create-location-choice" type="radio" value="create-location-choice-address" onclick="ShowHideMe()" {% if data['create-location-choice'] === 'create-location-choice-address' %}checked{% endif %}>
           <label class="govuk-label govuk-radios__label" for="create-location-choice-address">
             Address
           </label>
@@ -224,6 +224,9 @@
 {% block bodyEnd %}
 
 <script>
+  window.addEventListener('load', () => {
+    ShowHideMe()
+  })
   function ShowHideMe() {
     let gridRefInput = document.getElementById("gridRefInput");
     let addressInput = document.getElementById("addressInput");
