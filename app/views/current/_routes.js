@@ -682,9 +682,9 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
   let postcode = req.session.data["create-location-postcode"]
   let firstLineAddress = req.session.data["create-location-firstLineAddress"]
 
-  let dateObserved = req.session.data["create-date-observed"]
-  let todayTime = req.session.data["create-date-observed-todaytime"]
-  let yesterdayTime = req.session.data["create-date-observed-yesterdaytime"]
+  let dateObserved = req.session.data["create-date-observed-choice"]
+  let todayTime = req.session.data["create-date-observed-choice-todaytime"]
+  let yesterdayTime = req.session.data["create-date-observed-choice-yesterdaytime"]
   let otherdateDay = req.session.data["create-date-observed-otherdate-day"]
   let otherdateMonth = req.session.data["create-date-observed-otherdate-month"]
   let otherdateYear = req.session.data["create-date-observed-otherdate-year"]
@@ -786,41 +786,40 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
         if (!dateObserved) {
           req.session.data.dateError.push({
             text: "Select a date",
-            href: "#create-date-observed",
+            href: "#create-date-observed-choice-todaytime",
           });
         }
-        if ((dateObserved == "Today") & (!todayTime)) {
+        if ((dateObserved == "create-date-observed-choice-todaytime") & (!todayTime)) {
           req.session.data.dateError.push({
             text: "Enter a time",
             href: "#create-date-observed-todaytime",
           });
         } 
-        if ((dateObserved == "Yesterday") & (!yesterdayTime)) {
+        if ((dateObserved == "create-date-observed-choice-yesterdaytime") & (!yesterdayTime)) {
           req.session.data.dateError.push({
             text: "Enter a time",
             href: "#create-date-observed-yesterdaytime",
           });
         } 
-        if ((dateObserved == "Before then") & (!otherdateDay)) {
+        if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateDay)) {
           req.session.data.dateError.push({
             text: "Enter a day",
             href: "#create-date-observed-otherdate-day",
           });
         } 
-        if ((dateObserved == "Before then") & (!otherdateMonth)) {
+        if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateMonth)) {
           req.session.data.dateError.push({
             text: "Enter a month",
             href: "#create-date-observed-otherdate-month",
           });
         } 
-        if ((dateObserved == "Before then") & (!otherdateYear)) {
+        if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateYear)) {
           req.session.data.dateError.push({
             text: "Enter a year",
             href: "#create-date-observed-otherdate-year",
           });
         } 
-
-        if ((dateObserved == "Before then") & (!otherdateTime)) {
+        if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateTime)) {
           req.session.data.dateError.push({
             text: "Enter a time",
             href: "#create-date-observed-otherdate-time",

@@ -51,7 +51,7 @@
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
     {% if data.locationError > [] and ((not data['create-location-choice']) or ((data['create-location-choice'] == "create-location-choice-gridref") and (not data['create-location-gridref'])) or ((data['create-location-choice'] == "create-location-choice-address") and ((not data['create-location-postcode']) or (not data['create-location-firstLineAddress']))))%} 
-
+    
     {{ govukErrorSummary({
       titleText: "There is a problem",
       errorList: data.locationError,
