@@ -50,7 +50,7 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.locationError > [] and ((not data['create-location-choice']) or ((data['create-location-choice'] == "National grid reference") and (not data['create-location-gridref'])) or ((data['create-location-choice'] == "Address") and ((not data['create-location-postcode']) or (not data['create-location-firstLineAddress']))))%} 
+    {% if data.locationError > [] and ((not data['create-location-choice']) or ((data['create-location-choice'] == "create-location-choice-gridref") and (not data['create-location-gridref'])) or ((data['create-location-choice'] == "create-location-choice-address") and ((not data['create-location-postcode']) or (not data['create-location-firstLineAddress']))))%} 
 
     {{ govukErrorSummary({
       titleText: "There is a problem",
@@ -64,9 +64,6 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-
-{% from "govuk/components/radios/macro.njk" import govukRadios %}
-
 
   {% if ((data.locationError > []) and (not data['create-location-choice'])) %}
   {# Choice error #}
@@ -83,7 +80,7 @@
       </p>
       <div class="govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
         <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-location-choice-gridref" name="create-location-choice" type="radio" value="create-location-choice-gridref" onclick="ShowHideMe()">
+          <input class="govuk-radios__input" id="create-location-choice-gridref" name="create-location-choice" type="radio" value="create-location-choice-gridref" onclick="ShowHideMe()" {% if data['create-location-choice'] === 'create-location-choice-gridref' %}checked{% endif %}>
           <label class="govuk-label govuk-radios__label no-wrap" for="create-location-choice-gridref">
             National grid reference
           </label>
@@ -125,31 +122,6 @@
   </div>
   {% endif %}
 
-{# In Nunjucks you add value to radio group:
-
-{{ govukRadios({
-  name: "whereDoYouLive",
-  value: data.whereDoYouLive,
-  fieldset: {
-    legend: {
-      text: "Where do you live?",
-      isPageHeading: true,
-      classes: "govuk-fieldset__legend--l"
-    }
-  },
-  items: [
-    {
-      value: "england",
-      text: "England"
-    },
-    {
-      value: "scotland",
-      text: "Scotland"
-    }
-  ]
-}) }} #}
-
-
   {# NGR input #}
   <div id="gridRefInput" style="display: none;">
     {{ govukInput({
@@ -162,7 +134,7 @@
       value: data['create-location-gridref'],
       errorMessage: {
         text: "Enter a grid reference"
-        } if ((not "create-location-choice") and (not data['create-location-gridref']) and (data.locationError > [])),
+        } if ((data['create-location-choice'] == "create-location-choice-gridref") and (not data['create-location-gridref']) and (data.locationError > [])),
       autocomplete: "off"
     }) }}
   </div>
@@ -177,9 +149,9 @@
       },
       classes: "govuk-input--width-10",
       value: data['create-location-postcode'],
-        errorMessage: {
-          text: "Enter a postcode"
-          } if ((data['create-location-choice'] == "Address") and (not data['create-location-postcode'])) and (data.locationError > []),
+      errorMessage: {
+        text: "Enter a postcode"
+        } if ((data['create-location-choice'] == "create-location-choice-address") and (not data['create-location-postcode'])) and (data.locationError > []),
       autocomplete: "off"
     }) }}
 
@@ -191,9 +163,9 @@
       },
       classes: "govuk-input",
       value: data['create-location-firstLineAddress'],
-        errorMessage: {
-          text: "Enter first line of address"
-          } if ((data['create-location-choice'] == "Address") and (not data['create-location-firstLineAddress'])) and (data.locationError > []),
+      errorMessage: {
+        text: "Enter first line of address"
+        } if ((data['create-location-choice'] == "create-location-choice-address") and (not data['create-location-firstLineAddress'])) and (data.locationError > []),
       autocomplete: "off"
     }) }}
   </div>

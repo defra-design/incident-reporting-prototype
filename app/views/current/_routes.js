@@ -760,19 +760,19 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
           href: "#create-location-choice-gridref",
         });
       }
-      if ((locationChoice == "National grid reference") & (!gridref)) {
+      if ((locationChoice == "create-location-choice-gridref") & (!gridref)) {
         req.session.data.locationError.push({
           text: "Enter a grid reference",
           href: "#create-location-gridref",
         });
       } 
-      if ((locationChoice == "Address") & (!postcode)) {
+      if ((locationChoice == "create-location-choice-address") & (!postcode)) {
         req.session.data.locationError.push({
           text: "Enter a postcode",
           href: "#create-location-postcode",
         });
       } 
-      if ((locationChoice == "Address") & (!firstLineAddress)) {
+      if ((locationChoice == "create-location-choice-address") & (!firstLineAddress)) {
         req.session.data.locationError.push({
           text: "Enter first line of the address",
           href: "#create-location-firstLineAddress",
