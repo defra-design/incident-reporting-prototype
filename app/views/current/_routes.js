@@ -651,7 +651,6 @@ router.post("/agent-view-v3-2/report-submitted", (req, res) => {
 res.redirect('description');
 });
 
-
 router.post("/agent-view-v3-2/description", (req, res) => {
   let incidenttype = req.session.data["create-type"]
 
@@ -662,7 +661,6 @@ router.post("/agent-view-v3-2/description", (req, res) => {
     res.redirect('description-showall')
   } 
 });
-
 
 // Validation on "Check report" v 3.2 button click:
 router.post("/agent-view-v3-2/checkreport", (req, res) => {
@@ -833,6 +831,30 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
 });
 
 
+// -------------------------------------
+// ---------- agent view v3.3 ----------
+// -------------------------------------
+
+router.get("/agent-view-v3-3/new-report", (req, res) => {
+  req.session.data = null
+res.redirect('description');
+});
+
+router.post("/agent-view-v3-3/report-submitted", (req, res) => {
+  req.session.data = null
+res.redirect('description');
+});
+
+router.post("/agent-view-v3-3/description", (req, res) => {
+  let incidenttype = req.session.data["create-type"]
+
+  if ((!incidenttype) || (incidenttype == "Water pollution") || (incidenttype == "Odour") || (incidenttype == "Blockage in a watercourse") ){
+    res.redirect('description')
+  }
+  else {
+    res.redirect('description-showall')
+  } 
+});
 
 // Validation on "Check report" v 3.3 button click:
 router.post("/agent-view-v3-3/checkreport", (req, res) => {

@@ -251,27 +251,27 @@
         text: "Time"
       },
       value: {
-        html: data['create-time-todaytime']
+        html: data['create-date-observed-todaytime']
       }
-    } if ((data['create-date-observed'] == "Today") and data['create-time-todaytime']),
+    } if ((data['create-date-observed'] == "Today") and data['create-date-observed-todaytime']),
 
     {
       key: {
         text: "Time"
       },
       value: {
-        html: data['create-time-yesterdaytime']
+        html: data['create-date-observed-yesterdaytime']
       }
-    } if ((data['create-date-observed'] == "Yesterday") and data['create-time-yesterdaytime']),
+    } if ((data['create-date-observed'] == "Yesterday") and data['create-date-observed-yesterdaytime']),
 
     {
       key: {
         text: "Time"
       },
       value: {
-        html: data['create-time-othertime']
+        html: data['create-date-observed-otherdate-time']
       }
-    } if ((data['create-date-observed'] == "Before then") and (data['create-time-othertime']))
+    } if ((data['create-date-observed'] == "Before then") and (data['create-date-observed-otherdate-time']))
 
     ]
   }) }}
