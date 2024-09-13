@@ -50,17 +50,13 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.dateError > [] and ((not data['create-date-observed-choice']) 
+    {% if data.dateError > [] and (not data['create-date-observed']) 
     or 
-    ((data['create-date-observed-choice'] == "create-date-observed-choice-todaytime") 
-    and 
-    (not data['create-date-observed-todaytime']))
+    ((data['create-date-observed'] == "Today") and (not data['create-date-observed-todaytime']))
     or
-    ((data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime") 
-    and 
-    (not data['create-date-observed-yesterdaytime']))
+    ((data['create-date-observed'] == "Yesterday") and (not data['create-date-observed-yesterdaytime']))
     or
-    ((data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") 
+    ((data['create-date-observed'] == "Before then") 
       and 
       (
       (not data['create-date-observed-otherdate-day']) 
@@ -71,10 +67,10 @@
       )
     ) 
     or
-    ((data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") 
+    ((data['create-date-observed'] == "Before then") 
       and 
       (not data['create-date-observed-otherdate-time'])
-    )) 
+    ) 
     %}
 
     {{ govukErrorSummary({
@@ -88,241 +84,163 @@
 </div>
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-one-third">
+  <div class="govuk-grid-column-full">
 
-  {% if ((data.dateError > []) and (not data['create-date-observed-choice'])) %}
-  {# Choice error #}
-  <div class="govuk-!-margin-top-7"></div>
-  <div class="govuk-form-group govuk-form-group--error">
-    <fieldset class="govuk-fieldset" aria-describedby="choice-error">
-      <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-        <h1 class="govuk-fieldset__heading govuk-!-margin-bottom-0">
-          {{ pageName }}
-        </h1>
-      </legend>
-      <p id="choice-error" class="govuk-error-message">
-        <span class="govuk-visually-hidden">Error:</span> Select a date
-      </p>
-      <div class="govuk-radios--small" data-module="govuk-radios">
-        <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-date-observed-choice-todaytime" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-todaytime" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-todaytime' %}checked{% endif %}>
-          <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-todaytime">
-            Today
-          </label>
-        </div>
-        <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-date-observed-choice-yesterdaytime" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-yesterdaytime" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-yesterdaytime' %}checked{% endif %}>
-          <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-yesterdaytime">
-            Yesterday
-          </label>
-        </div>
-        <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-date-observed-choice-otherdate" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-otherdate" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-otherdate' %}checked{% endif %}>
-          <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-otherdate">
-            Before then
-          </label>
-        </div>
-        <div class="govuk-radios__divider">or</div>
-        <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-date-observed-choice-notknown" name="create-date-observed-choice" type="radio" value="Not known" onclick="ShowHideMe()">
-          <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-notknown">
-            Not known
-          </label>
-        </div>
-      </div>
-      
-    </fieldset>
-  </div>
-
-  {% else %}
-  {# Choice #}
-  <div class="govuk-form-group">
-    <fieldset class="govuk-fieldset">
-      <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-        <h1 class="govuk-fieldset__heading govuk-!-margin-bottom-0 govuk-!-margin-top-7">
-          {{ pageName }}
-        </h1>
-      </legend>
-      <div class="govuk-radios--small" data-module="govuk-radios">
-        <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-date-observed-choice-todaytime" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-todaytime" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-todaytime' %}checked{% endif %}>
-          <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-todaytime">
-            Today
-          </label>
-        </div>
-        <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-date-observed-choice-yesterdaytime" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-yesterdaytime" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-yesterdaytime' %}checked{% endif %}>
-          <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-yesterdaytime">
-            Yesterday
-          </label>
-        </div>
-        <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-date-observed-choice-otherdate" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-otherdate" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-otherdate' %}checked{% endif %}>
-          <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-otherdate">
-            Before then
-          </label>
-        </div>
-        <div class="govuk-radios__divider">or</div>
-        <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-date-observed-choice-notknown" name="create-date-observed-choice" type="radio" value="Not known" onclick="ShowHideMe()">
-          <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-notknown">
-            Not known
-          </label>
-        </div>
-      </div>
-      
-    </fieldset>
-  </div>
-  {% endif %}
-
-  </div>
-
-  <div class="govuk-grid-column-two-thirds">
-    <div class="govuk-!-padding-top-9"></div>
-    <div class="govuk-!-padding-top-7"></div>
-
-    {# Today time input #}
-    <div id="todayTimeInput" style="display: none;">
-      {{ govukInput({
-        id: "create-date-observed-todaytime",
-        name: "create-date-observed-todaytime",
-        classes: "govuk-input--width-5",
-        value: data['create-date-observed-todaytime'],
-        errorMessage: {
-          text: "Enter a time"
-          } if ((data['create-date-observed-choice'] == "create-date-observed-choice-todaytime") and (not data['create-date-observed-todaytime'])) and (data.dateError > []),
-        label: {
-          text: "Approximate time today (optional)"
-        },
-        hint: {
-          text: "For example, 9:30am or 2:55pm."
-        },
-        autocomplete: "off"
-      }) }}
-    </div>
-
-    {# Today time input #}
-    <div id="yesterdayTimeInput" style="display: none;">
-      {{ govukInput({
-        id: "create-date-observed-yesterdaytime",
-        name: "create-date-observed-yesterdaytime",
-        classes: "govuk-input--width-5",
-        value: data['create-date-observed-yesterdaytime'],
-        errorMessage: {
-          text: "Enter a time"
-          } if ((data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime") and (not data['create-date-observed-yesterdaytime'])) and (data.dateError > []),
-        label: {
-          text: "Approximate time yesterday (optional)"
-        },
-        hint: {
-          text: "For example, 9:30am or 2:55pm."
-        },
-        autocomplete: "off"
-      }) }}
-    </div>
-
-    {# Before them time input #}
-    <div id="otherDateTimeInput" style="display: none;">
-    {{ govukDateInput({
-      id: "create-date-observed-otherdate",
-      fieldset: {
-        legend: {
-          text: "Date",
-          classes: "govuk-fieldset__legend--s"
+    {% call govukFieldset({
+      legend: {
+        text: pageName,
+        classes: "govuk-fieldset__legend--l govuk-!-padding-top-7",
+        isPageHeading: true
         }
-      },
-      errorMessage: {
-        text: "Enter a [day / month / year]"
-        } if ((data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") and ((not data['create-date-observed-otherdate-day']) or (not data['create-date-observed-otherdate-month']) or (not data['create-date-observed-otherdate-year']))),
-      items: [
-        {
-          name: "create-date-observed-otherdate-day",
-          id: "create-date-observed-otherdate-day",
-          label: "Day",
-          value: data['create-date-observed-otherdate-day'],
-          classes: "govuk-input--width-2",
-          autocomplete: "off"
-        },
-        {
-          name: "create-date-observed-otherdate-month",
-          id: "create-date-observed-otherdate-month",
-          label: "Month",
-          value: data['create-date-observed-otherdate-month'],
-          classes: "govuk-input--width-2",
-          autocomplete: "off"
-        },
-        {
-          name: "create-date-observed-otherdate-year",
-          id: "create-date-observed-otherdate-year",
-          label: "Year",
-          value: data['create-date-observed-otherdate-year'],
-          classes: "govuk-input--width-4",
-          autocomplete: "off"
-        }
-      ]
-      }) }}
-      {{ govukInput({
-        id: "create-date-observed-otherdate-time",
-        name: "create-date-observed-otherdate-time",
-        classes: "govuk-input--width-5",
-        value: data['create-date-observed-otherdate-time'],
-      errorMessage: {
-          text: "Enter a time"
-          } if ((data['create-date-observed-choice'] == "create-date-observed-choice-otherdate")   
-          and (not data['create-date-observed-otherdate-time'])),
-        label: {
-          text: "Time (approximately)",
-          classes: "govuk-fieldset__legend--s"
-        },
-        hint: {
-          text: "For example, 9:30am or 2:55pm."
-        },
-        autocomplete: "off"
-      }) }}
-    </div>
+      }) %}
 
+      {# Today #}
+      {% set todaytimeHtml %}
+        {{ govukInput({
+          id: "create-date-observed-todaytime",
+          name: "create-date-observed-todaytime",
+          classes: "govuk-input--width-5",
+          value: data['create-date-observed-todaytime'],
+          errorMessage: {
+            text: "Enter a time"
+            } if ((data['create-date-observed'] == "Today") and (not data['create-date-observed-todaytime'])) and (data.dateError > []),
+          label: {
+            text: "Approximate time (optional)"
+          },
+          hint: {
+            text: "For example, 9:30am or 2:55pm."
+          },
+          autocomplete: "off"
+        }) }}
+      {% endset -%}
+
+      {# Yesterday #}
+      {% set yesterdaytimeHtml %}
+        {{ govukInput({
+          id: "create-date-observed-yesterdaytime",
+          name: "create-date-observed-yesterdaytime",
+          classes: "govuk-input--width-5",
+          value: data['create-date-observed-yesterdaytime'],
+          errorMessage: {
+            text: "Enter a time"
+            } if ((data['create-date-observed'] == "Yesterday") and (not data['create-date-observed-yesterdaytime'])) and (data.dateError > []),
+          label: {
+            text: "Approximate time (optional)"
+          },
+          hint: {
+            text: "For example, 9:30am or 2:55pm."
+          },
+          autocomplete: "off"
+        }) }}
+      {% endset -%}
+
+      {# Before then #}
+      {% set otherHtml %}
+        {{ govukDateInput({
+        id: "create-date-observed-otherdate",
+        fieldset: {
+          legend: {
+            text: "Date",
+            classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+          }
+        },
+        errorMessage: {
+          text: "Enter a [day / month / year]"
+          } if ((data['create-date-observed'] == "Before then") and ((not data['create-date-observed-otherdate-day']) or (not data['create-date-observed-otherdate-month']) or (not data['create-date-observed-otherdate-year']))),
+        items: [
+          {
+            name: "create-date-observed-otherdate-day",
+            id: "create-date-observed-otherdate-day",
+            label: "Day",
+            value: data['create-date-observed-otherdate-day'],
+            classes: "govuk-input--width-2",
+            autocomplete: "off"
+          },
+          {
+            name: "create-date-observed-otherdate-month",
+            id: "create-date-observed-otherdate-month",
+            label: "Month",
+            value: data['create-date-observed-otherdate-month'],
+            classes: "govuk-input--width-2",
+            autocomplete: "off"
+          },
+          {
+            name: "create-date-observed-otherdate-year",
+            id: "create-date-observed-otherdate-year",
+            label: "Year",
+            value: data['create-date-observed-otherdate-year'],
+            classes: "govuk-input--width-4",
+            autocomplete: "off"
+          }
+        ]
+        }) }}
+        {{ govukInput({
+          id: "create-date-observed-otherdate-time",
+          name: "create-date-observed-otherdate-time",
+          classes: "govuk-input--width-5",
+          value: data['create-date-observed-otherdate-time'],
+        errorMessage: {
+            text: "Enter a time"
+            } if ((data['create-date-observed'] == "Before then")   
+            and (not data['create-date-observed-otherdate-time'])),
+          label: {
+            text: "Time (approximately)",
+            classes: "govuk-fieldset__legend--s"
+          },
+          hint: {
+            text: "For example, 9:30am or 2:55pm."
+          },
+          autocomplete: "off"
+        }) }}
+      {% endset -%}
+
+      {# Radios #}
+      {{ govukRadios({
+        classes: "govuk-radios--small",
+        name: "create-date-observed",
+        id: "create-date-observed",
+        value: data['create-date-observed'],
+        errorMessage: {
+        text: "Select a date"
+        } if (not data['create-date-observed']) and (data.dateError > []),
+        items: [
+        {
+          value: "Today",
+          text: "Today",
+            conditional: {
+            html: todaytimeHtml
+            }
+        },
+          {
+          value: "Yesterday",
+          text: "Yesterday",
+            conditional: {
+            html: yesterdaytimeHtml
+            }
+        },
+        {
+        value: "Before then",
+        text: "Before then",
+          conditional: {
+            html: otherHtml
+            }
+        },
+        {
+          divider: "or"
+        },
+        {
+          value: "Not known",
+          text: "Not known"
+        }
+        ]
+      }) }}
+
+  {% endcall %}
 
   </div>
 </div>
 
 </form>
 <div>
-
-{% endblock %}
-
-{% block bodyEnd %}
-
-<script>
-  window.addEventListener('load', () => {
-    ShowHideMe()
-  })
-  function ShowHideMe() {
-    let todayTimeInput = document.getElementById("todayTimeInput");
-    let yesterdayTimeInput = document.getElementById("yesterdayTimeInput");
-    let otherDateTimeInput = document.getElementById("otherDateTimeInput");
-
-    if(document.getElementById("create-date-observed-choice-todaytime").checked) {
-      todayTimeInput.style.display = "block";
-      yesterdayTimeInput.style.display = "none";
-      otherDateTimeInput.style.display = "none";
-    }
-    if(document.getElementById("create-date-observed-choice-yesterdaytime").checked) {
-      todayTimeInput.style.display = "none";
-      yesterdayTimeInput.style.display = "block";
-      otherDateTimeInput.style.display = "none";
-    }
-    if(document.getElementById("create-date-observed-choice-otherdate").checked) {
-      todayTimeInput.style.display = "none";
-      yesterdayTimeInput.style.display = "none";
-      otherDateTimeInput.style.display = "block";
-    }
-    else if(document.getElementById("create-date-observed-choice-notknown").checked) {
-      todayTimeInput.style.display = "none";
-      yesterdayTimeInput.style.display = "none";
-      otherDateTimeInput.style.display = "none";
-    }
-  }
-</script>
-
 
 {% endblock %}

@@ -664,8 +664,178 @@ router.post("/agent-view-v3-2/description", (req, res) => {
 });
 
 
-// Validation on "Check report" button click:
+// Validation on "Check report" v 3.2 button click:
 router.post("/agent-view-v3-2/checkreport", (req, res) => {
+
+  let description = req.session.data["create-description"]
+  let type = req.session.data["create-type"]
+  let notifyMethod = req.session.data["create-method-notified"]
+  let notifyDay = req.session.data["create-date-notified-day"]
+  let notifyMonth = req.session.data["create-date-notified-month"]
+  let notifyYear = req.session.data["create-date-notified-year"]
+  let notifyTime = req.session.data["create-date-notified-time"]
+
+  let photos = req.session.data["create-reporter-photos"]
+  let email = req.session.data["create-reporter-email"]
+
+  let locationChoice = req.session.data["create-locationChoice"]
+  let gridref = req.session.data["create-location-gridref"]
+  let postcode = req.session.data["create-location-postcode"]
+  let firstLineAddress = req.session.data["create-location-firstLineAddress"]
+
+  let dateObserved = req.session.data["create-date-observed"]
+  let todayTime = req.session.data["create-date-observed-todaytime"]
+  let yesterdayTime = req.session.data["create-date-observed-yesterdaytime"]
+  let otherdateDay = req.session.data["create-date-observed-otherdate-day"]
+  let otherdateMonth = req.session.data["create-date-observed-otherdate-month"]
+  let otherdateYear = req.session.data["create-date-observed-otherdate-year"]
+  let otherdateTime = req.session.data["create-date-observed-otherdate-time"]
+
+  req.session.data.descriptionError = [];
+  req.session.data.reporterError = [];
+  req.session.data.locationError = [];
+  req.session.data.dateError = [];
+
+  // Incident description validation
+  if (!description) {
+    req.session.data.descriptionError.push({
+      text: "Enter an incident description",
+      href: "#create-description",
+    });
+  }
+  if (!type) {
+    req.session.data.descriptionError.push({
+      text: "Select an incident type",
+      href: "#create-type",
+    });
+  }
+  if ((notifyMethod == "Email") & (!notifyDay)) {
+    req.session.data.descriptionError.push({
+      text: "Enter the day the email was received",
+      href: "#create-date-notified-day",
+    });
+  }
+  if ((notifyMethod == "Email") & (!notifyMonth)) {
+    req.session.data.descriptionError.push({
+      text: "Enter the month the email was received",
+      href: "#create-date-notified-month",
+    });
+  }
+  if ((notifyMethod == "Email") & (!notifyYear)) {
+    req.session.data.descriptionError.push({
+      text: "Enter the year the email was received",
+      href: "#create-date-notified-year",
+    });
+  }
+  if ((notifyMethod == "Email") & (!notifyTime)) {
+    req.session.data.descriptionError.push({
+      text: "Enter the time the email was received",
+      href: "#create-date-notified-time",
+    });
+  }
+  if (req.session.data.descriptionError.length > []) {
+    res.redirect("description");
+  } else {
+
+    // Reporter validation
+    if (!photos) {
+      req.session.data.reporterError.push({
+        text: "Select reporter photo option",
+        href: "#create-reporter-photos",
+      });
+    }
+    if ((photos == "Yes") & (email == "")) {
+      req.session.data.reporterError.push({
+        text: "Enter an email address",
+        href: "#create-reporter-email",
+      });
+    }
+    if (req.session.data.reporterError.length > []) {
+      res.redirect("reporter");
+    } else {
+
+      // Location validation
+      if (!locationChoice) {
+        req.session.data.locationError.push({
+          text: "Select location choice",
+          href: "#create-locationChoice",
+        });
+      }
+      if ((locationChoice == "National grid reference") & (!gridref)) {
+        req.session.data.locationError.push({
+          text: "Enter a grid reference",
+          href: "#create-location-gridref",
+        });
+      } 
+      if ((locationChoice == "Address") & ((!postcode) || (!firstLineAddress))) {
+        req.session.data.locationError.push({
+          text: "Enter an address",
+          href: "#create-location-postcode",
+        });
+      } 
+      if (req.session.data.locationError.length > []) {
+        res.redirect("location");
+      } else {
+
+        // Date validation
+        if (!dateObserved) {
+          req.session.data.dateError.push({
+            text: "Select a date",
+            href: "#create-date-observed",
+          });
+        }
+        if ((dateObserved == "Today") & (!todayTime)) {
+          req.session.data.dateError.push({
+            text: "Enter a time",
+            href: "#create-date-observed-todaytime",
+          });
+        } 
+        if ((dateObserved == "Yesterday") & (!yesterdayTime)) {
+          req.session.data.dateError.push({
+            text: "Enter a time",
+            href: "#create-date-observed-yesterdaytime",
+          });
+        } 
+        if ((dateObserved == "Before then") & (!otherdateDay)) {
+          req.session.data.dateError.push({
+            text: "Enter a day",
+            href: "#create-date-observed-otherdate-day",
+          });
+        } 
+        if ((dateObserved == "Before then") & (!otherdateMonth)) {
+          req.session.data.dateError.push({
+            text: "Enter a month",
+            href: "#create-date-observed-otherdate-month",
+          });
+        } 
+        if ((dateObserved == "Before then") & (!otherdateYear)) {
+          req.session.data.dateError.push({
+            text: "Enter a year",
+            href: "#create-date-observed-otherdate-year",
+          });
+        } 
+
+        if ((dateObserved == "Before then") & (!otherdateTime)) {
+          req.session.data.dateError.push({
+            text: "Enter a time",
+            href: "#create-date-observed-otherdate-time",
+          });
+        } 
+        if (req.session.data.dateError.length > []) {
+          res.redirect("date");
+        } else {
+
+        res.redirect("check");
+      }
+    }
+    }
+  }
+});
+
+
+
+// Validation on "Check report" v 3.3 button click:
+router.post("/agent-view-v3-3/checkreport", (req, res) => {
 
   let description = req.session.data["create-description"]
   let type = req.session.data["create-type"]

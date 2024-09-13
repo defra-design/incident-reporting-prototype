@@ -74,16 +74,7 @@
         value: {
           html: data["create-description"] | nl2br
         }
-      },
-      {
-        key: {
-          text: "Date and time of email report"
-        },
-        value: {
-          html: (data['create-date-notified-day'] + " " + (data['create-date-notified-month'] | monthName) + " " + data['create-date-notified-year'] + " at " + data['create-date-notified-time']) 
-        }
-      } if (data['create-method-notified'] == "Email")
-
+      }
     ]
   }) }}
 
@@ -140,15 +131,42 @@
           text: data["create-reporter-email"]
         }
       } if data["create-reporter-email"],
-      
+
       {
         key: {
-          text: "Images or photos"
+          text: "Anonymous report"
         },
         value: {
-          html: data['create-reporter-photos']
+          text: "Yes"
         }
+      } if data["create-reporter-decline"],
+
+    {
+      key: {
+        text: "Date notified by email"
+      },
+      value: {
+        html: (data['create-date-notified-day'] + " " + (data['create-date-notified-month'] | monthName) + " " + data['create-date-notified-year'] + " at " + data['create-date-notified-time']) 
       }
+    } if (data['create-method-notified'] == "Email"),
+
+    {
+      key: {
+        text: "Date notified by phone"
+      },
+      value: {
+        html: "Today at " + "now" | govukTime
+      }
+    } if (data['create-method-notified'] == "Phone"),
+    
+    {
+      key: {
+        text: "Images or photos"
+      },
+      value: {
+        html: data['create-reporter-photos']
+      }
+    }
     ]
   }) }}
 
@@ -170,7 +188,6 @@
       }
     },
     rows: [
-
       {
         key: {
           text: "National grid reference"
@@ -178,32 +195,14 @@
         value: {
           text: data["create-location-gridref"]
         }
-      } if ((data['create-location-choice'] == "create-location-choice-gridref") and (data["create-location-gridref"])),
-
-      {
-        key: {
-          text: "Postcode"
-        },
-        value: {
-          text: data["create-location-postcode"]
-        }
-      } if ((data['create-location-choice'] == "create-location-choice-address") and (data["create-location-postcode"])),
-
-      {
-        key: {
-          text: "First line of address"
-        },
-        value: {
-          text: data["create-location-firstLineAddress"]
-        }
-      } if ((data['create-location-choice'] == "create-location-choice-address") and (data["create-location-firstLineAddress"])),
+      },
 
       {
         key: {
           text: "Location description"
         },
         value: {
-          html: data["create-location-description"] | nl2br
+          text: data["create-location-description"]
         }
       } if data["create-location-description"]
 
@@ -213,7 +212,6 @@
   {# -------------------- DATE OBSERVED -------------------- #}
   {{ govukSummaryList({
     card: {
-    classes: "govuk-!-margin-bottom-6",
       title: {
         text: "Date observed"
       },
@@ -234,18 +232,9 @@
         text: "Date"
       },
       value: {
-        text: "Today"
+        html: data['create-date-observed']
       }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-todaytime"),
-
-    {
-      key: {
-        text: "Date"
-      },
-      value: {
-        text: "Yesterday"
-      }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime"),
+    } if ((data['create-date-observed'] == "Today") or (data['create-date-observed'] == "Yesterday") or (data['create-date-observed'] == "Not known")),
 
     {
       key: {
@@ -254,17 +243,7 @@
       value: {
         html: (data['create-date-observed-otherdate-day'] + " " + (data['create-date-observed-otherdate-month'] | monthName) + " " + data['create-date-observed-otherdate-year'])
       }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate"),
-
-    {
-      key: {
-        text: "Date"
-      },
-      value: {
-        text: "Not known"
-      }
-    } if (data['create-date-observed-choice'] == "Not known"),
-
+    } if (data['create-date-observed'] == "Before then"),
 
 
     {
@@ -272,27 +251,27 @@
         text: "Time"
       },
       value: {
-        html: data['create-date-observed-todaytime']
+        html: data['create-time-todaytime']
       }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-todaytime"),
+    } if ((data['create-date-observed'] == "Today") and data['create-time-todaytime']),
 
     {
       key: {
         text: "Time"
       },
       value: {
-        html: data['create-date-observed-yesterdaytime']
+        html: data['create-time-yesterdaytime']
       }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime"),
+    } if ((data['create-date-observed'] == "Yesterday") and data['create-time-yesterdaytime']),
 
     {
       key: {
         text: "Time"
       },
       value: {
-        html: data['create-date-observed-otherdate-time']
+        html: data['create-time-othertime']
       }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate")
+    } if ((data['create-date-observed'] == "Before then") and (data['create-time-othertime']))
 
     ]
   }) }}
@@ -313,7 +292,6 @@
 </div>
 
 {% endblock %}
-
 
 
 
