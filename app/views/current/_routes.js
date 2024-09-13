@@ -663,6 +663,7 @@ router.post("/agent-view-v3-2/description", (req, res) => {
   } 
 });
 
+
 // Validation on "Check report" button click:
 router.post("/agent-view-v3-2/checkreport", (req, res) => {
 
@@ -683,8 +684,8 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
   let firstLineAddress = req.session.data["create-location-firstLineAddress"]
 
   let dateObserved = req.session.data["create-date-observed-choice"]
-  let todayTime = req.session.data["create-date-observed-choice-todaytime"]
-  let yesterdayTime = req.session.data["create-date-observed-choice-yesterdaytime"]
+  let todayTime = req.session.data["create-date-observed-todaytime"]
+  let yesterdayTime = req.session.data["create-date-observed-yesterdaytime"]
   let otherdateDay = req.session.data["create-date-observed-otherdate-day"]
   let otherdateMonth = req.session.data["create-date-observed-otherdate-month"]
   let otherdateYear = req.session.data["create-date-observed-otherdate-year"]
