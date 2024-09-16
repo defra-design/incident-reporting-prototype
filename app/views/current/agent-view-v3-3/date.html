@@ -192,13 +192,17 @@
           text: "Enter a time"
           } if ((data['create-date-observed-choice'] == "create-date-observed-choice-todaytime") and (not data['create-date-observed-todaytime'])) and (data.dateError > []),
         label: {
-          text: "Approximate time today (optional)"
+          text: "Time (approximate)"
         },
         hint: {
           text: "For example, 9:30am or 2:55pm."
         },
         autocomplete: "off"
       }) }}
+
+      {# <p class="govuk-body govuk-!-margin-top-2">
+        <a href="#" class="govuk-link">Use current time</a>
+      </p> #}
     </div>
 
     {# Today time input #}
@@ -212,7 +216,7 @@
           text: "Enter a time"
           } if ((data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime") and (not data['create-date-observed-yesterdaytime'])) and (data.dateError > []),
         label: {
-          text: "Approximate time yesterday (optional)"
+          text: "Time (approximate)"
         },
         hint: {
           text: "For example, 9:30am or 2:55pm."
@@ -271,7 +275,7 @@
             } if ((data['create-date-observed-choice'] == "create-date-observed-choice-otherdate")   
             and (not data['create-date-observed-otherdate-time'])),
           label: {
-          text: "Time (approximately)",
+          text: "Time (approximate)",
           classes: "govuk-fieldset__legend--s"
         },
         hint: {
@@ -279,6 +283,7 @@
         },
         autocomplete: "off"
       }) }}
+
     </div>
 
 

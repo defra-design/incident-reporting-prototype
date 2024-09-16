@@ -274,7 +274,7 @@
       value: {
         html: data['create-date-observed-todaytime']
       }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-todaytime"),
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-todaytime" and (data["create-date-observed-todaytime"])),
 
     {
       key: {
@@ -283,7 +283,7 @@
       value: {
         html: data['create-date-observed-yesterdaytime']
       }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime"),
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime" and (data["create-date-observed-yesterdaytime"])),
 
     {
       key: {
@@ -292,7 +292,7 @@
       value: {
         html: data['create-date-observed-otherdate-time']
       }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate")
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate" and (data["create-date-observed-otherdate-time"]))
 
     ]
   }) }}
