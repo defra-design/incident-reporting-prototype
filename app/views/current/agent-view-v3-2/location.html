@@ -29,7 +29,7 @@
       <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
         Cancel report
       </button>
-      
+
       <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
         Check report
       </button>
@@ -50,8 +50,8 @@
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {% if data.locationError > [] and (not data['create-locationChoice']) or ((data['create-locationChoice'] == "National grid reference") and (not data['create-location-gridref'])) or ((data['create-locationChoice'] == "Address") and ((not data['create-location-postcode']) or (not data['create-location-firstLineAddress'])))%} 
-    
+    {% if data.locationError > [] and (not data['create-locationChoice']) or ((data['create-locationChoice'] == "National grid reference") and (not data['create-location-gridref'])) or ((data['create-locationChoice'] == "Address") and ((not data['create-location-postcode']) or (not data['create-location-firstLineAddress'])))%}
+
     {{ govukErrorSummary({
       titleText: "There is a problem",
       errorList: data.locationError,
@@ -121,9 +121,9 @@
           classes: "govuk-fieldset__legend--l"
         }
       },
-      value: data['create-locationChoice'], 
+      value: data['create-locationChoice'],
       errorMessage: {
-        text: "Select location choice"
+        text: "Select how you want to give location"
         } if (not data['create-locationChoice']) and (data.locationError > []),
       items: [
         {
@@ -156,7 +156,7 @@
       },
       value: data['create-location-description']
     }) }}
-  
+
   </div>
 </div>
 
