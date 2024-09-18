@@ -69,21 +69,21 @@
 
   {# Textarea with error #}
   {% if (not data['create-description']) and (data.descriptionError > []) %}
-  <div class="govuk-form-group govuk-form-group--error">
-    <h1 class="govuk-label-wrapper">
-      <label class="govuk-label govuk-label--l govuk-!-margin-bottom-4 govuk-!-margin-top-7" for="create-description">
-        {{ pageName }}
-      </label>
-    </h1>
-    <p class="govuk-body">
-      <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">
-      Open the knowledge base</a>.
-    </p>
-    <p id="create-description-error" class="govuk-error-message">
-      <span class="govuk-visually-hidden">Error:</span> Enter an incident description
-    </p>
-      <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
-  </div>
+    <div class="govuk-form-group govuk-form-group--error">
+      <h1 class="govuk-label-wrapper">
+        <label class="govuk-label govuk-label--l govuk-!-margin-bottom-4 govuk-!-margin-top-7" for="create-description">
+          {{ pageName }}
+        </label>
+      </h1>
+      <p class="govuk-body">
+        <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">
+        Open the knowledge base</a>.
+      </p>
+      <p id="create-description-error" class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span> Enter an incident description
+      </p>
+        <textarea class="govuk-textarea govuk-textarea--error govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+    </div>
 
   {% else %}
 
@@ -105,6 +105,12 @@
   {% endif %}
 
   {% set emailReportHtml %}
+
+
+
+    {% if (data.descriptionError > []) and (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"])) %}
+
+    {# Date input - Error #}
     {{ govukDateInput({
       id: "create-date-notified-earlierdate",
       fieldset: {
@@ -115,7 +121,43 @@
       },
       errorMessage: {
         text: "Enter the [day / month / year] the email was received"
-        } if (data.descriptionError > []) and (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"]) or (not data["create-date-notified-time"])),
+        },
+      items: [
+        {
+          name: "create-date-notified-day",
+          id: "create-date-notified-day",
+          label: "Day",
+          value: data['create-date-notified-day'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-notified-month",
+          id: "create-date-notified-month",
+          label: "Month",
+          value: data['create-date-notified-month'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-notified-year",
+          id: "create-date-notified-year",
+          label: "Year",
+          value: data['create-date-notified-year'],
+          classes: "govuk-input--width-4 govuk-input--error"
+        }
+      ]    
+    }) }}
+
+    {% else %}
+
+    {# Date input #}
+    {{ govukDateInput({
+      id: "create-date-notified-earlierdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
       items: [
         {
           name: "create-date-notified-day",
@@ -140,24 +182,57 @@
         }
       ]    
     }) }}
-    
+
+    {% endif %}
+
+
+
+    {% if (data.descriptionError > []) and (data['create-method-notified'] == "Email") and (not data["create-date-notified-time"]) %}
+
+    {# Time input - Error #}
     {{ govukInput({
       id: "create-date-notified-time",
       name: "create-date-notified-time",
-      classes: "govuk-input--width-5",
+      classes: "govuk-input--width-5 govuk-input--error",
       value: data['create-date-notified-time'],
+      autocomplete: "off",
       label: {
         text: "Time of email",
         classes: "govuk-fieldset__legend--s"
       },
       errorMessage: {
         text: "Enter the time the email was received"
-        } if ((data.descriptionError > []) and (not data["create-date-notified-time"])),
+        },
       hint: {
         text: "For example, 9:30am or 2:55pm."
       }
     }) }}
+
+    {% else %}
+
+    {# Time input #}
+    {{ govukInput({
+      id: "create-date-notified-time",
+      name: "create-date-notified-time",
+      classes: "govuk-input--width-5",
+      value: data['create-date-notified-time'],
+      autocomplete: "off",
+      label: {
+        text: "Time of email",
+        classes: "govuk-fieldset__legend--s"
+      },
+      hint: {
+        text: "For example, 9:30am or 2:55pm."
+      }
+    }) }}
+
+    {% endif %}
+    
   {% endset -%}
+
+
+
+
 
   {{ govukCheckboxes({
     name: "create-method-notified",
@@ -173,6 +248,8 @@
       }
     ]
   }) }}
+
+
 
 </div>
 
