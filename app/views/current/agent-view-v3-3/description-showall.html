@@ -82,7 +82,7 @@
     <p id="create-description-error" class="govuk-error-message">
       <span class="govuk-visually-hidden">Error:</span> Enter an incident description
     </p>
-      <textarea class="govuk-textarea govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+      <textarea class="govuk-textarea govuk-textarea--error govuk-!-margin-bottom-7" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
   </div>
 
   {% else %}
@@ -104,11 +104,12 @@
 
   {% endif %}
 
-   {% set emailReportHtml %}
+  {% set emailReportHtml %}
 
 
     {# Date input - day error #}
-    {% if (data.descriptionError > []) and (data['create-method-notified'] == "Email") and (not data["create-date-notified-day"]) %}
+    {% if (data.descriptionError > []) and (data['create-method-notified'] == "Email") and 
+    ( (not data["create-date-notified-day"]) and data["create-date-notified-month"] and data["create-date-notified-year"] ) %}
     {{ govukDateInput({
       id: "create-date-notified-earlierdate",
       fieldset: {
@@ -146,7 +147,8 @@
     }) }}
 
     {# Date input - month error #}
-    {% elif (data.descriptionError > []) and (data['create-method-notified'] == "Email") and (not data["create-date-notified-month"]) %}
+    {% elif (data.descriptionError > []) and (data['create-method-notified'] == "Email") and 
+    ( (not data["create-date-notified-month"]) and data["create-date-notified-day"] and data["create-date-notified-year"] ) %}
     {{ govukDateInput({
       id: "create-date-notified-earlierdate",
       fieldset: {
@@ -184,7 +186,8 @@
     }) }}
 
     {# Date input - year error #}
-    {% elif (data.descriptionError > []) and (data['create-method-notified'] == "Email") and (not data["create-date-notified-year"]) %}
+    {% elif (data.descriptionError > []) and (data['create-method-notified'] == "Email") and 
+    ( (not data["create-date-notified-year"]) and data["create-date-notified-day"] and data["create-date-notified-month"] ) %}
     {{ govukDateInput({
       id: "create-date-notified-earlierdate",
       fieldset: {
@@ -210,6 +213,162 @@
           label: "Month",
           value: data['create-date-notified-month'],
           classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-notified-year",
+          id: "create-date-notified-year",
+          label: "Year",
+          value: data['create-date-notified-year'],
+          classes: "govuk-input--width-4 govuk-input--error"
+        }
+      ]    
+    }) }}
+
+    {# Date input - day and month error #}
+    {% elif (data.descriptionError > []) and (data['create-method-notified'] == "Email") and 
+    ( ((not data["create-date-notified-day"]) and (not data["create-date-notified-month"])) and data["create-date-notified-year"]) %}
+    {{ govukDateInput({
+      id: "create-date-notified-earlierdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
+      errorMessage: {
+        text: "Enter the day and month the email was received"
+        },
+      items: [
+        {
+          name: "create-date-notified-day",
+          id: "create-date-notified-day",
+          label: "Day",
+          value: data['create-date-notified-day'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-notified-month",
+          id: "create-date-notified-month",
+          label: "Month",
+          value: data['create-date-notified-month'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-notified-year",
+          id: "create-date-notified-year",
+          label: "Year",
+          value: data['create-date-notified-year'],
+          classes: "govuk-input--width-4"
+        }
+      ]    
+    }) }}
+
+    {# Date input - month and year error #}
+    {% elif (data.descriptionError > []) and (data['create-method-notified'] == "Email") and 
+    ( ((not data["create-date-notified-month"]) and (not data["create-date-notified-year"])) and data["create-date-notified-day"]) %}
+    {{ govukDateInput({
+      id: "create-date-notified-earlierdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
+      errorMessage: {
+        text: "Enter the month and year the email was received"
+        },
+      items: [
+        {
+          name: "create-date-notified-day",
+          id: "create-date-notified-day",
+          label: "Day",
+          value: data['create-date-notified-day'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-notified-month",
+          id: "create-date-notified-month",
+          label: "Month",
+          value: data['create-date-notified-month'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-notified-year",
+          id: "create-date-notified-year",
+          label: "Year",
+          value: data['create-date-notified-year'],
+          classes: "govuk-input--width-4 govuk-input--error"
+        }
+      ]    
+    }) }}
+
+    {# Date input - day and year error #}
+    {% elif (data.descriptionError > []) and (data['create-method-notified'] == "Email") and 
+    ( ((not data["create-date-notified-day"]) and (not data["create-date-notified-year"])) and data["create-date-notified-month"]) %}
+    {{ govukDateInput({
+      id: "create-date-notified-earlierdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
+      errorMessage: {
+        text: "Enter the day and year the email was received"
+        },
+      items: [
+        {
+          name: "create-date-notified-day",
+          id: "create-date-notified-day",
+          label: "Day",
+          value: data['create-date-notified-day'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-notified-month",
+          id: "create-date-notified-month",
+          label: "Month",
+          value: data['create-date-notified-month'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-notified-year",
+          id: "create-date-notified-year",
+          label: "Year",
+          value: data['create-date-notified-year'],
+          classes: "govuk-input--width-4 govuk-input--error"
+        }
+      ]    
+    }) }}
+
+    {# Date input - day, month and year error #}
+    {% elif (data.descriptionError > []) and (data['create-method-notified'] == "Email") and 
+    ( ((not data["create-date-notified-month"]) and (not data["create-date-notified-year"])) and (not data["create-date-notified-day"]) ) %}
+    {{ govukDateInput({
+      id: "create-date-notified-earlierdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
+      errorMessage: {
+        text: "Enter the day, month and year the email was received"
+        },
+      items: [
+        {
+          name: "create-date-notified-day",
+          id: "create-date-notified-day",
+          label: "Day",
+          value: data['create-date-notified-day'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-notified-month",
+          id: "create-date-notified-month",
+          label: "Month",
+          value: data['create-date-notified-month'],
+          classes: "govuk-input--width-2 govuk-input--error"
         },
         {
           name: "create-date-notified-year",
