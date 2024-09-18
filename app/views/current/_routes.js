@@ -876,8 +876,7 @@ router.post("/agent-view-v3-3/checkreport", (req, res) => {
   let firstLineAddress = req.session.data["create-location-firstLineAddress"]
 
   let dateObserved = req.session.data["create-date-observed-choice"]
-  let todayTime = req.session.data["create-date-observed-todaytime"]
-  let yesterdayTime = req.session.data["create-date-observed-yesterdaytime"]
+  let todayOrYesterdayTime = req.session.data["create-date-observed-time"]
   let otherdateDay = req.session.data["create-date-observed-otherdate-day"]
   let otherdateMonth = req.session.data["create-date-observed-otherdate-month"]
   let otherdateYear = req.session.data["create-date-observed-otherdate-year"]
@@ -967,7 +966,7 @@ router.post("/agent-view-v3-3/checkreport", (req, res) => {
       } 
       if ((locationChoice == "create-location-choice-address") & (!firstLineAddress)) {
         req.session.data.locationError.push({
-          text: "Enter first line of the address",
+          text: "Enter first line of address",
           href: "#create-location-firstLineAddress",
         });
       }
@@ -982,16 +981,16 @@ router.post("/agent-view-v3-3/checkreport", (req, res) => {
             href: "#create-date-observed-choice-todaytime",
           });
         }
-        if ((dateObserved == "create-date-observed-choice-todaytime") & (!todayTime)) {
+        if ((dateObserved == "create-date-observed-choice-todaytime") & (!todayOrYesterdayTime)) {
           req.session.data.dateError.push({
             text: "Enter a time",
-            href: "#create-date-observed-todaytime",
+            href: "#create-date-observed-time",
           });
         } 
-        if ((dateObserved == "create-date-observed-choice-yesterdaytime") & (!yesterdayTime)) {
+        if ((dateObserved == "create-date-observed-choice-yesterdaytime") & (!todayOrYesterdayTime)) {
           req.session.data.dateError.push({
             text: "Enter a time",
-            href: "#create-date-observed-yesterdaytime",
+            href: "#create-date-observed-time",
           });
         } 
         if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateDay)) {
