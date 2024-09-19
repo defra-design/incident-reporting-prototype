@@ -179,10 +179,11 @@
 
   <div class="govuk-grid-column-two-thirds">
     <div class="govuk-!-padding-top-9"></div>
-    <div class="govuk-!-padding-top-7"></div>
+    <div class="govuk-!-padding-top-5"></div>
 
     {# Today or Yesterday time input #}
     <div id="timeInput" style="display: none;">
+      <div class="govuk-!-padding-top-3"></div>
       {{ govukInput({
         id: "create-date-observed-time",
         name: "create-date-observed-time",
@@ -192,7 +193,7 @@
           text: "Enter a time"
           } if ( 
             (
-              (data['create-date-observed-choice'] == "create-date-observed-choice-todaytime") 
+              (data['create-date-observed-choice'] == "create-date-observed-choice-todaytime")
             or 
               (data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime") 
             )
@@ -219,62 +220,357 @@
 
     {# Before them time input #}
     <div id="otherDateTimeInput" style="display: none;">
+
+    {# Date input - day error #}
+    {% if (data.dateError > []) and (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") and  
+    ( (not data["create-date-observed-otherdate-day"]) and data["create-date-observed-otherdate-month"] and data["create-date-observed-otherdate-year"] ) %}
     {{ govukDateInput({
       id: "create-date-observed-otherdate",
       fieldset: {
         legend: {
-          text: "Date",
-          classes: "govuk-fieldset__legend--s"
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
         }
       },
       errorMessage: {
-        text: "Enter a [day / month / year]"
-        } if ((data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") and ((not data['create-date-observed-otherdate-day']) or (not data['create-date-observed-otherdate-month']) or (not data['create-date-observed-otherdate-year']))),
+        text: "Enter the day the email was received"
+        },
       items: [
         {
           name: "create-date-observed-otherdate-day",
           id: "create-date-observed-otherdate-day",
           label: "Day",
           value: data['create-date-observed-otherdate-day'],
-          classes: "govuk-input--width-2",  
-          autocomplete: "off"
+          classes: "govuk-input--width-2 govuk-input--error"
         },
         {
           name: "create-date-observed-otherdate-month",
           id: "create-date-observed-otherdate-month",
           label: "Month",
           value: data['create-date-observed-otherdate-month'],
-          classes: "govuk-input--width-2",
-          autocomplete: "off"
+          classes: "govuk-input--width-2"
         },
         {
           name: "create-date-observed-otherdate-year",
           id: "create-date-observed-otherdate-year",
           label: "Year",
           value: data['create-date-observed-otherdate-year'],
-          classes: "govuk-input--width-4",
-          autocomplete: "off"
+          classes: "govuk-input--width-4"
         }
-      ]
-      }) }}
-      {{ govukInput({
-        id: "create-date-observed-otherdate-time",
-        name: "create-date-observed-otherdate-time",
-        classes: "govuk-input--width-5",
-        value: data['create-date-observed-otherdate-time'],
-        errorMessage: {
-            text: "Enter a time"
-            } if ((data['create-date-observed-choice'] == "create-date-observed-choice-otherdate")   
-            and (not data['create-date-observed-otherdate-time'])),
-          label: {
-          text: "Time (approximate)",
-          classes: "govuk-fieldset__legend--s"
+      ]    
+    }) }}
+
+    {# Date input - month error #}
+    {% elif (data.dateError > []) and (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") and  
+    ( (not data["create-date-observed-otherdate-month"]) and data["create-date-observed-otherdate-day"] and data["create-date-observed-otherdate-year"] ) %}
+    {{ govukDateInput({
+      id: "create-date-observed-otherdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
+      errorMessage: {
+        text: "Enter the month the email was received"
         },
-        hint: {
-          text: "For example, 9:30am or 2:55pm."
+      items: [
+        {
+          name: "create-date-observed-otherdate-day",
+          id: "create-date-observed-otherdate-day",
+          label: "Day",
+          value: data['create-date-observed-otherdate-day'],
+          classes: "govuk-input--width-2"
         },
-        autocomplete: "off"
-      }) }}
+        {
+          name: "create-date-observed-otherdate-month",
+          id: "create-date-observed-otherdate-month",
+          label: "Month",
+          value: data['create-date-observed-otherdate-month'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-observed-otherdate-year",
+          id: "create-date-observed-otherdate-year",
+          label: "Year",
+          value: data['create-date-observed-otherdate-year'],
+          classes: "govuk-input--width-4"
+        }
+      ]    
+    }) }}
+
+    {# Date input - year error #}
+    {% elif (data.dateError > []) and (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") and  
+    ( (not data["create-date-observed-otherdate-year"]) and data["create-date-observed-otherdate-day"] and data["create-date-observed-otherdate-month"] ) %}
+    {{ govukDateInput({
+      id: "create-date-observed-otherdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
+      errorMessage: {
+        text: "Enter the year the email was received"
+        },
+      items: [
+        {
+          name: "create-date-observed-otherdate-day",
+          id: "create-date-observed-otherdate-day",
+          label: "Day",
+          value: data['create-date-observed-otherdate-day'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-observed-otherdate-month",
+          id: "create-date-observed-otherdate-month",
+          label: "Month",
+          value: data['create-date-observed-otherdate-month'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-observed-otherdate-year",
+          id: "create-date-observed-otherdate-year",
+          label: "Year",
+          value: data['create-date-observed-otherdate-year'],
+          classes: "govuk-input--width-4 govuk-input--error"
+        }
+      ]    
+    }) }}
+
+    {# Date input - day and month error #}
+    {% elif (data.dateError > []) and (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") and  
+    ( ((not data["create-date-observed-otherdate-day"]) and (not data["create-date-observed-otherdate-month"])) and data["create-date-observed-otherdate-year"]) %}
+    {{ govukDateInput({
+      id: "create-date-observed-otherdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
+      errorMessage: {
+        text: "Enter the day and month the email was received"
+        },
+      items: [
+        {
+          name: "create-date-observed-otherdate-day",
+          id: "create-date-observed-otherdate-day",
+          label: "Day",
+          value: data['create-date-observed-otherdate-day'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-observed-otherdate-month",
+          id: "create-date-observed-otherdate-month",
+          label: "Month",
+          value: data['create-date-observed-otherdate-month'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-observed-otherdate-year",
+          id: "create-date-observed-otherdate-year",
+          label: "Year",
+          value: data['create-date-observed-otherdate-year'],
+          classes: "govuk-input--width-4"
+        }
+      ]    
+    }) }}
+
+    {# Date input - month and year error #}
+    {% elif (data.dateError > []) and (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") and  
+    ( ((not data["create-date-observed-otherdate-month"]) and (not data["create-date-observed-otherdate-year"])) and data["create-date-observed-otherdate-day"]) %}
+    {{ govukDateInput({
+      id: "create-date-observed-otherdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
+      errorMessage: {
+        text: "Enter the month and year the email was received"
+        },
+      items: [
+        {
+          name: "create-date-observed-otherdate-day",
+          id: "create-date-observed-otherdate-day",
+          label: "Day",
+          value: data['create-date-observed-otherdate-day'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-observed-otherdate-month",
+          id: "create-date-observed-otherdate-month",
+          label: "Month",
+          value: data['create-date-observed-otherdate-month'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-observed-otherdate-year",
+          id: "create-date-observed-otherdate-year",
+          label: "Year",
+          value: data['create-date-observed-otherdate-year'],
+          classes: "govuk-input--width-4 govuk-input--error"
+        }
+      ]    
+    }) }}
+
+    {# Date input - day and year error #}
+    {% elif (data.dateError > []) and (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") and  
+    ( ((not data["create-date-observed-otherdate-day"]) and (not data["create-date-observed-otherdate-year"])) and data["create-date-observed-otherdate-month"]) %}
+    {{ govukDateInput({
+      id: "create-date-observed-otherdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
+      errorMessage: {
+        text: "Enter the day and year the email was received"
+        },
+      items: [
+        {
+          name: "create-date-observed-otherdate-day",
+          id: "create-date-observed-otherdate-day",
+          label: "Day",
+          value: data['create-date-observed-otherdate-day'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-observed-otherdate-month",
+          id: "create-date-observed-otherdate-month",
+          label: "Month",
+          value: data['create-date-observed-otherdate-month'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-observed-otherdate-year",
+          id: "create-date-observed-otherdate-year",
+          label: "Year",
+          value: data['create-date-observed-otherdate-year'],
+          classes: "govuk-input--width-4 govuk-input--error"
+        }
+      ]    
+    }) }}
+
+    {# Date input - day, month and year error #}
+    {% elif (data.dateError > []) and (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") and  
+    ( ((not data["create-date-observed-otherdate-month"]) and (not data["create-date-observed-otherdate-year"])) and (not data["create-date-observed-otherdate-day"]) ) %}
+    {{ govukDateInput({
+      id: "create-date-observed-otherdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
+      errorMessage: {
+        text: "Enter the day, month and year the email was received"
+        },
+      items: [
+        {
+          name: "create-date-observed-otherdate-day",
+          id: "create-date-observed-otherdate-day",
+          label: "Day",
+          value: data['create-date-observed-otherdate-day'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-observed-otherdate-month",
+          id: "create-date-observed-otherdate-month",
+          label: "Month",
+          value: data['create-date-observed-otherdate-month'],
+          classes: "govuk-input--width-2 govuk-input--error"
+        },
+        {
+          name: "create-date-observed-otherdate-year",
+          id: "create-date-observed-otherdate-year",
+          label: "Year",
+          value: data['create-date-observed-otherdate-year'],
+          classes: "govuk-input--width-4 govuk-input--error"
+        }
+      ]    
+    }) }}
+
+    {% else %}
+
+    {# Date input - no errors #}
+    {{ govukDateInput({
+      id: "create-date-observed-otherdate",
+      fieldset: {
+        legend: {
+          text: "Date of email",
+          classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+        }
+      },
+      items: [
+        {
+          name: "create-date-observed-otherdate-day",
+          id: "create-date-observed-otherdate-day",
+          label: "Day",
+          value: data['create-date-observed-otherdate-day'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-observed-otherdate-month",
+          id: "create-date-observed-otherdate-month",
+          label: "Month",
+          value: data['create-date-observed-otherdate-month'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-observed-otherdate-year",
+          id: "create-date-observed-otherdate-year",
+          label: "Year",
+          value: data['create-date-observed-otherdate-year'],
+          classes: "govuk-input--width-4"
+        }
+      ]    
+    }) }}
+
+    {% endif %}
+
+    {# Time input - error #}
+    {% if (data.dateError > []) and (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") and  (not data["create-date-observed-otherdate-time"]) %}
+    {{ govukInput({
+      id: "create-date-observed-otherdate-time",
+      name: "create-date-observed-otherdate-time",
+      classes: "govuk-input--width-5 govuk-input--error",
+      value: data['create-date-observed-otherdate-time'],
+      autocomplete: "off",
+      label: {
+        text: "Time of email",
+        classes: "govuk-fieldset__legend--s"
+      },
+      errorMessage: {
+        text: "Enter the time the email was received"
+        },
+      hint: {
+        text: "For example, 9:30am or 2:55pm."
+      }
+    }) }}
+
+    {% else %}
+
+    {# Time input - no error #}
+    {{ govukInput({
+      id: "create-date-observed-otherdate-time",
+      name: "create-date-observed-otherdate-time",
+      classes: "govuk-input--width-5",
+      value: data['create-date-observed-otherdate-time'],
+      autocomplete: "off",
+      label: {
+        text: "Time of email",
+        classes: "govuk-fieldset__legend--s"
+      },
+      hint: {
+        text: "For example, 9:30am or 2:55pm."
+      }
+    }) }}
+
+    {% endif %}
 
     </div>
 
