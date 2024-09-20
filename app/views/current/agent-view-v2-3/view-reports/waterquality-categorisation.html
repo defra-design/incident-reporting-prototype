@@ -4,205 +4,51 @@
 
 {% block content %}
 
-
 <div class="govuk-width-container">
-  <a href="#" class="govuk-back-link">Back</a>
-  <span class="govuk-heading-m right">Signed in as: <a href="#" class="">John Doe</a></span>
   <main class="govuk-main-wrapper " id="main-content" role="main">
     <div class="govuk-grid-row">
-      <div class="govuk-grid-column-two-thirds-from-desktop">
-        <h1 class="govuk-heading-l">Incident type: water pollution<br /> Reference: EA8973780</h1>
-        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Reporter name and contact details
-            </dt>
-            <dd class="govuk-summary-list__value">
-              David Smith<br>
-              Email: david.smith@emails.com
-              Phone: not given
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-        </dl>
-        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Date reported
-            </dt>
-            <dd class="govuk-summary-list__value">
-              12 October 2023<br>
-              14:09
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Date pollution seen
-            </dt>
-            <dd class="govuk-summary-list__value">
-              10 October 2023<br>
-              Approx time: 14:00
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              NIRS reference
-            </dt>
-            <dd class="govuk-summary-list__value">
-              {{ govukInput({
-                id: "other-source",
-                name: "other-source",
-                spellcheck: false,
-                classes: "govuk-!-width-two-third"
-              }) }}
-            </dd>
-            <dd class="govuk-summary-list__actions">
-              <a href='#'>Save</a>
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Your name
-            </dt>
-            <dd class="govuk-summary-list__value">
-              {{ govukInput({
-                id: "other-source",
-                name: "other-source",
-                spellcheck: false,
-                classes: "govuk-!-width-two-third"
-              }) }}
-            </dd>
-            <dd class="govuk-summary-list__actions">
-              <a href='#'>Save</a>
-            </dd>
-          </div>
-        </dl>
-      </div>
-      <div class="govuk-grid-column-one-third outline">
-        <h2 class="govuk-heading-l">What to do with this report</h2>
-        {% include "../includes/instructions.html" %}
-      </div>
-    </div>
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-two-thirds-from-desktop">
-        <h2 class="govuk-heading-l">Report details</h2>
-        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Type of report
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Water pollution
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-        </dl>
-        <div class="copyable-group">
-        <h2 class="govuk-heading-m">Description - copy into NIRS</h2>
-        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Type of water
-            </dt>
-            <dd class="govuk-summary-list__value">
-              River
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Name of water feature
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Not given
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Appearance
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Cloudy or grey water<br>
-              A 'rainbow' film
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Substances (suspected)
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Oil<br />
-              Agricultural waste
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Smell
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Yes<br />
-              "Rotten eggs"
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Possible source
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Home Farm, Stalybridge is across the river and has been muckspreading
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Extent of pollution
-            </dt>
-            <dd class="govuk-summary-list__value">
-              <strong>Length:</strong> under 10m <br />
-              <strong>Width:</strong> covers river fully
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Dead fish reported
-            </dt>
-            <dd class="govuk-summary-list__value">
-              No
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Other information
-            </dt>
-            <dd class="govuk-summary-list__value">
-              This has been going on for months.
-            </dd>
-            <dd class="govuk-summary-list__actions">
-            </dd>
-          </div>
-        </dl>
-        <p><a href="#">Copy description to clipboard</a></p>
+      <div class="govuk-grid-column-full-from-desktop">
+        <h1 class="govuk-heading-l"><span class="govuk-caption-xl">Potential incident</span>
+        Water pollution</h1>
+        <h1 class="govuk-heading-l"><span class="govuk-caption-xl">Reported</span>
+        12 October 2023, 2:09pm</h1>
+
+        <div class="govuk-inset-text app-inset-text">
+          {% include "./includes/mnemonic-wp.html" %}
         </div>
+        {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+          {% set nirsRef %}
+          {{ govukInput({
+            id: "nirs-reference",
+            name: "nirs-reference",
+            spellcheck: false,
+            classes: "govuk-!-width-one-third",
+            label: {
+              text: "NIRS reference number"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set noEntry %}
+          {{ govukInput({
+            id: "noEntry",
+            name: "noEntry",
+            spellcheck: false,
+            label: {
+              text: "Reason"
+            }
+          }) }}
+          {% endset -%}
+
+
+        {% include "./includes/wp-summary-layers.html" %}
+
+        {% include "./includes/categorisation.html" %}
+
+        <!-- REMOVE BELOW HERE AS ICS STAFF WILL NOT BE CATEGORISING
         <h2 class="govuk-heading-l">Location</h2>
         <dl class="govuk-summary-list govuk-!-margin-bottom-9">
         <div class="govuk-summary-list__row">
@@ -216,7 +62,6 @@
           </dd>
         </div>
         </dl>
-
         <h2 class="govuk-heading-l">Category</h2>
         <p class="govuk-body govuk-hint">Give the category and reason for category given in NIRS.</p>
         <form class="form" action="#" method="post">
@@ -248,7 +93,7 @@
 
           {{ govukTextarea({
             name: "reason",
-            id: "reasn",
+            id: "reason",
             label: {
               text: "Reason for category",
               classes: "govuk-label--m",
@@ -256,6 +101,8 @@
             }
           }) }}
 
+        <h2 class="govuk-heading-l">Note</h2>
+        <form class="form" action="#" method="post">
         {{ govukTextarea({
           name: "note",
           id: "note",
@@ -269,25 +116,40 @@
           text: "Save note",
           classes: "govuk-button--secondary"
         }) }}
-
         </form>
-        <form action="../home" method="post" novalidate>
+        -->
+
+
+                {{ govukButton({
+                  text: "Save for later",
+                  classes: "govuk-button--secondary"
+                }) }}
+        <form action="success-NIRS" method="post" novalidate>
 
           {{ govukButton({
-            text: "Complete and close"
+            text: "Send to NIRS"
           }) }}
 
         </form>
-        <p>Marking complete will:</p>
-          <ul class="govuk-list govuk-list--bullet">
-             <li>save NIRS references or notes not already saved</li>
-             <li>remove the report from the list of reports to be looked at</li>
-             <li>mean it is not possible to make any further changes</li>
-          </ul>
+
         </div>
     </div>
   </main>
 </div>
 
 
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  let text = document.getElementById('myText').innerHTML;
+  const copyContent = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      console.log('Content copied to clipboard');
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+    }
+  }
+</script>
 {% endblock %}

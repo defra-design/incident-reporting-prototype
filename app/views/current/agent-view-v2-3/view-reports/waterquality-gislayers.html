@@ -46,7 +46,6 @@
 
         {% include "./includes/wp-summary-layers.html" %}
 
-
         {{ govukRadios ({
           name: "nirsEntry",
           fieldset: {
@@ -146,15 +145,10 @@
         <form action="success" method="post" novalidate>
 
           {{ govukButton({
-            text: "Complete and close"
+            text: "Send to NIRS"
           }) }}
 
         </form>
-        <p>Completing will:</p>
-          <ul class="govuk-list govuk-list--bullet">
-             <li>remove the report from the list of reports to be looked at</li>
-             <li>mean you cannot make any more changes</li>
-          </ul>
         </div>
     </div>
   </main>

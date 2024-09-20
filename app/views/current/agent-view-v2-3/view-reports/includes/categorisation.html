@@ -1,0 +1,49 @@
+<h2 class="govuk-heading-l">Category</h2>
+<p class="govuk-body govuk-hint">Select a category and reason for category. This will be added to NIRS details when you submit the report.</p>
+<form class="form" action="#" method="post">
+  {% from "govuk/components/radios/macro.njk" import govukRadios %}
+  {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+  {{ govukRadios({
+    classes: "govuk-radios govuk-radios--inline",
+    name: "incident-category",
+    items: [
+      {
+        value: "1",
+        html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Cat 1</span>"
+      },
+      {
+        value: "2",
+        html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Cat 2</span>"
+      },
+      {
+        value: "3",
+        html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Cat 3</span>"
+      },
+      {
+        value: "4",
+        html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Cat 4</span>"
+      }
+    ]
+  }) }}
+
+  {{ govukTextarea({
+    name: "reason",
+    id: "reasn",
+    label: {
+      text: "Reason for category",
+      classes: "govuk-label--m",
+      isPageHeading: true
+    }
+  }) }}
+
+  <h2 class="govuk-heading-l">Notes</h2>
+  <p class="govuk-body govuk-hint">Add any useful notes for Duty Officers or colleagues. This will be added to NIRS details when you submit the report.</p>
+    {{ govukTextarea({
+      name: "note",
+      id: "note",
+      label: {
+        text: "Add a note",
+        classes: "govuk-label--m"
+      }
+    }) }}
