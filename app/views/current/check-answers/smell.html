@@ -277,7 +277,6 @@
           },
           value: {
             text: data['source-postcode']
-
           }
         } if data['source-postcode']
 
@@ -321,7 +320,7 @@
               text: "Strength"
             },
             value: {
-              text: data['intensity'][text]
+              text: data['intensity']
             },
             actions: {
               items: [
@@ -389,7 +388,7 @@
           } if data['smell-details'],
           {
             key: {
-              text: "Source of pollution"
+              text: "Effect on daily life"
             },
             value: {
               text: data['waterquality-source-detail']
@@ -425,7 +424,7 @@
 
           {
             key: {
-              text: "Dead or distressed fish or animals nearby"
+              text: "Effect on health"
             },
             value: {
               text: data['deadfish']
