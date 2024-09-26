@@ -10,8 +10,8 @@
       <div class="govuk-grid-column-full-from-desktop">
         <h1 class="govuk-heading-l"><span class="govuk-caption-xl">Potential incident</span>
         Odour</h1>
-        <h1 class="govuk-heading-l"><span class="govuk-caption-xl">Reported</span>
-        12 October 2023, 2:09pm</h1>
+        <h2 class="govuk-heading-l"><span class="govuk-caption-xl">Reported</span>
+        12 October 2023, 2:09pm</h2>
 
         <div class="govuk-inset-text app-inset-text">
           {% include "../view-reports/includes/mnemonic-smell.html" %}
@@ -74,76 +74,6 @@
           ]
         }) }}
 
-        <!-- REMOVE BELOW HERE AS ICS STAFF WILL NOT BE CATEGORISING
-        <h2 class="govuk-heading-l">Location</h2>
-        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
-        <div class="govuk-summary-list__row">
-          <dd class="govuk-summary-list__value">
-            Birmingham<br>B5 4BU<br>52°28′39.72″N 1°53′39.04″W
-          </dd>
-          <dd class="govuk-summary-list__actions">
-            <a class="govuk-link" href="#">
-              See on map
-            </a>
-          </dd>
-        </div>
-        </dl>
-        <h2 class="govuk-heading-l">Category</h2>
-        <p class="govuk-body govuk-hint">Give the category and reason for category given in NIRS.</p>
-        <form class="form" action="#" method="post">
-          {% from "govuk/components/radios/macro.njk" import govukRadios %}
-          {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
-
-          {{ govukRadios({
-            classes: "govuk-radios govuk-radios--inline",
-            name: "incident-category",
-            items: [
-              {
-                value: "1",
-                html: "<span class='govuk-tag govuk-tag--red govuk-body-s'>Cat 1</span>"
-              },
-              {
-                value: "2",
-                html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Cat 2</span>"
-              },
-              {
-                value: "3",
-                html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Cat 3</span>"
-              },
-              {
-                value: "4",
-                html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Cat 4</span>"
-              }
-            ]
-          }) }}
-
-          {{ govukTextarea({
-            name: "reason",
-            id: "reason",
-            label: {
-              text: "Reason for category",
-              classes: "govuk-label--m",
-              isPageHeading: true
-            }
-          }) }}
-
-        <h2 class="govuk-heading-l">Note</h2>
-        <form class="form" action="#" method="post">
-        {{ govukTextarea({
-          name: "note",
-          id: "note",
-          label: {
-            text: "Add a note",
-            classes: "govuk-label--m"
-          }
-        }) }}
-
-        {{ govukButton({
-          text: "Save note",
-          classes: "govuk-button--secondary"
-        }) }}
-        </form>
-        -->
         <form action="../home" method="post" novalidate>
 
           {{ govukButton({
