@@ -1,0 +1,61 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Invite someone to report water pollution online" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: administrator",
+    serviceUrl: "/current/agent-view-v3-3/description"
+  }) }}
+{% endblock %}
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+  <div class="govuk-!-margin-top-3"></div>
+
+    <h1 class="govuk-heading-l">
+      {{pageName}}
+    </h1>
+   
+   <p class="govuk-body">Use this service to send someone a link and access code to report water pollution online.</p>
+
+  <p class="govuk-body">Enter either a mobile phone number or email address.</p>
+
+  <div class="govuk-!-margin-top-7"></div>
+
+  <div class="govuk-form-group govuk-!-margin-bottom-4">
+  <label class="govuk-label" for="event-name">
+    Mobile phone number
+  </label>
+  <input class="govuk-input govuk-input--width-10" id="event-name" name="eventName" type="text">
+  </div>
+
+  {{ govukButton({
+    text: "Send text invitation",
+    classes: "govuk-!-margin-top-0"
+  }) }}
+
+  <div class="govuk-!-margin-top-2"></div>
+
+  <div class="govuk-form-group govuk-!-margin-bottom-4">
+  <label class="govuk-label" for="event-name">
+    Email address
+  </label>
+  <input class="govuk-input govuk-!-width-one-half" id="event-name" name="eventName" type="text">
+  </div>
+
+  {{ govukButton({
+    text: "Send email invitation"
+  }) }}
+
+  </div>
+</div>
+
+{% endblock %}

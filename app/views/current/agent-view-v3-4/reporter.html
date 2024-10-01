@@ -161,6 +161,51 @@
       ]
     }) }}
 
+  {% set waterCompanyReport %}
+  {{ govukRadios({
+    classes: "govuk-radios--small",
+    name: "create-reporter-watercompanyname",
+    id: "create-reporter-watercompanyname",
+    value: data['create-reporter-watercompanyname'],
+    items: [
+      {
+        value: "Affinity Water Limited",
+        text: "Affinity Water Limited"
+      },
+      {
+        value: "Albion Water Ltd",
+        text: "Albion Water Ltd"
+      },
+      {
+        value: "Anglian Water Services Limited",
+        text: "Anglian Water Services Limited"
+      }
+    ]
+  }) }}
+  {% endset %}
+
+  {{ govukCheckboxes({
+    classes: "govuk-checkboxes--small",
+    name: "create-reporter-iswatercompany",
+    id: "create-reporter-iswatercompany",
+    values: data['create-reporter-iswatercompany'],
+      fieldset: {
+        legend: {
+          text: "Water company",
+          classes: "govuk-fieldset__legend--m"
+        }
+      },
+    items: [
+      {
+        value: "iswatercompany",
+        text: "Water company report",
+        conditional: {
+          html: waterCompanyReport
+        }
+      }
+    ]
+  }) }}
+
     </div>
   </div>
   {# /RIGHT COLUMN #}
