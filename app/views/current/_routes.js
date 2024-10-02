@@ -1068,6 +1068,9 @@ router.post("/agent-view-v3-4/checkreport", (req, res) => {
 
   let photos = req.session.data["create-reporter-photos"]
   let email = req.session.data["create-reporter-email"]
+  let isWaterCompany = req.session.data["create-reporter-iswatercompany"]
+  let waterCompanyName = req.session.data["create-reporter-watercompanyname"]
+  
 
   let gridref = req.session.data["create-location-gridref"]
 
@@ -1135,6 +1138,12 @@ router.post("/agent-view-v3-4/checkreport", (req, res) => {
       req.session.data.reporterError.push({
         text: "Enter an email address",
         href: "#create-reporter-email",
+      });
+    }
+    if ((isWaterCompany == "iswatercompany") & (!waterCompanyName)) {
+      req.session.data.reporterError.push({
+        text: "Select a water company",
+        href: "#create-reporter-watercompanyname",
       });
     }
     if (req.session.data.reporterError.length > []) {

@@ -127,11 +127,10 @@
 
     {% endcall %} 
 
-    <div class="govuk-!-padding-bottom-7"></div>
+    <div class="govuk-!-padding-bottom-8"></div>
 
-
-      {{ govukRadios({
-     classes: "govuk-radios--small",
+    {{ govukRadios({
+      classes: "govuk-radios--small",
       name: "create-reporter-photos",
       fieldset: {
         legend: {
@@ -154,45 +153,6 @@
         }
       ]
     }) }}
-
-  {% set waterCompanyReport %}
-  {{ govukRadios({
-    classes: "govuk-radios--small",
-    name: "create-reporter-watercompanyname",
-    id: "create-reporter-watercompanyname",
-    value: data['create-reporter-watercompanyname'],
-    items: [
-      {
-        value: "Affinity Water Limited",
-        text: "Affinity Water Limited"
-      },
-      {
-        value: "Albion Water Ltd",
-        text: "Albion Water Ltd"
-      },
-      {
-        value: "Anglian Water Services Limited",
-        text: "Anglian Water Services Limited"
-      },
-      {
-        value: "Bristol Water plc",
-        text: "Bristol Water plc"
-      },
-      {
-        value: "Cambridge Water Company plc",
-        text: "Cambridge Water Company plc"
-      },
-      {
-        value: "Dee Valley Water",
-        text: "Dee Valley Water"
-      },
-      {
-        value: "19 more...",
-        text: "19 more..."
-      }
-    ]
-  }) }}
-  {% endset %}
   
   </div>
   {# /LEFT COLUMN #}
@@ -203,24 +163,135 @@
     <div class="govuk-!-padding-bottom-9"></div>
     <div class="govuk-!-padding-bottom-8"></div>
 
-  {{ govukCheckboxes({
-    classes: "govuk-checkboxes--small",
-    name: "create-reporter-iswatercompany",
-    id: "create-reporter-iswatercompany",
-    values: data['create-reporter-iswatercompany'],
-    items: [
-      {
-        value: "iswatercompany",
-        text: "Water company report",
-        conditional: {
-          html: waterCompanyReport
+    {% set waterCompanyReport %}
+    {{ govukRadios({
+      classes: "govuk-radios--small",
+      name: "create-reporter-watercompanyname",
+      id: "create-reporter-watercompanyname",
+      value: data['create-reporter-watercompanyname'],
+      errorMessage: {
+      text: "Select a water company"
+      } if (data['create-reporter-iswatercompany']) and (not data['create-reporter-watercompanyname']),
+      items: [
+        {
+          value: "Affinity Water Limited",
+          text: "Affinity Water Limited"
+        },
+        {
+          value: "Albion Water Ltd",
+          text: "Albion Water Ltd"
+        },
+        {
+          value: "Anglian Water Services Limited",
+          text: "Anglian Water Services Limited"
+        },
+        {
+          value: "Bristol Water plc",
+          text: "Bristol Water plc"
+        },
+        {
+          value: "Cambridge Water Company plc",
+          text: "Cambridge Water Company plc"
+        },
+        {
+          value: "Dee Valley Water",
+          text: "Dee Valley Water"
+        },
+        {
+          value: "Dwr Cymru (Welsh water)",
+          text: "Dwr Cymru (Welsh water)"
+        },
+        {
+          value: "Essex & Suffolk Water plc",
+          text: "Essex & Suffolk Water plc"
+        },
+        {
+          value: "Hartlepool Water plc",
+          text: "Hartlepool Water plc"
+        },
+        {
+          value: "Northumbrian Water plc",
+          text: "Northumbrian Water plc"
+        },
+        {
+          value: "Portsmouth Water plc",
+          text: "Portsmouth Water plc"
+        },
+        {
+          value: "Sembcorp Bournemouth Water",
+          text: "Sembcorp Bournemouth Water"
+        },
+        {
+          value: "Severn Trent Water Ltd",
+          text: "Severn Trent Water Ltd"
+        },
+        {
+          value: "South East Water Ltd",
+          text: "South East Water Ltd"
+        },
+        {
+          value: "South Staffordshire Water plc",
+          text: "South Staffordshire Water plc"
+        },
+        {
+          value: "South West Water Ltd",
+          text: "South West Water Ltd"
+        },
+        {
+          value: "Southern Water Services Ltd",
+          text: "Southern Water Services Ltd"
+        },
+        {
+          value: "Sutton and East Surrey Water plc",
+          text: "Sutton and East Surrey Water plc"
+        },
+        {
+          value: "Thames Water Utilities Ltd",
+          text: "Thames Water Utilities Ltd"
+        },
+        {
+          value: "United Utilities Water Ltd",
+          text: "United Utilities Water Ltd"
+        },
+        {
+          value: "Veolia Water Central Ltd",
+          text: "Veolia Water Central Ltd"
+        },
+        {
+          value: "Veolia Water East Ltd",
+          text: "Veolia Water East Ltd"
+        },
+        {
+          value: "Veolia Water South East",
+          text: "Veolia Water South East"
+        },
+        {
+          value: "Wessex Water Service Ltd",
+          text: "Wessex Water Service Ltd"
+        },
+        {
+          value: "Yorkshire Water Services Ltd",
+          text: "Yorkshire Water Services Ltd"
         }
-      }
-    ]
-  }) }}
+      ]
+    }) }}
+    {% endset %}
 
-
-
+    {{ govukCheckboxes({
+      classes: "govuk-checkboxes--small",
+      name: "create-reporter-iswatercompany",
+      id: "create-reporter-iswatercompany",
+      values: data['create-reporter-iswatercompany'],
+      items: [
+        {
+          value: "iswatercompany",
+          text: "Water company report",
+          conditional: {
+            html: waterCompanyReport
+          }
+        }
+      ]
+    }) }}
 
     </div>
   </div>
