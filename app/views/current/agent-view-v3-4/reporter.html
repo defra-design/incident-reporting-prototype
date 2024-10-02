@@ -175,14 +175,14 @@
         <div class="govuk-radios--small" data-module="govuk-radios">
         
           <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="water-company" name="org-type" type="radio" value="water-company" onclick="ShowHideMe()">
+            <input class="govuk-radios__input" id="water-company" name="create-reporter-org-type" type="radio" value="water-company" onclick="ShowHideMe()" {% if data['create-reporter-org-type'] === 'water-company' %}checked{% endif %}>
             <label class="govuk-label govuk-radios__label" for="water-company">
               Water company
             </label>
           </div>
 
           <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="other-org" name="org-type" type="radio" value="other-org" onclick="ShowHideMe()">
+            <input class="govuk-radios__input" id="other-org" name="create-reporter-org-type" type="radio" value="other-org" onclick="ShowHideMe()" {% if data['create-reporter-org-type'] === 'other-org' %}checked{% endif %}>
             <label class="govuk-label govuk-radios__label" for="other-org">
               Other public organisation
             </label>
@@ -196,7 +196,7 @@
     </div>
 
  
-    <div class="govuk-!-padding-bottom-4"></div>
+    <div class="govuk-!-padding-bottom-3"></div>
 
     <div id="waterCompanyRadios" style="display: none;"> 
     {{ govukRadios({
