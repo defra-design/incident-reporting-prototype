@@ -127,16 +127,10 @@
 
     {% endcall %} 
 
-  </div>
-  {# /LEFT COLUMN #}
+    <div class="govuk-!-padding-bottom-7"></div>
 
-  {# RIGHT COLUMN #}
-  <div class="govuk-grid-column-one-half govuk-!-padding-left-7">
 
-    <div class="govuk-!-padding-bottom-9"></div>
-    <div class="govuk-!-padding-bottom-8"></div>
-
-    {{ govukRadios({
+      {{ govukRadios({
      classes: "govuk-radios--small",
       name: "create-reporter-photos",
       fieldset: {
@@ -179,22 +173,41 @@
       {
         value: "Anglian Water Services Limited",
         text: "Anglian Water Services Limited"
+      },
+      {
+        value: "Bristol Water plc",
+        text: "Bristol Water plc"
+      },
+      {
+        value: "Cambridge Water Company plc",
+        text: "Cambridge Water Company plc"
+      },
+      {
+        value: "Dee Valley Water",
+        text: "Dee Valley Water"
+      },
+      {
+        value: "19 more...",
+        text: "19 more..."
       }
     ]
   }) }}
   {% endset %}
+  
+  </div>
+  {# /LEFT COLUMN #}
+
+  {# RIGHT COLUMN #}
+  <div class="govuk-grid-column-one-half govuk-!-padding-left-7">
+
+    <div class="govuk-!-padding-bottom-9"></div>
+    <div class="govuk-!-padding-bottom-8"></div>
 
   {{ govukCheckboxes({
     classes: "govuk-checkboxes--small",
     name: "create-reporter-iswatercompany",
     id: "create-reporter-iswatercompany",
     values: data['create-reporter-iswatercompany'],
-      fieldset: {
-        legend: {
-          text: "Water company",
-          classes: "govuk-fieldset__legend--m"
-        }
-      },
     items: [
       {
         value: "iswatercompany",
@@ -205,6 +218,9 @@
       }
     ]
   }) }}
+
+
+
 
     </div>
   </div>

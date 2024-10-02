@@ -1,0 +1,244 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Reporter" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v3-3/description"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{{ data | log }}
+
+<div class="govuk-form-group">
+<form method="post">
+
+{# Buttons, navigation and error summary #}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <div class="button-container">
+      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
+        Cancel report
+      </button>
+      
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
+        Check report
+      </button>
+    </div>
+
+
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="description">
+      Incident description
+    </button>
+    <button type="submit" class="govuk-body pretendlink-currentpage govuk-!-margin-right-3" formaction="reporter">
+      Reporter
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="location">
+      Location of incident
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="date">
+      Date observed
+    </button>
+
+    <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
+
+    {% if (data.reporterError > []) and (not data['create-reporter-decline']) %}
+
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: data.reporterError,
+      classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+    }) }}
+    {% endif %}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+
+  {# LEFT COLUMN #}
+  <div class="govuk-grid-column-one-half">
+
+    {% call govukFieldset({
+      legend: {
+        text: pageName,
+        classes: "govuk-fieldset__legend--l govuk-!-padding-top-7 govuk-!-padding-bottom-4",
+        isPageHeading: true
+      }
+    }) %}
+
+    <p class="govuk-body">If the reporter does not want to give these details, leave blank.</p>
+
+    {{ govukInput({
+      id: "create-reporter-first-name",
+      name: "create-reporter-first-name",
+      label: {
+        text: "First name"
+      },
+      classes: "govuk-!-width-full",
+      value: data['create-reporter-first-name'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukInput({
+      id: "create-reporter-last-name",
+      name: "create-reporter-last-name",
+      label: {
+        text: "Last name"
+      },
+      classes: "govuk-!-width-full",
+      value: data['create-reporter-last-name'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukInput({
+      id: "create-reporter-email",
+      name: "create-reporter-email",
+      label: {
+        text: "Email"
+      },
+      errorMessage: {
+        text: "Enter an email address"
+        } if (data['create-reporter-photos'] == "Yes") and (not data['create-reporter-email']) and (data.reporterError > []),
+      classes: "govuk-!-width-full",
+      value: data['create-reporter-email'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukInput({
+      id: "create-reporter-phone",
+      name: "create-reporter-phone",
+      label: {
+        text: "Phone number"
+      },
+      classes: "govuk-input--width-10",
+      value: data['create-reporter-phone'],
+      autocomplete: "off"
+    }) }}
+
+    {% endcall %} 
+
+    <div class="govuk-!-padding-bottom-7"></div>
+
+
+      {{ govukRadios({
+     classes: "govuk-radios--small",
+      name: "create-reporter-photos",
+      fieldset: {
+        legend: {
+          text: "Has photos or videos of problem",
+          classes: "govuk-fieldset__legend--m"
+        }
+      },
+      value: data['create-reporter-photos'],
+      errorMessage: {
+      text: "Select reporter photo option"
+      } if (not data['create-reporter-photos']) and (data.reporterError > []),
+      items: [
+        {
+          value: "Yes",
+          text: "Yes — email must be provided"
+        },
+        {
+          value: "No",
+          text: "No"
+        }
+      ]
+    }) }}
+
+  {% set waterCompanyReport %}
+  {{ govukRadios({
+    classes: "govuk-radios--small",
+    name: "create-reporter-watercompanyname",
+    id: "create-reporter-watercompanyname",
+    value: data['create-reporter-watercompanyname'],
+    items: [
+      {
+        value: "Affinity Water Limited",
+        text: "Affinity Water Limited"
+      },
+      {
+        value: "Albion Water Ltd",
+        text: "Albion Water Ltd"
+      },
+      {
+        value: "Anglian Water Services Limited",
+        text: "Anglian Water Services Limited"
+      }
+    ]
+  }) }}
+  {% endset %}
+  
+  </div>
+  {# /LEFT COLUMN #}
+
+  {# RIGHT COLUMN #}
+  <div class="govuk-grid-column-one-half govuk-!-padding-left-7">
+
+    <div class="govuk-!-padding-bottom-9"></div>
+    <div class="govuk-!-padding-bottom-8"></div>
+
+  <h3 class="govuk-heading-m">Organisation report</h3>
+
+  {{ govukInput({
+    id: "orgName",
+    name: "orgName",
+    label: {
+      text: "Organisation name",
+      classes: "govuk-body"
+    },
+    value: data.orgName
+  }) }}
+
+  {{ govukCheckboxes({
+    classes: "govuk-checkboxes--small",
+    name: "create-reporter-iswatercompany",
+    id: "create-reporter-iswatercompany",
+    values: data['create-reporter-iswatercompany'],
+    items: [
+      {
+        value: "iswatercompany",
+        text: "Water company report",
+        conditional: {
+          html: waterCompanyReport
+        }
+      }
+    ]
+  }) }}
+
+  {# {{ govukCheckboxes({
+    classes: "govuk-checkboxes--small",
+    name: "create-reporter-iswatercompany",
+    id: "create-reporter-iswatercompany",
+    values: data['create-reporter-iswatercompany'],
+    items: [
+      {
+        value: "iswatercompany",
+        text: "Water company report",
+        conditional: {
+          html: waterCompanyReport
+        }
+      }
+    ]
+  }) }} #}
+
+
+    </div>
+  </div>
+  {# /RIGHT COLUMN #}
+
+</div>
+
+</form>
+<div>
+
+{% endblock %}
