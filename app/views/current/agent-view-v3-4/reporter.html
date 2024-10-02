@@ -162,11 +162,52 @@
 
     <div class="govuk-!-padding-bottom-9"></div>
     <div class="govuk-!-padding-bottom-8"></div>
+    
+    {#  #}
+    
+    <div class="govuk-form-group">
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+        <h1 class="govuk-fieldset__heading">
+        Organisation report
+        </h1>
+        </legend>
+        <div class="govuk-radios--small" data-module="govuk-radios">
+        
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="water-company" name="org-type" type="radio" value="water-company" onclick="ShowHideMe()">
+            <label class="govuk-label govuk-radios__label" for="water-company">
+              Water company
+            </label>
+          </div>
 
-    {% set waterCompanyReport %}
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="other-org" name="org-type" type="radio" value="other-org" onclick="ShowHideMe()">
+            <label class="govuk-label govuk-radios__label" for="other-org">
+              Other public organisation
+            </label>
+            <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+              For example the fire service or a local authority
+            </div>
+          </div>
+
+        </div>
+      </fieldset>
+    </div>
+
+ 
+    <div class="govuk-!-padding-bottom-4"></div>
+
+    <div id="waterCompanyRadios" style="display: none;"> 
     {{ govukRadios({
       classes: "govuk-radios--small",
       name: "create-reporter-watercompanyname",
+            fieldset: {
+        legend: {
+          text: "Select a water company",
+          classes: "govuk-fieldset__legend--s"
+        }
+      },
       id: "create-reporter-watercompanyname",
       value: data['create-reporter-watercompanyname'],
       errorMessage: {
@@ -275,23 +316,19 @@
         }
       ]
     }) }}
-    {% endset %}
+    </div>
 
-    {{ govukCheckboxes({
-      classes: "govuk-checkboxes--small",
-      name: "create-reporter-iswatercompany",
-      id: "create-reporter-iswatercompany",
-      values: data['create-reporter-iswatercompany'],
-      items: [
-        {
-          value: "iswatercompany",
-          text: "Water company report",
-          conditional: {
-            html: waterCompanyReport
-          }
-        }
-      ]
+    <div id="organisationInput" style="display: none;"> 
+    {{ govukInput({
+      id: "create-reporter-org-name",
+      name: "create-reporter-org-name",
+      label: {
+        text: "Organisation name",
+        classes: "govuk-fieldset__legend--s"
+      },
+      value: data['create-reporter-org-name']
     }) }}
+    </div>
 
     </div>
   </div>
@@ -301,5 +338,30 @@
 
 </form>
 <div>
+
+{% endblock %}
+
+
+{% block bodyEnd %}
+
+<script>
+  window.addEventListener('load', () => {
+    ShowHideMe()
+  })
+  function ShowHideMe() {
+    let waterCompanyRadios = document.getElementById("waterCompanyRadios");
+    let organisationInput = document.getElementById("organisationInput");
+
+    if(document.getElementById("water-company").checked) {
+      waterCompanyRadios.style.display = "block";
+      organisationInput.style.display = "none";
+    }
+    else if(document.getElementById("other-org").checked) {
+      waterCompanyRadios.style.display = "none";
+      organisationInput.style.display = "block";
+    }
+  }
+</script>
+
 
 {% endblock %}

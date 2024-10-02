@@ -107,6 +107,15 @@
     rows: [
       {
         key: {
+          text: "Water company report"
+        },
+        value: {
+          text: data["create-reporter-watercompanyname"]
+        }
+      } if data["create-reporter-iswatercompany"],
+
+      {
+        key: {
           text: "First name"
         },
         value: {
