@@ -107,13 +107,22 @@
     rows: [
       {
         key: {
-          text: "Water company report"
+          text: "Water company name"
         },
         value: {
           text: data["create-reporter-watercompanyname"]
         }
-      } if data["create-reporter-iswatercompany"],
+      } if ((data["create-reporter-org-type"] == "water-company") and (data["create-reporter-watercompanyname"])),
 
+      {
+        key: {
+          text: "Organisation name"
+        },
+        value: {
+          text: data["create-reporter-org-name"]
+        }
+      } if ((data["create-reporter-org-type"] == "other-org") and (data["create-reporter-org-name"])),
+ 
       {
         key: {
           text: "First name"

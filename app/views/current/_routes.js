@@ -1068,10 +1068,10 @@ router.post("/agent-view-v3-4/checkreport", (req, res) => {
 
   let photos = req.session.data["create-reporter-photos"]
   let email = req.session.data["create-reporter-email"]
-  let isWaterCompany = req.session.data["create-reporter-iswatercompany"]
+  let orgType = req.session.data["create-reporter-org-type"]
   let waterCompanyName = req.session.data["create-reporter-watercompanyname"]
+  let organisationName = req.session.data["create-reporter-org-name"]
   
-
   let gridref = req.session.data["create-location-gridref"]
 
   let dateObserved = req.session.data["create-date-observed-choice"]
@@ -1140,10 +1140,16 @@ router.post("/agent-view-v3-4/checkreport", (req, res) => {
         href: "#create-reporter-email",
       });
     }
-    if ((isWaterCompany == "iswatercompany") & (!waterCompanyName)) {
+    if ((orgType == "water-company") & (!waterCompanyName)) {
       req.session.data.reporterError.push({
         text: "Select a water company",
         href: "#create-reporter-watercompanyname",
+      });
+    }
+    if ((orgType == "other-org") & (!organisationName)) {
+      req.session.data.reporterError.push({
+        text: "Enter an organisation name",
+        href: "#create-reporter-org-name",
       });
     }
     if (req.session.data.reporterError.length > []) {

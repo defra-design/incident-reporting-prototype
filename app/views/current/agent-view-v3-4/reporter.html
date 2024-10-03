@@ -167,7 +167,7 @@
       <fieldset class="govuk-fieldset">
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
         <h1 class="govuk-fieldset__heading">
-        Organisation report
+        External organisation report
         </h1>
         </legend>
 
@@ -209,7 +209,7 @@
       name: "create-reporter-watercompanyname",
             fieldset: {
         legend: {
-          text: "Select a water company",
+          text: "Water company name",
           classes: "govuk-fieldset__legend--s"
         }
       },
@@ -217,7 +217,7 @@
       value: data['create-reporter-watercompanyname'],
       errorMessage: {
       text: "Select a water company"
-      } if (data['create-reporter-iswatercompany']) and (not data['create-reporter-watercompanyname']),
+      } if (data['create-reporter-org-type'] == "water-company") and (not data['create-reporter-watercompanyname']) and (data.reporterError > []),
       items: [
         {
           value: "Affinity Water Limited",
@@ -327,11 +327,14 @@
     {{ govukInput({
       id: "create-reporter-org-name",
       name: "create-reporter-org-name",
+      value: data['create-reporter-org-name'],
+      errorMessage: {
+        text: "Enter an organisation name"
+        } if (data['create-reporter-org-type'] == "other-org") and (not data['create-reporter-org-name']) and (data.reporterError > []),
       label: {
         text: "Organisation name",
         classes: "govuk-fieldset__legend--s"
-      },
-      value: data['create-reporter-org-name']
+      }
     }) }}
     </div>
 
@@ -363,6 +366,7 @@
     if (checkboxOtherOrg.checked) checkboxWaterCompany.checked = false
     ShowHideMe()
   })
+
   function ShowHideMe() {
     let waterCompanyRadios = document.getElementById("waterCompanyRadios");
     let organisationInput = document.getElementById("organisationInput");
