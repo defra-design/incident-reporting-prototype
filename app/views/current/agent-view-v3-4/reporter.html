@@ -350,7 +350,17 @@
 {% block bodyEnd %}
 
 <script>
+  const checkboxWaterCompany = document.getElementById("water-company")
+  const checkboxOtherOrg = document.getElementById("other-org")
   window.addEventListener('load', () => {
+    ShowHideMe()
+  })
+  checkboxWaterCompany.addEventListener('change', () => {
+    if (checkboxWaterCompany.checked) checkboxOtherOrg.checked = false
+    ShowHideMe()
+  })
+  checkboxOtherOrg.addEventListener('change', () => {
+    if (checkboxOtherOrg.checked) checkboxWaterCompany.checked = false
     ShowHideMe()
   })
   function ShowHideMe() {
