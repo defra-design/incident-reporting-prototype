@@ -126,7 +126,7 @@
         </div>
         <div class="govuk-radios__divider">or</div>
         <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-date-observed-choice-notknown" name="create-date-observed-choice" type="radio" value="Not known" onclick="ShowHideMe()">
+          <input class="govuk-radios__input" id="create-date-observed-choice-notknown" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-notknown" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-notknown' %}checked{% endif %}>
           <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-notknown">
             Not known
           </label>
@@ -161,7 +161,7 @@
         </div>
         <div class="govuk-radios__divider">or</div>
         <div class="govuk-radios__item">
-          <input class="govuk-radios__input" id="create-date-observed-choice-notknown" name="create-date-observed-choice" type="radio" value="Not known" onclick="ShowHideMe()">
+          <input class="govuk-radios__input" id="create-date-observed-choice-notknown" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-notknown" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-notknown' %}checked{% endif %}>
           <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-notknown">
             Not known
           </label>
