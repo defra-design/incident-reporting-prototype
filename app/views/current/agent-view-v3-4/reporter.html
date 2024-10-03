@@ -189,7 +189,7 @@
                 checked
               {% endif %}>
             <label class="govuk-label govuk-checkboxes__label" for="other-org">
-              Other public organisation
+              Public organisation
             </label>
             <div id="signIn-item-hint" class="govuk-hint govuk-checkboxes__hint">
               For example the fire service or a local authority
@@ -361,9 +361,13 @@
       waterCompanyRadios.style.display = "block";
       organisationInput.style.display = "none";
     }
-    else if(document.getElementById("other-org").checked) {
+    if(document.getElementById("other-org").checked) {
       waterCompanyRadios.style.display = "none";
       organisationInput.style.display = "block";
+    }
+    else if((!document.getElementById("water-company").checked) && (!document.getElementById("other-org").checked)) {
+      waterCompanyRadios.style.display = "none";
+      organisationInput.style.display = "none";
     }
   }
 </script>
