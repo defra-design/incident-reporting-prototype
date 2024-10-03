@@ -162,9 +162,7 @@
 
     <div class="govuk-!-padding-bottom-9"></div>
     <div class="govuk-!-padding-bottom-8"></div>
-    
-    {#  #}
-    
+        
     <div class="govuk-form-group">
       <fieldset class="govuk-fieldset">
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
@@ -172,21 +170,28 @@
         Organisation report
         </h1>
         </legend>
-        <div class="govuk-radios--small" data-module="govuk-radios">
+
+        <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
         
-          <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="water-company" name="create-reporter-org-type" type="radio" value="water-company" onclick="ShowHideMe()" {% if data['create-reporter-org-type'] === 'water-company' %}checked{% endif %}>
-            <label class="govuk-label govuk-radios__label" for="water-company">
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="water-company" name="create-reporter-org-type" type="checkbox" value="water-company" onclick="ShowHideMe()" 
+              {% if (data['create-reporter-org-type'] === 'water-company') %}
+                checked
+              {% endif %}>
+            <label class="govuk-label govuk-checkboxes__label" for="water-company">
               Water company
             </label>
           </div>
 
-          <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="other-org" name="create-reporter-org-type" type="radio" value="other-org" onclick="ShowHideMe()" {% if data['create-reporter-org-type'] === 'other-org' %}checked{% endif %}>
-            <label class="govuk-label govuk-radios__label" for="other-org">
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="other-org" name="create-reporter-org-type" type="checkbox" value="other-org" onclick="ShowHideMe()" 
+              {% if data['create-reporter-org-type'] === 'other-org' %}
+                checked
+              {% endif %}>
+            <label class="govuk-label govuk-checkboxes__label" for="other-org">
               Other public organisation
             </label>
-            <div id="signIn-item-hint" class="govuk-hint govuk-radios__hint">
+            <div id="signIn-item-hint" class="govuk-hint govuk-checkboxes__hint">
               For example the fire service or a local authority
             </div>
           </div>
