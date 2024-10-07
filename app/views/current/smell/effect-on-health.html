@@ -8,8 +8,9 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
-
+      <h1 class="govuk-heading-l">
+        Did the smell cause any of these health problems{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
+      </h1>
       <form class="form" action="../effect-on-health-answer" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
@@ -28,13 +29,6 @@
 
           {{ govukCheckboxes ({
             name: "symptoms",
-            fieldset: {
-              legend: {
-                text: "Did the smell cause any of these health problems?",
-                isPageHeading: true,
-                classes: "govuk-fieldset__legend--l"
-              }
-            },
             items: [
             {
               value: "Headache",

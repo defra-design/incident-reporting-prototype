@@ -12,7 +12,7 @@
         {% if (data['current']=='yes') %}
         Is the smell noticeable indoors?
         {% else %}
-        Was the smell noticeable indoors?
+        Was the smell noticeable indoors{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
         {% endif %}
       </h1>
       <form class="form" action="clothing" method="post">
