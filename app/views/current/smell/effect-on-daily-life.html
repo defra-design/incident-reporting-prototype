@@ -8,6 +8,9 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">
+      Did you do any of the following because of the smell{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
+    </h1>
     <form class="form" action="effect-on-health" method="post">
 
       {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
@@ -48,14 +51,7 @@
 
         {{ govukCheckboxes({
           classes: "govuk-checkboxes",
-          name: "distinct",
-          fieldset: {
-            legend: {
-            text: "Did you do any of the following because of the smell?",
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
-            }
-          },
+          name: "actions",
           items: [
           {
             value: "leave",
