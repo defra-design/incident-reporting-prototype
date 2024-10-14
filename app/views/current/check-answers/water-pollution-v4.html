@@ -1,0 +1,314 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Check your answers – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set locationMap %}
+<img src="/public/images/map-CYA.png" alt="" width="100%">
+{% endset %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds-from-desktop">
+
+      {# Hard coded design for v4 https://incidentreportingdesignhistory-db087c8fa213.herokuapp.com/citizen/water-pollution/v4#}
+
+      <h1 class="govuk-heading-l">
+        Check your answers before sending your report
+      </h1>
+      
+      
+      {# Your details #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Your details</h2>
+      {{ govukSummaryList({
+        rows: [
+
+          {
+            key: {
+              text: "Name"
+            },
+            value: {
+              text: "Bob Walker"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Name"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Phone number"
+            },
+            value: {
+              text: "07803 123456"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Phone number"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Email address"
+            },
+            value: {
+              text: "bob@gmail.com"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Email address"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Images or videos available"
+            },
+            value: {
+              text: "Yes"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Images or videos available"
+                }
+              ]
+            }
+          }
+
+        ]
+      }) }}
+
+
+      {# Location and size of pollution #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Location and size of pollution</h2>
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
+        rows: [
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: "River"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Location",
+              classes: "vertical-align-top"
+            },
+            value: {
+              html: locationMap
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "/current/water-pollution/select-location-method",
+                  text: "Change",
+                  visuallyHiddenText: "Location"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Less than 10m in size"
+            },
+            value: {
+              text: "No"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "More than 10m in size"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Size (estimated)"
+            },
+            value: {
+              text: "10 to 100 metres"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Size of the pollution"
+                }
+              ]
+            }
+          }
+
+        ]
+      }) }}
+
+      
+      {# About the pollution #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the pollution</h2>
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-6",
+        rows: [
+
+          {
+            key: {
+              text: "When did you see the pollution?"
+            },
+            value: {
+              text: "Today at 15:00pm"
+
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "When did you see the pollution"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "What do you think the pollution is?"
+            },
+            value: {
+              html: '<p>Sewage<br>Refuse or rubbish</p>'
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "What do you think is in the water"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "What does the pollution look like?"
+            },
+            value: {
+              html: '<p>A foam or scum<br>Something else – thick dark brown slime</p>'
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "What does the pollution look like"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Do you know where the pollution is coming from?"
+            },
+            value: {
+              text: "Yes – nearby farm has been muck spreading"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Do you know where the pollution is coming from"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Have you seen any dead fish or animals?"
+            },
+            value: {
+              text: "Yes – about 5 dead trout"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Have you seen any dead fish or animals"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Anything else"
+            },
+            value: {
+              text: "This is a regular occurance every autumn and something I report on a regular basis"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Anything else"
+                }
+              ]
+            }
+          }
+
+        ]
+      }) }}
+
+
+      <form action="/current/outcomes/success" method="post" novalidate>
+
+      {{ govukButton({
+        text: "Finish and send report"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
