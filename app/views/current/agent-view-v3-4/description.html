@@ -434,7 +434,7 @@
         text: "Enter the time the email was received"
         },
       hint: {
-        text: "For example, 9:30am or 2:55pm."
+        text: "For example, 09:30 or 18:45."
       }
     }) }}
 
@@ -452,7 +452,7 @@
         classes: "govuk-fieldset__legend--s"
       },
       hint: {
-        text: "For example, 9:30am or 2:55pm."
+        text: "For example, 09:30 or 18:45."
       }
     }) }}
 
@@ -500,22 +500,20 @@
     text: "Select an incident type"
     } if (not data['create-type']) and (data.descriptionError),
     items: [
-    {
-      value: "Water pollution",
-      text: "Water pollution, including sewage"
-    },
-    {
-      value: "Odour",
-      text: "Odour (unpleasant smell)"
-    },
-    {
-      value: "Blockage in a watercourse",
-      text: "Blockage in a watercourse"
-    }
+      {
+        value: "Water pollution",
+        text: "Water pollution, including sewage"
+      },
+      {
+        value: "Odour",
+        text: "Odour (unpleasant smell)"
+      },
+      {
+        value: "Blockage in a watercourse",
+        text: "Blockage in a watercourse"
+      }
     ]
   }) }}
-
-  {# <p><a href="description-showall" class="govuk-link">Show all incident types</a></p> #}
 
   <form method="post">
     <button type="submit" class="govuk-body pretendlink" formaction="description-showall">
