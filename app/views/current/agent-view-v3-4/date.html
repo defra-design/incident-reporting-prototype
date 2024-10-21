@@ -124,13 +124,13 @@
             Before then
           </label>
         </div>
-        <div class="govuk-radios__divider">or</div>
+        {# <div class="govuk-radios__divider">or</div>
         <div class="govuk-radios__item">
           <input class="govuk-radios__input" id="create-date-observed-choice-notknown" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-notknown" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-notknown' %}checked{% endif %}>
           <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-notknown">
             Not known
           </label>
-        </div>
+        </div> #}
       </div>
       
     </fieldset>
@@ -159,13 +159,13 @@
             Before then
           </label>
         </div>
-        <div class="govuk-radios__divider">or</div>
+        {# <div class="govuk-radios__divider">or</div>
         <div class="govuk-radios__item">
           <input class="govuk-radios__input" id="create-date-observed-choice-notknown" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-notknown" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-notknown' %}checked{% endif %}>
           <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-notknown">
             Not known
           </label>
-        </div>
+        </div> #}
       </div>
       
     </fieldset>
@@ -203,7 +203,7 @@
           text: "Time (approximate)"
         },
         hint: {
-          text: "For example, 9:30am or 2:55pm."
+          text: "For example, 09:30 or 18:45."
         },
         autocomplete: "off"
       }) }}
@@ -228,7 +228,7 @@
         }
       },
       errorMessage: {
-        text: "Enter the day the email was received"
+        text: "Enter a day"
         },
       items: [
         {
@@ -267,7 +267,7 @@
         }
       },
       errorMessage: {
-        text: "Enter the month the email was received"
+        text: "Enter a month"
         },
       items: [
         {
@@ -306,7 +306,7 @@
         }
       },
       errorMessage: {
-        text: "Enter the year the email was received"
+        text: "Enter a year"
         },
       items: [
         {
@@ -345,7 +345,7 @@
         }
       },
       errorMessage: {
-        text: "Enter the day and month the email was received"
+        text: "Enter a day and month"
         },
       items: [
         {
@@ -384,7 +384,7 @@
         }
       },
       errorMessage: {
-        text: "Enter the month and year the email was received"
+        text: "Enter a month and year"
         },
       items: [
         {
@@ -423,7 +423,7 @@
         }
       },
       errorMessage: {
-        text: "Enter the day and year the email was received"
+        text: "Enter a day and year"
         },
       items: [
         {
@@ -462,7 +462,7 @@
         }
       },
       errorMessage: {
-        text: "Enter the day, month and year the email was received"
+        text: "Enter a day, month and year"
         },
       items: [
         {
@@ -540,10 +540,10 @@
         classes: "govuk-fieldset__legend--s"
       },
       errorMessage: {
-        text: "Enter the time the email was received"
+        text: "Enter a time"
         },
       hint: {
-        text: "For example, 9:30am or 2:55pm."
+       text: "For example, 09:30 or 18:45."
       }
     }) }}
 
@@ -561,7 +561,7 @@
         classes: "govuk-fieldset__legend--s"
       },
       hint: {
-        text: "For example, 9:30am or 2:55pm."
+        text: "For example, 09:30 or 18:45."
       }
     }) }}
 
