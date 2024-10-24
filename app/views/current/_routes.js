@@ -516,7 +516,7 @@ router.post("/agent-view-v3-1/description", (req, res) => {
   }
   else {
     res.redirect('description-showall')
-  } 
+  }
 });
 
 // Validation on "Check report" button click:
@@ -524,7 +524,7 @@ router.post("/agent-view-v3-1/checkreport", (req, res) => {
 
   let description = req.session.data["create-description"]
   let type = req.session.data["create-type"]
-  
+
   let firstName = req.session.data["create-reporter-first-name"]
   let lastName = req.session.data["create-reporter-last-name"]
   let email = req.session.data["create-reporter-email"]
@@ -659,7 +659,7 @@ router.post("/agent-view-v3-2/description", (req, res) => {
   }
   else {
     res.redirect('description-showall')
-  } 
+  }
 });
 
 // Validation on "Check report" v 3.2 button click:
@@ -764,13 +764,13 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
           text: "Enter a grid reference",
           href: "#create-location-gridref",
         });
-      } 
+      }
       if ((locationChoice == "Address") & ((!postcode) || (!firstLineAddress))) {
         req.session.data.locationError.push({
           text: "Enter an address",
           href: "#create-location-postcode",
         });
-      } 
+      }
       if (req.session.data.locationError.length > []) {
         res.redirect("location");
       } else {
@@ -787,38 +787,38 @@ router.post("/agent-view-v3-2/checkreport", (req, res) => {
             text: "Enter a time",
             href: "#create-date-observed-todaytime",
           });
-        } 
+        }
         if ((dateObserved == "Yesterday") & (!yesterdayTime)) {
           req.session.data.dateError.push({
             text: "Enter a time",
             href: "#create-date-observed-yesterdaytime",
           });
-        } 
+        }
         if ((dateObserved == "Before then") & (!otherdateDay)) {
           req.session.data.dateError.push({
             text: "Enter a day",
             href: "#create-date-observed-otherdate-day",
           });
-        } 
+        }
         if ((dateObserved == "Before then") & (!otherdateMonth)) {
           req.session.data.dateError.push({
             text: "Enter a month",
             href: "#create-date-observed-otherdate-month",
           });
-        } 
+        }
         if ((dateObserved == "Before then") & (!otherdateYear)) {
           req.session.data.dateError.push({
             text: "Enter a year",
             href: "#create-date-observed-otherdate-year",
           });
-        } 
+        }
 
         if ((dateObserved == "Before then") & (!otherdateTime)) {
           req.session.data.dateError.push({
             text: "Enter a time",
             href: "#create-date-observed-otherdate-time",
           });
-        } 
+        }
         if (req.session.data.dateError.length > []) {
           res.redirect("date");
         } else {
@@ -853,7 +853,7 @@ router.post("/agent-view-v3-3/description", (req, res) => {
   }
   else {
     res.redirect('description-showall')
-  } 
+  }
 });
 
 // Validation on "Check report" v 3.3 button click:
@@ -957,13 +957,13 @@ router.post("/agent-view-v3-3/checkreport", (req, res) => {
           text: "Enter a grid reference",
           href: "#create-location-gridref",
         });
-      } 
+      }
       if ((locationChoice == "create-location-choice-address") & (!postcode)) {
         req.session.data.locationError.push({
           text: "Enter a postcode",
           href: "#create-location-postcode",
         });
-      } 
+      }
       if ((locationChoice == "create-location-choice-address") & (!firstLineAddress)) {
         req.session.data.locationError.push({
           text: "Enter first line of address",
@@ -986,37 +986,37 @@ router.post("/agent-view-v3-3/checkreport", (req, res) => {
             text: "Enter a time",
             href: "#create-date-observed-time",
           });
-        } 
+        }
         if ((dateObserved == "create-date-observed-choice-yesterdaytime") & (!todayOrYesterdayTime)) {
           req.session.data.dateError.push({
             text: "Enter a time",
             href: "#create-date-observed-time",
           });
-        } 
+        }
         if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateDay)) {
           req.session.data.dateError.push({
             text: "Enter a day",
             href: "#create-date-observed-otherdate-day",
           });
-        } 
+        }
         if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateMonth)) {
           req.session.data.dateError.push({
             text: "Enter a month",
             href: "#create-date-observed-otherdate-month",
           });
-        } 
+        }
         if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateYear)) {
           req.session.data.dateError.push({
             text: "Enter a year",
             href: "#create-date-observed-otherdate-year",
           });
-        } 
+        }
         if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateTime)) {
           req.session.data.dateError.push({
             text: "Enter a time",
             href: "#create-date-observed-otherdate-time",
           });
-        } 
+        }
         if (req.session.data.dateError.length > []) {
           res.redirect("date");
         } else {
@@ -1052,7 +1052,7 @@ router.post("/agent-view-v3-4/description", (req, res) => {
   }
   else {
     res.redirect('description-showall')
-  } 
+  }
 });
 
 // Validation on "Check report" v 3.4 button click:
@@ -1071,7 +1071,7 @@ router.post("/agent-view-v3-4/checkreport", (req, res) => {
   let orgType = req.session.data["create-reporter-org-type"]
   let waterCompanyName = req.session.data["create-reporter-watercompanyname"]
   let organisationName = req.session.data["create-reporter-org-name"]
-  
+
   let gridref = req.session.data["create-location-gridref"]
 
   let dateObserved = req.session.data["create-date-observed-choice"]
@@ -1130,7 +1130,7 @@ router.post("/agent-view-v3-4/checkreport", (req, res) => {
     // Reporter validation
     if (!photos) {
       req.session.data.reporterError.push({
-        text: "Select reporter photo option",
+        text: "Select 'yes' if reporter has photos or videos",
         href: "#create-reporter-photos",
       });
     }
@@ -1178,37 +1178,37 @@ router.post("/agent-view-v3-4/checkreport", (req, res) => {
             text: "Enter a time",
             href: "#create-date-observed-time",
           });
-        } 
+        }
         if ((dateObserved == "create-date-observed-choice-yesterdaytime") & (!todayOrYesterdayTime)) {
           req.session.data.dateError.push({
             text: "Enter a time",
             href: "#create-date-observed-time",
           });
-        } 
+        }
         if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateDay)) {
           req.session.data.dateError.push({
             text: "Enter a day",
             href: "#create-date-observed-otherdate-day",
           });
-        } 
+        }
         if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateMonth)) {
           req.session.data.dateError.push({
             text: "Enter a month",
             href: "#create-date-observed-otherdate-month",
           });
-        } 
+        }
         if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateYear)) {
           req.session.data.dateError.push({
             text: "Enter a year",
             href: "#create-date-observed-otherdate-year",
           });
-        } 
+        }
         if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateTime)) {
           req.session.data.dateError.push({
             text: "Enter a time",
             href: "#create-date-observed-otherdate-time",
           });
-        } 
+        }
         if (req.session.data.dateError.length > []) {
           res.redirect("date");
         } else {
@@ -1296,16 +1296,16 @@ router.post("/agent-view-v4/details-showall", (req, res) => {
 
 
 // shows all requests in console
-router.use((req, res, next) => {    
-  const log = {  
-    method: req.method,  
-    url: req.originalUrl,  
-    data: req.session.data  
-  }  
-  console.log(JSON.stringify(log, null, 2))  
- 
-next()  
-}) 
+router.use((req, res, next) => {
+  const log = {
+    method: req.method,
+    url: req.originalUrl,
+    data: req.session.data
+  }
+  console.log(JSON.stringify(log, null, 2))
+
+next()
+})
 
 
 module.exports = router
