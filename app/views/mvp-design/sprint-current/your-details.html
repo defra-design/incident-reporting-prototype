@@ -1,0 +1,18 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  Your details - {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        Your details
+      </h1>
+      {% include "./includes/your-details-form.html" %}
+    </div>
+  </div>
+
+{% endblock %}
