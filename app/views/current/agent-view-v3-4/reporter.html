@@ -6,14 +6,6 @@
 
 {% set pageName = "Reporter" %}
 
-{% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v3-4/description"
-  }) }}
-{% endblock %}
-
 {% block content %}
 
 {{ data | log }}

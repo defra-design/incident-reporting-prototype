@@ -2,6 +2,11 @@
 	padding-top: 16px;
 }
 
+.header-container {
+	display: flex;
+	justify-content: space-between;
+}
+
 .button-container {
 	display: flex;
 	justify-content: flex-end;
