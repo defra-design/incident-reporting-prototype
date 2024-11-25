@@ -4,7 +4,7 @@
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Report submitted" %}
+{% set pageName = "Report sent" %}
 
 {% block content %}
 
@@ -14,13 +14,14 @@
   <div class="govuk-grid-column-three-quarters">
 
     {% set panelHtml %}
-      <p class="govuk-body-l govuk-!-margin-top-7" style="color: white;">This incident has been added to NIRS.<br>Reference: 0240-0302</p>
+      <p class="govuk-body-l govuk-!-margin-top-7" style="color: white;">Your report of water pollution has been added to NIRS.<br>Reference: 0240-0302</p>
     {% endset %}
 
     {{ govukPanel({
-      titleText: "Report of " + data["create-type"] | lower + " submitted",
+      titleText: "Report submitted",
       classes: "govuk-heading-s govuk-!-padding-bottom-3",
-      html: panelHtml
+      html: "<p class='govuk-body-l govuk-!-margin-top-7' style='color: white;'>Your report of " + data["create-type"] | lower + " has been added to NIRS.<br>Reference: 0240-0302"
+
     }) }}
 
     <form novalidate method="post">
