@@ -8,10 +8,13 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+      {% set panelHtml %}
+        <p class="govuk-body-l govuk-!-margin-bottom-0" style="color: white;">Reference WP-5892-7346</p>
+      {% endset %}
 
       {{ govukPanel({
-        titleText: "Report complete",
-        html: "Reference number <br><br>EAJ2123F"
+        titleText: "Report sent",
+        html: panelHtml
       }) }}
 
 
