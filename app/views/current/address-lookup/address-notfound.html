@@ -1,0 +1,16 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  No address found – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+<h1 class="govuk-heading-l">No address found</h1>
+<p>We could not find an address that matches "{{data['search-postcode']}}" and "{{data['searchString']}}". You can search again or enter the address manually.</p>
+<p><a href="address-search">Search again</a></p>
+<p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link">Enter address manually</a></p>
+</div>
+
+{% endblock %}
