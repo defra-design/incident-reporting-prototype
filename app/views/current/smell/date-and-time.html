@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  When did the smell start – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -10,7 +10,7 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
         {% if (data['recurring']=='yes') %}
-        When did the smell start, this time?
+        When did the smell start, on this occasion?
         {% else %}
         When did the smell start?
         {% endif %}
@@ -139,13 +139,6 @@
             text: "Yesterday",
             conditional: {
                 html: timeHtml
-                }
-          },
-          {
-            value: "thisweek",
-            text: "In the last week",
-            conditional: {
-                html: otherHtml
                 }
           },
           {
