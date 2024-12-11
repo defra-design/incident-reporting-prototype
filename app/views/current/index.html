@@ -44,6 +44,12 @@
                     Report a smell
                   </label>
                 </div>
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="scen4" name="choose-account" type="radio" value="scen4">
+                  <label class="govuk-label govuk-radios__label whitelettering" for="scen4">
+                    Report illegal fishing
+                  </label>
+                </div>
 
                 <p>&nbsp;</p>
                 <hr/>
@@ -122,6 +128,9 @@
 
             if(scen3.checked==true)
             ogdLinks.href = "index-smell";
+
+            if(scen4.checked==true)
+            ogdLinks.href = "index-fishing";
 
             if(scen15.checked==true)
             ogdLinks.href = "agent-view-v2-3/view-reports/waterquality";
