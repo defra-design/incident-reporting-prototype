@@ -4,13 +4,6 @@
   {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
-{% endblock %}
-
 {% block content %}
 
   <div class="govuk-grid-row">
@@ -20,13 +13,31 @@
         Where are people fishing illegally?
       </h1>
       <div id="location-hint" class="govuk-hint">
-        Choose how you'd prefer to give the location.
+        Choose how you want to give the location.
       </div>
-    <form class="form" action="../location-map-or-desc" method="post">
+      <form class="form" action="../location-option" method="post">
       <!-- default incidentType in case skips the first page -->
       <input type="hidden" id="incidentType" name="incidentType" value="fishing">
 
-        {% include "../includes/location-map-desc-form.html" %}
+
+    {{ govukRadios({
+      classes: "govuk-radios",
+      name: "location-option",
+      items: [
+        {
+          value: "map",
+          text: "Mark the location on an online map"
+        },
+        {
+          value: "desc",
+          text: "Describe the location"
+        }
+      ]
+    }) }}
+
+    {{ govukButton({
+      text: "Continue"
+    }) }}
 
     </form>
 

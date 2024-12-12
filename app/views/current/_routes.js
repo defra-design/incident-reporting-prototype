@@ -5,6 +5,11 @@
 const express = require('express')
 const router = express.Router()
 
+
+// fishing routes
+require("./routes/fishing")(router);
+
+
 router.post('/incident-type-answer', function (req, res) {
 
   var incidenttype = req.session.data['incident-type']
