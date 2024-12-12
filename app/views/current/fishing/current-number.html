@@ -1,0 +1,49 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="description" method="post">
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "current-number",
+        fieldset: {
+          legend: {
+            text: "How many people are there?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "one",
+            text: "One"
+          },
+          {
+            value: "two",
+            text: "Two"
+          },
+          {
+            value: "three",
+            text: "Three or more"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

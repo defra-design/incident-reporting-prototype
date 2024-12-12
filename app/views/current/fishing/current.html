@@ -4,81 +4,42 @@
   Question page template – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
-{% endblock %}
-
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="description" method="post">
-      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+      <form class="form" action="../current" method="post">
 
-      {% set howmanyHtml %}
-      {{ govukRadios({
-        classes: "govuk-radios",
-        name: "anglers-number",
-        fieldset: {
-          legend: {
-            text: "How many people are there?",
-            classes: "govuk-fieldset__legend--m"
-          }
-        },
-        items: [
-          {
-            value: "1",
-            text: "One"
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "current",
+          fieldset: {
+            legend: {
+              text: "Are there people fishing illegally at this location right now?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
           },
-          {
-            value: "2",
-            text: "Two"
-          },
-          {
-            value: "More",
-            text: "Three or more"
-          }
-        ]
-      }) }}
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No"
+            },
+            {
+              value: "dunno",
+              text: "You do not know"
+            }
+          ]
+        }) }}
 
-      {% endset -%}
-
-      {{ govukRadios({
-        classes: "govuk-radios",
-        name: "ongoing",
-        fieldset: {
-          legend: {
-            text: "Are there people fishing illegally at this location right now?",
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
-          }
-        },
-        items: [
-          {
-            value: "yes",
-            text: "Yes",
-            conditional: {
-                html: howmanyHtml
-                }
-          },
-          {
-            value: "no",
-            text: "No"
-          },
-          {
-            value: "dunno",
-            text: "You do not know"
-          }
-        ]
-      }) }}
-
-      {{ govukButton({
-        text: "Continue"
-      }) }}
+        {{ govukButton({
+          text: "Continue"
+        }) }}
 
       </form>
 

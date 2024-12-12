@@ -1,15 +1,22 @@
 module.exports = (router) => {
 
     router.post('/location-option', function (req, res) {
-      
-        let answer = req.session.data['location-option'];
+    let answer = req.session.data['location-option'];
+    if (answer == "map"){
+        res.redirect("fishing/location-map")
+    } else if (answer == "desc") {
+        res.redirect("fishing/location-desc")
+    }
+    })
 
-        if (answer == "map"){
-            res.redirect("fishing/location-map")
-        } else if (answer == "desc") {
-            res.redirect("fishing/location-desc")
-        }
-      })
+    router.post('/current', function (req, res) {
+    let answer = req.session.data['current'];
+    if (answer == "yes"){
+        res.redirect("fishing/current-number")
+    } else {
+        res.redirect("fishing/description")
+    }
+    })
 
 
 
