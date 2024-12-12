@@ -18,21 +18,14 @@ module.exports = (router) => {
     }
     })
 
-
-
-
-// router.post('/fishing-reason-answer', function (req, res) {
-
-//   var whyillegal = req.session.data['fish-illegality']
-
-//   if (whyillegal.includes("equipment")){
-//       res.redirect("fishing/equipment")
-//   } else {
-//       res.redirect("fishing/type-of-fish")
-//   }
-// })
-
-
+    router.post('/reportreason', function (req, res) {
+    let whyillegal = req.session.data['fish-illegality']
+    if (whyillegal.includes("equipment") ){
+        res.redirect("fishing/equipment")
+    } else {
+        res.redirect("fishing/type-of-fish")
+    }
+    })
 
 
 

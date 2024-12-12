@@ -4,23 +4,12 @@
   Question page template – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
-{% endblock %}
-
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-
       <form class="form" action="caughtorkilled" method="post">
-
-        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-        {% from "govuk/components/input/macro.njk" import govukInput %}
 
         {{ govukCheckboxes({
           name: "fish-type",
@@ -38,15 +27,19 @@
           },
             {
               value: "lamprey",
-              text: "Lamprey eel"
+              text: "Lamprey or eel"
             },
             {
               value: "seatrout",
               text: "Sea trout"
             },
             {
-              value: "coarse",
-              text: "Coarse fish"
+              value: "freshwater",
+              text: "Freshwater fish"
+            },
+            {
+              value: "crayfish",
+              text: "Crayfish"
             },
             {
               divider: "or"

@@ -9,16 +9,13 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="date" method="post">
-      {% from "govuk/components/radios/macro.njk" import govukRadios %}
-      {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
+      <form class="form" action="reportreason" method="post">
 
       {% set otherHtml %}
 
       {{ govukInput({
         label: {
-          text: "Approximate time (optional)",
-          classes: "govuk-fieldset__legend--s"
+          text: "Time (approximately)"
         },
         classes: "govuk-input--width-5",
         id: "time",
@@ -29,8 +26,7 @@
       {% set timeHtml %}
       {{ govukInput({
         label: {
-          text: "Approximate time (optional)",
-          classes: "govuk-fieldset__legend--s"
+          text: "Time (approximately)"
         },
         classes: "govuk-input--width-5",
         id: "time",
