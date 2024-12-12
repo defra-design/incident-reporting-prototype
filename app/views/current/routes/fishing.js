@@ -33,7 +33,7 @@ module.exports = (router) => {
         res.redirect('fishing/number-of-fish')
     }
     else {
-        res.redirect("other-information")
+        res.redirect("contact")
     }
     })
 

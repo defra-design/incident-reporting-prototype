@@ -9,8 +9,17 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="contact" method="post">
-      {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+      {% if data.incidentType == "water-pollution" %}
+        <form class="form" action="check-answers/water-pollution-v4" method="post">
+      {% endif %}
+
+      {% if data.incidentType == "smell" %}
+        <form class="form" action="check-answers/odour-v1" method="post">
+      {% endif %}
+
+      {% if data.incidentType == "fishing" %}
+        <form class="form" action="check-answers/fishing" method="post">
+      {% endif %}
 
       {{ govukTextarea({
         name: "otherInfo",
