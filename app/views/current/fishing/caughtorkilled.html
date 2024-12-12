@@ -10,7 +10,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../caughtorkilled-answer" method="post">
+      <form class="form" action="../caughtorkilled" method="post">
 
         {{ govukRadios({
           name: "fish-taken",
@@ -22,45 +22,7 @@
             }
           },
           hint: {
-            text: "This means you think the people catching fish will not release fish they catch back into the water.
-            "
-          },
-          items: [
-            {
-              value: "yes",
-              text: "Yes"
-            },
-            {
-              value: "no",
-              text: "No",
-              conditional: {
-                html: phoneHtml
-              }
-            },
-            {
-              value: "dunno",
-              text: "You're not sure"
-            }
-          ]
-        }) }}
-
-
-<!--
-
-        {% from "govuk/components/radios/macro.njk" import govukRadios %}
-
-        {{ govukRadios({
-          classes: "govuk-radios",
-          name: "fish-taken",
-          fieldset: {
-            legend: {
-              text: "Have you actually seen fish being taken?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
-            }
-          },
-          hint: {
-            text: "This means you think people are not planning to release the fish they've caught back into the water."
+            text: "This means you think the people catching fish will not release fish they catch back into the water."
           },
           items: [
             {
@@ -77,7 +39,7 @@
             }
           ]
         }) }}
-        -->
+
 
         {{ govukButton({
           text: "Continue"

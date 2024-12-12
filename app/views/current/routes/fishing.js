@@ -27,67 +27,15 @@ module.exports = (router) => {
     }
     })
 
-
-
-// router.post('/caughtorkilled-answer', function (req, res) {
-
-//   var fishtaken = req.session.data['fish-taken']
-
-//   if (fishtaken == 'yes'){
-//     res.redirect('fishing/number-of-fish')
-//   }
-//   else {
-//       res.redirect("fishing/otherInfo")
-//   }
-// })
-
-
-
-
-
-// router.post('/caughtorkilled-answer-new', function (req, res) {
-
-//   var fishtaken = req.session.data['fish-taken']
-
-//   if (fishtaken == 'no'){
-//     res.redirect('fishing/otherInfo')
-//   }
-//   else {
-//       res.redirect("fishing/otherInfo")
-//   }
-// })
-
-
-
-
-
-// router.post('/fishing-current-answer', function (req, res) {
-
-//   var ongoing = req.session.data['ongoing']
-
-//   if (ongoing == 'yes'){
-//       res.redirect('fishing/reportreason')
-//   }
-//   else {
-//       res.redirect("fishing/when")
-//   }
-// })
-
-
-
-
-
-// router.post('/fish-type-answer', function (req, res) {
-
-//   var fishtype = req.session.data['fish-type']
-
-//   if (fishtype.includes("salmon")){
-//       res.redirect("fishing/number-of-fish")
-//   }
-//   else {
-//       res.redirect("fishing/caughtorkilled")
-//   }
-// })
+    router.post('/caughtorkilled', function (req, res) {
+    let fishtaken = req.session.data['fish-taken']
+    if (fishtaken == 'yes'){
+        res.redirect('fishing/number-of-fish')
+    }
+    else {
+        res.redirect("other-information")
+    }
+    })
 
 };
 
