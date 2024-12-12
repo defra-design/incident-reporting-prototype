@@ -12,10 +12,14 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds-from-desktop">
 
+      {# Hard coded design for v4 https://incidentreportingdesignhistory-db087c8fa213.herokuapp.com/citizen/odour/v1#}
+
       <h1 class="govuk-heading-l">
         Check your answers before sending your report
       </h1>
 
+
+      {# Your details #}
       <h2 class="govuk-heading-m govuk-!-margin-top-8">Your details</h2>
       {{ govukSummaryList({
         rows: [
@@ -25,68 +29,68 @@
               text: "Name"
             },
             value: {
-              text: data['full-name']
+              text: "Bob Walker"
             },
             actions: {
               items: [
                 {
-                  href: "/current/contact",
+                  href: "#",
                   text: "Change",
                   visuallyHiddenText: "Name"
                 }
               ]
             }
-          } if data['full-name'],
-
-          {
-            key: {
-              text: "Email address"
-            },
-            value: {
-              text: data['contact-by-email']
-            },
-            actions: {
-              items: [
-                {
-                  href: "/current/contact",
-                  text: "Change",
-                  visuallyHiddenText: "Email address"
-                }
-              ]
-            }
-          } if data['contact-by-email'],
+          },
 
           {
             key: {
               text: "Phone number"
             },
             value: {
-              text: data['contact-by-phone']
+              text: "07803 123456"
             },
             actions: {
               items: [
                 {
-                  href: "/current/contact",
+                  href: "#",
                   text: "Change",
                   visuallyHiddenText: "Phone number"
                 }
               ]
             }
-          } if data['contact-by-phone'],
+          },
 
-                {
+          {
             key: {
-              text: "Can be contacted"
+              text: "Email address"
             },
             value: {
-              text: data['anonymous']
+              text: "bob@gmail.com"
             },
             actions: {
               items: [
                 {
-                  href: "/current/contact",
+                  href: "#",
                   text: "Change",
-                  visuallyHiddenText: "Can we contact you for more information if needed"
+                  visuallyHiddenText: "Email address"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Can be contacted"
+            },
+            value: {
+              text: "Yes"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Can we contact o=you"
                 }
               ]
             }
@@ -97,14 +101,14 @@
               text: "Images or videos available"
             },
             value: {
-              text: data['media']
+              text: "No"
             },
             actions: {
               items: [
                 {
-                  href: "/current/volunteer-media-contact",
+                  href: "#",
                   text: "Change",
-                  visuallyHiddenText: "Do you want to send us any images or videos of the problem"
+                  visuallyHiddenText: "Images or videos available"
                 }
               ]
             }
@@ -114,98 +118,32 @@
       }) }}
 
 
-      <h2 class="govuk-heading-m govuk-!-margin-top-8">Location of smell</h2>
+      {# Location of incident #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Location of incident</h2>
       {{ govukSummaryList({
-       classes: "govuk-!-margin-bottom-0",
-       rows: [
-         {
-           key: {
-             text: "At your home",
-             classes: "vertical-align-top"
-           },
-           value: {
-             text: data['location-home-or-away']
-           },
-           actions: {
-             classes: "vertical-align-top",
-             items: [
-             {
-               href: "/current/smell/location",
-               text: "Change",
-               visuallyHiddenText: "location"
-             }
-           ]
-           }
-         }
-
-         ]
-       }) }}
-
-      {% if data['more-detail'] %}
-       <!-- Type and location - DESCRIPTION USED -->
-       {{ govukSummaryList({
         classes: "govuk-!-margin-bottom-0",
         rows: [
           {
             key: {
-              text: "Location",
-              classes: "vertical-align-top"
+              text: "Type of water"
             },
             value: {
-              text: data['more-detail']
+              text: "bla bla"
             },
             actions: {
-              classes: "vertical-align-top",
               items: [
-              {
-                href: "/current/smell/location-option",
-                text: "Change",
-                visuallyHiddenText: "location"
-              }
-            ]
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
             }
-          }
-
-          ]
-        }) }}
-
-      {% elseif data['location-home-or-away']=="Yes" %}
-
-        {{ govukSummaryList({
-         classes: "govuk-!-margin-bottom-0",
-         rows: [
-           {
-             key: {
-               text: "Location",
-               classes: "vertical-align-top"
-             },
-             value: {
-               html: data['address-line-1'] + "<br/>" + data['address-line-2']  + "<br/>" + data['address-town']
-             },
-             actions: {
-               classes: "vertical-align-top",
-               items: [
-               {
-                 href: "/current/smell/location-option",
-                 text: "Change",
-                 visuallyHiddenText: "location"
-               }
-             ]
-             }
-           }
-
-           ]
-         }) }}
-
-      {% else %}
-      <!-- Type and location - MAP USED -->
-      {{ govukSummaryList({
-        classes: "govuk-!-margin-bottom-0",
-        rows: [
+          },
 
           {
             key: {
-              text: "Location",
+              text: "Location [map]",
               classes: "vertical-align-top"
             },
             value: {
@@ -215,7 +153,27 @@
               classes: "vertical-align-top",
               items: [
                 {
-                  href: "/current/water-pollution/select-location-method",
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Location"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Location [description]",
+              classes: "vertical-align-top"
+            },
+            value: {
+              text: "bla bla"
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "#",
                   text: "Change",
                   visuallyHiddenText: "Location"
                 }
@@ -223,111 +181,29 @@
             }
           }
 
-          ]
-        }) }}
-      {% endif %}
-      <h2 class="govuk-heading-m govuk-!-margin-top-8">Suspected source</h2>
-
-      {{ govukSummaryList({
-        classes: "govuk-!-margin-bottom-0",
-        rows: [
-
-        {
-          key: {
-            text: "Name"
-          },
-          value: {
-            text: data['source-name']
-
-          },
-          actions: {
-            items: [
-              {
-                href: "/current/smell/source-details",
-                text: "Change",
-                visuallyHiddenText: "Source of smell"
-              }
-            ]
-          }
-        } if data['source-name'],
-
-        {
-          key: {
-            text: "Street"
-          },
-          value: {
-            text: data['source-address']
-
-          }
-        } if data['source-address'],
-
-        {
-          key: {
-            text: "Town or city"
-          },
-          value: {
-            text: data['source-town']
-
-          }
-        } if data['source-town'],
-
-        {
-          key: {
-            text: "Postcode"
-          },
-          value: {
-            text: data['source-postcode']
-          }
-        } if data['source-postcode']
-
         ]
       }) }}
 
-      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the smell</h2>
-      <!-- When -->
+
+      {# About the incident #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the incident</h2>
       {{ govukSummaryList({
-        classes: "govuk-!-margin-bottom-0",
-        rows: [
-
-        {
-          key: {
-            text: "Date and time smell started"
-          },
-          value: {
-            text: data['when']+ " at " +data['time']
-
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "When did you most recently see pollution here"
-              }
-            ]
-          }
-        } if data['time']
-
-        ]
-      }) }}
-
-      <!-- What -->
-      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-6",
         rows: [
 
           {
             key: {
-              text: "Strength"
+              text: "When"
             },
             value: {
-              text: data['intensity']
+              text: "bla bla"
             },
             actions: {
               items: [
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "How strong was the smell"
+                  visuallyHiddenText: "Has the smell caused problems before?"
                 }
               ]
             }
@@ -335,186 +211,25 @@
 
           {
             key: {
-              text: "Noticeable indoors"
+              text: "Is there anything else you'd like to add?"
             },
             value: {
-              text: data['indoors']
+              text: "bla bla"
             },
             actions: {
               items: [
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "Could you smell it indoors"
+                  visuallyHiddenText: "Anything else"
                 }
               ]
             }
-          },
-
-          {
-            key: {
-              text: "Sticks to clothing or hair"
-            },
-            value: {
-              text: data['waterquality-source']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Is there a smell"
-                }
-              ]
-            }
-          },
-
-          {
-            key: {
-              text: "Smell description"
-            },
-            value: {
-              text: data['smell-details']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Description of smell"
-                }
-              ]
-            }
-          } if data['smell-details'],
-          {
-            key: {
-              text: "Effect on daily life"
-            },
-            value: {
-              text: data['waterquality-source-detail']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Do you know where the pollution is coming from"
-                }
-              ]
-            }
-          },
-
-          {
-            key: {
-              text: ""
-            },
-            value: {
-              text: data['source-details']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Description of source"
-                }
-              ]
-            }
-          } if data['source-details'],
-
-          {
-            key: {
-              text: "Effect on health"
-            },
-            value: {
-              text: data['deadfish']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Have you seen any dead or distressed fish or animals nearby?"
-                }
-              ]
-            }
-          },
-
-          {
-            key: {
-              text: ""
-            },
-            value: {
-              text: data['aquaticlife_details']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Have you seen any dead or distressed fish or animals nearby?"
-                }
-              ]
-            }
-          } if data['aquaticlife_details'],
-
-          {
-            key: {
-              text: "Previously reported"
-            },
-            value: {
-              text: data['reported']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Have you reported water pollution here before"
-                }
-              ]
-            }
-          },
-
-          {
-            key: {
-              text: "Previously seen at this location"
-            },
-            value: {
-              text: data['recurring']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Have you seen pollution here before now?"
-                }
-              ]
-            }
-          } if data['recurring'],
-
-          {
-            key: {
-              text: "Other information"
-            },
-            value: {
-              text: data['otherInfo']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Is there anything else you'd like to add?"
-                }
-              ]
-            }
-          } if data['otherInfo']
-
+          }
 
         ]
       }) }}
+
 
       <form action="/current/outcomes/success" method="post" novalidate>
 
