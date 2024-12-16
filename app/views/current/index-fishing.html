@@ -15,23 +15,28 @@
     <ul class="govuk-list govuk-list--bullet">
       <li>fishing out of season</li>
       <li>fishing without a licence</li>
-      <li>fishing on private land without permission</li>
       <li>the use of illegal equipment to catch fish, for example fixed lines or nets </li>
       <li>the catching or trapping of protected types of fish</li>
     </ul>
     {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
     {{ govukWarningText({
-      text: "Dial 999 if people are using explosives, firearms or other dangerous weapons to catch fish. Or, if the incident is not happening right now, dial 101.",
+      text: "Dial 999 if people are using explosives, firearms or other dangerous weapons to catch fish.",
       iconFallbackText: "Warning"
     }) }}
 
     <h2 class="govuk-heading-m">Before you start</h2>
 
-    <p>You'll need:</p>
+    <p>You'll need to know:</p>
     <ul class="govuk-list govuk-list--bullet">
-      <li>to know where you saw the incident</li>
-      <li>to give the reason why you think the fishing is illegal</li>
+      <li>where the illegal fishing is taking place, including if possible the name of the watercourse</li>
+      <li>why the fishing is illegal, for example what equipment is being used or what type of fish is being caught</li>
     </ul>
+
+    {% include "./includes/index-personal-details.html" %}
+
+    <div class="govuk-inset-text">
+    If you're reporting trespassing on private land or theft of privately owned fish stocks, call 101 to report this to the police.
+    </div>
 
     {% include "./includes/index-personal-details.html" %}
 
