@@ -73,6 +73,7 @@
         autocomplete: "postal-code"
       }) }}
     {% endcall %}
+    {% if (data['incidentType']!=='smell') %}
     <div class="govuk-form-group">
       <fieldset class="govuk-fieldset">
       <div class="govuk-checkboxes" data-module="govuk-checkboxes">
@@ -85,6 +86,7 @@
       </div>
       </fieldset>
     </div>
+    {% endif %}
     {{ govukButton({
       text: "Continue",
       href: "../smell/recurring.html",
