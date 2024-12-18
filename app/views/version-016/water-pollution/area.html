@@ -1,0 +1,51 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  How large an area does the pollution cover – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <div class="govuk-form-group">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="location">
+            How large an area does the pollution cover?
+          </label>
+        </h1>
+        <div id="size-hint" class="govuk-hint">
+          Give your best estimate, we'll check the exact size if we need to.
+        </div>
+      </div>
+      <form class="form" action="when" method="post">
+        {{ govukRadios({
+        name: "pollution-area",
+        items: [
+        {
+          value: "under500",
+          text: "100 to 500 square metres (sq m)"
+        },
+        {
+          value: "500m",
+          text: "More than 500 sq m"
+        },
+          {
+            divider: "or"
+          },
+          {
+            value: "dunno",
+            text: "You do not know"
+          }
+        ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

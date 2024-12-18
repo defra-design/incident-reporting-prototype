@@ -1,0 +1,63 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  How far along the river does the pollution spread? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <div class="govuk-form-group">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="location">
+            How far along the {{data['pollution-watertype']}} have you seen the pollution?
+          </label>
+        </h1>
+        <div id="size-hint" class="govuk-hint">
+          Estimate as best you can. We'll check the exact length if needed.
+        </div>
+      </div>
+      <form class="form" action="when" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukRadios({
+          name: "pollution-length",
+          items: [
+          {
+            value: "less-than-100",
+            text: "10 to 100 metres"
+          },
+          {
+            value: "100m",
+            text: "100 to 500 metres"
+          },
+          {
+            value: "500m",
+            text: "500 metres to a kilometre"
+          },
+          {
+            value: "1km",
+            text: "Over a kilometre"
+          },
+            {
+              divider: "or"
+            },
+            {
+              value: "dunno",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

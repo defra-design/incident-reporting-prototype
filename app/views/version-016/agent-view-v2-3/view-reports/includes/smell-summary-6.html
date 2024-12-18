@@ -1,0 +1,239 @@
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Reporter"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Name"
+      },
+      value: {
+        html: "David Smith"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy",
+            visuallyHiddenText: "name"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Phone number"
+      },
+      value: {
+        html: "Not given"
+      }
+    },
+    {
+      key: {
+        text: "Email"
+      },
+      value: {
+        html: "david.smith@email.com"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy",
+            visuallyHiddenText: "reporter email"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Location where odour experienced"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Open in easimaps",
+          visuallyHiddenText: ""
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Address"
+      },
+      value: {
+        html: "10 Acacia Avenue"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy",
+            visuallyHiddenText: "postcode"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Postcode"
+      },
+      value: {
+        html: "ST4 6AN"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy",
+            visuallyHiddenText: "postcode"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Grid reference"
+      },
+      value: {
+        html: "TQ 21587 77372"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy",
+            visuallyHiddenText: "grid reference"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Incident details"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Copy to clipboard",
+          visuallyHiddenText: ""
+        }
+      ]
+    }
+  },
+  rows: [
+  {
+    key: {
+      text: "Smell description"
+    },
+    value: {
+      html: "Rotting rubbish"
+    }
+  },
+    {
+      key: {
+        text: "Strength of smell"
+      },
+      value: {
+        html: "Strong - cannot ignore"
+      }
+    },
+    {
+      key: {
+        text: "Noticeable inside buildings"
+      },
+      value: {
+        html: "Yes"
+      }
+    },
+    {
+      key: {
+        text: "Noticeable on clothing or hair"
+      },
+      value: {
+        html: "Yes"
+      }
+    },
+    {
+      key: {
+        text: "Impact on reporter"
+      },
+      value: {
+        html: "Closed windows and doors<br />
+              Left the area"
+      }
+    },
+    {
+      key: {
+        text: "Effect on health"
+      },
+      value: {
+        html: "Vomiting<br />
+              Nausea"
+      }
+    },
+    {
+      key: {
+        text: "Intensity score (1 to 6)"
+      },
+      value: {
+        html: "6"
+      }
+    },
+    {
+      key: {
+        text: "Recurrence"
+      },
+      value: {
+        html: "Frequent"
+      }
+    },
+    {
+      key: {
+        text: "Other information"
+      },
+      value: {
+        html: "&quot;This has been happening regularly for 6 months&quot;"
+      }
+    }
+  ]
+}) }}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Date and time odour experienced"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        html: "10 October 2023"
+      }
+    },
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: "2pm"
+      }
+    }
+  ]
+}) }}

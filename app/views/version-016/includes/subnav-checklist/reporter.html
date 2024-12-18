@@ -1,0 +1,8 @@
+<div class="subnav-checklist-row">
+    <p class="govuk-body govuk-!-margin-bottom-0"><a href="reporter" class="govuk-link govuk-link--no-visited-state">Reporter</a></p>
+    {% if ((data['create-reporter-first-name']) and (data['create-reporter-last-name']) and (data['create-reporter-email']) and (data['create-reporter-phone']) or (data['create-reporter-decline'])) and (data['create-date-notified']) and (data['create-reporter-contact']) and (data['create-reporter-photos']) %}
+    <span class="subnav-checklist-checkbox-checked"></span>
+    {% else %}
+    <span class="subnav-checklist-checkbox-unchecked"></span>
+    {% endif %}
+</div>

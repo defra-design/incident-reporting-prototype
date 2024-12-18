@@ -1,0 +1,61 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="../ea-asset-answer" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+        {{ govukRadios({
+          name: "ea-asset",
+          fieldset: {
+            legend: {
+              text: "Is the source of the smell any of the following?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "waste-site",
+            text: "A waste site, for example a landfill or recycling centre"
+          },
+          {
+            value: "industry",
+            text: "An industrial site or large business, for example food processing plant"
+          },
+          {
+            value: "local",
+            text: "A small business, like a restaurant"
+          },
+          {
+            value: "neighbour",
+            text: "A neighbouring property"
+          },
+          {
+            value: "dunno",
+            text: "You do not know"
+          }
+
+          ]
+        }) }}
+        {% from "govuk/components/details/macro.njk" import govukDetails %}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

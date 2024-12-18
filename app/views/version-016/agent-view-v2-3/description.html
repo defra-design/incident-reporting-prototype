@@ -1,0 +1,73 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Incident description" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v2-3/description",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+  {% block content %}
+
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist/incident-description-active.html" %}
+    {% include "../includes/subnav-checklist/incident-type.html" %}
+    {% include "../includes/subnav-checklist/reporter.html" %}
+    {% include "../includes/subnav-checklist/location.html" %}
+    {% include "../includes/subnav-checklist/incident-date.html" %}
+    {{ govukButton({
+      text: "Check and submit",
+      href: "submit",
+      classes: "govuk-button govuk-!-margin-top-6"
+    }) }}
+    {{ govukButton({
+      text: "Cancel report",
+      href: "cancel",
+      classes: "govuk-button--secondary"
+    }) }}
+    </div>
+    {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+      {# -------- content -------- #}
+
+      <form method="post" novalidate>
+        <div class="govuk-form-group">
+          <h1 class="govuk-label-wrapper">
+            <label class="govuk-label govuk-label--l govuk-!-margin-bottom-5" for="more-detail">
+              Incident description
+            </label>
+          </h1>
+          <p class="govuk-body">
+            <a href="https://defra.sharepoint.com/teams/Team3360/SitePages/https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" class="govuk-link--no-visited-state" target="_new">Open the knowledge base</a>.
+          </p>
+          <textarea class="govuk-textarea" id="create-description" name="create-description" rows="12">{{data['create-description']}}</textarea>
+        </div>
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Save",
+            name: "save",
+            classes: "govuk-button"
+          }) }}
+        </div>
+
+      </form>
+    </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}

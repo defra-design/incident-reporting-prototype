@@ -1,0 +1,100 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Can you give details about where the smell is coming from – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../source-details-answer" method="post">
+      {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+      {% from "govuk/components/input/macro.njk" import govukInput %}
+      {% from "govuk/components/fieldset/macro.njk" import govukFieldset %}
+
+      {% set detailsHtml %}
+
+        {{ govukInput({
+          label: {
+            text: 'Name of person or site',
+            classes: "govuk-fieldset__legend--s"
+          },
+          id: "source-name",
+          name: "source-name",
+          autocomplete: "source-name"
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: 'Street name and number (if known)',
+            classes: "govuk-fieldset__legend--s"
+          },
+          id: "source-address",
+          name: "source-address",
+          autocomplete: "source-address"
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Town or city",
+            classes: "govuk-fieldset__legend--s"
+          },
+          classes: "govuk-!-width-two-thirds",
+          id: "source-town",
+          name: "source-town",
+          autocomplete: "source-town"
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Postcode (if known)",
+            classes: "govuk-fieldset__legend--s"
+          },
+          classes: "govuk-input--width-10",
+          id: "source-postcode",
+          name: "source-postcode",
+          autocomplete: "postal-code"
+        }) }}
+      {% endset %}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "smell-details",
+        fieldset: {
+          legend: {
+            text: "Can you give details about where the smell is coming from?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "For example, the name of the site or person responsible, or an address."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            conditional: {
+                html: detailsHtml
+                }
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue",
+        isStartButton: false
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

@@ -1,0 +1,371 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Check and submit report" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v2-3/description",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{{ data | log }}
+
+<div class="subnav-submit-page-container">
+
+<div class="subnav-submit-button-container">
+  <div>
+    <h1 class="govuk-heading-l">{{pageName}}</h1>
+  </div>
+  <div>
+    {{ govukButton({
+    text: "Submit report",
+    href: "report_submitted"
+    }) }}
+  </div>
+</div>
+
+
+{# -------------------- INCIDENT DESCRIPTION -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Incident description"
+    },
+    actions: {
+      items: [
+        {
+          href: "description",
+          text: "Change",
+          visuallyHiddenText: "incident description"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        classes: "remove-key"
+      },
+      value: {
+        html: data['create-description'] | nl2br
+      }
+    } 
+  ]
+}) }}
+
+
+{% if data['create-type'] == "Odour" or (data['create-type'] == "Water pollution") or (data['create-type'] == "Blockage in a watercourse") %}
+{# -------------------- INCIDENT TYPE (MAIN) -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Incident type"
+    },
+    actions: {
+      items: [
+        {
+          href: "type",
+          text: "Change",
+          visuallyHiddenText: "incident description"
+        } 
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        classes: "remove-key"
+      },
+      value: {
+        html: data['create-type']
+      }
+    }
+  ]
+})
+}} 
+{% else %}
+{# -------------------- INCIDENT TYPE (OTHERS) -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Incident type"
+    },
+    actions: {
+      items: [
+        {
+          href: "type-showall",
+          text: "Change",
+          visuallyHiddenText: "incident description"
+        } 
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        classes: "remove-key"
+      },
+      value: {
+        html: data['create-type']
+      }
+    }
+  ]
+})
+}} 
+{% endif %}
+
+
+{# -------------------- REPORTER -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Reporter"
+    },
+    actions: {
+      items: [
+        {
+          href: "reporter",
+          text: "Change",
+          visuallyHiddenText: "reporter details"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "First name"
+      },
+      value: {
+        html: data['create-reporter-first-name']
+      }
+    } if data['create-reporter-first-name'],
+
+  {
+      key: {
+        text: "Last name"
+      },
+      value: {
+        html: data['create-reporter-last-name']
+      }
+    } if data['create-reporter-last-name'],
+
+    {
+      key: {
+        text: "Phone number"
+      },
+      value: {
+        html: data['create-reporter-phone']
+      }
+    } if data['create-reporter-phone'],
+
+    {
+      key: {
+        text: "Email address"
+      },
+      value: {
+        html: data['create-reporter-email']
+      }
+    } if data['create-reporter-email'],
+
+
+    {
+      key: {
+        text: "Date notified"
+      },
+      value: {
+        html: data['create-date-notified']
+      }
+    } if (data['create-date-notified'] == "Now"),
+
+    {
+      key: {
+        text: "Date notified"
+      },
+      value: {
+        html: data['create-date-notified-day'] + " " + data['create-date-notified-month'] + " " + data['create-date-notified-year']
+      }
+    } if (data['create-date-notified'] == "Another time"),
+
+
+    {
+      key: {
+        text: "Time notified"
+      },
+      value: {
+        html: data['create-date-notified-earliertime']
+      }
+    } if ((data['create-date-notified'] == "Another time") and (data['create-date-notified-earliertime'])),
+
+    
+    {
+      key: {
+        text: "Consent to contact"
+      },
+      value: {
+        html: data['create-reporter-contact']
+      }
+    },
+
+    {
+      key: {
+        text: "Images or photos"
+      },
+      value: {
+        html: data['create-reporter-photos']
+      }
+    }
+  ]
+}) }}
+
+{# -------------------- LOCATION OF INCIDENT -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Location of incident"
+    },
+    actions: {
+      items: [
+        {
+          href: "location",
+          text: "Change",
+          visuallyHiddenText: "location of incident"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "National grid reference"
+      },
+      value: {
+        html: data['create-location-gridref']
+      }
+    } if data['create-location-gridref'],
+    {
+      key: {
+        text: "Location description"
+      },
+      value: {
+        html: data['create-location-description']
+      }
+    } if data['create-location-description']
+  ]
+}) }}
+
+{# -------------------- DATE OBSERVED -------------------- #}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Date observed"
+    },
+    actions: {
+      items: [
+        {
+          href: "date",
+          text: "Change",
+          visuallyHiddenText: "Date observed"
+        }
+      ]
+    }
+  },
+  rows: [
+
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        html: data['create-time']
+      }
+    } if ((data['create-time'] == "Today") or (data['create-time'] == "Yesterday") or (data['create-time'] == "Not known")),
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        html: data['create-time-otherdate-day'] + " " + data['create-time-otherdate-month'] + " " + data['create-time-otherdate-year']
+      }
+    } if (data['create-time'] == "Before then"),
+
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-todaytime']
+      }
+    } if ((data['create-time'] == "Today") and data['create-time-todaytime']),
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-yesterdaytime']
+      }
+    } if ((data['create-time'] == "Yesterday") and data['create-time-yesterdaytime']),
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-time-othertime']
+      }
+    } if ((data['create-time'] == "Before then") and (data['create-time-othertime'])),
+
+
+
+    {
+      key: {
+        text: "Noticed an incident before"
+      },
+      value: {
+        html: data['create-time-noticed-previously']
+
+      }
+    }
+  ]
+}) }}
+
+
+{{ govukButton({
+  text: "Submit report",
+  href: "report_submitted"
+}) }}
+<br>
+{{ govukButton({
+  text: "Cancel report",
+  href: "cancel",
+  classes: "govuk-button--secondary"
+}) }}
+
+</div>
+
+{% endblock %}
+
+</main>
+</div>
+{% endblock %}

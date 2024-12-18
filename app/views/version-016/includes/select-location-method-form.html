@@ -1,0 +1,29 @@
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+
+
+{{ govukRadios({
+  classes: "govuk-radios",
+  name: "location-map-or-desc",
+  fieldset: {
+    legend: {
+      text: "How do you want to give the location?",
+      isPageHeading: true,
+      classes: "govuk-fieldset__legend--l"
+    }
+  },
+  items: [
+    {
+      value: "map",
+      text: "Mark the location on an online map"
+    },
+    {
+      value: "desc",
+      text: "Describe the location"
+    }
+  ]
+}) }}
+
+{{ govukButton({
+  text: "Continue"
+}) }}

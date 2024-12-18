@@ -1,0 +1,193 @@
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Reporter"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Name"
+      },
+      value: {
+        html: "David Smith"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy reporter name"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Phone number"
+      },
+      value: {
+        html: "Not given"
+      }
+    },
+    {
+      key: {
+        text: "Email"
+      },
+      value: {
+        html: "david.smith@email.com"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy reporter email"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Location of incident"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Grid reference"
+      },
+      value: {
+        html: "TQ 21587 77372"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy grid reference",
+            visuallyHiddenText: "grid reference"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Incident details"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Copy incident details" 
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Incident type"
+      },
+      value: {
+        html: "Water pollution"
+      }
+    },
+    {
+      key: {
+        text: "Type of water"
+      },
+      value: {
+        html: "River"
+      }
+    },
+    {
+      key: {
+        text: "Substance"
+      },
+      value: {
+        html: "Oil"
+      }
+    },
+    {
+      key: {
+        text: "Appearance"
+      },
+      value: {
+        html: "A 'rainbow' film<br/>
+              A foam or scum<br/>
+              &quot;brown foam&quot;"
+      }
+    },
+    {
+      key: {
+        text: "Suspected source"
+      },
+      value: {
+        html: "&quot;Workhouse farm, Stalybridge&quot;"
+      }
+    },
+    {
+      key: {
+        text: "Images available"
+      },
+      value: {
+        html: "Yes"
+      }
+    },
+    {
+      key: {
+        text: "Size of pollution"
+      },
+      value: {
+        html: "10m to 100m"
+      }
+    },
+    {
+      key: {
+        text: "Fish or other wildlife affected"
+      },
+      value: {
+        html: "No"
+      }
+    },
+    {
+      key: {
+        text: "Other information"
+      },
+      value: {
+        html: "&quot;This is a regular occurence from the boats moored here&quot;"
+      }
+    }
+  ]
+}) }}
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Date and time of incident"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Date observed"
+      },
+      value: {
+        html: "10 October 2023"
+      }
+    },
+    {
+      key: {
+        text: "Time observed"
+      },
+      value: {
+        html: "2:00pm"
+      }
+    }
+  ]
+}) }}

@@ -1,0 +1,54 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  How strong is the smell – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        {% if (data['current']=='yes') %}
+        How strong is the smell{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
+        {% else %}
+        How strong was the smell{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
+        {% endif %}
+      </h1>
+      <form class="form" action="inside" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+          {{ govukRadios({
+            classes: "govuk-Radios",
+            name: "intensity",
+            items: [
+              {
+                value: "Faint",
+                text: "Faint - a smell you notice occasionally or on the wind"
+              },
+              {
+                value: "Distinct",
+                text: "Distinct - a smell you can notice when breathing normally"
+              },
+              {
+                value: "Strong",
+                text: "Strong - a smell that's noticeable all the time, you cannot ignore it"
+              },
+              {
+                value: "Very strong",
+                text: "Very strong - an unbearable smell you need to get away from"
+              }
+            ]
+          }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

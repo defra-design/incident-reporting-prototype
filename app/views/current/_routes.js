@@ -310,7 +310,7 @@ router.post('/location-home-or-away', function (req, res) {
   var check = req.session.data['location-home-or-away']
   if (incidenttype == "flooding"){
     if (check == "no"){
-      res.redirect(incidenttype+'/'+risk+'/location-map-or-desc')
+      res.redirect(incidenttype+'/'+risk+'/location-option')
     }
     else {
       res.redirect(incidenttype+'/'+risk+'/location-address')
@@ -321,7 +321,7 @@ router.post('/location-home-or-away', function (req, res) {
       res.redirect(incidenttype+'/location-option')
     }
     else {
-      res.redirect(incidenttype+'/location-address')
+      res.redirect('address-lookup/address-search')
     }
   }
 })

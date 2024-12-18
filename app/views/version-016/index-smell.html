@@ -1,0 +1,53 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+{% block beforeContent %}
+
+{% endblock %}
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report a smell
+    </h1>
+    <p>Use this service to report unpleasant smells from industry and businesses in England.
+      <p>This includes smells from:</p>
+      <ul class="govuk-list govuk-list--bullet">
+       <li>rubbish tips</li>
+       <li>recycling centres</li>
+       <li>other waste management activities</li>
+      </ul>
+
+          {% include "./includes/index-devolved-admin.html" %}
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p>You'll need to know:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>where the smell is coming from, for example the name of the site or business responsible</li>
+      <li>where you noticed the smell</li>
+      <li>when you noticed the smell</li>
+    </ul>
+    <div class="govuk-inset-text">
+    Do not use this service to report nuisance smells from your neighbours, domestic rubbish or small local businesses, such as restaurants. <a href="https://www.gov.uk/guidance/nuisance-smells-how-councils-deal-with-complaints">Report these to your local council's environmental health department</a>.
+    </div>
+    {% include "./includes/index-personal-details.html" %}
+
+    <form class="form" action="smell/smell-source-activity" method="post">
+    <input type="hidden" id="incidentType" name="incidentType" value="smell">
+    {{ govukButton({
+      text: "Start now",
+      isStartButton: true
+    }) }}
+    </form>
+
+    {% include "./includes/index-other-ways-to-report.html" %}
+
+    {% include "./includes/index-other-incidents.html" %}
+
+  </div>
+</div>
+
+{% endblock %}

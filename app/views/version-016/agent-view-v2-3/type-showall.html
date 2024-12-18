@@ -1,0 +1,216 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Incident type" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v2-3/description",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+  <div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+  {% block content %}
+
+  {{ data | log }}
+
+  <div class="subnav-checklist-flex-container">
+
+    {# -------- subnav checklist -------- #}
+    <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist/incident-description.html" %}
+    {% include "../includes/subnav-checklist/incident-type-active.html" %}
+    {% include "../includes/subnav-checklist/reporter.html" %}
+    {% include "../includes/subnav-checklist/location.html" %}
+    {% include "../includes/subnav-checklist/incident-date.html" %}
+    {{ govukButton({
+      text: "Check and submit",
+      href: "submit",
+      classes: "govuk-button govuk-!-margin-top-6"
+    }) }}
+    {{ govukButton({
+      text: "Cancel report",
+      href: "cancel",
+      classes: "govuk-button--secondary"
+    }) }}
+    </div>
+    {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+
+      {# -------- content -------- #}
+      <form method="post" novalidate>
+        {{ govukRadios({
+          name: "create-type",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6"
+            }
+          },
+          value: data['create-type'],
+          items: [
+          {
+            value: "Odour",
+            text: "Odour (report of unpleasant smell)"
+          },
+          {
+            value: "Water pollution",
+            text: "Water pollution, including sewage"
+          },
+          {
+            value: "Blockage in a watercourse",
+            text: "Blockage in a watercourse"
+          },
+          {
+            value: "Abstraction",
+            text: "Abstraction/low levels"
+          },
+          {
+            value: "Alteration to a water course",
+            text: "Alteration to a water course"
+          },
+          {
+            value: "Beach pollution",
+            text: "Beach pollution"
+          },
+          {
+            value: "Burning of waste",
+            text: "Burning of waste"
+          },
+          {
+            value: "Damage to nature",
+            text: "Damage to nature"
+          },
+          {
+            value: "Dust",
+            text: "Dust"
+          },
+          {
+            value: "Fire",
+            text: "Fire"
+          },
+          {
+            value: "Fish disease",
+            text: "Fish disease"
+          },
+          {
+            value: "Fish kill",
+            text: "Fish kill"
+          },
+          {
+            value: "Flies",
+            text: "Flies"
+          },
+          {
+            value: "Flooding - external report",
+            text: "Flooding - external report"
+          },
+          {
+            value: "Flooding - internal report",
+            text: "Flooding - internal report"
+          },
+          {
+            value: "Flytipping",
+            text: "Flytipping"
+          },
+          {
+            value: "Healthy concern",
+            text: "Healthy concern"
+          },
+          {
+            value: "Illegal fishing",
+            text: "Illegal fishing"
+          },
+          {
+            value: "Illegal waste site",
+            text: "Illegal waste site"
+          },
+          {
+            value: "Invasive species",
+            text: "Invasive species"
+          },
+          {
+            value: "Land contamination",
+            text: "Land contamination"
+          },
+          {
+            value: "Litter",
+            text: "Litter"
+          },
+          {
+            value: "Mud",
+            text: "Mud"
+          },
+          {
+            value: "Navigation incident",
+            text: "Navigation incident"
+          },
+          {
+            value: "Noise",
+            text: "Noise"
+          },
+          {
+            value: "Oil and chemical spills",
+            text: "Oil and chemical spills"
+          },
+          {
+            value: "Radioactive and nuclear",
+            text: "Radioactive and nuclear"
+          },
+          {
+            value: "Reservoir incident",
+            text: "Reservoir incident"
+          },
+          {
+            value: "Road traffic collision",
+            text: "Road traffic collision"
+          },
+          {
+            value: "Suspected permit breach",
+            text: "Suspected permit breach"
+          },
+          {
+            value: "Vermin",
+            text: "Vermin"
+          },
+          {
+            value: "Waste carrier",
+            text: "Waste carrier"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "Other",
+            text: "Other"
+          }
+          ]
+        }) }}
+
+        <div class="govuk-!-padding-bottom-0"></div>
+        <p><a href="type" class="govuk-link">Hide all incident types</a></p>
+        <div class="govuk-!-padding-bottom-5"></div>
+
+        {{ govukButton({
+          text: "Save",
+          name: "save",
+          classes: "govuk-button"
+        }) }}
+
+      </form>
+    </div>
+
+  </div>
+  {% endblock %}
+
+  </main>
+  </div>
+{% endblock %}

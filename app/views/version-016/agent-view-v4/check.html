@@ -1,0 +1,211 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Check and submit report" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v3-1/description"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{{ data | log }}
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+
+<h1 class="govuk-heading-l govuk-!-padding-top-4">{{pageName}}</h1>
+
+  {% set incidenttypeHtml %}
+  <div>
+    <span class="govuk-caption-m">Incident type</span>
+    <h1 class="govuk-heading-m govuk-!-margin-bottom-0">{{ data["create-type"] }}</h1>
+  </div>
+  {% endset %}
+
+  {# -------------------- INCIDENT DETAILS -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-3",
+      title: {
+        html: incidenttypeHtml
+      },
+      actions: {
+        items: [
+          {
+            href: "details",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="details" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            visuallyHiddenText: "reporter details"
+          }
+        ]
+      }
+    },
+    rows: [
+      {
+        key: {
+          text: "Incident details"
+        },
+        value: {
+          html: '<p class="govuk-body govuk-!-margin-bottom-0">Soil runoff possibly from forestry operation, river looks brown-greyish and has a scum. <br>Several dead fish</p>' | nl2br
+        }
+      }
+    ]
+  }) }}
+
+  {# -------------------- REPORTER -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-3",
+      title: {
+        text: "Reporter"
+      },
+      actions: {
+        items: [
+          {
+            href: "reporter",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="reporter" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            visuallyHiddenText: "reporter details"
+          }
+        ]
+      }
+    },
+    rows: [
+      {
+        key: {
+          text: "First name"
+        },
+        value: {
+          text: "Gen"
+        }
+      },
+
+    {
+        key: {
+          text: "Last name"
+        },
+        value: {
+          text: "Heald"
+        }
+      },
+
+      {
+        key: {
+          text: "Phone number"
+        },
+        value: {
+          text: "0723456789"
+        }
+      },
+
+      {
+        key: {
+          text: "Email address"
+        },
+        value: {
+          text: "gen@emails.com"
+        }
+      }
+    ]
+  }) }}
+
+  {# -------------------- LOCATION -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-6",
+      title: {
+        text: "Location"
+      },
+      actions: {
+        items: [
+          {
+            href: "location",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            visuallyHiddenText: "reporter details"
+          }
+        ]
+      }
+    },
+    rows: [
+      {
+        key: {
+          text: "National grid reference"
+        },
+        value: {
+          text: "AB12345678"
+        }
+      }
+    ]
+  }) }}
+
+  {# -------------------- DATE OBSERVED -------------------- #}
+  {{ govukSummaryList({
+    card: {
+      title: {
+        text: "Date observed"
+      },
+      actions: {
+        items: [
+          {
+            href: "date",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            visuallyHiddenText: "date observed"
+          }
+        ]
+      }
+    },
+    rows: [
+
+      {
+        key: {
+          text: "Date"
+        },
+        value: {
+          text: "Today"
+        }
+      },
+
+      {
+        key: {
+          text: "Time"
+        },
+        value: {
+          text: "9:30am"
+        }
+      }
+    ]
+  }) }}
+
+  <div class="govuk-button-group">
+    {{ govukButton({
+      text: "Submit report",
+      href: "report-submitted"
+    }) }}
+    {{ govukButton({
+      text: "Cancel report",
+      href: "cancelreport",
+      classes: "govuk-button--secondary govuk-!-margin-right-5"
+    }) }}
+  </div>
+
+</div>
+</div>
+
+{% endblock %}
+
+
+
+

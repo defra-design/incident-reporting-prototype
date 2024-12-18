@@ -1,0 +1,216 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Date observed" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v2-3/description",
+    classes: "govuk-header__container--full-width",
+    containerClasses: "subnav-checklist-page-container"
+  }) }}
+{% endblock %}
+
+{% block main %}
+<div class="subnav-checklist-page-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+  {% block content %}
+  {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
+  <div class="subnav-checklist-flex-container">
+
+  {# -------- subnav checklist -------- #}
+  <div class="subnav-checklist-nav-container">
+    {% include "../includes/subnav-checklist/incident-description.html" %}
+    {% include "../includes/subnav-checklist/incident-type.html" %}
+    {% include "../includes/subnav-checklist/reporter.html" %}
+    {% include "../includes/subnav-checklist/location.html" %}
+    {% include "../includes/subnav-checklist/incident-date-active.html" %}
+    {{ govukButton({
+      text: "Check and submit",
+      href: "submit",
+      classes: "govuk-button govuk-!-margin-top-6"
+    }) }}
+    {{ govukButton({
+      text: "Cancel report",
+      href: "cancel",
+      classes: "govuk-button--secondary"
+    }) }}
+  </div>
+  {# -------- end subnav checklist -------- #}
+
+    <div class="subnav-checklist-content-container">
+
+      {{ data | log }}
+
+      {# -------- content -------- #}
+      <form method="post" novalidate>
+
+
+
+      {# Today #}
+      {% set todaytimeHtml %}
+      {{ govukInput({
+        id: "create-time-todaytime",
+        name: "create-time-todaytime",
+        classes: "govuk-input--width-5",
+        value: data['create-time-todaytime'],
+        label: {
+          text: "Approximate time (optional)"
+        },
+        hint: {
+          text: "For example, 9:30am or 2:55pm."
+        }
+      }) }}
+      {% endset -%}
+
+      {# Yesterday #}
+      {% set yesterdaytimeHtml %}
+      {{ govukInput({
+        id: "create-time-yesterdaytime",
+        name: "create-time-yesterdaytime",
+        classes: "govuk-input--width-5",
+        value: data['create-time-yesterdaytime'],
+        label: {
+          text: "Approximate time (optional)"
+        },
+        hint: {
+          text: "For example, 9:30am or 2:55pm."
+        }
+      }) }}
+      {% endset -%}
+
+      {# Before then #}
+      {% set otherHtml %}
+        {{ govukDateInput({
+        id: "dates",
+        fieldset: {
+          legend: {
+            text: "Date"
+          }
+        },
+        items: [
+          {
+            name: "create-time-otherdate-day",
+            label: "Day",
+            value: data['create-time-otherdate-day'],
+            classes: "govuk-input--width-2"
+          },
+          {
+            name: "create-time-otherdate-month",
+            label: "Month",
+            value: data['create-time-otherdate-month'],
+            classes: "govuk-input--width-2"
+          },
+          {
+            name: "create-time-otherdate-year",
+            label: "Year",
+            value: data['create-time-otherdate-year'],
+            classes: "govuk-input--width-4"
+          }
+        ]
+      }) }}
+      {{ govukInput({
+        id: "create-time-othertime",
+        name: "create-time-othertime",
+        classes: "govuk-input--width-5",
+        value: data['create-time-othertime'],
+        label: {
+          text: "Approximate time (optional)"
+        },
+        hint: {
+          text: "For example, 9:30am or 2:55pm."
+        }
+      }) }}
+      {% endset -%}
+
+
+    {# RADIOS #}
+      {{ govukRadios({
+        name: "create-time",
+        fieldset: {
+          legend: {
+            text: pageName,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-6"
+          }
+        },
+        value: data['create-time'],
+        items: [
+        {
+          value: "Today",
+          text: "Today",
+            conditional: {
+            html: todaytimeHtml
+            }
+        },
+          {
+          value: "Yesterday",
+          text: "Yesterday",
+            conditional: {
+            html: yesterdaytimeHtml
+            }
+        },
+        {
+        value: "Before then",
+        text: "Before then",
+          conditional: {
+            html: otherHtml
+            }
+        },
+        {
+          divider: "or"
+        },
+        {
+          value: "Not known",
+          text: "Not known"
+        }
+        ]
+      }) }}
+
+
+    <div class="govuk-!-padding-bottom-3"></div>
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "create-time-noticed-previously",
+        fieldset: {
+          legend: {
+            text: "Problem previously noticed by reporter",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        value: data['create-time-noticed-previously'],
+        items: [
+          {
+            value: "Yes regularly",
+            text: "Regularly"
+          },
+          {
+            value: "Now and then",
+            text: "Now and then"
+          },
+          {
+            value: "No",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save",
+        name: "save",
+        classes: "govuk-button"
+      }) }}
+
+      </form>
+
+    </div>
+
+  </div>
+  {% endblock %}
+
+  </main>
+</div>
+{% endblock %}

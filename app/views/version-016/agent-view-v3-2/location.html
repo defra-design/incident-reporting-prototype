@@ -1,0 +1,166 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Location of incident" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v3-2/description"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{{ data | log }}
+
+<div class="govuk-form-group">
+<form method="post">
+
+{# Buttons, navigation and error summary #}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <div class="button-container">
+      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
+        Cancel report
+      </button>
+
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
+        Check report
+      </button>
+    </div>
+
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="description">
+      Incident description
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="reporter">
+      Reporter
+    </button>
+    <button type="submit" class="govuk-body pretendlink-currentpage govuk-!-margin-right-3" formaction="location">
+      Location of incident
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="date">
+      Date observed
+    </button>
+
+    <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
+
+    {% if data.locationError > [] and (not data['create-locationChoice']) or ((data['create-locationChoice'] == "National grid reference") and (not data['create-location-gridref'])) or ((data['create-locationChoice'] == "Address") and ((not data['create-location-postcode']) or (not data['create-location-firstLineAddress'])))%}
+
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: data.locationError,
+      classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+    }) }}
+    {% endif %}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7"></h1>
+
+    {% set NGRHtml %}
+      {{ govukInput({
+        name: "create-location-gridref",
+        id: "create-location-gridref",
+        classes: "govuk-input--width-10",
+        value: data['create-location-gridref'],
+        errorMessage: {
+          text: "Enter a grid reference"
+          } if ((data['create-locationChoice'] == "National grid reference") and (not data['create-location-gridref'])) and (data.locationError > []),
+        autocomplete: "off"
+      }) }}
+    {% endset -%}
+
+    {% set addressHtml %}
+      {{ govukInput({
+        name: "create-location-postcode",
+        id: "create-location-postcode",
+        label: {
+          text: "Postcode"
+        },
+        classes: "govuk-input--width-10",
+        value: data['create-location-postcode'],
+        errorMessage: {
+          text: "Enter a postcode"
+          } if ((data['create-locationChoice'] == "Address") and (not data['create-location-postcode'])) and (data.locationError > []),
+        autocomplete: "off"
+      }) }}
+      {{ govukInput({
+        name: "create-location-firstLineAddress",
+        id: "create-location-firstLineAddress",
+        label: {
+          text: "First line of address"
+        },
+        classes: "govuk-input",
+        value: data['create-location-firstLineAddress'],
+        errorMessage: {
+          text: "Enter first line of address"
+          } if ((data['create-locationChoice'] == "Address") and (not data['create-location-firstLineAddress'])) and (data.locationError > []),
+        autocomplete: "off"
+      }) }}
+    {% endset -%}
+
+
+    {{ govukRadios({
+      classes: "govuk-radios--small",
+      name: "create-locationChoice",
+      id: "create-locationChoice",
+      fieldset: {
+        legend: {
+          text: pageName,
+          isPageHeading: true,
+          classes: "govuk-fieldset__legend--l"
+        }
+      },
+      value: data['create-locationChoice'],
+      errorMessage: {
+        text: "Select how you want to give location"
+        } if (not data['create-locationChoice']) and (data.locationError > []),
+      items: [
+        {
+          value: "National grid reference",
+          text: "National grid reference",
+          conditional: {
+            html: NGRHtml
+          }
+        },
+        {
+          value: "Address",
+          text: "Address",
+          conditional: {
+            html: addressHtml
+          }
+        }
+      ]
+    }) }}
+
+    {{ govukTextarea({
+      name: "create-location-description",
+      id: "create-location-description",
+      rows: "6",
+      label: {
+        text: "Location description (optional)",
+        classes: "govuk-fieldset__legend--s"
+      },
+      hint: {
+        html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+      },
+      value: data['create-location-description']
+    }) }}
+
+  </div>
+</div>
+
+</form>
+<div>
+
+{% endblock %}

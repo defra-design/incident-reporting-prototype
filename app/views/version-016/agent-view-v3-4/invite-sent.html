@@ -1,0 +1,35 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Invite sent" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: administrator",
+    serviceUrl: "/current/agent-view-v3-4/description"
+  }) }}
+{% endblock %}
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+  <div class="govuk-!-margin-top-3"></div>
+
+
+  <h1 class="govuk-heading-l">
+    {{pageName}}
+  </h1>
+  
+   <p class="govuk-body">Text message sent to <b>07803 123456</b>.</p>
+
+  <p class="govuk-body"><a href="invite">Send another invitation</a></p>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,386 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Reporter" %}
+
+{% block content %}
+
+{{ data | log }}
+
+<div class="govuk-form-group">
+<form method="post">
+
+{# Buttons, navigation and error summary #}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <div class="button-container">
+      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
+        Cancel report
+      </button>
+
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
+        Check report
+      </button>
+    </div>
+
+
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="description">
+      Incident description
+    </button>
+    <button type="submit" class="govuk-body pretendlink-currentpage govuk-!-margin-right-3" formaction="reporter">
+      Reporter
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="location">
+      Location of incident
+    </button>
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="date">
+      Date observed
+    </button>
+
+    <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
+
+    {% if (data.reporterError > []) and (not data['create-reporter-decline']) %}
+
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: data.reporterError,
+      classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+    }) }}
+    {% endif %}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+
+  {# LEFT COLUMN #}
+  <div class="govuk-grid-column-one-half">
+
+    {% call govukFieldset({
+      legend: {
+        text: pageName,
+        classes: "govuk-fieldset__legend--l govuk-!-padding-top-7 govuk-!-padding-bottom-4",
+        isPageHeading: true
+      }
+    }) %}
+
+    <p class="govuk-body">If the reporter does not want to give these details, leave blank.</p>
+
+    {{ govukInput({
+      id: "create-reporter-first-name",
+      name: "create-reporter-first-name",
+      label: {
+        text: "First name"
+      },
+      classes: "govuk-!-width-full",
+      value: data['create-reporter-first-name'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukInput({
+      id: "create-reporter-last-name",
+      name: "create-reporter-last-name",
+      label: {
+        text: "Last name"
+      },
+      classes: "govuk-!-width-full",
+      value: data['create-reporter-last-name'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukInput({
+      id: "create-reporter-email",
+      name: "create-reporter-email",
+      label: {
+        text: "Email"
+      },
+      errorMessage: {
+        text: "Enter an email address"
+        } if (data['create-reporter-photos'] == "Yes") and (not data['create-reporter-email']) and (data.reporterError > []),
+      classes: "govuk-!-width-full",
+      value: data['create-reporter-email'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukInput({
+      id: "create-reporter-phone",
+      name: "create-reporter-phone",
+      label: {
+        text: "Phone number"
+      },
+      classes: "govuk-input--width-10",
+      value: data['create-reporter-phone'],
+      autocomplete: "off"
+    }) }}
+
+    {% endcall %}
+
+    <div class="govuk-!-padding-bottom-8"></div>
+
+    {{ govukRadios({
+      classes: "govuk-radios--small",
+      name: "create-reporter-photos",
+      fieldset: {
+        legend: {
+          text: "Has photos or videos of problem",
+          classes: "govuk-fieldset__legend--m"
+        }
+      },
+      value: data['create-reporter-photos'],
+      errorMessage: {
+      text: "Select 'yes' if reporter has photos or videos"
+      } if (not data['create-reporter-photos']) and (data.reporterError > []),
+      items: [
+        {
+          value: "Yes",
+          text: "Yes — reporter must give their email"
+        },
+        {
+          value: "No",
+          text: "No"
+        }
+      ]
+    }) }}
+
+  </div>
+  {# /LEFT COLUMN #}
+
+  {# RIGHT COLUMN #}
+  <div class="govuk-grid-column-one-half govuk-!-padding-left-7">
+
+    <div class="govuk-!-padding-bottom-9"></div>
+    <div class="govuk-!-padding-bottom-8"></div>
+
+    <div class="govuk-form-group">
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+        <h1 class="govuk-fieldset__heading">
+        External organisation report
+        </h1>
+        </legend>
+
+        <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="water-company" name="create-reporter-org-type" type="checkbox" value="water-company" onclick="ShowHideMe()"
+              {% if (data['create-reporter-org-type'] === 'water-company') %}
+                checked
+              {% endif %}>
+            <label class="govuk-label govuk-checkboxes__label" for="water-company">
+              Water company
+            </label>
+          </div>
+
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="other-org" name="create-reporter-org-type" type="checkbox" value="other-org" onclick="ShowHideMe()"
+              {% if data['create-reporter-org-type'] === 'other-org' %}
+                checked
+              {% endif %}>
+            <label class="govuk-label govuk-checkboxes__label" for="other-org">
+              Public organisation
+            </label>
+            <div id="signIn-item-hint" class="govuk-hint govuk-checkboxes__hint">
+              For example the fire service or a local authority
+            </div>
+          </div>
+
+        </div>
+      </fieldset>
+    </div>
+
+
+    <div class="govuk-!-padding-bottom-3"></div>
+
+    <div id="waterCompanyRadios" style="display: none;">
+    {{ govukRadios({
+      classes: "govuk-radios--small",
+      name: "create-reporter-watercompanyname",
+            fieldset: {
+        legend: {
+          text: "Water company name",
+          classes: "govuk-fieldset__legend--s"
+        }
+      },
+      id: "create-reporter-watercompanyname",
+      value: data['create-reporter-watercompanyname'],
+      errorMessage: {
+      text: "Select a water company"
+      } if (data['create-reporter-org-type'] == "water-company") and (not data['create-reporter-watercompanyname']) and (data.reporterError > []),
+      items: [
+       {
+          value: "Southern Water Services Ltd",
+          text: "Southern Water Services Ltd"
+        },
+        {
+          value: "Anglian Water Services Limited",
+          text: "Anglian Water Services Limited"
+        },
+        {
+          value: "United Utilities Water Ltd",
+          text: "United Utilities Water Ltd"
+        },
+        {
+          value: "Severn Trent Water Ltd",
+          text: "Severn Trent Water Ltd"
+        },
+        {
+          value: "Thames Water Utilities Ltd",
+          text: "Thames Water Utilities Ltd"
+        },
+        {
+          value: "Northumbrian Water plc",
+          text: "Northumbrian Water plc"
+        },
+        {
+          value: "South West Water Ltd",
+          text: "South West Water Ltd"
+        },
+        {
+          value: "Wessex Water Service Ltd",
+          text: "Wessex Water Service Ltd"
+        },
+        {
+          value: "Yorkshire Water Services Ltd",
+          text: "Yorkshire Water Services Ltd"
+        },
+        {
+          value: "South East Water Ltd",
+          text: "South East Water Ltd"
+        },
+        {
+          value: "Dwr Cymru (Welsh Water)",
+          text: "Dwr Cymru (Welsh Water)"
+        },
+        {
+          value: "Bristol Water plc",
+          text: "Bristol Water plc"
+        },
+        {
+          value: "Albion Water Ltd",
+          text: "Albion Water Ltd"
+        },
+        {
+          value: "Veolia Water South East",
+          text: "Veolia Water South East"
+        },
+        {
+          value: "Veolia Water Central Ltd",
+          text: "Veolia Water Central Ltd"
+        },
+        {
+          value: "Portsmouth Water plc",
+          text: "Portsmouth Water plc"
+        },
+        {
+          value: "Affinity Water Limited",
+          text: "Affinity Water Limited"
+        },
+        {
+          value: "Cambridge Water Company plc",
+          text: "Cambridge Water Company plc"
+        },
+        {
+          value: "Essex & Suffolk Water plc",
+          text: "Essex & Suffolk Water plc"
+        },
+        {
+          value: "Sutton and East Surrey Water plc",
+          text: "Sutton and East Surrey Water plc"
+        },
+        {
+          value: "Veolia Water East Ltd",
+          text: "Veolia Water East Ltd"
+        },
+        {
+          value: "Dee Valley Water",
+          text: "Dee Valley Water"
+        },
+        {
+          value: "Hartlepool Water plc",
+          text: "Hartlepool Water plc"
+        },
+        {
+          value: "Northumbrian Water plc",
+          text: "Northumbrian Water plc"
+        },
+        {
+          value: "Sembcorp Bournemouth Water",
+          text: "Sembcorp Bournemouth Water"
+        },
+        {
+          value: "South Staffordshire Water plc",
+          text: "South Staffordshire Water plc"
+        }
+      ]
+    }) }}
+    </div>
+
+    <div id="organisationInput" style="display: none;">
+    {{ govukInput({
+      id: "create-reporter-org-name",
+      name: "create-reporter-org-name",
+      value: data['create-reporter-org-name'],
+      errorMessage: {
+        text: "Enter an organisation name"
+        } if (data['create-reporter-org-type'] == "other-org") and (not data['create-reporter-org-name']) and (data.reporterError > []),
+      label: {
+        text: "Organisation name",
+        classes: "govuk-fieldset__legend--s"
+      }
+    }) }}
+    </div>
+
+    </div>
+  </div>
+  {# /RIGHT COLUMN #}
+
+</div>
+
+</form>
+<div>
+
+{% endblock %}
+
+
+{% block bodyEnd %}
+
+<script>
+  const checkboxWaterCompany = document.getElementById("water-company")
+  const checkboxOtherOrg = document.getElementById("other-org")
+  window.addEventListener('load', () => {
+    ShowHideMe()
+  })
+  checkboxWaterCompany.addEventListener('change', () => {
+    if (checkboxWaterCompany.checked) checkboxOtherOrg.checked = false
+    ShowHideMe()
+  })
+  checkboxOtherOrg.addEventListener('change', () => {
+    if (checkboxOtherOrg.checked) checkboxWaterCompany.checked = false
+    ShowHideMe()
+  })
+
+  function ShowHideMe() {
+    let waterCompanyRadios = document.getElementById("waterCompanyRadios");
+    let organisationInput = document.getElementById("organisationInput");
+
+    if(document.getElementById("water-company").checked) {
+      waterCompanyRadios.style.display = "block";
+      organisationInput.style.display = "none";
+    }
+    if(document.getElementById("other-org").checked) {
+      waterCompanyRadios.style.display = "none";
+      organisationInput.style.display = "block";
+    }
+    else if((!document.getElementById("water-company").checked) && (!document.getElementById("other-org").checked)) {
+      waterCompanyRadios.style.display = "none";
+      organisationInput.style.display = "none";
+    }
+  }
+</script>
+
+
+{% endblock %}
