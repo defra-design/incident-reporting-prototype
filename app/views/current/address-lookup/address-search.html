@@ -10,13 +10,15 @@
 {% from "govuk/components/input/macro.njk" import govukInput %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">
+      {% if (data['incidentType']=='smell') %}
+      Find your address
+      {% else %}
+      Find the address
+      {% endif %}
+    </h1>
     <form class="form" action="address-result" method="post">
     {% call govukFieldset({
-      legend: {
-        text: "Find an address",
-        classes: "govuk-fieldset__legend--l",
-        isPageHeading: true
-      }
     }) %}
 
     {{ govukInput({
