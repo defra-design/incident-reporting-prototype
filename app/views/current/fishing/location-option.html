@@ -1,0 +1,48 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../location-option-answer" method="post">
+      <!-- default incidentType in case skips the first page -->
+      <input type="hidden" id="incidentType" name="incidentType" value="fishing">
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "location-method",
+        fieldset: {
+          legend: {
+            text: "How do you want to tell us where you've seen illegal fishing?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+      items: [
+        {
+          value: "map",
+          text: "Mark the location on an online map"
+        },
+        {
+          value: "desc",
+          text: "Describe the location"
+        }
+      ]
+    }) }}
+
+    {{ govukButton({
+      text: "Continue"
+    }) }}
+
+    </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}

@@ -15,7 +15,7 @@
           name: "fish-type",
           fieldset: {
             legend: {
-              text: "Are any of these type of fish being caught or targeted?",
+              text: "What type of fish are being caught or targeted?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -42,11 +42,16 @@
               text: "Crayfish"
             },
             {
+              value: "Other fish",
+              text: "Other fish"
+            },
+            {
               divider: "or"
             },
             {
-              value: "other",
-              text: "You do not know"
+              value: "Not known",
+              text: "You do not know",
+              behaviour: "exclusive"
             }
           ]
         }) }}

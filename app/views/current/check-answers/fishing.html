@@ -128,7 +128,7 @@
               text: "Type of water"
             },
             value: {
-              text: "bla bla"
+              text: data["fishing-watertype"]
             },
             actions: {
               items: [
@@ -167,7 +167,7 @@
               classes: "vertical-align-top"
             },
             value: {
-              text: "bla bla"
+              text: data["location-description-text"]
             },
             actions: {
               classes: "vertical-align-top",
@@ -186,24 +186,42 @@
 
 
       {# About the incident #}
-      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the incident</h2>
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the illegal fishing</h2>
       {{ govukSummaryList({
         classes: "govuk-!-margin-bottom-6",
         rows: [
 
           {
             key: {
-              text: "When"
+              text: "Date and time seen"
             },
             value: {
-              text: "bla bla"
+              text: "Today 9.30am"
             },
             actions: {
               items: [
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "Has the smell caused problems before?"
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "How many people have you seen fishing illegally at this location?"
+            },
+            value: {
+              text: data["anglers-number"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
                 }
               ]
             }
@@ -214,14 +232,14 @@
               text: "Is there anything else you'd like to add?"
             },
             value: {
-              text: "bla bla"
+              text: data["otherInfo"]
             },
             actions: {
               items: [
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "Anything else"
+                  visuallyHiddenText: "anything else"
                 }
               ]
             }

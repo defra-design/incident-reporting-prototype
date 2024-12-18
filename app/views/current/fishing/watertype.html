@@ -9,9 +9,9 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="location-map-or-desc" method="post">
+      <form class="form" action="location-option" method="post">
         <!-- default incidentType in case skips the first page -->
-        <input type="hidden" id="incidentType" name="incidentType" value="water-pollution">
+        <input type="hidden" id="incidentType" name="incidentType" value="fishing">
 
           {% set otherHtml %}
           {{ govukInput({
@@ -20,7 +20,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details of the type of water the pollution is in"
+              text: "Give details of the type of water"
             }
           }) }}
           {% endset -%}
@@ -62,10 +62,10 @@
           {% endset -%}
 
         {{ govukRadios({
-          name: "pollution-watertype",
+          name: "fishing-watertype",
           fieldset: {
             legend: {
-              text: "In what type of water is the illegal fishing in?",
+              text: "In what type of water have you seen illegal fishing?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

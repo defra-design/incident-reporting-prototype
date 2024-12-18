@@ -7,6 +7,10 @@
         <label class="govuk-label govuk-label--l" for="location">
         Mark the location of the illegal fishing
         </label>
+        {% elseif data.incidentType == "smell" %}
+        <label class="govuk-label govuk-label--l" for="location">
+        Mark the location where you've noticed the smell
+        </label>
         {% else %}
         <label class="govuk-label govuk-label--l" for="location">
         Mark the location of the pollution
@@ -33,7 +37,7 @@
           <!--This hidden field holds the OSGB coordinate for the marker placed on the map-->
           <input type="hidden" id="point" name="point" value="[]">
         </div>
-        
+
 
          <!-- Sticky button -->
         <div class="sticky-container">
@@ -48,7 +52,7 @@
               }
           }) }}
           <div class="govuk-!-padding-bottom-2"></div>
-        </div> 
+        </div>
 
 
 
