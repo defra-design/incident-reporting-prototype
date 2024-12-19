@@ -11,6 +11,20 @@
 
       <form class="form" action="caughtorkilled" method="post">
 
+        {% set descHtml %}
+        {{ govukTextarea({
+          id: "other-fish-description",
+          name: "other-fish-description",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give details about the type of fish",
+            classes: "govuk-fieldset__label--m"
+          }
+        }) }}
+
+        {% endset -%}
+
         {{ govukCheckboxes({
           name: "fish-type",
           fieldset: {
@@ -43,7 +57,10 @@
             },
             {
               value: "Other fish",
-              text: "Other fish"
+              text: "Other fish",
+              conditional: {
+                  html: descHtml
+                  }
             },
             {
               divider: "or"
