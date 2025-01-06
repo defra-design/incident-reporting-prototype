@@ -9,7 +9,6 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <form class="form" action="other-information" method="post">
-
         {% if data['contact-by-email'] %}
           {% set contactHtml %}
             <p>We'll send a message to <strong>{{ data['contact-by-email']}}</strong> with details on how to share these, if they're needed.</p>
@@ -27,24 +26,25 @@
                 text: "Email address"
               },
               hint: {
-                text: "We need this to send you instructions on how to share these with us after you send your report."
+                text: "We need this to send instructions on how to share images and videos, after you send your report."
               }
             }) }}
           {% endset -%}
         {% endif %}
 
+        {% if data['incidentType']=='smell' %}
         {{ govukRadios({
           classes: "govuk-radios",
           name: "media",
           fieldset: {
             legend: {
-              text: "Do you have any images or videos?",
+              text: "Do you want to send us any images or videos?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "You must be able to send these to us by email."
+            text: "For example, photos of the site or activity causing the smell - you must be able to send these by email."
           },
           items: [
             {
@@ -60,6 +60,38 @@
             }
           ]
         }) }}
+
+        {% else %}
+
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "media",
+          fieldset: {
+            legend: {
+              text: "Do you want to send us any images or videos of the problem?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "You must be able to send these by email"
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                html: contactHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
+        {% endif %}
 
 
         {{ govukButton({
