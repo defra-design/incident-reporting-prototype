@@ -26,7 +26,7 @@
                 text: "Email address"
               },
               hint: {
-                text: "We need this to send instructions on how to share images and videos, after you send your report."
+                text: "We need this to send you instructions on how to share images and videos, after you send your report"
               }
             }) }}
           {% endset -%}
@@ -44,7 +44,37 @@
             }
           },
           hint: {
-            text: "For example, photos of the site or activity causing the smell - you must be able to send these by email."
+            text: "For example, photos of the site or activity causing the smell - you must be able to send these by email"
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                html: contactHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
+        {% elseif data['incidentType']=='water-pollution' %}
+
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "media",
+          fieldset: {
+            legend: {
+              text: "Do you want to send us any images or videos of the pollution?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "You must be able to send these by email"
           },
           items: [
             {

@@ -39,8 +39,8 @@
 
       {{ govukInput({
         label: {
-          text: "Approximate time (optional)",
-          classes: "govuk-fieldset__legend--s"
+          text: "Approximate time",
+          classes: "govuk-fieldset__legend--m"
         },
         classes: "govuk-input--width-5",
         id: "time",
@@ -51,8 +51,8 @@
       {% set timeHtml %}
       {{ govukInput({
         label: {
-          text: "Time (approximately)",
-          classes: "govuk-fieldset__legend--s"
+          text: "Approximate time",
+          classes: "govuk-fieldset__legend--m"
         },
         classes: "govuk-input--width-5",
         id: "time",
@@ -86,13 +86,6 @@
             conditional: {
                 html: otherHtml
                 }
-          },
-          {
-            divider: "or"
-          },
-          {
-            value: "dunno",
-            text: "You cannot remember"
           }
         ]
       }) }}

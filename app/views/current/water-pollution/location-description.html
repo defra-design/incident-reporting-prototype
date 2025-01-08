@@ -7,11 +7,27 @@
 {% block content %}
 
   <div class="govuk-grid-row">
-    
-    <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="more-than-10-metres" method="post">
 
-        {% include "../includes/location-description-form.html" %}
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../location-mapping-option" method="post">
+
+        {{ govukTextarea({
+          name: "location-description",
+          id: "location-description",
+          rows: "10",
+          label: {
+            text: "Describe the location of the pollution",
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          hint: {
+            html: "Include things like the nearest town or landmarks, you can also include what3words or map references if you have them"
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
 
       </form>
 
