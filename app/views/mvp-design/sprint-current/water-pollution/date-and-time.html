@@ -72,15 +72,50 @@
       {% endset -%}
 
       {% set timeHtml %}
-      {{ govukInput({
-        label: {
-          text: "Time (approximate)",
-          classes: "govuk-fieldset__legend--s"
-        },
-        classes: "govuk-input--width-5",
-        id: "time",
-        name: "time"
-      }) }}
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset" role="group" aria-describedby="time-of-incident">
+          <label class="govuk-label govuk-label--m" for="hour-0">
+              Time (approximately)
+          </label>
+          <div id="time-of-incident-hint" class="govuk-hint">
+            For example, 9:30am or 2:55pm.
+          </div>
+          
+          <div class="govuk-date-input">
+            <div class="govuk-time-input__item__separator">
+              <div class="govuk-form-group">
+                <label class="govuk-label" for="hour-0">
+                  Hour
+                </label>
+                <input class="govuk-input govuk-input--width-2" id="hour-0" name="hour" type="text" inputmode="numeric" value="6">
+              </div>
+            </div>
+            <div class="govuk-time-input__item govuk-time-input__item__separator">
+              <label class="govuk-label" for="minute-0">:</label>
+            </div>
+            <div class="govuk-time-input__item">
+              <div class="govuk-form-group">
+                <label class="govuk-label" for="minute-0">
+                  Minute
+                </label>
+                <input class="govuk-input govuk-input--width-2" id="minute-0" name="minute" type="text" inputmode="numeric" value="30">
+              </div>
+            </div>
+            <div class="govuk-time-input__item">
+              <div class="govuk-form-group">
+                <label class="govuk-label" for="period-0">
+                  am or pm
+                </label>
+                <select class="govuk-select govuk-select--custom-time  " id="period-0" name="period">
+                  <option value="" selected="">&nbsp;</option>
+                  <option value="am" selected="">am</option>
+                  <option value="pm">pm</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
       {% endset -%}
 
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
