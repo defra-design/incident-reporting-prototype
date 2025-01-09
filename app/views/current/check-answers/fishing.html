@@ -40,7 +40,7 @@
                 }
               ]
             }
-          } if data['contact'] == "Yes",
+          } if (data['contact'] == "Yes") and (data['full-name']),
 
           {
             key: {
@@ -58,7 +58,7 @@
                 }
               ]
             }
-          } if data['contact'] == "Yes",
+          } if (data['contact'] == "Yes") and (data['contact-by-phone']),
 
           {
             key: {
@@ -76,7 +76,7 @@
                 }
               ]
             }
-          } if (data['contact'] == "Yes") or (data['media'] == "Yes"),
+          } if ((data['contact'] == "Yes") and (data['contact-by-email'])) or (data['media'] == "Yes"),
 
           {
             key: {
