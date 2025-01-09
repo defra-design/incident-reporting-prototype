@@ -123,12 +123,13 @@
       {{ govukSummaryList({
         classes: "govuk-!-margin-bottom-0",
         rows: [
+
           {
             key: {
               text: "Type of water"
             },
             value: {
-              text: data["fishing-watertype"] + " – " + data["water-name"]
+              text: data["fishing-watertype"]
             },
             actions: {
               items: [
