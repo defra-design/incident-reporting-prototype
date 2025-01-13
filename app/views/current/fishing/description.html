@@ -12,10 +12,11 @@
 
       <form class="form" action="when" method="post">
 
-        {% set descHtml %}
+      {% set descHtml %}
         {{ govukTextarea({
-          id: "other-appearance",
-          name: "other-appearance",
+          id: "description-appearance",
+          name: "description-appearance",
+          value: data["description-appearance"],
           spellcheck: false,
           classes: "govuk-!-width-two-third",
           label: {
@@ -25,19 +26,19 @@
         }) }}
 
         {{ govukInput({
+          id: "description-vrn",
+          name: "description-vrn",
+          value: data["description-vrn"],
+          classes: "govuk-input--width-10",
           label: {
             text: "Vehicle registration (if known)"
-          },
-          classes: "govuk-input--width-10",
-          id: "width-10",
-          name: "vrn"
+          }
         }) }}
-
-        {% endset -%}
+      {% endset -%}
 
       {{ govukRadios({
         classes: "govuk-radios",
-        name: "ongoing",
+        name: "description",
         fieldset: {
           legend: {
             text: "Can you describe anyone involved?",
@@ -48,20 +49,21 @@
         hint: {
           html: "This includes things like their equipment or clothing, or their vehicle registration."
         },
+        value: data["description"],
         items: [
           {
-            value: "yes",
+            value: "Yes",
             text: "Yes",
             conditional: {
                 html: descHtml
                 }
           },
           {
-            value: "no",
+            value: "No",
             text: "No"
           },
           {
-            value: "rathernot",
+            value: "Prefer not to",
             text: "You would prefer not to"
           }
         ]

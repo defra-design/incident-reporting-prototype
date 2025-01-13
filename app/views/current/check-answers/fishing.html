@@ -124,6 +124,44 @@
         classes: "govuk-!-margin-bottom-0",
         rows: [
 
+
+
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data["fishing-watertype"] + " – " + data["river-name"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          } if (data["fishing-watertype"] == "River" and data["river-name"]),
+
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data["fishing-watertype"] + " – " + data["lake-name"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          } if (data["fishing-watertype"] == "A pond, lake or reservoir" and data["lake-name"]),
+
           {
             key: {
               text: "Type of water"
@@ -140,7 +178,63 @@
                 }
               ]
             }
-          },
+          } if data["fishing-watertype"] == "Sea" ,
+
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data["fishing-watertype"] + " – " + data["canal-name"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          } if (data["fishing-watertype"] == "Canal" and data["canal-name"]),
+
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data["fishing-watertype"] + " – " + data["stream-name"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          } if (data["fishing-watertype"] == "A smaller stream or watercourse" and data["stream-name"]),
+
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data["fishing-watertype"] + " – " + data["other-source"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          } if (data["fishing-watertype"] == "Something else" and data["other-source"]),
+
+
 
           {
             key: {
@@ -202,7 +296,7 @@
             actions: {
               items: [
                 {
-                  href: "../fishing/current",
+                  href: "../fishing/ongoing",
                   text: "Change",
                   visuallyHiddenText: "date and time"
                 }
@@ -233,7 +327,43 @@
               text: "Can you describe anyone involved?"
             },
             value: {
-              text: data["other-appearance"]
+              text: data["description"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/description",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Description of people involved"
+            },
+            value: {
+              text: data["description-appearance"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/description",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Vehicle registration of people involved"
+            },
+            value: {
+              text: data["description-vrn"]
             },
             actions: {
               items: [

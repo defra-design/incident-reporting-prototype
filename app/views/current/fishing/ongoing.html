@@ -9,11 +9,11 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../current" method="post">
+      <form class="form" action="../ongoing" method="post">
 
         {{ govukRadios({
           classes: "govuk-radios",
-          name: "current",
+          name: "ongoing",
           fieldset: {
             legend: {
               text: "Are there people fishing illegally here right now?",
@@ -21,17 +21,18 @@
               classes: "govuk-fieldset__legend--l"
             }
           },
+          value: data["ongoing"], 
           items: [
             {
-              value: "yes",
+              value: "Yes",
               text: "Yes"
             },
             {
-              value: "no",
+              value: "No",
               text: "No"
             },
             {
-              value: "dunno",
+              value: "Don't know",
               text: "You do not know"
             }
           ]
