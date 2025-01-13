@@ -17,12 +17,14 @@
           },
           id: "full-name",
           name: "full-name",
+          value: data["full-name"],
           autocomplete: "name",
           spellcheck: false
         }) }}
         {{ govukInput({
           id: "contact-by-email",
           name: "contact-by-email",
+          value: data["contact-by-email"],
           type: "email",
           autocomplete: "email",
           spellcheck: false,
@@ -34,6 +36,7 @@
         {{ govukInput({
           id: "contact-by-phone",
           name: "contact-by-phone",
+          value: data["contact-by-phone"],
           type: "tel",
           autocomplete: "tel",
           classes: "govuk-!-width-two-thirds",
@@ -53,16 +56,17 @@
               classes: "govuk-fieldset__legend--l"
             }
           },
+          value: data["contact"],
           items: [
             {
-              value: "yes",
+              value: "Yes",
               text: "Yes",
               conditional: {
                 html: contactHtml
               }
             },
             {
-              value: "no",
+              value: "No",
               text: "No"
             }
           ]

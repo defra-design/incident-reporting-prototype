@@ -94,41 +94,42 @@
               classes: "govuk-fieldset__legend--l"
             }
           },
+          value: data["fishing-watertype"],
           items: [
           {
-            value: "river",
+            value: "River",
             text: "A river",
             conditional: {
                 html: rivernameHtml
                 }
           },
             {
-              value: "lake",
+              value: "A pond, lake or reservoir",
               text: "A pond, lake or reservoir",
               conditional: {
                   html: lakenameHtml
                   }
             },
             {
-              value: "sea",
+              value: "Sea",
               text: "The sea"
             },
             {
-              value: "canal",
+              value: "Canal",
               text: "A canal",
               conditional: {
                   html: canalnameHtml
                   }
             },
             {
-              value: "stream",
+              value: "Stream",
               text: "A smaller stream or watercourse",
               conditional: {
                   html: streamnameHtml
                   }
             },
             {
-              value: "water feature",
+              value: "Something else",
               text: "Something else",
               conditional: {
                   html: otherHtml
@@ -138,7 +139,7 @@
               divider: "or"
             },
             {
-              value: "water",
+              value: "Not known",
               text: "You do not know"
             }
           ]
