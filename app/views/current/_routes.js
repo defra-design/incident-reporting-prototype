@@ -408,7 +408,7 @@ router.post('/small-or-large-response', function (req, res) {
     if ((water.includes("sea") || water.includes("lake")) && size == 'No'){
         res.redirect('water-pollution/area')
     }
-    else if (size == 'No'){
+    else if (size == 'Yes'){
           res.redirect('water-pollution/length')
     }
     else {
