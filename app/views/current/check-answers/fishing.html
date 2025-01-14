@@ -457,14 +457,32 @@
                 }
               ]
             }
-          },
+          } if not data["fish-illegality"].includes("Another reason"),
+
+          {
+            key: {
+              text: "Why do you think the fishing is illegal?"
+            },
+            value: {
+              html: data["fish-illegality"] | newLine + " - " + data["other-activity"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/reportreason",
+                  text: "Change",
+                  visuallyHiddenText: "Why do you think the fishing is illegal"
+                }
+              ]
+            }
+          } if data["fish-illegality"].includes("Another reason"),
 
           {
             key: {
               text: "Are any of the following being used to catch or kill fish at this location?"
             },
             value: {
-              text: data["fish-equipment"]
+              html: data["fish-equipment"] | newLine
             },
             actions: {
               items: [
@@ -475,14 +493,32 @@
                 }
               ]
             }
-          } if data["fish-equipment"],
+          } if not (data["fish-equipment"].includes("Something else")),
+
+        {
+            key: {
+              text: "Are any of the following being used to catch or kill fish at this location?"
+            },
+            value: {
+              html: data["fish-equipment"] | newLine + " – " + data["other-equipment"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/equipment",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if (data["fish-equipment"].includes("Something else")),
 
           {
             key: {
               text: "What type of fish are being caught or targeted?"
             },
             value: {
-              text: data["fish-type"]
+              html: data["fish-type"] | newLine
             },
             actions: {
               items: [
@@ -493,7 +529,25 @@
                 }
               ]
             }
-          },
+          } if not data["fish-type"].includes("Other fish"),
+
+          {
+            key: {
+              text: "What type of fish are being caught or targeted?"
+            },
+            value: {
+              html: data["fish-type"] | newLine + " – " + data["other-fish-description"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/type-of-fish",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if data["fish-type"].includes("Other fish"),
 
           {
             key: {
@@ -547,7 +601,25 @@
                 }
               ]
             }
-          }
+          } if data["otherInfo"],
+
+                    {
+            key: {
+              text: "Is there anything else you'd like to add?"
+            },
+            value: {
+              text: "No"
+            },
+            actions: {
+              items: [
+                {
+                  href: "../other-information",
+                  text: "Change",
+                  visuallyHiddenText: "anything else"
+                }
+              ]
+            }
+          } if not data["otherInfo"]
 
         ]
       }) }}

@@ -15,6 +15,7 @@
         {{ govukTextarea({
           id: "other-fish-description",
           name: "other-fish-description",
+          value: data["other-fish-description"],
           spellcheck: false,
           classes: "govuk-!-width-two-third",
           label: {
@@ -68,7 +69,7 @@
               divider: "or"
             },
             {
-              value: "Not known",
+              value: "Don't know",
               text: "You do not know",
               behaviour: "exclusive"
             }

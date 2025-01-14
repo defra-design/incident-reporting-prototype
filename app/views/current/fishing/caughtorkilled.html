@@ -16,7 +16,7 @@
           name: "fish-taken",
           fieldset: {
             legend: {
-              text: "Have you actually seen fish being taken?              ",
+              text: "Have you actually seen fish being taken?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -24,17 +24,18 @@
           hint: {
             text: "This means you've seen fish removed from the water and think they will not be released."
           },
+          value: data["fish-taken"],
           items: [
             {
-              value: "yes",
+              value: "Yes",
               text: "Yes"
             },
             {
-              value: "no",
+              value: "No",
               text: "No"
             },
             {
-              value: "dunno",
+              value: "Don't know",
               text: "You're not sure"
             }
           ]

@@ -17,6 +17,7 @@
           {{ govukInput({
             id: "other-activity",
             name: "other-activity",
+            value: data["other-activity"],
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
@@ -58,7 +59,7 @@
               text: "Causing damage or destruction to fish habitats"
             },
             {
-              value: "other",
+              value: "Another reason",
               text: "Another reason",
               conditional: {
                   html: otherHtml

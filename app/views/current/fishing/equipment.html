@@ -15,6 +15,7 @@
           {{ govukInput({
             id: "other-equipment",
             name: "other-equipment",
+            value: data["other-equipment"],
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
@@ -36,35 +37,35 @@
           },
           items: [
             {
-              value: "nets",
+              value: "Nets",
               text: "Nets"
             },
             {
-              value: "traps",
+              value: "Traps or fixed lines",
               text: "Traps or fixed lines (including unattended)"
             },
             {
-              value: "rod",
+              value: "Illegal rod or tackle",
               text: "Illegal rod or tackle"
             },
             {
-              value: "explosives",
+              value: "Explosives",
               text: "Explosives"
             },
             {
-              value: "fireams",
+              value: "Spears, crossbows or firearms",
               text: "Spears, crossbows or firearms"
             },
             {
-              value: "poisons",
+              value: "Poison or chemicals",
               text: "Poison or chemicals"
             },
             {
-              value: "electrical",
+              value: "Electric 'stun' devices",
               text: "Electric 'stun' devices"
             },
             {
-              value: "other",
+              value: "Something else",
               text: "Something else",
               conditional: {
                   html: otherHtml
@@ -74,8 +75,9 @@
               divider: "or"
             },
             {
-              value: "dunno",
-              text: "You do not know"
+              value: "Don't know",
+              text: "You do not know",
+              behaviour: "exclusive"
             }
           ]
         }) }}

@@ -13,6 +13,7 @@
         {{ govukRadios({
           classes: "govuk-radios",
           name: "fish-number",
+          value: data["fish-number"],
           fieldset: {
             legend: {
               text: "How many fish have you seen taken?",
@@ -22,18 +23,18 @@
           },
           items: [
             {
-              value: "more",
+              value: "5 or more",
               text: "5 or more"
             },
             {
-              value: "less",
+              value: "Less than 5",
               text: "Less than 5"
             },
             {
               divider: "or"
             },
             {
-              value: "dunno",
+              value: "Don't know",
               text: "You do not know"
             }
           ]
