@@ -12,12 +12,9 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds-from-desktop">
 
-      {# Hard coded design for v4 https://incidentreportingdesignhistory-db087c8fa213.herokuapp.com/citizen/odour/v1#}
-
       <h1 class="govuk-heading-l">
         Check your answers before sending your report
       </h1>
-
 
       {# Your details #}
       <h2 class="govuk-heading-m govuk-!-margin-top-8">Your details</h2>
@@ -123,8 +120,6 @@
       {{ govukSummaryList({
         classes: "govuk-!-margin-bottom-0",
         rows: [
-
-
 
           {
             key: {
@@ -234,8 +229,6 @@
             }
           } if (data["fishing-watertype"] == "Something else" and data["other-source"]),
 
-
-
           {
             key: {
               text: "Location",
@@ -298,7 +291,7 @@
                 {
                   href: "../fishing/ongoing",
                   text: "Change",
-                  visuallyHiddenText: "date and time"
+                  visuallyHiddenText: "Are there people fishing illegally at this location right now"
                 }
               ]
             }
@@ -316,7 +309,7 @@
                 {
                   href: "../fishing/current-number",
                   text: "Change",
-                  visuallyHiddenText: "date and time"
+                  visuallyHiddenText: "How many people are there"
                 }
               ]
             }
@@ -334,7 +327,7 @@
                 {
                   href: "../fishing/description",
                   text: "Change",
-                  visuallyHiddenText: "date and time"
+                  visuallyHiddenText: "Can you describe anyone involved"
                 }
               ]
             }
@@ -352,11 +345,11 @@
                 {
                   href: "../fishing/description",
                   text: "Change",
-                  visuallyHiddenText: "date and time"
+                  visuallyHiddenText: "Description of people involved"
                 }
               ]
             }
-          },
+          } if data["description-appearance"],
 
           {
             key: {
@@ -370,18 +363,54 @@
                 {
                   href: "../fishing/description",
                   text: "Change",
-                  visuallyHiddenText: "date and time"
+                  visuallyHiddenText: "Vehicle registration of people involved"
                 }
               ]
             }
-          },
+          } if data["description-vrn"],
 
           {
             key: {
               text: "When did you see this happen?"
             },
             value: {
-              text: data["current"] + " at " + data["time"]
+              text: "Today at " + data["today-time"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/when",
+                  text: "Change",
+                  visuallyHiddenText: "When did you see this happen"
+                }
+              ]
+            }
+          } if data["when"] == "Today",
+
+          {
+            key: {
+              text: "When did you see this happen?"
+            },
+            value: {
+              text: "Yesterday at " + data["yesterday-time"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/when",
+                  text: "Change",
+                  visuallyHiddenText: "When did you see this happen"
+                }
+              ]
+            }
+          } if data["when"] == "Yesterday",
+
+          {
+            key: {
+              text: "When did you see this happen?"
+            },
+            value: {
+              text: "Before then"
             },
             actions: {
               items: [
@@ -392,21 +421,39 @@
                 }
               ]
             }
-          },
+          } if data["when"] == "Before then",
+
+          {
+            key: {
+              text: "When did you see this happen?"
+            },
+            value: {
+              text: "Don't know"
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/when",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if data["when"] == "Don't know",
 
           {
             key: {
               text: "Why do you think the fishing is illegal?"
             },
             value: {
-              text: data["fish-illegality"]
+              html: data["fish-illegality"] | newLine
             },
             actions: {
               items: [
                 {
                   href: "../fishing/reportreason",
                   text: "Change",
-                  visuallyHiddenText: "why the fishing is illegal"
+                  visuallyHiddenText: "Why do you think the fishing is illegal"
                 }
               ]
             }
@@ -417,7 +464,7 @@
               text: "Are any of the following being used to catch or kill fish at this location?"
             },
             value: {
-              text: data["fish-equipment"] + " " + data["other-equipment"]
+              text: data["fish-equipment"]
             },
             actions: {
               items: [
@@ -428,7 +475,7 @@
                 }
               ]
             }
-          },
+          } if data["fish-equipment"],
 
           {
             key: {

@@ -27,6 +27,8 @@
 
         {{ govukCheckboxes({
           name: "fish-type",
+          id: "fish-type",
+          values: data["fish-type"],
           fieldset: {
             legend: {
               text: "What type of fish are being caught or targeted?",
@@ -35,24 +37,24 @@
             }
           },
           items: [
-          {
-            value: "salmon",
-            text: "Salmon"
-          },
             {
-              value: "lamprey",
+              value: "Salmon",
+              text: "Salmon"
+            },
+            {
+              value: "Lamprey or eel",
               text: "Lamprey or eel"
             },
             {
-              value: "seatrout",
+              value: "Sea trout",
               text: "Sea trout"
             },
             {
-              value: "freshwater",
+              value: "Freshwater fish",
               text: "Freshwater fish"
             },
             {
-              value: "crayfish",
+              value: "Crayfish",
               text: "Crayfish"
             },
             {

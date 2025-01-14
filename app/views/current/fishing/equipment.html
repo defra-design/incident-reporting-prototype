@@ -25,6 +25,8 @@
 
         {{ govukCheckboxes({
           name: "fish-equipment",
+          id: "fish-equipment",
+          values: data["fish-equipment"],
           fieldset: {
             legend: {
               text: "Are any of the following being used to catch or kill fish at this location?",
@@ -33,14 +35,14 @@
             }
           },
           items: [
-          {
-            value: "nets",
-            text: "Nets"
-          },
-          {
-            value: "traps",
-            text: "Traps or fixed lines (including unattended)"
-          },
+            {
+              value: "nets",
+              text: "Nets"
+            },
+            {
+              value: "traps",
+              text: "Traps or fixed lines (including unattended)"
+            },
             {
               value: "rod",
               text: "Illegal rod or tackle"

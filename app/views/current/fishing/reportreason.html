@@ -27,6 +27,8 @@
 
         {{ govukCheckboxes({
           name: "fish-illegality",
+          id: "fish-illegality",
+          values: data["fish-illegality"],
           fieldset: {
             legend: {
               text: "Why do you think the fishing is illegal?",
@@ -35,24 +37,24 @@
             }
           },
           items: [
-          {
-            value: "location",
-            text: "Fishing is not allowed at this location"
-          },
             {
-              value: "equipment",
+              value: "Fishing is not allowed at this location",
+              text: "Fishing is not allowed at this location"
+            },
+            {
+              value: "The type of equipment being used",
               text: "The type of equipment being used"
             },
             {
-              value: "licence",
+              value: "Fishing without a licence or permit",
               text: "Fishing without a licence or permit"
             },
             {
-              value: "type-of-fish",
+              value: "The type of fish being taken",
               text: "The type of fish being taken"
             },
             {
-              value: "destruction",
+              value: "Causing damage or destruction to fish habitats",
               text: "Causing damage or destruction to fish habitats"
             },
             {

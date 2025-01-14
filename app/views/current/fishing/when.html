@@ -11,34 +11,34 @@
 
       <form class="form" action="reportreason" method="post">
 
-      {% set otherHtml %}
 
-      {{ govukInput({
-        label: {
-          text: "Time (approximately)"
-        },
-        classes: "govuk-input--width-5",
-        id: "time",
-        name: "time"
-      }) }}
+      {% set todayTimeHtml %}
+        {{ govukInput({
+          label: {
+            text: "Time (approximately)"
+          },
+          classes: "govuk-input--width-5",
+          value: data["today-time"],
+          id: "today-time",
+          name: "today-time"
+        }) }}
       {% endset -%}
 
-      {% set timeHtml %}
-      {{ govukInput({
-        label: {
-          text: "Time (approximately)"
-        },
-        classes: "govuk-input--width-5",
-        id: "time",
-        name: "time"
-      }) }}
+      {% set yesterdayTimeHtml %}
+        {{ govukInput({
+          label: {
+            text: "Time (approximately)"
+          },
+          classes: "govuk-input--width-5",
+          value: data["yesterday-time"],
+          id: "yesterday-time",
+          name: "yesterday-time"
+        }) }}
       {% endset -%}
-
-      {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
       {{ govukRadios({
         classes: "govuk-radios",
-        name: "current",
+        name: "when",
         fieldset: {
           legend: {
             text: "When did you see the illegal fishing?",
@@ -46,30 +46,31 @@
             classes: "govuk-fieldset__legend--l"
           }
         },
+        value: data["when"], 
         items: [
           {
-            value: "today",
+            value: "Today",
             text: "Today",
             conditional: {
-                html: timeHtml
+                html: todayTimeHtml
                 }
           },
           {
-            value: "yesterday",
+            value: "Yesterday",
             text: "Yesterday",
             conditional: {
-                html: timeHtml
+                html: yesterdayTimeHtml
                 }
           },
           {
-            value: "date",
+            value: "Before then",
             text: "Before then"
           },
           {
             divider: "or"
           },
           {
-            value: "dunno",
+            value: "Don't know",
             text: "You cannot remember"
           }
         ]
