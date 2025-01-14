@@ -9,9 +9,9 @@ module.exports = (router) => {
     }
     })
 
-    router.post('/current', function (req, res) {
-    let answer = req.session.data['current'];
-    if (answer == "yes"){
+    router.post('/ongoing', function (req, res) {
+    let answer = req.session.data['ongoing'];
+    if (answer == "Yes"){
         res.redirect("fishing/current-number")
     } else {
         res.redirect("fishing/description")

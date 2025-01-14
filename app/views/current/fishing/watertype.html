@@ -13,22 +13,11 @@
         <!-- default incidentType in case skips the first page -->
         <input type="hidden" id="incidentType" name="incidentType" value="fishing">
 
-          {% set otherHtml %}
-          {{ govukInput({
-            id: "other-source",
-            name: "other-source",
-            spellcheck: false,
-            classes: "govuk-!-width-two-third",
-            label: {
-              text: "Give details of the type of water"
-            }
-          }) }}
-          {% endset -%}
-
           {% set rivernameHtml %}
           {{ govukInput({
-            id: "water-name",
-            name: "water-name",
+            id: "river-name",
+            name: "river-name",
+            value: data["river-name"],
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
@@ -39,8 +28,9 @@
 
           {% set lakenameHtml %}
           {{ govukInput({
-            id: "water-name",
-            name: "water-name",
+            id: "lake-name",
+            name: "lake-name",
+            value: data["lake-name"],
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
@@ -51,8 +41,9 @@
 
           {% set reservoirnameHtml %}
           {{ govukInput({
-            id: "water-name",
-            name: "water-name",
+            id: "lake-name",
+            name: "lake-name",
+            value: data["lake-name"],
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
@@ -63,8 +54,9 @@
 
           {% set canalnameHtml %}
           {{ govukInput({
-            id: "water-name",
-            name: "water-name",
+            id: "canal-name",
+            name: "canal-name",
+            value: data["canal-name"],
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
@@ -75,12 +67,26 @@
 
           {% set streamnameHtml %}
           {{ govukInput({
-            id: "water-name",
-            name: "water-name",
+            id: "stream-name",
+            name: "stream-name",
+            value: data["stream-name"],
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
               text: "Name of watercourse (if known)"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-source",
+            name: "other-source",
+            value: data["other-source"],
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of the type of water"
             }
           }) }}
           {% endset -%}
@@ -122,7 +128,7 @@
                   }
             },
             {
-              value: "Stream",
+              value: "A smaller stream or watercourse",
               text: "A smaller stream or watercourse",
               conditional: {
                   html: streamnameHtml
