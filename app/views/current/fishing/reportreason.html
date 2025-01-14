@@ -1,8 +1,10 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
+
+{% set pageName = "Why do you think the fishing is illegal?" %}
 
 {% block content %}
 
@@ -32,7 +34,7 @@
           values: data["fish-illegality"],
           fieldset: {
             legend: {
-              text: "Why do you think the fishing is illegal?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

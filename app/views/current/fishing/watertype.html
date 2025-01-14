@@ -1,8 +1,10 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  In what type of water is the illegal fishing in – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
+
+{% set pageName = "In what type of water is the illegal fishing in" %}
 
 {% block content %}
 
@@ -95,7 +97,7 @@
           name: "fishing-watertype",
           fieldset: {
             legend: {
-              text: "In what type of water have you seen illegal fishing?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

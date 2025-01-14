@@ -1,8 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
+
 
 {% block content %}
 
@@ -32,7 +30,7 @@
           values: data["fish-type"],
           fieldset: {
             legend: {
-              text: "What type of fish are being caught or targeted?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

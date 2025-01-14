@@ -1,8 +1,10 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
+
+{% set pageName = "When did this happen?" %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -25,7 +27,7 @@
         namePrefix: "date-of-incident",
         fieldset: {
           legend: {
-            text: "When did this happen?",
+            text: pageName,
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }

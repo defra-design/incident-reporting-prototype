@@ -1,9 +1,10 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
+{% set pageName = "Have you actually seen fish being taken?" %}
 
 {% block content %}
 
@@ -16,7 +17,7 @@
           name: "fish-taken",
           fieldset: {
             legend: {
-              text: "Have you actually seen fish being taken?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
