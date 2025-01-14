@@ -47,19 +47,19 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Name of lake (if known)"
+              text: "Name of lake or reservoir (if known)"
             }
           }) }}
           {% endset -%}
 
-          {% set reservoirnameHtml %}
+          {% set streamnameHtml %}
           {{ govukInput({
             id: "water-name",
             name: "water-name",
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Name of reservoir (if known)"
+              text: "Name of stream or watercourse (if known)"
             }
           }) }}
           {% endset -%}
@@ -98,7 +98,10 @@
             },
             {
               value: "stream",
-              text: "A smaller stream or watercourse"
+              text: "A smaller stream or watercourse",
+              conditional: {
+                  html: streamnameHtml
+                  }
             },
             {
               value: "water feature",
