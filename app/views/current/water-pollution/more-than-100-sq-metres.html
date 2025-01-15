@@ -11,7 +11,7 @@
       <form class="form" action="../small-or-large-response" method="post">
         <h1 class="govuk-label-wrapper">
             <label class="govuk-label govuk-label--l" for="location">
-              Is the pollution all in a relatively small area (less than 100 square metres) of water?
+              Does the pollution cover more than 100 square metres?
             </label>
           </h1>
           <details class="govuk-details" data-module="govuk-details">
@@ -35,11 +35,11 @@
           items: [
           {
             value: "Yes",
-            text: "Yes"
+            text: "Yes, it's larger than 100 square metres"
           },
           {
             value: "No",
-            text: "No, it's larger than that"
+            text: "No, it's smaller than that"
           },
           {
             divider: "or"
