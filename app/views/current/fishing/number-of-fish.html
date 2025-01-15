@@ -1,8 +1,10 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
+
+{% set pageName = "How many fish have you seen taken?" %}
 
 {% block content %}
 
@@ -13,27 +15,28 @@
         {{ govukRadios({
           classes: "govuk-radios",
           name: "fish-number",
+          value: data["fish-number"],
           fieldset: {
             legend: {
-              text: "How many fish have you seen taken?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
             {
-              value: "more",
+              value: "5 or more",
               text: "5 or more"
             },
             {
-              value: "less",
+              value: "Less than 5",
               text: "Less than 5"
             },
             {
               divider: "or"
             },
             {
-              value: "dunno",
+              value: "Don't know",
               text: "You do not know"
             }
           ]

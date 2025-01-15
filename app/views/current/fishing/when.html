@@ -1,8 +1,10 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
+
+{% set pageName = "When did you see the illegal fishing?" %}
 
 {% block content %}
 
@@ -41,7 +43,7 @@
         name: "when",
         fieldset: {
           legend: {
-            text: "When did you see the illegal fishing?",
+            text: pageName,
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }

@@ -20,7 +20,7 @@ module.exports = (router) => {
 
     router.post('/reportreason', function (req, res) {
     let whyillegal = req.session.data['fish-illegality']
-    if (whyillegal.includes("equipment") ){
+    if (whyillegal.includes("The type of equipment being used") ){
         res.redirect("fishing/equipment")
     } else {
         res.redirect("fishing/type-of-fish")
@@ -29,7 +29,7 @@ module.exports = (router) => {
 
     router.post('/caughtorkilled', function (req, res) {
     let fishtaken = req.session.data['fish-taken']
-    if (fishtaken == 'yes'){
+    if (fishtaken == 'Yes'){
         res.redirect('fishing/number-of-fish')
     }
     else {

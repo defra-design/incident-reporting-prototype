@@ -1,8 +1,10 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
+
+{% set pageName = "How many people are there?" %}
 
 {% block content %}
 
@@ -16,7 +18,7 @@
         name: "current-number",
         fieldset: {
           legend: {
-            text: "How many people are there?",
+            text: pageName,
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
