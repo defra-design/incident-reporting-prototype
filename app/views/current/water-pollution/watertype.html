@@ -1,7 +1,15 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  In what type of water is the pollution – {{ serviceName }} – GOV.UK Prototype Kit
+  Where is the pollution – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report water pollution",
+    serviceUrl: "/current/index-waterquality"
+  }) }}
 {% endblock %}
 
 {% block content %}
@@ -23,7 +31,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Describe the type of water the pollution is in"
+              text: "Describe the type of water where you've seen pollution"
             }
           }) }}
           {% endset -%}
@@ -68,7 +76,7 @@
           name: "pollution-watertype",
           fieldset: {
             legend: {
-              text: "In what type of water is the pollution?",
+              text: "Where is the pollution?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
