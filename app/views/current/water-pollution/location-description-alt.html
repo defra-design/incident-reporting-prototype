@@ -1,0 +1,52 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report water pollution",
+    serviceUrl: "/current/index-waterquality"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">Location description</h1>
+      <p>Enter as detailed a description of the location where you've seen pollution as you can.</p>
+      <p>You could include:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>the nearest town or village</li>
+        <li>landmarks, such as bridges</li>
+        <li>a postcode or address</li>
+        <li><a href="http://www.what3words.co.uk">what3words</a> or map references, if you have them</li>
+      </ul>
+      <form class="form" action="../location-mapping-option" method="post">
+
+        {{ govukTextarea({
+          name: "location-description",
+          id: "location-description",
+          rows: "10",
+          label: {
+            text: "Describe the location where you've seen pollution",
+            classes: "govuk-label--m",
+            isPageHeading: false
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}
