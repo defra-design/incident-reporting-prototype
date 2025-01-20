@@ -16,6 +16,10 @@
         Check your answers before sending your report
       </h1>
 
+      {% set dateYesterday %}
+      {{ "today"| duration(-1, "days") | govukDate }}
+      {% endset -%}
+
       {# Your details #}
       <h2 class="govuk-heading-m govuk-!-margin-top-8">Your details</h2>
       {{ govukSummaryList({
@@ -371,6 +375,24 @@
 
           {
             key: {
+              text: "Vehicle registration of people involved"
+            },
+            value: {
+              text: "Not given"
+            },
+            actions: {
+              items: [
+                {
+                  href: "../fishing/description",
+                  text: "Change",
+                  visuallyHiddenText: "Vehicle registration of people involved"
+                }
+              ]
+            }
+          } if (data["description"] == "Yes") and not data["description-vrn"],
+
+          {
+            key: {
               text: "When did you see this happen?"
             },
             value: {
@@ -410,7 +432,7 @@
               text: "When did you see this happen?"
             },
             value: {
-              text: "Before then"
+              text: "Before " + dateYesterday
             },
             actions: {
               items: [
@@ -428,7 +450,7 @@
               text: "When did you see this happen?"
             },
             value: {
-              text: "Don't know"
+              text: "Not known"
             },
             actions: {
               items: [
@@ -439,7 +461,7 @@
                 }
               ]
             }
-          } if data["when"] == "Don't know",
+          } if data["when"] == "Not known",
 
           {
             key: {
