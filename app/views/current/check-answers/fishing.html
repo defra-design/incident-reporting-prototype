@@ -318,7 +318,7 @@
               ]
             }
           } if data["ongoing"] == "Yes",
-          
+
           {
             key: {
               text: "Can you describe anyone involved?"
@@ -501,7 +501,7 @@
 
           {
             key: {
-              text: "Are any of the following being used to catch or kill fish at this location?"
+              text: "What equipment is being used?"
             },
             value: {
               html: data["fish-equipment"] | newLine
@@ -519,7 +519,7 @@
 
         {
             key: {
-              text: "Are any of the following being used to catch or kill fish at this location?"
+              text: "What equipment is being used?"
             },
             value: {
               html: data["fish-equipment"] | newLine + " – " + data["other-equipment"]
