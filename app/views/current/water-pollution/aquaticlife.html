@@ -4,6 +4,14 @@
   Have you seen any dead or distressed fish or animals nearby – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report water pollution",
+    serviceUrl: "/current/index-waterquality"
+  }) }}
+{% endblock %}
+
 {% block content %}
 
   <div class="govuk-grid-row">

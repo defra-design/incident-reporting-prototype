@@ -4,6 +4,14 @@
   Does the pollution spread more than 10 metres along the river – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report water pollution",
+    serviceUrl: "/current/index-waterquality"
+  }) }}
+{% endblock %}
+
 {% block content %}
 
   <div class="govuk-grid-row">

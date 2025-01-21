@@ -4,6 +4,14 @@
   When did you see the pollution – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report water pollution",
+    serviceUrl: "/current/index-waterquality"
+  }) }}
+{% endblock %}
+
 {% block content %}
 
   <div class="govuk-grid-row">
@@ -39,7 +47,7 @@
 
       {{ govukInput({
         label: {
-          text: "Approximate time",
+          text: "Time",
           classes: "govuk-fieldset__legend--m"
         },
         classes: "govuk-input--width-5",
@@ -51,7 +59,7 @@
       {% set timeHtml %}
       {{ govukInput({
         label: {
-          text: "Approximate time",
+          text: "Time",
           classes: "govuk-fieldset__legend--m"
         },
         classes: "govuk-input--width-5",

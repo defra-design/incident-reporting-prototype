@@ -4,6 +4,14 @@
   What do you think the pollution is – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report water pollution",
+    serviceUrl: "/current/index-waterquality"
+  }) }}
+{% endblock %}
+
 {% block content %}
 
   <div class="govuk-grid-row">
@@ -64,7 +72,7 @@
               divider: "or"
             },
             {
-              value: "Unknown",
+              value: "Not known",
               text: "You do not know",
               behaviour: "exclusive"
             }
