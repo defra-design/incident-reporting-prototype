@@ -1,8 +1,10 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  What does the pollution look like – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
+
+{% set pageName = "What does the pollution look like?" %}
 
 {% block header %}
   {{ govukHeader({
@@ -39,13 +41,10 @@
           name: "waterquality-appearance",
           fieldset: {
             legend: {
-              text:  "What does the pollution look like?",
+              text:  pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
-          },
-          hint: {
-            html: "Select as many as you want"
           },
           items: [
           {
@@ -62,7 +61,11 @@
             },
             {
               value: "sludge",
-              text: "A black sludge"
+              text: "Sludge"
+            },
+            {
+              value: "bubbles",
+              text: "Bubbles"
             },
             {
               value: "other",
