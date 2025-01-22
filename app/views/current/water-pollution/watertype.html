@@ -1,8 +1,10 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  Where is the pollution – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
+
+{% set pageName = "In what kind of water is the pollution?" %}
 
 {% block header %}
   {{ govukHeader({
@@ -31,7 +33,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Describe the type of water where you've seen pollution"
+              text: "Describe the water where you've seen pollution"
             }
           }) }}
           {% endset -%}
@@ -76,7 +78,7 @@
           name: "pollution-watertype",
           fieldset: {
             legend: {
-              text: "Where is the pollution?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
