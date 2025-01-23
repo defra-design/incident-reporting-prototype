@@ -4,7 +4,7 @@
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "When did this happen?" %}
+{% set pageName = "When did you see this?" %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -35,7 +35,7 @@
       }) }}
       {{ govukInput({
         label: {
-          text: "Approximate time (optional)",
+          text: "Time (optional)",
           classes: "govuk-fieldset__legend--s"
         },
         classes: "govuk-input--width-5",
