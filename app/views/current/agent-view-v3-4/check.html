@@ -288,68 +288,68 @@
     ]
   }) }}
 
-    {# -------------------- CATEGORISING -------------------- #}
+  {# -------------------- CATEGORISING -------------------- #}
 
-    {# {% set cat1tag %}
-    {{ govukTag({
-      text: "Category 1",
-      classes: "govuk-tag--red"
-    }) }}
-    {% endset %}
+  {# {% set cat1tag %}
+  {{ govukTag({
+    text: "Category 1",
+    classes: "govuk-tag--red"
+  }) }}
+  {% endset %}
 
-    {% set cat2tag %}
-    {{ govukTag({
-      text: "Category 2",
-      classes: "govuk-tag--yellow"
-    }) }}
-    {% endset %} #}
+  {% set cat2tag %}
+  {{ govukTag({
+    text: "Category 2",
+    classes: "govuk-tag--yellow"
+  }) }}
+  {% endset %} #}
 
-    {{ govukRadios({
-      name: "category",
-      fieldset: {
-        legend: {
-          text: "Incident category",
-          classes: "govuk-fieldset__legend--m"
-        }
+  {{ govukRadios({
+    name: "category",
+    fieldset: {
+      legend: {
+        text: "Incident category",
+        classes: "govuk-fieldset__legend--m"
+      }
+    },
+    value: data.category,
+    items: [
+      {
+        value: "Category 1",
+        text: "1 – Major"
       },
-      value: data.category,
-      items: [
-        {
-          value: "Category 1",
-          text: "1 – Major"
-        },
-        {
-          value: "Category 2",
-          text: "2 – Significant"
-        },
-        {
-          value: "Category 3",
-          text: "3 – Minimal"
-        },
-        {
-          value: "Category 4",
-          text: "4 – No impact"
-        }
-      ]
-    }) }}
-
-    {{ govukTextarea({
-      id: "category-reason",
-      classes: "govuk-!-width-two-thirds",
-      name: "category-reason",
-      rows: 3,
-      label: {
-        text: "Reason for categorisation",
-        classes: "govuk-label--m"
+      {
+        value: "Category 2",
+        text: "2 – Significant"
       },
-      value: data["category-reason"]
-    }) }}
+      {
+        value: "Category 3",
+        text: "3 – Minor"
+      },
+      {
+        value: "Category 4",
+        text: "4 – No impact"
+      }
+    ]
+  }) }}
+
+  {{ govukTextarea({
+    id: "category-reason",
+    classes: "govuk-!-width-two-thirds",
+    name: "category-reason",
+    rows: 3,
+    label: {
+      text: "Reason for categorisation",
+      classes: "govuk-label--m"
+    },
+    value: data["category-reason"]
+  }) }}
 
 
 
   <div class="govuk-button-group">
     {{ govukButton({
-      text: "Send report to NIRs",
+      text: "Submit report",
       href: "report-submitted"
     }) }}
     {{ govukButton({
