@@ -4,7 +4,7 @@
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "When did you see the illegal fishing?" %}
+{% set pageName = "When did you see illegal fishing (or evidence of it)?" %}
 
 {% block content %}
 
@@ -17,7 +17,7 @@
       {% set todayTimeHtml %}
         {{ govukInput({
           label: {
-            text: "Time (approximately)"
+            text: "Time"
           },
           classes: "govuk-input--width-5",
           value: data["today-time"],
@@ -29,7 +29,7 @@
       {% set yesterdayTimeHtml %}
         {{ govukInput({
           label: {
-            text: "Time (approximately)"
+            text: "Time"
           },
           classes: "govuk-input--width-5",
           value: data["yesterday-time"],
@@ -48,7 +48,7 @@
             classes: "govuk-fieldset__legend--l"
           }
         },
-        value: data["when"], 
+        value: data["when"],
         items: [
           {
             value: "Today",
