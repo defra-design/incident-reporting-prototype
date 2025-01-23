@@ -19,10 +19,6 @@
       <form class="form" action="../location-option-answer" method="post">
         <!-- default incidentType in case skips the first page -->
 
-              {% from "govuk/components/radios/macro.njk" import govukRadios %}
-              {% from "govuk/components/input/macro.njk" import govukInput %}
-
-
               {{ govukRadios({
                 classes: "govuk-radios",
                 name: "location-method",
@@ -34,6 +30,10 @@
                   }
                 },
                 items: [
+                  {
+                    value: "GPS",
+                    text: "Use my current location"
+                  },
                   {
                     value: "map",
                     text: "Mark the location on an online map"

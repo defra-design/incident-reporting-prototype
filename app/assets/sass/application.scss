@@ -8,6 +8,17 @@
 @import "components/subnav-checklist.scss";
 @import "components/create.scss";
 
+
+
+.gps-map-image {
+  @include govuk-media-query($from: mobile) {
+    width: 75%;
+  }
+  @include govuk-media-query($until: mobile) {
+    width: 100%;
+  }
+}
+
 @media (max-width: 40.0625em) {
   .sticky-container {
     background-color: white;

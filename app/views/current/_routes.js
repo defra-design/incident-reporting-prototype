@@ -6,8 +6,9 @@ const express = require('express')
 const router = express.Router()
 
 
-// fishing routes
+// incident specific routes
 require("./routes/fishing")(router);
+require("./routes/waterpollution")(router);
 
 
 router.post('/incident-type-answer', function (req, res) {
@@ -337,6 +338,9 @@ router.post('/location-option-answer', function (req, res) {
     if (check == "map"){
       res.redirect(incidenttype+'/location-map')
     }
+    else if (check == "GPS"){
+      res.redirect(incidenttype+'/location-current')
+    }
     else if (check == "address"){
       res.redirect(incidenttype+'/location-address')
     }
@@ -384,68 +388,6 @@ router.post('/effect-on-health-answer', function (req, res) {
   }
 })
 
-
-
-
-//WATER POLLUTION
-
-router.post('/location-mapping-pinpoint-waterquality', function (req, res) {
-
-  var check = req.session.data['location-mapping-pinpoint-waterquality']
-
-  if (check == "no"){
-    res.redirect('water-pollution/when')
-  }
-  else {
-    res.redirect('water-pollution/location-map')
-  }
-})
-
-router.post('/small-or-large-response', function (req, res) {
-    var size = req.session.data['pollution-size']
-    var water = req.session.data['pollution-watertype']
-
-    if ((water.includes("sea") || water.includes("lake")) && size == 'Yes'){
-        res.redirect('water-pollution/area')
-    }
-    else if (size == 'Yes'){
-          res.redirect('water-pollution/length')
-    }
-    else {
-        res.redirect('water-pollution/when')
-    }
-})
-
-
-router.post('/location-mapping-option', function (req, res) {
-  console.log(`OSGB point from map: ${req.session.data['point']}`)
-  if (req.session.data['pollution-watertype'])
-    {
-    var source = req.session.data['pollution-watertype']
-
-    if (source.includes("sea") || source.includes("lake")) {
-        res.redirect('water-pollution/more-than-100-sq-metres')
-    }
-    else {
-        res.redirect('water-pollution/more-than-10-metres')
-    }
-  }
-  else {
-      res.redirect('water-pollution/more-than-10-metres')
-  }
-})
-
-router.post('/location-mapping-option-alt', function (req, res) {
-  console.log(`OSGB point from map: ${req.session.data['point']}`)
-  var source = req.session.data['pollution-watertype']
-
-  if (source.includes("sea") || source.includes("lake")) {
-      res.redirect('water-pollution/reported')
-  }
-  else {
-      res.redirect('water-pollution/width')
-  }
-})
 
 //agent
 
