@@ -22,11 +22,11 @@
         {{ pageName }}
       </h1>
 
-      <img src="/public/images/map-CYA.png" class="govuk-!-margin-bottom-2 gps-map-image" alt="">
-      <p class="govuk-body"><a href="#" class="govuk-link">Edit this location</a></p>
+      <img src="/public/images/map-CYA.png" class="govuk-!-margin-bottom-5 gps-map-image" alt="">
+      {# <p class="govuk-body"><a href="#" class="govuk-link">Edit this location</a></p> #}
       <br>
 
-      <form action="/form-handler" method="post" novalidate>
+      <form action="../location-current" method="post" novalidate>
 
         {{ govukRadios({
           name: "GPS-location-check",
@@ -37,8 +37,12 @@
               text: "Yes"
             },
             {
-              value: "no",
-              text: "No"
+              value: "edit",
+              text: "No – edit this location"
+            },
+            {
+              value: "wrong",
+              text: "No – start again"
             }
           ]
         }) }}
