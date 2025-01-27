@@ -11,11 +11,9 @@
 
 
 .gps-map-image {
-  @include govuk-media-query($from: mobile) {
-    width: 75%;
-  }
-  @include govuk-media-query($until: mobile) {
-    width: 100%;
+  width: 100%;
+  @include govuk-media-query($from: tablet) {
+    width: 70%;
   }
 }
 
