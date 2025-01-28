@@ -19,37 +19,38 @@
       <form class="form" action="../location-option-answer" method="post">
         <!-- default incidentType in case skips the first page -->
 
-              {% from "govuk/components/radios/macro.njk" import govukRadios %}
-              {% from "govuk/components/input/macro.njk" import govukInput %}
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "location-method",
+          value: data["location-method"],
+          fieldset: {
+            legend: {
+              text: "How do you want to tell us where the pollution is?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "GPS",
+              text: "Use my current location"
+            },
+            {
+              value: "map",
+              text: "Mark the location on an online map"
+            },
+            {
+              value: "desc",
+              text: "Describe the location"
+            }
+          ]
+        }) }}
 
+        {{ govukButton({
+          text: "Continue"
+        }) }}
 
-              {{ govukRadios({
-                classes: "govuk-radios",
-                name: "location-method",
-                fieldset: {
-                  legend: {
-                    text: "How do you want to tell us where the pollution is?",
-                    isPageHeading: true,
-                    classes: "govuk-fieldset__legend--l"
-                  }
-                },
-                items: [
-                  {
-                    value: "map",
-                    text: "Mark the location on an online map"
-                  },
-                  {
-                    value: "desc",
-                    text: "Describe the location"
-                  }
-                ]
-              }) }}
-
-              {{ govukButton({
-                text: "Continue"
-              }) }}
-
-            </form>
+      </form>
 
     </div>
 

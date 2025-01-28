@@ -1,0 +1,56 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Is Long Dean, SN14 7EX the right location?" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report water pollution",
+    serviceUrl: "/current/index-waterquality"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        {{ pageName }}
+      </h1>
+
+      <img src="/public/images/map-CYA.png" class="govuk-!-margin-bottom-5 gps-map-image" alt="">
+      {# <p class="govuk-body"><a href="#" class="govuk-link">Edit this location</a></p> #}
+      <br>
+
+      <form action="../location-current" method="post" novalidate>
+
+        {{ govukRadios({
+          name: "GPS-location-check",
+          value: data["GPS-location-check"],
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "edit",
+              text: "No – edit this location"
+            },
+            {
+              value: "wrong",
+              text: "No – start again"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}
