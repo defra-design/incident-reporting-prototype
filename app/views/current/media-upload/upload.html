@@ -4,7 +4,7 @@
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Upload" %}
+{% set pageName = "Upload photos or videos of the problem" %}
 
 {% block content %}
 
@@ -14,6 +14,18 @@
       <form class="form" action="#" method="post">
 
       <h1 class="govuk-heading-l">{{pageName}}</h1>
+
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          Maximum of 3 images or 1 video
+        </li>
+        <li>
+          The file size must not be more than 1MB
+        </li>
+        <li>
+          Jpeg, tiff, gif, png or bmp file types
+        </li>
+      </ul>
 
       {{ govukFileUpload({
         id: "file-upload-1",

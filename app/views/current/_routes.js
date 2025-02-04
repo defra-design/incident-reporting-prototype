@@ -10,6 +10,8 @@ const router = express.Router()
 require("./routes/fishing")(router);
 require("./routes/waterpollution")(router);
 require("./routes/date-and-time")(router);
+require("./routes/media-upload")(router);
+
 
 router.post('/incident-type-answer', function (req, res) {
 
