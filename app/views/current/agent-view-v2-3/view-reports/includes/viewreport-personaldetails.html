@@ -1,0 +1,49 @@
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Reporter"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Name"
+      },
+      value: {
+        html: "David Smith"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy reporter name"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Phone number"
+      },
+      value: {
+        html: "Not given"
+      }
+    },
+    {
+      key: {
+        text: "Email"
+      },
+      value: {
+        html: "david.smith@email.com"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy reporter email"
+          }
+        ]
+      }
+    }
+  ]
+}) }}

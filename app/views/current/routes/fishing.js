@@ -12,7 +12,7 @@ module.exports = (router) => {
     router.post('/ongoing', function (req, res) {
     let answer = req.session.data['ongoing'];
     if (answer == "Yes"){
-        res.redirect("fishing/current-number")
+        res.redirect("fishing/number-of-people")
     } else {
         res.redirect("fishing/description")
     }
@@ -38,4 +38,3 @@ module.exports = (router) => {
     })
 
 };
-

@@ -1,0 +1,110 @@
+{% extends "../../layouts/admin.html" %}
+
+{% set pageName="Environmental problem reports - admin" %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper " id="main-content" role="main">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full-from-desktop">
+        <h1 class="govuk-heading-l"><span class="govuk-caption-xl">Potential incident</span>
+        Illegal fishing</h1>
+        <h2 class="govuk-heading-l"><span class="govuk-caption-xl">Reported</span>
+        12 January 2025, 2:09pm</h2>
+
+        <div class="govuk-inset-text app-inset-text">
+          {% include "./includes/kbprompt-illegalfish.html" %}
+        </div>
+        {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+          {% set nirsRef %}
+          {{ govukInput({
+            id: "nirs-reference",
+            name: "nirs-reference",
+            spellcheck: false,
+            classes: "govuk-!-width-one-third",
+            label: {
+              text: "NIRS reference number"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set noEntry %}
+          {{ govukInput({
+            id: "noEntry",
+            name: "noEntry",
+            spellcheck: false,
+            label: {
+              text: "Reason"
+            }
+          }) }}
+          {% endset -%}
+
+        {% include "./includes/viewreport-personaldetails.html" %}
+        {% include "./includes/viewreport-locationNGR.html" %}
+        {% include "./includes/viewreport-illegalfish-details.html" %}
+        {% include "./includes/viewreport-timeanddate.html" %}
+
+
+        {{ govukRadios ({
+          name: "nirsEntry",
+          fieldset: {
+            legend: {
+              text: "Added to NIRS?",
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                html: nirsRef
+              }
+            },
+            {
+              value: "no",
+              text: "No",
+              conditional: {
+                html: noEntry
+              }
+            }
+          ]
+        }) }}
+
+        <form action="success" method="post" novalidate>
+
+          {{ govukButton({
+            text: "Complete and close"
+          }) }}
+
+        </form>
+        <p>Completing will:</p>
+          <ul class="govuk-list govuk-list--bullet">
+             <li>remove the report from the list of reports to be looked at</li>
+             <li>mean you cannot make any more changes</li>
+          </ul>
+        </div>
+    </div>
+  </main>
+</div>
+
+
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  let text = document.getElementById('myText').innerHTML;
+  const copyContent = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      console.log('Content copied to clipboard');
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+    }
+  }
+</script>
+{% endblock %}
