@@ -14,7 +14,7 @@
 
     <form class="form" action="/next-question" method="post">
 
-      {% set timeHtml %}
+      {% set morningTimeHtml %}
         {{ govukInput({
           label: {
             text: "Time (optional)"
@@ -23,9 +23,39 @@
           text: "For example, 2.30pm"
         },
           classes: "govuk-input--width-5",
-          value: data["today-time"],
-          id: "today-time",
-          name: "today-time"
+          value: data["morning-time"],
+          id: "morning-time",
+          name: "morning-time"
+        }) }}
+      {% endset -%}
+
+      {% set afternoonTimeHtml %}
+        {{ govukInput({
+          label: {
+            text: "Time (optional)"
+          },
+          hint: {
+          text: "For example, 2.30pm"
+        },
+          classes: "govuk-input--width-5",
+          value: data["afternoon-time"],
+          id: "afternoon-time",
+          name: "afternoon-time"
+        }) }}
+      {% endset -%}
+
+      {% set eveningTimeHtml %}
+        {{ govukInput({
+          label: {
+            text: "Time (optional)"
+          },
+          hint: {
+          text: "For example, 2.30pm"
+        },
+          classes: "govuk-input--width-5",
+          value: data["evening-time"],
+          id: "evening-time",
+          name: "evening-time"
         }) }}
       {% endset -%}
 
@@ -45,21 +75,21 @@
             value: "Morning",
             text: "Morning",
             conditional: {
-                html: timeHtml
+                html: morningTimeHtml
                 }
           },
           {
             value: "Afternoon",
             text: "Afternoon",
             conditional: {
-                html: timeHtml
+                html: afternoonTimeHtml
                 }
           },
           {
             value: "Evening",
             text: "Evening",
             conditional: {
-                html: timeHtml
+                html: eveningTimeHtml
                 }
           },
           {

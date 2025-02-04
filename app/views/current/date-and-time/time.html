@@ -29,18 +29,18 @@
     <form action="/next-question" method="post" novalidate>
 
     {{ govukInput({
-        id: "time",
-        name: "time",
+        id: "recent-time",
+        name: "recent-time",
         label: {
           text: "Time",
           isPageHeading: false,
           classes: "govuk-label--m govuk-!-margin-bottom-1"
         },
-        classes: "govuk-input--width-4 govuk-!-margin-bottom-0",
+        classes: "govuk-input--width-5 govuk-!-margin-bottom-0",
         hint: {
           text: "For example, 2.30pm"
         },
-        value: data.time
+        value: data["recent-time"]
       }) }}
 
       {{ govukButton({
