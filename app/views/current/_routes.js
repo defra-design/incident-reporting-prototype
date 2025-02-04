@@ -9,7 +9,7 @@ const router = express.Router()
 // incident specific routes
 require("./routes/fishing")(router);
 require("./routes/waterpollution")(router);
-
+require("./routes/date-and-time")(router);
 
 router.post('/incident-type-answer', function (req, res) {
 
