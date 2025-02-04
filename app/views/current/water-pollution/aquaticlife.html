@@ -1,8 +1,10 @@
 {% extends "../../layouts/main.html" %}
 
 {% block pageTitle %}
-  Have you seen any dead or distressed fish or animals nearby – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
+
+{% set pageName = "Has the pollution affected any fish or wildlife, that you can see?" %}
 
 {% block header %}
   {{ govukHeader({
@@ -28,7 +30,7 @@
           name: "aquaticlife_details",
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Give details of what you've seen, including the type and number of fish or animals",
+            text: "Give details of what you've seen, include things like the type or number of fish if you can",
             classes: "govuk-fieldset__label--s"
           }
         }) }}
@@ -77,10 +79,13 @@
             name: "deadfish",
             fieldset: {
               legend: {
-                text: "Have you seen any dead or distressed fish or animals nearby?",
+                text: pageName,
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }
+            },
+            hint: {
+              text: "For example, dead fish or fish struggling"
             },
             items: [
               {
