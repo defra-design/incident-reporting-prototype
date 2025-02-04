@@ -4,7 +4,14 @@
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "What time did the incident happen?" %}
+{% if data["when"] == "Earlier today" %}
+  {% set pageName = "What time did the incident happen?" %}
+{% endif %}
+
+{% if data["when"] == "Yesterday" %}
+  {% set pageName = "What time yesterday did the incident happen?" %}
+{% endif %}
+
 
 {% block content %}
 
@@ -15,7 +22,7 @@
       {{pageName}}
     </h1>
 
-    <p class="govuk-body">
+    <p class="govuk-body govuk-!-margin-bottom-6">
     If you are not sure of the exact time please enter a rough or estimated time.
     </p>
 
@@ -27,11 +34,11 @@
         label: {
           text: "Time",
           isPageHeading: false,
-          classes: "govuk-label--m"
+          classes: "govuk-label--m govuk-!-margin-bottom-1"
         },
-        classes: "govuk-input--width-4",
+        classes: "govuk-input--width-4 govuk-!-margin-bottom-0",
         hint: {
-          text: "For example, 2.30pm "
+          text: "For example, 2.30pm"
         },
         value: data.time
       }) }}
