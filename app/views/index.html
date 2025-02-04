@@ -1,135 +1,117 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName="Home" %}
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "#",
+    serviceName: "Incident reporting prototypes",
+    serviceUrl: "/index-alt"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% set pageName="Incident reporting prototypes" %}
 
 {% block content %}
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
+  <div class="govuk-grid-column-full">
 
-<!-- {% include "govuk-prototype-kit/includes/homepage-top.njk" %} -->
-
-    <h1 class="govuk-heading-xl" style="margin-bottom: 20px;">
-      {{ serviceName }}
+    <h1 class="govuk-heading-l" style="margin-bottom: 20px;">
+      {{ pageName }}
     </h1>
-    <p class="govuk-hint">Prototype designs. For details contact smartincidentreporting@environment-agency.gov.uk</p>
-    <h2 class="govuk-heading-l">Versions</h2>
-    <h2 class="govuk-heading-m"><a href="/current/">December 2024</a></h2>
-    <p><strong>Focus:</strong> illegal fishing | improve fidelity and accuracy of location to allow automation </p>
-    <p>In this version</p>
-    <div class="govuk-details__text">
-      <ul class="govuk-list govuk-list--bullet">
-        <li><strong>public UI:</strong> address lookup added in smell</li>
-        <li><strong>public UI:</strong> iteration on smell intensity questions following user research</li>
-        <li><strong>public UI:</strong> MVP for reporting illegal fishing</li>
-      </ul>
-    </div>
-    <hr />
-    <h2 class="govuk-heading-m"><a href="/version-016/">July 2024</a></h2>
-    <p><strong>Focus:</strong> improving the user experience of agents in creating a report | private beta support with new features</p>
-    <p>In this version</p>
-    <div class="govuk-details__text">
-      <ul class="govuk-list govuk-list--bullet">
-        <li><strong>agent UI:</strong> iterate on original create report journey</li>
-      </ul>
-    </div>
-    <hr />
-    <h2 class="govuk-heading-m"><a href="/version-015/">May 2024</a></h2>
-    <p><strong>Focus:</strong> dealing with reports that are in or out of remit | iterating journey for agents to create reports</p>
-    <p>In this version</p>
-    <div class="govuk-details__text">
-      <ul class="govuk-list govuk-list--bullet">
-        <li><strong>public UI:</strong> guard questions for odour to make sure they can give a source we can check if regulated</li>
-        <li><strong>agent UI:</strong> iterate on original create report journey</li>
-      </ul>
-    </div>
-    <hr />
-    <h2 class="govuk-heading-m"><a href="/iteration-14/scenario">March 2024</a></h2>
-    <p><strong>Focus:</strong> map location</p>
-    <hr />
-        <h2 class="govuk-heading-m"><a href="/iteration-12/scenario">October 2023</a></h2>
-        <p><strong>Focus:</strong> agent management of reports</p>
-    <hr/>
-    <h2 class="govuk-heading-m">Earlier iterations</h2>
-    <p><a href="/iteration-11/scenario">Version 3.4</a></p>
-    <details class="govuk-details" data-module="govuk-details">
-      <summary class="govuk-details__summary">
-        <span class="govuk-details__summary-text">Main changes</span>
-      </summary>
-      <div class="govuk-details__text">
-        <ul class="govuk-list govuk-list--bullet">
-          <li>introduces a browse category page for different type of incidents (<strong>hypothesis:</strong> this will be easier for users to identify how to report (including non-EA events)</li>
-          <li>makes blockages in watercourses available as a discrete incident type (<strong>hypothesis:</strong> people find it easier to report observed phenomenon (a tree in a river) without having to interpret it as a type of incident (for example, a possible "flood risk"))</li>
-          <li>groups "problems in river" separate from flooding and flood risk (<strong>hypothesis:</strong> people find it easier to report by the type of location they are in, rather than the type of incident)</li>
-          <li>rolls back changes on giving source from 3.3 to once again need a yes/no response
-          (<strong>hypothesis:</strong> being able to say no gives more affordance it is OK not to know and we will see more users able to continue without giving source)</li>
-          <li>water quality: minor content changes to image reveal content (<strong>hypothesis:</strong>  it will be easier for users to interpret what will happen if the interaction is used)</li>
-        </ul>
-      </div>
-    </details>
-    <hr/>
-    <p><a href="/iteration-10/scenario">Version 3.3</a></p>
-      <details class="govuk-details" data-module="govuk-details">
-        <summary class="govuk-details__summary">
-          <span class="govuk-details__summary-text">Main changes</span>
-        </summary>
-        <div class="govuk-details__text">
-            <ul class="govuk-list govuk-list--bullet">
-              <li>illegal fishing: removes are they catching any of these types of fish - now asked to provide this in previous question text box</li>
-              <li>illegal fishing: removes question about how many people included - now asked to give this as part of more information</li>
-              <li>water quality and smells: replaces boolean whether source is known with optional text box</li>
-              <li>water quality: changes question order what can you see is now followed by what do you think is in the water</li>
-              <li>water quality: adds branch for previously reported incidents</li>
-              <li>water quality: adds question regarding smell</li>
-              <li>water quality: includes instruction to not investigate source if unknown</li>
-              <li>replaces distance for water pollution with an input box</li>
-            </ul>
-        </div>
-      </details>
-    <hr/>
-    <p><a href="/iteration-09/scenario">Version 3.2</a></p>
-      <details class="govuk-details" data-module="govuk-details">
-        <summary class="govuk-details__summary">
-          <span class="govuk-details__summary-text">Main changes</span>
-        </summary>
-        <div class="govuk-details__text">
-          <ul class="govuk-list govuk-list--bullet">
-            <li>added in different location options - what 3 words with link to the website, coordinates</li>
-            <li>introduced images for water pollution<br>(testing if reporters know what each image is and if it helps) </li>
-            <li>added a free text box at the end of all journeys</li>
-            <li>alternative distances for how people estimate size in water pollution</li>
-            <li>updated illegal fishing location pages</li>
-            <li>included adding approx depth within flooding</li>
-           </ul>
-        </div>
-      </details>
-    <hr/>
-    <p><a href="/iteration-08/scenario">Version 3.1</a></p>
-      <details class="govuk-details" data-module="govuk-details">
-        <summary class="govuk-details__summary">
-          <span class="govuk-details__summary-text">Main changes</span>
-        </summary>
-        <div class="govuk-details__text">
-          <ul class="govuk-list govuk-list--bullet">
-            <li>removes "home" address branching - replace with "how do you want to give location"</li>
-            <li>smells: allows users to say if reported before</li>
-            <li>plays back email to user if they have given it and later want to volunteer images</li>
-            <li>alternative content treatment for start point - introducing "themes" based on experience</li>
-           </ul>
-        </div>
-      </details>
-    <hr/>
-    <p><a href="/iteration-07/scenario">Version 3.0</a> - volunteer images by an email loop, and including confirmation email.</p>
-    <hr/>
-    <h2 class="govuk-heading-m">Version 1.0 to 2.1</h2>
-    <p><a href="/iteration-06/scenario">Version 2.1</a> - adds help content to make it clear that repeat reporters of smells should answer based on the most recent occasion, not historic and adding location journey within each incident</p>
-    <p><a href="/iteration-05/scenario">Version 2.0</a> - adding in location journey separately for user research</p>
-    <p><a href="/iteration-04/">Version 1.3</a> - adds instruction to check for flooding  </p>
-    <p><a href="/iteration-03/">Version 1.2</a> - first iteration of UI for public data gather water quality and odour</p>
-    <p><a href="/iteration-02/">Version 1.1</a> - first iteration of the MVP questions for the data gathering for reports of illegal fishing and flooding</p>
-    <p><a href="/iteration-01/">Version 1.0</a> - environment set up</p>
-  </div>
 
+    <br><br>
+
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Citizen user research</caption>
+      <tbody class="govuk-table__body">
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell govuk-!-width-one-half">
+            <a href="/current/index-waterquality" class="govuk-link govuk-link--no-visited-state">Report water pollution</a>
+          </td>
+         <td class="govuk-table__cell">
+          </td>
+        </tr>
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <a href="/current/index-smell" class="govuk-link govuk-link--no-visited-state">Report a smell</a>
+          </td>
+          <td class="govuk-table__cell">
+          </td>
+        </tr>
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <a href="/current/index-fishing" class="govuk-link govuk-link--no-visited-state">Report illegal fishing – MVP</a>
+          </td>
+          <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "Design in progress",
+            classes: "govuk-tag--yellow"
+            }) }}
+          </td>
+        </tr>
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <a href="#" class="govuk-link govuk-link--no-visited-state">Media upload</a>
+          </td>
+          <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "Design in progress",
+            classes: "govuk-tag--yellow"
+            }) }}
+          </td>
+        </tr>
+
+      </tbody>
+    </table>   
+
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Agent user research</caption>
+      <tbody class="govuk-table__body">
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell govuk-!-width-one-half">
+            <a href="current/agent-view-v3-4/description" class="govuk-link govuk-link--no-visited-state">Create a report – MVP</a>
+          </td>
+          <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "In development",
+            classes: "govuk-tag--green"
+            }) }}
+          </td>
+        </tr>
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <a href="/current/agent-view-v4/details" class="govuk-link govuk-link--no-visited-state">Create a report – Generic reporting</a>
+          </td>
+          <td class="govuk-table__cell">
+          </td>
+        </tr>
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell govuk-!-width-one-half">
+            <a href="/current/agent-view-v2-3/view-reports/waterquality" class="govuk-link govuk-link--no-visited-state">View a report – Water pollution</a>
+          </td>
+          <td class="govuk-table__cell">
+          </td>
+        </tr>
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a href="/current/agent-view-v2-3/view-reports/smell" class="govuk-link govuk-link--no-visited-state">View a report – Smell</a></td>
+          <td class="govuk-table__cell"></td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
 </div>
 
 {% endblock %}
