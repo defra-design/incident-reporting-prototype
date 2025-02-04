@@ -1,0 +1,84 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "What time did the incident happen?" %}
+
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+    <form class="form" action="/next-question" method="post">
+
+      {% set timeHtml %}
+        {{ govukInput({
+          label: {
+            text: "Time (optional)"
+          },
+          hint: {
+          text: "For example, 2.30pm"
+        },
+          classes: "govuk-input--width-5",
+          value: data["today-time"],
+          id: "today-time",
+          name: "today-time"
+        }) }}
+      {% endset -%}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "when",
+        fieldset: {
+          legend: {
+            text: pageName,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        value: data["when"],
+        items: [
+          {
+            value: "Morning",
+            text: "Morning",
+            conditional: {
+                html: timeHtml
+                }
+          },
+          {
+            value: "Afternoon",
+            text: "Afternoon",
+            conditional: {
+                html: timeHtml
+                }
+          },
+          {
+            value: "Evening",
+            text: "Evening",
+            conditional: {
+                html: timeHtml
+                }
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "Not known",
+            text: "You do not know"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
