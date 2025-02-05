@@ -17,83 +17,8 @@
           {% include "./includes/mnemonic-wp.html" %}
         </div>
 
-          {% set addToNirs %}
-
-            {# -------------------- CATEGORISING -------------------- #}
-            {{ govukRadios({
-              name: "category",
-              fieldset: {
-                legend: {
-                  text: "Incident category",
-                  classes: "govuk-fieldset__legend--m"
-                }
-              },
-              value: data.category,
-              items: [
-                {
-                  value: "Category 1",
-                  text: "1 – Major"
-                },
-                {
-                  value: "Category 2",
-                  text: "2 – Significant"
-                },
-                {
-                  value: "Category 3",
-                  text: "3 – Minor"
-                },
-                {
-                  value: "Category 4",
-                  text: "4 – No impact"
-                },
-                {
-                  divider: "or"
-                },
-                {
-                  value: "No category",
-                  text: "No category"
-                }
-              ]
-            }) }}
-
-            {{ govukTextarea({
-              id: "category-reason",
-              classes: "govuk-!-width-two-thirds",
-              name: "category-reason",
-              rows: 3,
-              label: {
-                text: "Reason for categorisation",
-                classes: "govuk-label"
-              },
-              value: data["category-reason"]
-            }) }}
-
-            {{ govukInput({
-              id: "nirs-reference",
-              name: "nirs-reference",
-              spellcheck: false,
-              classes: "govuk-!-width-one-third",
-              label: {
-                text: "NIRS reference number",
-                classes: "govuk-label--m"
-              }
-            }) }}
-
-          {% endset -%}
-
-          {% set noEntry %}
-            {{ govukInput({
-              id: "noEntry",
-              name: "noEntry",
-              spellcheck: false,
-              label: {
-                text: "Reason"
-              }
-            }) }}
-          {% endset -%}
 
           {% set NGRinput %}
-
             {{ govukInput({
               id: "NGR",
               name: "NGR",
@@ -109,31 +34,96 @@
 
         {% include "./includes/wp-summary-no-ngr.html" %}
 
-        {{ govukRadios ({
-          name: "nirsEntry",
+        <br>
+
+        {# -------------------- CATEGORISING -------------------- #}
+        {{ govukRadios({
+          name: "category",
           fieldset: {
             legend: {
-              text: "Added to NIRS?",
-              classes: "govuk-fieldset__legend--l"
+              text: "Incident category",
+              classes: "govuk-fieldset__legend--m"
             }
           },
+          value: data.category,
           items: [
             {
-              value: "yes",
-              text: "Yes",
-              conditional: {
-                html: addToNirs
-              }
+              value: "Category 1",
+              text: "1 – Major"
             },
             {
-              value: "no",
-              text: "No",
-              conditional: {
-                html: noEntry
-              }
+              value: "Category 2",
+              text: "2 – Significant"
+            },
+            {
+              value: "Category 3",
+              text: "3 – Minor"
+            },
+            {
+              value: "Category 4",
+              text: "4 – No impact"
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "No category",
+              text: "No category"
             }
           ]
         }) }}
+
+        {{ govukTextarea({
+          id: "category-reason",
+          classes: "govuk-!-width-two-thirds",
+          name: "category-reason",
+          rows: 3,
+          label: {
+            text: "Reason for categorisation",
+            classes: "govuk-label"
+          },
+          value: data["category-reason"]
+        }) }}
+
+        {{ govukInput({
+          id: "nirs-reference",
+          name: "nirs-reference",
+          spellcheck: false,
+          classes: "govuk-!-width-one-third",
+          label: {
+            text: "NIRS reference number",
+            classes: "govuk-label--m"
+          }
+        }) }}
+
+        <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+        {% set notadded %}
+        {{ govukInput({
+          id: "notAddedReason",
+          name: "notAddedReason",
+          hint: {
+            text: "Reason"
+          },
+          value: data["notAddedReason"]
+        }) }}
+        {% endset -%}
+
+        {{ govukCheckboxes({
+          name: "notadded",
+          values: data.notadded,
+          items: [
+            {
+              value: "notadded",
+              text: "Not added to NIRS",
+              conditional: {
+                 html: notadded
+                }
+            }
+          ]
+        }) }}
+
+        <br>
 
         <form action="success" method="post" novalidate>
 
