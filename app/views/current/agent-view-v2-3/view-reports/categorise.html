@@ -17,7 +17,6 @@
           {% include "./includes/mnemonic-wp.html" %}
         </div>
 
-
           {% set NGRinput %}
             {{ govukInput({
               id: "NGR",
@@ -33,104 +32,122 @@
          {% endset -%}
 
         {% include "./includes/wp-summary-no-ngr.html" %}
+  
+        <div class="govuk-!-padding-bottom-3"></div> 
+        
 
-        <br>
 
-        {# -------------------- CATEGORISING -------------------- #}
+
+        {# ---------- Add question ---------- #}
+        {# id="water-company" 
+        onclick="ShowHideMe()" #}
         {{ govukRadios({
-          name: "category",
+          classes: "govuk-radios--inline",
+          name: "changedName",
           fieldset: {
             legend: {
-              text: "Incident category",
-              classes: "govuk-fieldset__legend--m"
+              text: "Add this incident to NIRS?",
+              classes: "govuk-fieldset__legend--l"
             }
           },
-          value: data.category,
           items: [
             {
-              value: "Category 1",
-              text: "1 – Major"
+              value: "yes",
+              text: "Yes"
             },
             {
-              value: "Category 2",
-              text: "2 – Significant"
-            },
-            {
-              value: "Category 3",
-              text: "3 – Minor"
-            },
-            {
-              value: "Category 4",
-              text: "4 – No impact"
-            },
-            {
-              divider: "or"
-            },
-            {
-              value: "No category",
-              text: "No category"
+              value: "no",
+              text: "No"
             }
           ]
         }) }}
 
-        {{ govukTextarea({
-          id: "category-reason",
+        <div class="govuk-!-padding-bottom-3"></div> 
+
+        {# ---------- Add actions ---------- #}
+        <div id="addActions" style="display: none;">
+          {{ govukRadios({
+            name: "category",
+            fieldset: {
+              legend: {
+                text: "Incident category",
+                classes: "govuk-fieldset__legend--m"
+              }
+            },
+            value: data.category,
+            items: [
+              {
+                value: "Category 1",
+                text: "1 – Major"
+              },
+              {
+                value: "Category 2",
+                text: "2 – Significant"
+              },
+              {
+                value: "Category 3",
+                text: "3 – Minor"
+              },
+              {
+                value: "Category 4",
+                text: "4 – No impact"
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "No category",
+                text: "No category"
+              }
+            ]
+          }) }}
+
+          {{ govukTextarea({
+            id: "category-reason",
+            classes: "govuk-!-width-two-thirds",
+            name: "category-reason",
+            rows: 3,
+            label: {
+              text: "Reason for categorisation",
+              classes: "govuk-label"
+            },
+            value: data["category-reason"]
+          }) }}
+
+          {{ govukInput({
+            id: "nirs-reference",
+            name: "nirs-reference",
+            spellcheck: false,
+            classes: "govuk-!-width-one-third",
+            label: {
+              text: "NIRS reference number",
+              classes: "govuk-label--m"
+            }
+          }) }}
+        </div>
+
+        {# ---------- Reject actions ---------- #}
+        <div id="rejectActions" style="display: none;">
+          {{ govukInput({
+          id: "noEntry",
+          name: "noEntry",
           classes: "govuk-!-width-two-thirds",
-          name: "category-reason",
-          rows: 3,
-          label: {
-            text: "Reason for categorisation",
-            classes: "govuk-label"
-          },
-          value: data["category-reason"]
-        }) }}
-
-        {{ govukInput({
-          id: "nirs-reference",
-          name: "nirs-reference",
           spellcheck: false,
-          classes: "govuk-!-width-one-third",
           label: {
-            text: "NIRS reference number",
-            classes: "govuk-label--m"
-          }
-        }) }}
-
-        <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-
-        {% set notadded %}
-        {{ govukInput({
-          id: "notAddedReason",
-          name: "notAddedReason",
-          hint: {
             text: "Reason"
-          },
-          value: data["notAddedReason"]
-        }) }}
-        {% endset -%}
+          }
+          }) }}
+        </div>
 
-        {{ govukCheckboxes({
-          name: "notadded",
-          values: data.notadded,
-          items: [
-            {
-              value: "notadded",
-              text: "Not added to NIRS",
-              conditional: {
-                 html: notadded
-                }
-            }
-          ]
-        }) }}
 
-        <br>
+
+
+        <div class="govuk-!-padding-bottom-5"></div> 
 
         <form action="success" method="post" novalidate>
-
           {{ govukButton({
             text: "Complete and close"
           }) }}
-
         </form>
         <p>Completing will:</p>
           <ul class="govuk-list govuk-list--bullet">
@@ -146,15 +163,39 @@
 {% endblock %}
 
 {% block pageScripts %}
+
 <script>
-  let text = document.getElementById('myText').innerHTML;
-  const copyContent = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      console.log('Content copied to clipboard');
-    } catch (err) {
-      console.error('Failed to copy: ', err);
+  const checkboxWaterCompany = document.getElementById("water-company")
+  const checkboxOtherOrg = document.getElementById("other-org")
+  window.addEventListener('load', () => {
+    ShowHideMe()
+  })
+  checkboxWaterCompany.addEventListener('change', () => {
+    if (checkboxWaterCompany.checked) checkboxOtherOrg.checked = false
+    ShowHideMe()
+  })
+  checkboxOtherOrg.addEventListener('change', () => {
+    if (checkboxOtherOrg.checked) checkboxWaterCompany.checked = false
+    ShowHideMe()
+  })
+
+  function ShowHideMe() {
+    let waterCompanyRadios = document.getElementById("waterCompanyRadios");
+    let organisationInput = document.getElementById("organisationInput");
+
+    if(document.getElementById("water-company").checked) {
+      waterCompanyRadios.style.display = "block";
+      organisationInput.style.display = "none";
+    }
+    if(document.getElementById("other-org").checked) {
+      waterCompanyRadios.style.display = "none";
+      organisationInput.style.display = "block";
+    }
+    else if((!document.getElementById("water-company").checked) && (!document.getElementById("other-org").checked)) {
+      waterCompanyRadios.style.display = "none";
+      organisationInput.style.display = "none";
     }
   }
 </script>
+
 {% endblock %}
