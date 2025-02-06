@@ -64,8 +64,9 @@
 
         <div class="govuk-!-padding-bottom-3"></div> 
 
+        {# style="display: none;" #}
         {# ---------- Add actions ---------- #}
-        <div id="addActions" style="display: none;">
+        <div id="addActions" >
           {{ govukRadios({
             name: "category",
             fieldset: {
@@ -127,7 +128,7 @@
         </div>
 
         {# ---------- Reject actions ---------- #}
-        <div id="rejectActions" style="display: none;">
+        <div id="rejectActions">
           {{ govukInput({
           id: "noEntry",
           name: "noEntry",
