@@ -8,7 +8,10 @@
 @import "components/subnav-checklist.scss";
 @import "components/create.scss";
 
-
+// based on https://design.homeoffice.gov.uk/components?name=Highlight
+.highlight {
+  background-color: #ffe5cc;
+}
 
 .gps-map-image {
   width: 100%;
