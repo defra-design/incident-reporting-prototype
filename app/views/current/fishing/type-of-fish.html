@@ -14,14 +14,14 @@
       <form class="form" action="caughtorkilled" method="post">
 
         {% set descHtml %}
-        {{ govukTextarea({
+        {{ govukInput({
           id: "other-fish-description",
           name: "other-fish-description",
           value: data["other-fish-description"],
           spellcheck: false,
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Give details about the type of fish",
+            text: "Give details of the type of fish",
             classes: "govuk-fieldset__label--m"
           }
         }) }}
