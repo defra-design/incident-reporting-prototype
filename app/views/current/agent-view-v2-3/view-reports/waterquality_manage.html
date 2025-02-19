@@ -1,4 +1,4 @@
-{% extends "../../layouts/admin.html" %}
+{% extends "../../layouts/manage-main.html" %}
 
 {% set pageName="Environmental problem reports - admin" %}
 
@@ -102,7 +102,7 @@
           }) }}
           {{ govukButton({
             text: "Reject report - do not send to NIRS",
-            href: "cancelreport",
+            href: "rejectreport",
             classes: "govuk-button--secondary govuk-!-margin-right-5"
           }) }}
         </div>

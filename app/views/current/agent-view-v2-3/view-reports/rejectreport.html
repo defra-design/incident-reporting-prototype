@@ -1,0 +1,53 @@
+{% extends "../../layouts/view-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Confirm you want to reject this report" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+
+
+<h1 class="govuk-heading-l"> {{ pageName }} </h1>
+
+<p class="govuk-body">Rejecting this report means:</p>
+<ul class="govuk-list govuk-list--bullet">
+   <li>it will not be sent to NIRS</li>
+   <li>the report will be archived</li>
+   <li>you will not be able to view the report again using the same link</li>
+</ul>
+
+{{ govukTextarea({
+  id: "reject-reason",
+  classes: "govuk-!-width-two-thirds",
+  name: "reject-reason",
+  rows: 3,
+  label: {
+    text: "Add a note (optional)",
+    classes: "govuk-label--m"
+  },
+  value: data["category-reason"]
+}) }}
+
+{{ govukButton({
+  text: "Reject report",
+  href: "archived",
+  classes: "govuk-button--warning"
+}) }}
+
+
+</div>
+</div>
+
+{% endblock %}
