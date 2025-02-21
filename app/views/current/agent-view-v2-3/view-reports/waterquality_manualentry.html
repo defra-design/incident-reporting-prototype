@@ -35,15 +35,17 @@
             name: "noEntry",
             spellcheck: false,
             label: {
-              text: "Reason"
+              text: "Reason for not adding to NIRS"
             }
           }) }}
           {% endset -%}
 
 
-        {% include "./includes/wp-manualentry.html" %}
+        {% include "./includes/viewreport-personaldetails-organisation.html" %}
+        {% include "./includes/viewreport-locationDescription.html" %}
+        {% include "./includes/viewreport-pollution-details.html" %}
         {% include "./includes/viewreport-categorised.html" %}
-
+        {% include "./includes/viewreport-timeanddate.html" %}
 
         {{ govukRadios ({
           name: "nirsEntry",

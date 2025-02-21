@@ -4,7 +4,7 @@
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Confirm you want to reject this report" %}
+{% set pageName = "Confirm you do not want to add this report to NIRS" %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -21,9 +21,9 @@
 
 <h1 class="govuk-heading-l"> {{ pageName }} </h1>
 
-<p class="govuk-body">Rejecting this report means:</p>
+<p class="govuk-body">Confirming means:</p>
 <ul class="govuk-list govuk-list--bullet">
-   <li>it will not be sent to NIRS</li>
+   <li>the report will not be added to NIRS</li>
    <li>the report will be archived</li>
    <li>you will not be able to view the report again using the same link</li>
 </ul>
@@ -34,14 +34,14 @@
   name: "reject-reason",
   rows: 3,
   label: {
-    text: "Add a note (optional)",
+    text: "Reason for not adding to NIRS",
     classes: "govuk-label--m"
   },
   value: data["category-reason"]
 }) }}
 
 {{ govukButton({
-  text: "Reject report",
+  text: "Confirm",
   href: "archived",
   classes: "govuk-button--warning"
 }) }}

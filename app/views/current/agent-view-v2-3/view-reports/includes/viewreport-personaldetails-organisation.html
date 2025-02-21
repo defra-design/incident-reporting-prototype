@@ -1,0 +1,73 @@
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Reporter"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Name"
+      },
+      value: {
+        html: "Gen Heald"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy reporter name"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Organisation"
+      },
+      value: {
+        html: "Yorkshire Water"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy organisation"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Organisation type"
+      },
+      value: {
+        html: "Water company"
+      }
+    },
+    {
+      key: {
+        text: "Phone number"
+      },
+      value: {
+        html: "Not given"
+      }
+    },
+    {
+      key: {
+        text: "Email"
+      },
+      value: {
+        html: "gen.heald@email.com"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy reporter email"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
