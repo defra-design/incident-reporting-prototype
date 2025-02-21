@@ -30,7 +30,7 @@
 
 {{ govukTextarea({
   id: "reject-reason",
-  classes: "govuk-!-width-two-thirds",
+  classes: "govuk-!-width-full",
   name: "reject-reason",
   rows: 3,
   label: {
@@ -43,7 +43,13 @@
 {{ govukButton({
   text: "Confirm",
   href: "archived",
-  classes: "govuk-button--warning"
+  classes: "govuk-button--warning govuk-!-margin-right-2"
+}) }}
+
+{{ govukButton({
+  text: "Go back",
+  href: "javascript:window.history.back()",
+  classes: "govuk-button--secondary"
 }) }}
 
 
