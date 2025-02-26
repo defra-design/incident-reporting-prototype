@@ -5,11 +5,11 @@
 {% endblock %}
 
 {% if data["when"] == "Earlier today" %}
-  {% set pageName = "What time did the incident happen?" %}
+  {% set pageName = "What time did you see illegal fishing?" %}
 {% endif %}
 
 {% if data["when"] == "Yesterday" %}
-  {% set pageName = "What time yesterday did the incident happen?" %}
+  {% set pageName = "What time yesterday did you see illegal fishing?" %}
 {% endif %}
 
 
@@ -26,7 +26,7 @@
     If you do not know the exact time, enter a rough or estimated time.
     </p>
 
-    <form action="/next-question" method="post" novalidate>
+    <form action="reportreason" method="post" novalidate>
 
     {{ govukInput({
         id: "recent-time",
