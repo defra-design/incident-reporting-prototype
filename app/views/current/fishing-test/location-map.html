@@ -1,0 +1,11 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  Mark the location of the illegal fishing – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<form action="optional-location-description" method="POST">
+  {% include "../includes/map-location.html" %}
+</form>
+{% endblock %}

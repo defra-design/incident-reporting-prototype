@@ -1,0 +1,82 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Can you describe anyone involved?" %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="when" method="post">
+
+      {% set descHtml %}
+        {{ govukTextarea({
+          id: "description-appearance",
+          name: "description-appearance",
+          value: data["description-appearance"],
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Describe the people involved",
+            classes: "govuk-fieldset__label--m"
+          }
+        }) }}
+
+        {{ govukInput({
+          id: "description-vrn",
+          name: "description-vrn",
+          value: data["description-vrn"],
+          classes: "govuk-input--width-10",
+          label: {
+            text: "Vehicle registration (if known)"
+          }
+        }) }}
+      {% endset -%}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "description",
+        fieldset: {
+          legend: {
+            text: "Can you describe anyone involved?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: "This includes things like their equipment or clothing, or their vehicle registration."
+        },
+        value: data["description"],
+        items: [
+          {
+            value: "Yes",
+            text: "Yes",
+            conditional: {
+                html: descHtml
+                }
+          },
+          {
+            value: "No",
+            text: "No"
+          },
+          {
+            value: "Prefer not to",
+            text: "You would prefer not to"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

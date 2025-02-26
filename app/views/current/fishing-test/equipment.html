@@ -1,0 +1,101 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "What equipment is being used?" %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="type-of-fish" method="post">
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-equipment",
+            name: "other-equipment",
+            value: data["other-equipment"],
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of the equipment"
+            }
+          }) }}
+          {% endset -%}
+
+        {{ govukCheckboxes({
+          name: "fish-equipment",
+          id: "fish-equipment",
+          values: data["fish-equipment"],
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "Nets",
+              text: "Nets"
+            },
+            {
+              value: "Traps or fixed lines",
+              text: "Traps or fixed lines"
+            },
+            {
+              value: "Illegal rod or tackle",
+              text: "Illegal rod or tackle"
+            },
+            {
+              value: "Explosives",
+              text: "Explosives"
+            },
+            {
+              value: "Spears, crossbows or firearms",
+              text: "Spears, crossbows or firearms"
+            },
+            {
+              value: "Poison or chemicals",
+              text: "Poison or chemicals"
+            },
+            {
+              value: "Electric 'stun' devices",
+              text: "Electric 'stun' devices"
+            },
+            {
+              value: "Something else",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "Not known",
+              text: "You do not know",
+              behaviour: "exclusive"
+            }
+          ]
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+      {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+      {{ govukWarningText({
+        text: "Dial 999 if you think anyone is in immediate danger.",
+        iconFallbackText: "Warning"
+      }) }}
+    </div>
+  </div>
+
+{% endblock %}
