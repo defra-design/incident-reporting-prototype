@@ -69,7 +69,7 @@ router.post('/test-equipment', function (req, res) {
     req.session.data.equipmentError = [];
     if (equipment === undefined || equipment.length == 0) {
         req.session.data.equipmentError.push({
-        text: "Select the equipment that is being used",
+        text: "Select the equipment that is being used, or 'you do not know'",
         href: "#fish-equipment",
         });
         res.redirect('fishing-test/equipment')
@@ -84,7 +84,7 @@ router.post('/test-typeoffish', function (req, res) {
     req.session.data.fishtypeError = [];
     if (fishtype === undefined || fishtype.length == 0) {
         req.session.data.fishtypeError.push({
-        text: "Select the type of fish",
+        text: "Select the type of fish, or 'you do not know'",
         href: "#fish-type",
         });
         res.redirect('fishing-test/type-of-fish')

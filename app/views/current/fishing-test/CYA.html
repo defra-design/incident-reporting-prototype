@@ -498,11 +498,6 @@
             }
           } if data["fish-illegality"].includes("Something else"),
 
-
-
-
-
-
           {
             key: {
               text: "What equipment is being used?"
@@ -519,30 +514,7 @@
                 }
               ]
             }
-          } if not (data["fish-equipment"].includes("Something else")),
-
-        {
-            key: {
-              text: "What equipment is being used?"
-            },
-            value: {
-              html: data["fish-equipment"] | newLine + " – " + data["other-equipment"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "equipment",
-                  text: "Change",
-                  visuallyHiddenText: "date and time"
-                }
-              ]
-            }
-        } if (data["fish-equipment"].includes("Something else")),
-
-
-
-
-
+          },
 
           {
             key: {
