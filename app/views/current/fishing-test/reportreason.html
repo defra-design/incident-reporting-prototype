@@ -11,7 +11,14 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../reportreason" method="post">
+      {% if data.reasonError > [] %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: data.reasonError
+        }) }}
+      {% endif %}
+
+      <form class="form" action="../test-reportreason" method="post">
         <!-- default incidentType in case skips the first page -->
         <input type="hidden" id="incidentType" name="incidentType" value="fishing">
 
@@ -39,6 +46,9 @@
               classes: "govuk-fieldset__legend--l"
             }
           },
+          errorMessage: {
+              text: "Select why you think the fishing is illegal"
+            } if data.reasonError > [],
           items: [
             {
               value: "Fishing is not allowed at this location",

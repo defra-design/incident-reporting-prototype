@@ -1,6 +1,8 @@
 module.exports = (router) => {
 
+    // - - - - - - - -
     // fishing-test routes
+    // - - - - - - - -
 
     router.post('/test-location-option-answer', function (req, res) {
         let answer = req.session.data['location-method'];
@@ -31,7 +33,33 @@ module.exports = (router) => {
         }
         })
 
+    router.post('/test-reportreason', function (req, res) {
+        let whyillegal = req.session.data['fish-illegality']
+    
+            // check if nothing selected, create error message and redirect back to page
+            req.session.data.reasonError = [];
+            if (whyillegal === undefined || whyillegal.length == 0) {
+                req.session.data.reasonError.push({
+                text: "Select why you think the fishing is illegal",
+                href: "#fish-illegality",
+                });
+                res.redirect('fishing-test/reportreason')
+            }
+            // if something is selected
+            else if (whyillegal.includes("The type of equipment being used")){
+            res.redirect('fishing-test/equipment')
+            }
+            else {
+            res.redirect('fishing-test/type-of-fish')
+            }
+        })
+
+
+
+
+    // - - - - - - - -
     // fishing routes
+    // - - - - - - - -
 
     router.post('/ongoing', function (req, res) {
     let answer = req.session.data['ongoing'];
@@ -43,27 +71,29 @@ module.exports = (router) => {
     })
 
     // router.post('/reportreason', function (req, res) {
-    //     let whyillegal = req.session.data['fish-illegality']
-    //     if (whyillegal.includes("The type of equipment being used") ){
-    //         res.redirect("fishing/equipment")
-    //     } else {
-    //         res.redirect("fishing/type-of-fish")
-    //     }
-    //     })
+    // let whyillegal = req.session.data['fish-illegality']
 
-    router.post('/reportreason', function (req, res) {
-    let whyillegal = req.session.data['fish-illegality']
-    if (!(whyillegal)){
-      res.redirect('fishing/type-of-fish')
-    }
-    else if (whyillegal.includes("The type of equipment being used")){
-      res.redirect('fishing/equipment')
-    }
-    else {
-      res.redirect('fishing/type-of-fish')
-    }
-    })
-    
+    //     // validation
+    //     req.session.data.reasonError = [];
+    //     if (whyillegal = []) {
+    //     req.session.data.reasonError.push({
+    //         text: "Select why you think the fishing is illegal",
+    //         href: "#fish-illegality",
+    //     });
+    //     res.redirect("fishing/reportreason");
+    //     }
+
+    // else if (!(whyillegal)){
+    //   res.redirect('fishing/type-of-fish')
+    // }
+    // else if (whyillegal.includes("The type of equipment being used")){
+    //   res.redirect('fishing/equipment')
+    // }
+    // else {
+    //   res.redirect('fishing/type-of-fish')
+    // }
+    // })
+
     router.post('/caughtorkilled', function (req, res) {
     let fishtaken = req.session.data['fish-taken']
     if (fishtaken == 'Yes'){
