@@ -1,26 +1,21 @@
-{% extends "../../layouts/admin.html" %}
+{% extends "../../layouts/view-main.html" %}
+
+{% set pageName="Report complete" %}
 
 {% block pageTitle %}
-  Report completed – {{ serviceName }} – GOV.UK Prototype Kit
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Report complete</h1>
-      <p>All actions on this report have been completed. You can no longer make any changes. </p>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l"> {{ pageName }} </h1>
+      <p>All actions on this report have been completed. You can no longer view it. </p>
       <!-- <p>If you need to see a copy of this report email smartincidentreporting@environment-agency.gov.uk.</p> -->
       <p>Make sure the email linking to this report is moved to the 'done' folder.</p>
-      <p>You can <a href="#">close this window</a></p>
-
-    </div>
-      <!--
-      <p><a href="public-report-{{ data['incidentType']}}">See your report and track the response status online</a></p>
-      <p><a style="text-decoration:none" href='./emails/GOVemail.html'><font color="#d4d2d2">See email confirmation</font></a></p>
-      <p>
-        <a href="#">What did you think of this service?</a> (takes 30 seconds)
-      </p> -->
+      <p class="govuk-body"><a href="#">Close window</a></p>
   </div>
+</div>
 
 {% endblock %}

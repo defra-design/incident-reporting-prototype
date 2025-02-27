@@ -14,7 +14,7 @@
         12 October 2023, 2:09pm</h2>
 
         <div class="govuk-inset-text app-inset-text">
-          {% include "./includes/mnemonic-wp.html" %}
+          {% include "./includes/action-checklist-wp.html" %}
         </div>
 
           {% set nirsRef %}
@@ -80,7 +80,7 @@
           }) }}
 
         </form>
-        <p>You will not be able to return to this report once you mark it complete.</p>
+        <p>You will not be able to return to this report once you hit complete.</p>
         </div>
     </div>
   </main>
@@ -101,4 +101,41 @@
     }
   }
 </script>
+
+<!--listeners-->
+
+<script>
+  const checkboxWaterCompany = document.getElementById("water-company")
+  const checkboxOtherOrg = document.getElementById("other-org")
+  window.addEventListener('load', () => {
+    ShowHideMe()
+  })
+  checkboxWaterCompany.addEventListener('change', () => {
+    if (checkboxWaterCompany.checked) checkboxOtherOrg.checked = false
+    ShowHideMe()
+  })
+  checkboxOtherOrg.addEventListener('change', () => {
+    if (checkboxOtherOrg.checked) checkboxWaterCompany.checked = false
+    ShowHideMe()
+  })
+
+  function ShowHideMe() {
+    let waterCompanyRadios = document.getElementById("nirsEntry");
+    let organisationInput = document.getElementById("organisationInput");
+
+    if(document.getElementById("water-company").checked) {
+      nirsReference.style.display = "block";
+      organisationInput.style.display = "none";
+    }
+    if(document.getElementById("other-org").checked) {
+      waterCompanyRadios.style.display = "none";
+      organisationInput.style.display = "block";
+    }
+    else if((!document.getElementById("water-company").checked) && (!document.getElementById("other-org").checked)) {
+      waterCompanyRadios.style.display = "none";
+      organisationInput.style.display = "none";
+    }
+  }
+</script>
+
 {% endblock %}
