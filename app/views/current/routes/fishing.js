@@ -118,29 +118,23 @@ router.post('/ongoing', function (req, res) {
     }
     })
 
-// router.post('/reportreason', function (req, res) {
-//     let whyillegal = req.session.data['fish-illegality']
-
-//         // validation
-//         req.session.data.reasonError = [];
-//         if (whyillegal = []) {
-//         req.session.data.reasonError.push({
-//             text: "Select why you think the fishing is illegal",
-//             href: "#fish-illegality",
-//         });
-//         res.redirect("fishing/reportreason");
-//         }
-
-//     else if (!(whyillegal)){
-//       res.redirect('fishing/type-of-fish')
-//     }
-//     else if (whyillegal.includes("The type of equipment being used")){
-//       res.redirect('fishing/equipment')
-//     }
-//     else {
-//       res.redirect('fishing/type-of-fish')
-//     }
-// })
+router.post('/reportreason', function (req, res) {
+    let whyillegal = req.session.data['fish-illegality']
+    req.session.data.reasonError = [];
+    if (whyillegal === undefined || whyillegal.length == 0) {
+        req.session.data.reasonError.push({
+        text: "Select why you think the fishing is illegal",
+        href: "#fish-illegality",
+        });
+        res.redirect('fishing/reportreason')
+    }
+    else if (whyillegal.includes("The type of equipment being used")){
+    res.redirect('fishing/equipment')
+    }
+    else {
+    res.redirect('fishing/type-of-fish')
+    }
+})
 
 router.post('/caughtorkilled', function (req, res) {
     let fishtaken = req.session.data['fish-taken']
