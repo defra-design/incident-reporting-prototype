@@ -468,7 +468,7 @@
               text: "Why do you think the fishing is illegal?"
             },
             value: {
-              html: data["fish-illegality"] | newLine
+              html: data["fish-illegality"] 
             },
             actions: {
               items: [
@@ -479,31 +479,14 @@
                 }
               ]
             }
-          } if not data["fish-illegality"].includes("Something else"),
-          {
-            key: {
-              text: "Why do you think the fishing is illegal?"
-            },
-            value: {
-              html: data["fish-illegality"] | newLine + " – " + data["other-activity"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "../fishing/reportreason",
-                  text: "Change",
-                  visuallyHiddenText: "Why do you think the fishing is illegal"
-                }
-              ]
-            }
-          } if data["fish-illegality"].includes("Something else"),
+          },
 
           {
             key: {
               text: "What equipment is being used?"
             },
             value: {
-              html: data["fish-equipment"] | newLine
+              html: data["fish-equipment"]
             },
             actions: {
               items: [
@@ -514,32 +497,14 @@
                 }
               ]
             }
-          } if not (data["fish-equipment"].includes("Something else")),
-
-        {
-            key: {
-              text: "What equipment is being used?"
-            },
-            value: {
-              html: data["fish-equipment"] | newLine + " – " + data["other-equipment"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "../fishing/equipment",
-                  text: "Change",
-                  visuallyHiddenText: "date and time"
-                }
-              ]
-            }
-          } if (data["fish-equipment"].includes("Something else")),
+          },
 
           {
             key: {
               text: "What type of fish are being caught or targeted?"
             },
             value: {
-              html: data["fish-type"] | newLine
+              html: data["fish-type"] 
             },
             actions: {
               items: [
@@ -550,25 +515,7 @@
                 }
               ]
             }
-          } if not data["fish-type"].includes("Other fish"),
-
-          {
-            key: {
-              text: "What type of fish are being caught or targeted?"
-            },
-            value: {
-              html: data["fish-type"] | newLine + " – " + data["other-fish-description"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "../fishing/type-of-fish",
-                  text: "Change",
-                  visuallyHiddenText: "date and time"
-                }
-              ]
-            }
-          } if data["fish-type"].includes("Other fish"),
+          },
 
           {
             key: {
