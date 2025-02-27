@@ -64,6 +64,36 @@ router.post('/test-reportreason', function (req, res) {
     }
 })
 
+router.post('/test-equipment', function (req, res) {
+    let equipment = req.session.data['fish-equipment']
+    req.session.data.equipmentError = [];
+    if (equipment === undefined || equipment.length == 0) {
+        req.session.data.equipmentError.push({
+        text: "Select the equipment that is being used",
+        href: "#fish-equipment",
+        });
+        res.redirect('fishing-test/equipment')
+    }
+    else {
+    res.redirect('fishing-test/type-of-fish')
+    }
+})
+
+router.post('/test-typeoffish', function (req, res) {
+    let fishtype = req.session.data['fish-type']
+    req.session.data.fishtypeError = [];
+    if (fishtype === undefined || fishtype.length == 0) {
+        req.session.data.fishtypeError.push({
+        text: "Select the type of fish",
+        href: "#fish-type",
+        });
+        res.redirect('fishing-test/type-of-fish')
+    }
+    else {
+    res.redirect('fishing-test/caughtorkilled')
+    }
+})
+
 router.post('/test-caughtorkilled', function (req, res) {
     let fishtaken = req.session.data['fish-taken']
     if (fishtaken == 'Yes'){
@@ -73,6 +103,7 @@ router.post('/test-caughtorkilled', function (req, res) {
         res.redirect("fishing-test/contact")
     }
 })
+
 
 // - - - - - - - -
 // fishing routes

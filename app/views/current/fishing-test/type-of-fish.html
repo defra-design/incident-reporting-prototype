@@ -11,7 +11,14 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="caughtorkilled" method="post">
+      {% if data.fishtypeError > [] %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: data.fishtypeError
+        }) }}
+      {% endif %}
+
+      <form class="form" action="../test-typeoffish" method="post">
 
         {% set descHtml %}
         {{ govukInput({
@@ -39,6 +46,9 @@
               classes: "govuk-fieldset__legend--l"
             }
           },
+          errorMessage: {
+              text: "Select the type of fish"
+            } if data.fishtypeError > [],
           items: [
             {
               value: "Salmon",

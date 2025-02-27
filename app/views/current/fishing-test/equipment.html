@@ -11,7 +11,14 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="type-of-fish" method="post">
+      {% if data.equipmentError > [] %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: data.equipmentError
+        }) }}
+      {% endif %}
+
+      <form class="form" action="../test-equipment" method="post">
 
           {% set otherHtml %}
           {{ govukInput({
@@ -37,6 +44,9 @@
               classes: "govuk-fieldset__legend--l"
             }
           },
+          errorMessage: {
+              text: "Select the equipment that is being used"
+            } if data.equipmentError > [],
           items: [
             {
               value: "Nets",
