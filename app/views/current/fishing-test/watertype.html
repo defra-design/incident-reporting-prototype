@@ -1,0 +1,166 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "In what kind of water have you seen illegal fishing?" %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="location-option" method="post">
+        <!-- default incidentType in case skips the first page -->
+        <input type="hidden" id="incidentType" name="incidentType" value="fishing">
+
+          {% set rivernameHtml %}
+          {{ govukInput({
+            id: "river-name",
+            name: "river-name",
+            value: data["river-name"],
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Name of river (if known)"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set lakenameHtml %}
+          {{ govukInput({
+            id: "lake-name",
+            name: "lake-name",
+            value: data["lake-name"],
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Name of water (if known)"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set reservoirnameHtml %}
+          {{ govukInput({
+            id: "lake-name",
+            name: "lake-name",
+            value: data["lake-name"],
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Name of reservoir (if known)"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set canalnameHtml %}
+          {{ govukInput({
+            id: "canal-name",
+            name: "canal-name",
+            value: data["canal-name"],
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Name of canal (if known)"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set streamnameHtml %}
+          {{ govukInput({
+            id: "stream-name",
+            name: "stream-name",
+            value: data["stream-name"],
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Name of stream or watercourse (if known)"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-source",
+            name: "other-source",
+            value: data["other-source"],
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of the type of water"
+            }
+          }) }}
+          {% endset -%}
+
+        {{ govukRadios({
+          name: "fishing-watertype",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          value: data["fishing-watertype"],
+          items: [
+          {
+            value: "River",
+            text: "A river",
+            conditional: {
+                html: rivernameHtml
+                }
+          },
+            {
+              value: "A pond, lake or reservoir",
+              text: "A pond, lake or reservoir",
+              conditional: {
+                  html: lakenameHtml
+                  }
+            },
+            {
+              value: "Sea",
+              text: "The sea"
+            },
+            {
+              value: "Canal",
+              text: "A canal",
+              conditional: {
+                  html: canalnameHtml
+                  }
+            },
+            {
+              value: "A smaller stream or watercourse",
+              text: "A smaller stream or watercourse",
+              conditional: {
+                  html: streamnameHtml
+                  }
+            },
+            {
+              value: "Something else",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "Not known",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

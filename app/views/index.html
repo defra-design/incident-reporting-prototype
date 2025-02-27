@@ -46,7 +46,19 @@
 
         <tr class="govuk-table__row">
           <td class="govuk-table__cell">
-            <a href="/current/index-fishing" class="govuk-link govuk-link--no-visited-state">Report illegal fishing – MVP</a>
+            <a href="/current/index-fishing-test" class="govuk-link govuk-link--no-visited-state">Report illegal fishing</a>
+          </td>
+          <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "Ready to test",
+            classes: "govuk-tag--pink"
+            }) }}
+          </td>
+        </tr>
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <a href="/current/index-fishing" class="govuk-link govuk-link--no-visited-state">Report illegal fishing – MVP for Dev</a>
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({

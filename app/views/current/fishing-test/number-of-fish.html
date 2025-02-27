@@ -1,0 +1,54 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "How many fish have you seen taken?" %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../contact" method="post">
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "fish-number",
+          value: data["fish-number"],
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "5 or more",
+              text: "5 or more"
+            },
+            {
+              value: "Less than 5",
+              text: "Less than 5"
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "Not known",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

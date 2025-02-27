@@ -1,0 +1,82 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Why do you think the fishing is illegal?" %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../reportreason" method="post">
+        <!-- default incidentType in case skips the first page -->
+        <input type="hidden" id="incidentType" name="incidentType" value="fishing">
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-activity",
+            name: "other-activity",
+            value: data["other-activity"],
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of why you think the fishing is illegal"
+            }
+          }) }}
+          {% endset -%}
+
+        {{ govukCheckboxes({
+          name: "fish-illegality",
+          id: "fish-illegality",
+          values: data["fish-illegality"],
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "Fishing is not allowed at this location",
+              text: "Fishing is not allowed at this location"
+            },
+            {
+              value: "The type of equipment being used",
+              text: "The type of equipment being used"
+            },
+            {
+              value: "Fishing without a licence or permit",
+              text: "Fishing without a licence or permit"
+            },
+            {
+              value: "The type of fish being taken",
+              text: "The type of fish being taken"
+            },
+            {
+              value: "Causing damage or destruction to fish habitats",
+              text: "Causing damage to fish habitats"
+            },
+            {
+              value: "Something else",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
