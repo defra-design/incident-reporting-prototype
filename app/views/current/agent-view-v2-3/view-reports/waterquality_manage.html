@@ -27,10 +27,60 @@
 
           {% set NGRinput %}
           {{ govukInput({
-            id: "nirs-reference",
-            name: "nirs-reference",
+            id: "grid-reference",
+            name: "grid-reference",
             spellcheck: false,
             classes: "govuk-!-width-one-half"
+          }) }}
+          {% endset -%}
+
+          {% set nirsRef %}
+          {{ govukRadios({
+            name: "category",
+            fieldset: {
+              legend: {
+                text: "Incident category",
+                classes: "govuk-fieldset__legend--m"
+              }
+            },
+            value: data.category,
+            items: [
+              {
+                value: "Category 1",
+                text: "1 – Major"
+              },
+              {
+                value: "Category 2",
+                text: "2 – Significant"
+              },
+              {
+                value: "Category 3",
+                text: "3 – Minor"
+              },
+              {
+                value: "Category 4",
+                text: "4 – No impact"
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "No category",
+                text: "No category"
+              }
+            ]
+          }) }}
+
+          {{ govukTextarea({
+            id: "category-reason",
+            classes: "govuk-!-width-two-thirds",
+            name: "category-reason",
+            rows: 3,
+            label: {
+              text: "Reason for categorisation",
+              classes: "govuk-label"
+            },
+            value: data["category-reason"]
           }) }}
           {% endset -%}
 
@@ -40,71 +90,47 @@
             name: "noEntry",
             spellcheck: false,
             label: {
-              text: "Reason"
+              text: "Reason for not adding to NIRS"
             }
           }) }}
           {% endset -%}
 
+        {% include "./includes/managereport-personaldetails.html" %}
+        {% include "./includes/managereport-location-no-ngr.html" %}
+        {% include "./includes/managereport-pollution-details.html" %}
+        {% include "./includes/managereport-timeanddate.html" %}
 
-        {% include "./includes/wp-manage-no-ngr.html" %}
-        {{ govukRadios({
-          name: "category",
+        {{ govukRadios ({
+          name: "nirsEntry",
           fieldset: {
             legend: {
-              text: "Incident category",
-              classes: "govuk-fieldset__legend--m"
+              text: "Send to NIRS?",
+              classes: "govuk-fieldset__legend--l"
             }
           },
-          value: data.category,
           items: [
             {
-              value: "Category 1",
-              text: "1 – Major"
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                html: nirsRef
+              }
             },
             {
-              value: "Category 2",
-              text: "2 – Significant"
-            },
-            {
-              value: "Category 3",
-              text: "3 – Minor"
-            },
-            {
-              value: "Category 4",
-              text: "4 – No impact"
-            },
-            {
-              divider: "or"
-            },
-            {
-              value: "No category",
-              text: "No category"
+              value: "no",
+              text: "No",
+              conditional: {
+                html: noEntry
+              }
             }
           ]
         }) }}
-
-        {{ govukTextarea({
-          id: "category-reason",
-          classes: "govuk-!-width-two-thirds",
-          name: "category-reason",
-          rows: 3,
-          label: {
-            text: "Reason for categorisation",
-            classes: "govuk-label"
-          },
-          value: data["category-reason"]
+        {{ govukButton({
+          text: "Complete and close",
+          href: "report-submitted"
         }) }}
-
         <div class="govuk-button-group">
-          {{ govukButton({
-            text: "Send to NIRS",
-            href: "report-submitted"
-          }) }}
-          {{ govukButton({
-            text: "Do not send to NIRS",
-            href: "rejectreport",
-            classes: "govuk-button--secondary govuk-!-margin-right-5"
-          }) }}
+
         </div>
         </div>
     </div>
