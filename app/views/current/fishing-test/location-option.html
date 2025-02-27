@@ -11,7 +11,7 @@
   <div class="govuk-grid-row">
 
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="../test-location-option-answer" method="post">
+      <form class="form" action="../fishing-test-location-option" method="post">
       <!-- default incidentType in case skips the first page -->
       <input type="hidden" id="incidentType" name="incidentType" value="fishing">
       {{ govukRadios({
@@ -25,16 +25,20 @@
             classes: "govuk-fieldset__legend--l"
           }
         },
-      items: [
-        {
-          value: "map",
-          text: "Mark the location on an online map"
-        },
-        {
-          value: "desc",
-          text: "Describe the location"
-        }
-      ]
+        items: [
+          {
+            value: "GPS",
+            text: "Use my current location"
+          },
+          {
+            value: "map",
+            text: "Mark the location on an online map"
+          },
+          {
+            value: "desc",
+            text: "Describe the location"
+          }
+        ]
     }) }}
 
     {{ govukButton({
