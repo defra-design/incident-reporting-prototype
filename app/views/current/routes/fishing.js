@@ -54,6 +54,15 @@ module.exports = (router) => {
             }
         })
 
+        router.post('/test-caughtorkilled', function (req, res) {
+            let fishtaken = req.session.data['fish-taken']
+            if (fishtaken == 'Yes'){
+                res.redirect('fishing-test/number-of-fish')
+            }
+            else {
+                res.redirect("fishing-test/contact")
+            }
+            })
 
 
 

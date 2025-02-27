@@ -1,0 +1,659 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Check your answers – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set locationMap %}
+<img src="/public/images/map-CYA.png" alt="" width="100%">
+{% endset %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds-from-desktop">
+
+      <h1 class="govuk-heading-l">
+        Check your answers before sending your report
+      </h1>
+
+      {% set dateYesterday %}
+      {{ "today"| duration(-1, "days") | govukDate }}
+      {% endset -%}
+
+      {# Your details #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Your details</h2>
+      {{ govukSummaryList({
+        rows: [
+
+          {
+            key: {
+              text: "Name"
+            },
+            value: {
+              text: data["full-name"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "contact",
+                  text: "Change",
+                  visuallyHiddenText: "Name"
+                }
+              ]
+            }
+          } if (data['contact'] == "Yes") and (data['full-name']),
+
+          {
+            key: {
+              text: "Phone number"
+            },
+            value: {
+              text: data["contact-by-phone"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "contact",
+                  text: "Change",
+                  visuallyHiddenText: "Phone number"
+                }
+              ]
+            }
+          } if (data['contact'] == "Yes") and (data['contact-by-phone']),
+
+          {
+            key: {
+              text: "Email address"
+            },
+            value: {
+              text: data["contact-by-email"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "contact",
+                  text: "Change",
+                  visuallyHiddenText: "Email address"
+                }
+              ]
+            }
+          } if ((data['contact'] == "Yes") and (data['contact-by-email'])) or (data['media'] == "Yes"),
+
+          {
+            key: {
+              text: "Can be contacted"
+            },
+            value: {
+              text: data["contact"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "contact",
+                  text: "Change",
+                  visuallyHiddenText: "Can we contact o=you"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Images or videos available"
+            },
+            value: {
+              text: data["media"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "images-and-video",
+                  text: "Change",
+                  visuallyHiddenText: "Images or videos available"
+                }
+              ]
+            }
+          }
+
+        ]
+      }) }}
+
+
+      {# Location of incident #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Location of incident</h2>
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
+        rows: [
+
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data["fishing-watertype"] + " – " + data["river-name"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          } if (data["fishing-watertype"] == "River" and data["river-name"]),
+
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data["fishing-watertype"] + " – " + data["lake-name"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          } if (data["fishing-watertype"] == "A pond, lake or reservoir" and data["lake-name"]),
+
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data["fishing-watertype"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          } if data["fishing-watertype"] == "Sea" ,
+
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data["fishing-watertype"] + " – " + data["canal-name"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          } if (data["fishing-watertype"] == "Canal" and data["canal-name"]),
+
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data["fishing-watertype"] + " – " + data["stream-name"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          } if (data["fishing-watertype"] == "A smaller stream or watercourse" and data["stream-name"]),
+
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data["fishing-watertype"] + " – " + data["other-source"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          } if (data["fishing-watertype"] == "Something else" and data["other-source"]),
+
+          {
+            key: {
+              text: "Location",
+              classes: "vertical-align-top"
+            },
+            value: {
+              html: locationMap
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "location-option",
+                  text: "Change",
+                  visuallyHiddenText: "Location"
+                }
+              ]
+            }
+          } if data['location-method'] == "map",
+
+          {
+            key: {
+              text: "Location",
+              classes: "vertical-align-top"
+            },
+            value: {
+              text: data["location-description-text"]
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "location-option",
+                  text: "Change",
+                  visuallyHiddenText: "Location"
+                }
+              ]
+            }
+          } if data['location-method'] == "desc"
+
+        ]
+      }) }}
+
+
+      {# About the incident #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the illegal fishing</h2>
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-6",
+        rows: [
+
+          {
+            key: {
+              text: "Are there people fishing illegally at this location right now?"
+            },
+            value: {
+              text: data["ongoing"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "people-fishing",
+                  text: "Change",
+                  visuallyHiddenText: "Are there people fishing illegally at this location right now"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "How many people are there?"
+            },
+            value: {
+              text: data["current-number"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "number-of-people",
+                  text: "Change",
+                  visuallyHiddenText: "How many people are there"
+                }
+              ]
+            }
+          } if data["ongoing"] == "Yes",
+
+          {
+            key: {
+              text: "Can you describe anyone involved?"
+            },
+            value: {
+              text: data["description"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "description",
+                  text: "Change",
+                  visuallyHiddenText: "Can you describe anyone involved"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Description of people involved"
+            },
+            value: {
+              text: data["description-appearance"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "description",
+                  text: "Change",
+                  visuallyHiddenText: "Description of people involved"
+                }
+              ]
+            }
+          } if (data["description"] == "Yes") and (data["description-appearance"]),
+
+          {
+            key: {
+              text: "Vehicle registration of people involved"
+            },
+            value: {
+              text: data["description-vrn"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "description",
+                  text: "Change",
+                  visuallyHiddenText: "Vehicle registration of people involved"
+                }
+              ]
+            }
+          } if (data["description"] == "Yes") and data["description-vrn"],
+
+          {
+            key: {
+              text: "Vehicle registration of people involved"
+            },
+            value: {
+              text: "Not given"
+            },
+            actions: {
+              items: [
+                {
+                  href: "description",
+                  text: "Change",
+                  visuallyHiddenText: "Vehicle registration of people involved"
+                }
+              ]
+            }
+          } if (data["description"] == "Yes") and not data["description-vrn"],
+
+          {
+            key: {
+              text: "When did you see this happen?"
+            },
+            value: {
+              text: "Today at " + data["today-time"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "when",
+                  text: "Change",
+                  visuallyHiddenText: "When did you see this happen"
+                }
+              ]
+            }
+          } if data["when"] == "Today",
+
+          {
+            key: {
+              text: "When did you see this happen?"
+            },
+            value: {
+              text: "Yesterday at " + data["yesterday-time"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "when",
+                  text: "Change",
+                  visuallyHiddenText: "When did you see this happen"
+                }
+              ]
+            }
+          } if data["when"] == "Yesterday",
+
+          {
+            key: {
+              text: "When did you see this happen?"
+            },
+            value: {
+              text: "Before " + dateYesterday
+            },
+            actions: {
+              items: [
+                {
+                  href: "when",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if data["when"] == "Before then",
+
+          {
+            key: {
+              text: "When did you see this happen?"
+            },
+            value: {
+              text: "Not known"
+            },
+            actions: {
+              items: [
+                {
+                  href: "when",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if data["when"] == "Not known",
+
+          {
+            key: {
+              text: "Why do you think the fishing is illegal?"
+            },
+            value: {
+              html: data["fish-illegality"] | newLine
+            },
+            actions: {
+              items: [
+                {
+                  href: "reportreason",
+                  text: "Change",
+                  visuallyHiddenText: "Why do you think the fishing is illegal"
+                }
+              ]
+            }
+          } if not data["fish-illegality"].includes("Something else"),
+          {
+            key: {
+              text: "Why do you think the fishing is illegal?"
+            },
+            value: {
+              html: data["fish-illegality"] | newLine + " – " + data["other-activity"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "reportreason",
+                  text: "Change",
+                  visuallyHiddenText: "Why do you think the fishing is illegal"
+                }
+              ]
+            }
+          } if data["fish-illegality"].includes("Something else"),
+
+          {
+            key: {
+              text: "What equipment is being used?"
+            },
+            value: {
+              html: data["fish-equipment"] | newLine
+            },
+            actions: {
+              items: [
+                {
+                  href: "equipment",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if not (data["fish-equipment"].includes("Something else")),
+
+        {
+            key: {
+              text: "What equipment is being used?"
+            },
+            value: {
+              html: data["fish-equipment"] | newLine + " – " + data["other-equipment"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "equipment",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if (data["fish-equipment"].includes("Something else")),
+
+          {
+            key: {
+              text: "What type of fish are being caught or targeted?"
+            },
+            value: {
+              html: data["fish-type"] | newLine
+            },
+            actions: {
+              items: [
+                {
+                  href: "type-of-fish",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if not data["fish-type"].includes("Other fish"),
+
+          {
+            key: {
+              text: "What type of fish are being caught or targeted?"
+            },
+            value: {
+              html: data["fish-type"] | newLine + " – " + data["other-fish-description"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "type-of-fish",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if data["fish-type"].includes("Other fish"),
+
+          {
+            key: {
+              text: "Have you actually seen fish being taken?"
+            },
+            value: {
+              text: data["fish-taken"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "caughtorkilled",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "How many fish have you seen taken?"
+            },
+            value: {
+              text: data["fish-number"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "number-of-fish",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Is there anything else you'd like to add?"
+            },
+            value: {
+              text: data["otherInfo"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "other-information",
+                  text: "Change",
+                  visuallyHiddenText: "anything else"
+                }
+              ]
+            }
+          } if data["otherInfo"],
+
+                    {
+            key: {
+              text: "Is there anything else you'd like to add?"
+            },
+            value: {
+              text: "No"
+            },
+            actions: {
+              items: [
+                {
+                  href: "other-information",
+                  text: "Change",
+                  visuallyHiddenText: "anything else"
+                }
+              ]
+            }
+          } if not data["otherInfo"]
+
+        ]
+      }) }}
+
+
+      <form action="/current/outcomes/success" method="post" novalidate>
+
+      {{ govukButton({
+        text: "Finish and send report"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
