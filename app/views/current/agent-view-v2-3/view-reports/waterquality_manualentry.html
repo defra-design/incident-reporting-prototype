@@ -48,6 +48,7 @@
         {% include "./includes/viewreport-timeanddate.html" %}
 
         {{ govukRadios ({
+          classes: "govuk-radios--inline",
           name: "nirsEntry",
           fieldset: {
             legend: {
@@ -58,30 +59,65 @@
           items: [
             {
               value: "yes",
-              text: "Yes",
-              conditional: {
-                html: nirsRef
-              }
+              text: "Yes"
             },
             {
               value: "no",
-              text: "No",
-              conditional: {
-                html: noEntry
-              }
+              text: "No"
             }
           ]
         }) }}
 
-        <form action="success" method="post" novalidate>
+        <div id="noNIRS" style="display: none;">
+          <div class="govuk-radios__conditional">
+          {{ govukInput({
+            id: "noEntry",
+            name: "noEntry",
+            spellcheck: false,
+            label: {
+              text: "Reason for not adding to NIRS"
+            }
+          }) }}
+          </div>
 
           {{ govukButton({
-            text: "Complete and close"
+            text: "Complete",
+            href: "success"
           }) }}
 
-        </form>
+        </div>
+
+        <div id="yesNIRS" style="display: none;">
+         <div class="govuk-radios__conditional">
+          {{ govukInput({
+            id: "nirs-reference",
+            name: "nirs-reference",
+            spellcheck: false,
+            classes: "govuk-!-width-one-third",
+            label: {
+              text: "NIRS reference number"
+            }
+          }) }}
+         </div>
+          {{ govukButton({
+            text: "Complete",
+            href: "success"
+          }) }}
+       </div>
+
+        <div id="defaultCTA" style="display: block;">
+          {{ govukButton({
+            text: "Complete",
+            href: "success"
+          }) }}
+        </div>
+
         <p>You will not be able to return to this report once you hit complete.</p>
         </div>
+        <div class="govuk-!-padding-bottom-3"></div>
+
+        </div>
+      </div>
     </div>
   </main>
 </div>
@@ -105,35 +141,31 @@
 <!--listeners-->
 
 <script>
-  const checkboxWaterCompany = document.getElementById("water-company")
-  const checkboxOtherOrg = document.getElementById("other-org")
+  const checknoNIRS = document.getElementById("nirsEntry")
+  const checkyesNIRS = document.getElementById("nirsEntry-2")
   window.addEventListener('load', () => {
     ShowHideMe()
   })
-  checkboxWaterCompany.addEventListener('change', () => {
-    if (checkboxWaterCompany.checked) checkboxOtherOrg.checked = false
+  checknoNIRS.addEventListener('change', () => {
     ShowHideMe()
   })
-  checkboxOtherOrg.addEventListener('change', () => {
-    if (checkboxOtherOrg.checked) checkboxWaterCompany.checked = false
+  checkyesNIRS.addEventListener('change', () => {
     ShowHideMe()
   })
-
   function ShowHideMe() {
-    let waterCompanyRadios = document.getElementById("nirsEntry");
-    let organisationInput = document.getElementById("organisationInput");
+    let noNIRS = document.getElementById("noNIRS");
+    let yesNIRS = document.getElementById("yesNIRS");
+    let defaultCTA = document.getElementById("defaultCTA");
 
-    if(document.getElementById("water-company").checked) {
-      nirsReference.style.display = "block";
-      organisationInput.style.display = "none";
+    if(document.getElementById("nirsEntry").checked) {
+      yesNIRS.style.display = "block";
+      noNIRS.style.display = "none";
+      defaultCTA.style.display = "none";
     }
-    if(document.getElementById("other-org").checked) {
-      waterCompanyRadios.style.display = "none";
-      organisationInput.style.display = "block";
-    }
-    else if((!document.getElementById("water-company").checked) && (!document.getElementById("other-org").checked)) {
-      waterCompanyRadios.style.display = "none";
-      organisationInput.style.display = "none";
+    if(document.getElementById("nirsEntry-2").checked) {
+      yesNIRS.style.display = "none";
+      noNIRS.style.display = "block";
+      defaultCTA.style.display = "none";
     }
   }
 </script>

@@ -34,7 +34,60 @@
           }) }}
           {% endset -%}
 
-          {% set nirsRef %}
+          {% set noEntry %}
+          {{ govukInput({
+            id: "noEntry",
+            name: "noEntry",
+            spellcheck: false,
+            label: {
+              text: "Reason for not adding to NIRS"
+            }
+          }) }}
+          {% endset -%}
+
+        {% include "./includes/managereport-personaldetails.html" %}
+        {% include "./includes/managereport-location-no-ngr.html" %}
+        {% include "./includes/managereport-pollution-details.html" %}
+        {% include "./includes/managereport-timeanddate.html" %}
+
+        {{ govukRadios ({
+          classes: "govuk-radios--inline",
+          name: "nirsEntry",
+          fieldset: {
+            legend: {
+              text: "Send to NIRS?",
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+        <div id="noNIRS" style="display: none;">
+          <div class="govuk-radios__conditional">
+          {{ govukInput({
+            id: "noEntry",
+            name: "noEntry",
+            spellcheck: false,
+            label: {
+              text: "Reason for not adding to NIRS"
+            }
+          }) }}
+          </div>
+            {{ govukButton({
+              text: "Submit",
+              href: "success"
+            }) }}
+        </div>
+        <div id="yesNIRS" style="display: none;">
+          <div class="govuk-radios__conditional">
           {{ govukRadios({
             name: "category",
             fieldset: {
@@ -82,55 +135,18 @@
             },
             value: data["category-reason"]
           }) }}
-          {% endset -%}
+          </div>
+            {{ govukButton({
+              text: "Submit",
+              href: "report-submitted"
+            }) }}
+        </div>
 
-          {% set noEntry %}
-          {{ govukInput({
-            id: "noEntry",
-            name: "noEntry",
-            spellcheck: false,
-            label: {
-              text: "Reason for not adding to NIRS"
-            }
+        <div id="defaultCTA" style="display: block;">
+          {{ govukButton({
+            text: "Submit",
+            href: "report-submitted"
           }) }}
-          {% endset -%}
-
-        {% include "./includes/managereport-personaldetails.html" %}
-        {% include "./includes/managereport-location-no-ngr.html" %}
-        {% include "./includes/managereport-pollution-details.html" %}
-        {% include "./includes/managereport-timeanddate.html" %}
-
-        {{ govukRadios ({
-          name: "nirsEntry",
-          fieldset: {
-            legend: {
-              text: "Send to NIRS?",
-              classes: "govuk-fieldset__legend--l"
-            }
-          },
-          items: [
-            {
-              value: "yes",
-              text: "Yes",
-              conditional: {
-                html: nirsRef
-              }
-            },
-            {
-              value: "no",
-              text: "No",
-              conditional: {
-                html: noEntry
-              }
-            }
-          ]
-        }) }}
-        {{ govukButton({
-          text: "Complete and close",
-          href: "report-submitted"
-        }) }}
-        <div class="govuk-button-group">
-
         </div>
         </div>
     </div>
@@ -150,6 +166,38 @@
       console.log('Content copied to clipboard');
     } catch (err) {
       console.error('Failed to copy: ', err);
+    }
+  }
+</script>
+
+<!--listeners-->
+
+<script>
+  const checknoNIRS = document.getElementById("nirsEntry")
+  const checkyesNIRS = document.getElementById("nirsEntry-2")
+  window.addEventListener('load', () => {
+    ShowHideMe()
+  })
+  checknoNIRS.addEventListener('change', () => {
+    ShowHideMe()
+  })
+  checkyesNIRS.addEventListener('change', () => {
+    ShowHideMe()
+  })
+  function ShowHideMe() {
+    let noNIRS = document.getElementById("noNIRS");
+    let yesNIRS = document.getElementById("yesNIRS");
+    let defaultCTA = document.getElementById("defaultCTA");
+
+    if(document.getElementById("nirsEntry").checked) {
+      yesNIRS.style.display = "block";
+      noNIRS.style.display = "none";
+      defaultCTA.style.display = "none";
+    }
+    if(document.getElementById("nirsEntry-2").checked) {
+      yesNIRS.style.display = "none";
+      noNIRS.style.display = "block";
+      defaultCTA.style.display = "none";
     }
   }
 </script>
