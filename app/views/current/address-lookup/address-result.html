@@ -11,17 +11,17 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">
+      {% if (data['incidentType']=='smell') %}
+      Choose your address
+      {% else %}
+      Choose the address
+      {% endif %}
+    </h1>
     <form class="form" action="address-confirm" method="post">
     {{ govukRadios({
     name: "address-selection",
     classes: "govuk-radios--medium",
-    fieldset: {
-      legend: {
-        text: "Choose an address",
-        isPageHeading: true,
-        classes: "govuk-fieldset__legend--l"
-      }
-    },
     formGroup: {
       beforeInputs: {
         html: "<p>6 addresses found for <b>" + data['search-postcode'] + "</b> and <b>" + data['searchString'] + "</b>.<br />
