@@ -14,7 +14,7 @@
 <h1 class="govuk-heading-l">Confirm address</h1>
 
 {{ govukInsetText({
-html: data['address-selection']+" Washington Street<br>Worcester<br>WR1 1NL"
+html: data['address-selection']+" Washington Street<br>Worcester<br>"+data['searchPostcode']
 }) }}
 
 {{ govukButton({

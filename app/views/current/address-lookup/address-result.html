@@ -24,22 +24,22 @@
     classes: "govuk-radios--medium",
     formGroup: {
       beforeInputs: {
-        html: "<p>6 addresses found for <b>" + data['searchString'] + "</b> and <b>" + data['search-postcode'] + "</b>.<br />
+        html: "<p>6 addresses found for <b>" + data['searchString'] + "</b> and <b>" + data['searchPostcode'] + "</b>.<br />
         <a href='address-search'>Change search</a></p>"
       }
     },
     items: [
       {
         value: "1",
-        text: "1 Washington Street, Worcester, "+ data['search-postcode'],
+        text: "1 Washington Street, Worcester, "+ data['searchPostcode'],
         attributes: {
-          "data-ga-question": "Select an address, "+ data['search-postcode'],
+          "data-ga-question": "Select an address, "+ data['searchPostcode'],
           "data-ga-answer": "Answer 1"
         }
       },
       {
         value: "10",
-        text: "10 Washington Street, Worcester, "+ data['search-postcode'],
+        text: "10 Washington Street, Worcester, "+ data['searchPostcode'],
         attributes: {
           "data-ga-question": "Select an address",
           "data-ga-answer": "Answer 2"
@@ -47,7 +47,7 @@
       },
       {
         value: "11",
-        text: "11 Washington Street, Worcester, "+ data['search-postcode'],
+        text: "11 Washington Street, Worcester, "+ data['searchPostcode'],
         attributes: {
           "data-ga-question": "Select an address",
           "data-ga-answer": "Answer 2"
@@ -55,7 +55,7 @@
       },
       {
         value: "101",
-        text: "101 Washington Street, Worcester, "+ data['search-postcode'],
+        text: "101 Washington Street, Worcester, "+ data['searchPostcode'],
         attributes: {
           "data-ga-question": "Select an address",
           "data-ga-answer": "Answer 3"
@@ -63,7 +63,7 @@
       },
       {
         value: "110",
-        text: "110 Washington Street, Worcester, "+ data['search-postcode'],
+        text: "110 Washington Street, Worcester, "+ data['searchPostcode'],
         attributes: {
           "data-ga-question": "Select an address",
           "data-ga-answer": "Answer 4"
@@ -71,7 +71,7 @@
       },
       {
         value: "111",
-        text: "111 Washington Street, Worcester, "+ data['search-postcode'],
+        text: "111 Washington Street, Worcester, "+ data['searchPostcode'],
         attributes: {
           "data-ga-question": "Select an address",
           "data-ga-answer": "Answer 5"
