@@ -126,6 +126,18 @@ router.post('/vermin-source-answer', function (req, res) {
   }
 })
 
+router.post('/contact-answer', function (req, res) {
+
+  var contact = req.session.data['contact']
+
+  if (contact == "Yes"){
+    res.redirect('contact-details')
+  }
+  else {
+    res.redirect('images-and-video')
+  }
+})
+
 
 
 
@@ -443,6 +455,30 @@ router.post("/agent-view-v2-3/type", (req, res) => {
     res.redirect('type')
   }
 });
+
+router.post('/manage-report', function (req, res) {
+    let nirsEntry = req.session.data['nirsEntry']
+    let ngrEntry = req.session.data['ngr']
+    req.session.data.nirsEntryError = [];
+    if (nirsEntry === undefined || ngrEntry.length == 0 ) {
+          if (nirsEntry === undefined) {
+          req.session.data.nirsEntryError.push({
+          text: "Select 'yes' if you want to send the report to NIRS",
+          href: "#nirsEntry"
+          })
+          }
+          if (ngrEntry.length == 0) {
+          req.session.data.nirsEntryError.push({
+          text: "Enter a national grid reference, like SP 23916 82277",
+          href: "#ngr"
+          })
+          }
+        res.redirect('agent-view-v2-3/view-reports/waterquality_manage')
+    }
+    else {
+    res.redirect('agent-view-v2-3/view-reports/report-submitted')
+    }
+})
 
 
 // -------------------------------------

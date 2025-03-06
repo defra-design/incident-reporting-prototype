@@ -12,6 +12,12 @@
         Water pollution</h1>
         <h2 class="govuk-heading-l"><span class="govuk-caption-xl">Reported</span>
         12 October 2023, 2:09pm</h2>
+        {% if data.nirsEntryError > [] %}
+          {{ govukErrorSummary({
+            titleText: "There is a problem",
+            errorList: data.nirsEntryError
+          }) }}
+        {% endif %}
 
         <div class="govuk-inset-text app-inset-text">
 
@@ -24,11 +30,11 @@
           </ul>
           <p><a href="https://defra.sharepoint.com/teams/Team3360/SitePages/Pollution-in-a-watercourse.aspx" target="_new">Open the knowledge base about pollution in a water course</a>.</p>
         </div>
-
+        <form class="form" action="../../manage-report" method="post">
           {% set NGRinput %}
           {{ govukInput({
-            id: "grid-reference",
-            name: "grid-reference",
+            id: "ngr",
+            name: "ngr",
             spellcheck: false,
             classes: "govuk-!-width-one-half"
           }) }}
@@ -59,6 +65,9 @@
               classes: "govuk-fieldset__legend--l"
             }
           },
+          errorMessage: {
+              text: "Select 'yes' if you want to send the report to NIRS"
+            } if data.nirsEntryError > [],
           items: [
             {
               value: "yes",
@@ -81,10 +90,6 @@
             }
           }) }}
           </div>
-            {{ govukButton({
-              text: "Submit",
-              href: "success"
-            }) }}
         </div>
         <div id="yesNIRS" style="display: none;">
           <div class="govuk-radios__conditional">
@@ -136,18 +141,14 @@
             value: data["category-reason"]
           }) }}
           </div>
-            {{ govukButton({
-              text: "Submit",
-              href: "report-submitted"
-            }) }}
         </div>
 
         <div id="defaultCTA" style="display: block;">
           {{ govukButton({
-            text: "Submit",
-            href: "report-submitted"
+            text: "Submit"
           }) }}
         </div>
+        </form>
         </div>
     </div>
 
@@ -187,17 +188,14 @@
   function ShowHideMe() {
     let noNIRS = document.getElementById("noNIRS");
     let yesNIRS = document.getElementById("yesNIRS");
-    let defaultCTA = document.getElementById("defaultCTA");
 
     if(document.getElementById("nirsEntry").checked) {
       yesNIRS.style.display = "block";
       noNIRS.style.display = "none";
-      defaultCTA.style.display = "none";
     }
     if(document.getElementById("nirsEntry-2").checked) {
       yesNIRS.style.display = "none";
       noNIRS.style.display = "block";
-      defaultCTA.style.display = "none";
     }
   }
 </script>
