@@ -1,0 +1,148 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Choose an address – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">
+      {% if (data['incidentType']=='smell') %}
+      Choose your address
+      {% else %}
+      Choose the address
+      {% endif %}
+    </h1>
+    <form class="form" action="address-confirm" method="post">
+    {{ govukRadios({
+    name: "address-selection",
+    classes: "govuk-radios--medium",
+    formGroup: {
+      beforeInputs: {
+        html: "<p>We could not find an address that matches <b>" + data['searchString'] + "</b> and <b>" + data['searchPostcode'] + "</b>.</p>
+<p>12 addresses found for <b>" + data['searchPostcode'] + "</b>.<br />
+<a href='address-search'>Change search</a></p>"
+      }
+    },
+    items: [
+      {
+        value: "1",
+        text: "1 Washington Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address, "+ data['searchPostcode'],
+          "data-ga-answer": "Answer 1"
+        }
+      },
+      {
+        value: "10",
+        text: "10 Washington Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 2"
+        }
+      },
+      {
+        value: "11",
+        text: "11 Washington Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 2"
+        }
+      },
+      {
+        value: "12",
+        text: "12 Washington Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 3"
+        }
+      },
+      {
+        value: "Flat 1 13",
+        text: "Flat 1, 13 Washington Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 3"
+        }
+      },
+      {
+        value: "Flat 2 13",
+        text: "Flat 2, 13 Washington Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 4"
+        }
+      },
+      {
+        value: "14",
+        text: "14 Washington Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 5"
+        }
+      },
+      {
+        value: "15",
+        text: "15 Washington Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 5"
+        }
+      },
+      {
+        value: "16",
+        text: "16 Washington Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 5"
+        }
+      },
+      {
+        value: "17",
+        text: "17 Washington Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 5"
+        }
+      },
+      {
+        value: "1a",
+        text: "1a Bridge Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 5"
+        }
+      },
+      {
+        value: "1b",
+        text: "1b Bridge Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 5"
+        }
+      },
+      {
+        value: "3",
+        text: "3 Bridge Street, Worcester, "+ data['searchPostcode'],
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 5"
+        }
+      }
+    ]
+    }) }}
+
+    {{ govukButton({
+    text: "Use this address"
+    }) }}
+    </form>
+    <p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link">Enter address manually</a></p>
+  </div>
+</div>
+
+{% endblock %}
