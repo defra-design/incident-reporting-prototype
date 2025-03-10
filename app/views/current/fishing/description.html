@@ -11,31 +11,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="when" method="post">
-
-      {% set descHtml %}
-        {{ govukTextarea({
-          id: "description-appearance",
-          name: "description-appearance",
-          value: data["description-appearance"],
-          spellcheck: false,
-          classes: "govuk-!-width-two-third",
-          label: {
-            text: "Describe the people involved",
-            classes: "govuk-fieldset__label--m"
-          }
-        }) }}
-
-        {{ govukInput({
-          id: "description-vrn",
-          name: "description-vrn",
-          value: data["description-vrn"],
-          classes: "govuk-input--width-10",
-          label: {
-            text: "Vehicle registration (if known)"
-          }
-        }) }}
-      {% endset -%}
+      <form class="form" action="../description-answer" method="post">
 
       {{ govukRadios({
         classes: "govuk-radios",

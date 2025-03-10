@@ -104,6 +104,16 @@ router.post('/test-caughtorkilled', function (req, res) {
     }
 })
 
+router.post('/test-description-answer', function (req, res) {
+    let description = req.session.data['description']
+    if (description == 'Yes'){
+        res.redirect('fishing-test/description-details')
+    }
+    else {
+        res.redirect("fishing-test/when")
+    }
+})
+
 
 // - - - - - - - -
 // fishing routes
@@ -143,6 +153,16 @@ router.post('/caughtorkilled', function (req, res) {
     }
     else {
         res.redirect("contact")
+    }
+})
+
+router.post('/description-answer', function (req, res) {
+    let description = req.session.data['description']
+    if (description == 'Yes'){
+        res.redirect('fishing/description-details')
+    }
+    else {
+        res.redirect("fishing/when")
     }
 })
 
