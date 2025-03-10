@@ -1,24 +1,20 @@
-{% extends "../../layouts/view-main.html" %}
+{% extends "../../layouts/manage-main.html" %}
+
+{% set pageName="Report complete" %}
 
 {% block pageTitle %}
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Report archived" %}
-
 {% block content %}
 
 <div class="govuk-grid-row">
-<div class="govuk-grid-column-two-thirds">
-
-
-<h1 class="govuk-heading-l"> {{ pageName }} </h1>
-
-<p class="govuk-body">This report has been archived. You can no longer view it.</p>
-<p class="govuk-body"><a href="#">Close window</a></p>
-
-
-</div>
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l"> {{ pageName }} </h1>
+      <p>All actions on this report have been completed. You can no longer view it. </p>
+      <!-- <p>If you need to see a copy of this report email smartincidentreporting@environment-agency.gov.uk.</p> -->
+      <p class="govuk-body"><a href="#">Close window</a></p>
+  </div>
 </div>
 
 {% endblock %}

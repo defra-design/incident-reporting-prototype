@@ -476,7 +476,12 @@ router.post('/manage-report', function (req, res) {
     res.redirect('agent-view-v2-3/view-reports/waterquality_manage')
     }
     else {
-    res.redirect('agent-view-v2-3/view-reports/report-submitted')
+        if (nirsEntry == "yes"){
+          res.redirect('agent-view-v2-3/view-reports/report-submitted')
+        }
+        else {
+          res.redirect('agent-view-v2-3/view-reports/archived')
+        }
     }
 })
 
