@@ -9,42 +9,6 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <form class="form" action="contact-answer" method="post">
-        {% set contactHtml %}
-        <p>Leave your name and an email, phone number or both. We will not give your details to anyone else.</p>
-        {{ govukInput({
-          label: {
-            text: "Your name"
-          },
-          id: "full-name",
-          name: "full-name",
-          value: data["full-name"],
-          autocomplete: "name",
-          spellcheck: false
-        }) }}
-        {{ govukInput({
-          id: "contact-by-email",
-          name: "contact-by-email",
-          value: data["contact-by-email"],
-          type: "email",
-          autocomplete: "email",
-          spellcheck: false,
-          classes: "govuk-!-width-two-thirds",
-          label: {
-            text: "Email address"
-          }
-        }) }}
-        {{ govukInput({
-          id: "contact-by-phone",
-          name: "contact-by-phone",
-          value: data["contact-by-phone"],
-          type: "tel",
-          autocomplete: "tel",
-          classes: "govuk-!-width-two-thirds",
-          label: {
-            text: "Phone number"
-          }
-        }) }}
-        {% endset -%}
 
         {{ govukRadios({
           classes: "govuk-radios",
@@ -60,10 +24,7 @@
           items: [
             {
               value: "Yes",
-              text: "Yes",
-              conditional: {
-                html: contactHtml
-              }
+              text: "Yes"
             },
             {
               value: "No",
