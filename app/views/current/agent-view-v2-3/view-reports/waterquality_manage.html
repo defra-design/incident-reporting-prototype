@@ -30,11 +30,12 @@
           </ul>
           <p><a href="https://defra.sharepoint.com/teams/Team3360/SitePages/Pollution-in-a-watercourse.aspx" target="_new">Open the knowledge base about pollution in a water course</a>.</p>
         </div>
-        <form class="form" action="../../manage-report" method="post">
+        <form class="form" action="../../manage-report-routing" method="post">
           {% set NGRinput %}
           {{ govukInput({
             id: "ngr",
             name: "ngr",
+            value: data.ngr,
             spellcheck: false,
             classes: "govuk-!-width-one-half"
           }) }}
@@ -68,6 +69,7 @@
           errorMessage: {
               text: "Select 'yes' if you want to send the report to NIRS"
             } if data.nirsEntryError > [],
+          value: data.nirsEntry,
           items: [
             {
               value: "yes",
@@ -83,6 +85,7 @@
           <div class="govuk-radios__conditional">
           {{ govukInput({
             id: "noEntry",
+            classes: "govuk-!-width-two-thirds",
             name: "noEntry",
             spellcheck: false,
             label: {
@@ -129,11 +132,10 @@
             ]
           }) }}
 
-          {{ govukTextarea({
+          {{ govukInput({
             id: "category-reason",
             classes: "govuk-!-width-two-thirds",
             name: "category-reason",
-            rows: 3,
             label: {
               text: "Reason for categorisation",
               classes: "govuk-label"
