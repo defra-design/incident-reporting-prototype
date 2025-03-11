@@ -11,7 +11,7 @@
       <form class="form" action="other-information" method="post">
 
         {% if data['contact-by-email'] %}
-        
+
           {% set contactHtml %}
             <p>We will send a message to <strong>{{ data['contact-by-email']}}</strong> with details on where to send these, if needed.</p>
           {% endset -%}
@@ -41,13 +41,13 @@
           name: "media",
           fieldset: {
             legend: {
-              text: "Do you want to send us any images or videos?",
+              text: "Do you have any images or videos of the problem?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "For example, photos of the site or activity causing the smell - you must be able to send these by email"
+            text: "For example, pictures of the site or activity causing the smell - you must be able to send these by email"
           },
           items: [
             {
@@ -71,7 +71,7 @@
           name: "media",
           fieldset: {
             legend: {
-              text: "Do you want to send us any images or videos of the pollution?",
+              text: "Do you have any images or videos of the pollution?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -101,7 +101,7 @@
           name: "media",
           fieldset: {
             legend: {
-              text: "Do you want to send us any images or videos of the problem?",
+              text: "Do you have any images or videos of the problem?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
