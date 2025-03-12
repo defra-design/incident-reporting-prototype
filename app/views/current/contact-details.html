@@ -12,12 +12,12 @@
         {% from "govuk/components/fieldset/macro.njk" import govukFieldset %}
         {% call govukFieldset({
           legend: {
-            text: "Your contact details",
+            text: "Enter your contact details",
             classes: "govuk-fieldset__legend--l",
             isPageHeading: true
           }
         }) %}
-        <p>Leave your name and an email, phone number or both. We will not give your details to anyone else.</p>
+        <p>Enter your name and an email, phone number or both. We will not give your details to anyone else.</p>
         {{ govukInput({
           label: {
             text: "Your name"
