@@ -18,7 +18,7 @@ router.post('/fishing-test-location-option', function (req, res) {
 router.post('/fishing-test-currentlocation', function (req, res) {
     let answer = req.session.data['GPS-location-check'];
     if (answer == "yes"){
-        res.redirect("fishing-test/people-fishing")
+        res.redirect("fishing-test/optional-location-description")
     } else if (answer == "edit") {
         res.redirect("fishing-test/location-map")
     }else if (answer == "wrong") {
