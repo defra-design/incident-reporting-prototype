@@ -4,39 +4,40 @@
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Describe the location where you've seen illegal fishing (optional)" %}
+{% set pageName = "Other information about the location" %}
 
 {% block content %}
 
+
   <div class="govuk-grid-row">
-
     <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">{{ pageName }}</h1>
+      <p>Add any other information you think might help us find the location.</p>
+      <p>For example:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>local landmarks, such as bridges</li>
+        <li>what side of the river or lake the fishing is taking place on</li>
+        <li>local access, such as nearby roads or paths</li>
+      </ul>
+      <form class="form" action="../location-mapping-option" method="post">
 
-      <form class="form" action="people-fishing" method="post">
+        {{ govukTextarea({
+          name: "location-description",
+          id: "location-description",
+          rows: "10",
+          label: {
+            text: "Enter location information (optional)",
+            classes: "govuk-label--m",
+            isPageHeading: false
+          }
+        }) }}
 
-      {{ govukTextarea({
-        name: "location-description-text",
-        id: "location-description-text",
-        value: data["location-description-text"],
-        rows: "10",
-        label: {
-          text: pageName,
-          classes: "govuk-label--l",
-          isPageHeading: true
-        },
-        hint: {
-          html: "Include things like the nearest town, landmarks such as bridges and what side of the water it's on."
-        }
-      }) }}
-
-      {{ govukButton({
-        text: "Continue"
-      }) }}
+        {{ govukButton({
+          text: "Continue"
+        }) }}
 
       </form>
-
     </div>
-
   </div>
 
 
