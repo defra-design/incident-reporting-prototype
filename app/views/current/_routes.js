@@ -9,8 +9,10 @@ const router = express.Router()
 // incident specific routes
 require("./routes/fishing")(router);
 require("./routes/waterpollution")(router);
+require("./routes/regulated-activity")(router);
 require("./routes/date-and-time")(router);
 require("./routes/media-upload")(router);
+
 
 
 router.post('/incident-type-answer', function (req, res) {
@@ -456,18 +458,22 @@ router.post("/agent-view-v2-3/type", (req, res) => {
   }
 });
 
-router.post('/manage-report', function (req, res) {
-    let nirsEntry = req.session.data['nirsEntry']
+// ---- Error messaging for manage a report agent view ----- //
+
+router.post('/manage-report-routing', function (req, res) {
+    let nirs = req.session.data['nirsEntry']
     let ngrEntry = req.session.data['ngr']
+    let category = req.session.data['category']
+    let categoryReason = req.session.data['category-reason']
     req.session.data.nirsEntryError = [];
-    if (nirsEntry === undefined || ngrEntry.length == 0 ) {
+    if (nirs === undefined || ngrEntry.length == 0 ) {
         if (ngrEntry.length == 0) {
           req.session.data.nirsEntryError.push({
           text: "Enter a national grid reference, like SP 23916 82277",
           href: "#ngr"
           })
         }
-        if (nirsEntry === undefined) {
+        if (nirs === undefined) {
           req.session.data.nirsEntryError.push({
           text: "Select 'yes' if you want to send the report to NIRS",
           href: "#nirsEntry"
@@ -475,13 +481,34 @@ router.post('/manage-report', function (req, res) {
         }
     res.redirect('agent-view-v2-3/view-reports/waterquality_manage')
     }
-    else {
-        if (nirsEntry == "yes"){
-          res.redirect('agent-view-v2-3/view-reports/report-submitted')
+    else if (nirs == "yes") {
+        if (ngrEntry.length == 0 || category === undefined || categoryReason.length == 0) {
+          if (ngrEntry.length == 0) {
+            req.session.data.nirsEntryError.push({
+            text: "Enter a national grid reference, like SP 23916 82277",
+            href: "#ngr"
+            })
+          }
+          if (category === undefined) {
+              req.session.data.nirsEntryError.push({
+              text: "Select a category",
+              href: "#nirsEntry"
+              })
+            }
+          if (categoryReason.length == 0) {
+              req.session.data.nirsEntryError.push({
+              text: "Enter a reason for categorisation",
+              href: "#nirsEntry"
+              })
+            }
+            res.redirect('agent-view-v2-3/view-reports/waterquality_manage')
         }
         else {
-          res.redirect('agent-view-v2-3/view-reports/archived')
+          res.redirect('agent-view-v2-3/view-reports/report-submitted')
         }
+    }
+    else if (nirs == "no") {
+        res.redirect('agent-view-v2-3/view-reports/archived')
     }
 })
 
