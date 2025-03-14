@@ -1,0 +1,31 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Content page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        Report the problem to the police
+      </h1>
+      <p>If you're reporting people fishing on private land without permission or stealing fish, call the police.</p>
+      <p>Call:</p>
+      <ul class="govuk-list govuk-list--bullet">
+          <li>101 if it is not urgent</li>
+          <li>999 if people are at the site or you think anyone is in danger</li>
+        </ul>
+    </div>
+  </div>
+
+{% endblock %}
