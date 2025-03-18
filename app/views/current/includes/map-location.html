@@ -3,9 +3,9 @@
       <div class="govuk-form-group">
         <h1 class="govuk-label-wrapper">
 
-        {% if data.incidentType == "fishing" %}
+        {% if data.incidentType == "water-pollution" %}
         <label class="govuk-label govuk-label--l" for="location">
-        Mark the location of the illegal fishing
+        Mark the location of the pollution
         </label>
         {% elseif data.incidentType == "smell" %}
         <label class="govuk-label govuk-label--l" for="location">
@@ -13,7 +13,7 @@
         </label>
         {% else %}
         <label class="govuk-label govuk-label--l" for="location">
-        Mark the location of the pollution
+        Mark the location
         </label>
         {% endif %}
 

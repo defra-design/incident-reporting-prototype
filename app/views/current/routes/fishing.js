@@ -42,7 +42,7 @@ router.post('/fishing-when', function (req, res) {
     } else if (when == "Before yesterday") {
         res.redirect("fishing-test/date")
     } else {
-        res.redirect("fishing-test/reportreason")
+        res.redirect("fishing-test/description")
     }
 })
 
@@ -56,16 +56,23 @@ router.post('/test-reportreason', function (req, res) {
         });
         res.redirect('fishing-test/reportreason')
     }
+    else if (whyillegal.length == 1 && whyillegal.includes("Fishing is not allowed here")) {
+      res.redirect('outcomes/contactPolice')
+      }
     else if (whyillegal.includes("The type of equipment being used")){
     res.redirect('fishing-test/equipment')
     }
-    else {
+    else if (whyillegal.includes("The type of fish being targeted") || whyillegal.includes("Fishing out of season")){
     res.redirect('fishing-test/type-of-fish')
+    }
+    else {
+    res.redirect('fishing-test/when')
     }
 })
 
 router.post('/test-equipment', function (req, res) {
     let equipment = req.session.data['fish-equipment']
+    let whyillegal = req.session.data['fish-illegality']
     req.session.data.equipmentError = [];
     if (equipment === undefined || equipment.length == 0) {
         req.session.data.equipmentError.push({
@@ -74,8 +81,11 @@ router.post('/test-equipment', function (req, res) {
         });
         res.redirect('fishing-test/equipment')
     }
-    else {
+    else if (whyillegal.includes("The type of fish being targeted") || whyillegal.includes("Fishing out of season")){
     res.redirect('fishing-test/type-of-fish')
+    }
+    else {
+    res.redirect('fishing-test/when')
     }
 })
 
@@ -90,7 +100,7 @@ router.post('/test-typeoffish', function (req, res) {
         res.redirect('fishing-test/type-of-fish')
     }
     else {
-    res.redirect('fishing-test/caughtorkilled')
+    res.redirect('fishing-test/when')
     }
 })
 
@@ -110,7 +120,7 @@ router.post('/test-description-answer', function (req, res) {
         res.redirect('fishing-test/description-details')
     }
     else {
-        res.redirect("fishing-test/when")
+        res.redirect("fishing-test/caughtorkilled")
     }
 })
 
