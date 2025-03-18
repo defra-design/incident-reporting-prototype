@@ -340,7 +340,18 @@
       ]
     }) }}
 
-    {{ govukTextarea({
+    {{ govukInput({
+      id: "category-reason",
+      name: "category-reason",
+      classes: "govuk-!-width-two-thirds",
+      label: {
+        text: "Reason for categorisation",
+        classes: "govuk-label--m"
+      },
+      value: data["category-reason"]
+    }) }}
+
+    {# {{ govukTextarea({
       id: "category-reason",
       classes: "govuk-!-width-two-thirds",
       name: "category-reason",
@@ -350,7 +361,7 @@
         classes: "govuk-label--m"
       },
       value: data["category-reason"]
-    }) }}
+    }) }} #}
 
 
 
