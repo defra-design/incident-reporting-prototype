@@ -56,13 +56,13 @@ router.post('/test-reportreason', function (req, res) {
         });
         res.redirect('fishing-test/reportreason')
     }
-    else if (whyillegal.length == 1 && whyillegal.includes("Fishing is not allowed here")) {
+    else if (whyillegal.length == 1 && whyillegal.includes("Fishing without permission")) {
       res.redirect('outcomes/contactPolice')
       }
-    else if (whyillegal.includes("The type of equipment being used")){
+    else if (whyillegal.includes("Use of illegal fishing equipment")){
     res.redirect('fishing-test/equipment')
     }
-    else if (whyillegal.includes("The type of fish being targeted") || whyillegal.includes("Fishing out of season")){
+    else if (whyillegal.includes("Fishing for protected species") || whyillegal.includes("Fishing out of season")){
     res.redirect('fishing-test/type-of-fish')
     }
     else {
@@ -81,7 +81,7 @@ router.post('/test-equipment', function (req, res) {
         });
         res.redirect('fishing-test/equipment')
     }
-    else if (whyillegal.includes("The type of fish being targeted") || whyillegal.includes("Fishing out of season")){
+    else if (whyillegal.includes("Fishing for protected species") || whyillegal.includes("Fishing out of season")){
     res.redirect('fishing-test/type-of-fish')
     }
     else {
