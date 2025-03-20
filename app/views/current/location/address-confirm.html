@@ -1,0 +1,27 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Confirm address" %}
+
+{% block pageTitle %}
+  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+<h1 class="govuk-heading-l">Confirm address</h1>
+
+{{ govukInsetText({
+html: data['address-selection']+" Washington Street<br>Worcester<br>"+data['searchPostcode']
+}) }}
+
+{{ govukButton({
+text: "Use this address",
+href: "next-question.html"
+}) }}
+
+<p class="govuk-body"><a href="address-result" class="govuk-link">Choose a different address</a></p>
+<p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link">Enter address manually</a></p>
+</div>
+
+{% endblock %}

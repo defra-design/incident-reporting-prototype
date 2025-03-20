@@ -1,0 +1,13 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName = "Edit the location of the problem" %}
+
+{% block pageTitle %}
+  {{pageName}} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<form action="../location-mapping-option" method="POST">
+  {% include "../includes/map-location-showGPS.html" %}
+</form>
+{% endblock %}
