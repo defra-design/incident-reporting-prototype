@@ -1,0 +1,18 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "You have made too many searches" %}
+
+{% block pageTitle %}
+  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+<h1 class="govuk-heading-l">{{pageName}}</h1>
+<p>You cannot search for more addresses right now.</p>
+
+<p><a href="address-enter" class="govuk-link">Enter address manually</a></p>
+</div>
+
+{% endblock %}

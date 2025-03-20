@@ -12,7 +12,7 @@ require("./routes/waterpollution")(router);
 require("./routes/regulated-activity")(router);
 require("./routes/date-and-time")(router);
 require("./routes/media-upload")(router);
-
+require("./routes/location")(router);
 
 
 router.post('/incident-type-answer', function (req, res) {

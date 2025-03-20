@@ -1,0 +1,13 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName = "Mark the location of the problem" %}
+
+{% block pageTitle %}
+  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<form action="optional-location-description" method="POST">
+  {% include "../includes/map-location-v2.html" %}
+</form>
+{% endblock %}

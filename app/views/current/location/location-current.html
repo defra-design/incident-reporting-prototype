@@ -1,0 +1,47 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName = "Is Long Dean, SN14 7EX the right location?" %}
+
+{% block pageTitle %}
+  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        {{ pageName }}
+      </h1>
+
+      <img src="/public/images/map-CYA.png" class="govuk-!-margin-bottom-5 gps-map-image" alt="">
+      <br>
+
+      <form action="../location-current-confirm" method="post" novalidate>
+
+        {{ govukRadios({
+          name: "GPS-location-check",
+          value: data["GPS-location-check"],
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "edit",
+              text: "No – adjust this location"
+            },
+            {
+              value: "wrong",
+              text: "No – choose another way to give location"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}
