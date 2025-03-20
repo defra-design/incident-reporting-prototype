@@ -1,13 +1,13 @@
-{% extends "../layouts/main.html" %}
-
-{% set pageName = "Mark the location of the problem" %}
-
-{% block pageTitle %}
-  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
+{# I need a way to show different layouts depending on media query #}
+{% extends "../layouts/mobilemap.html" %}
+{# {% extends "../layouts/main.html" %} #}
 
 {% block content %}
 <form action="optional-location-description" method="POST">
-  {% include "../includes/map-location-v2.html" %}
+
+  {# I need a way to show different content depending on media query #}
+  {% include "../includes/map-location-mobile.html" %}
+  {# {% include "../includes/map-location.html" %} #}
+  
 </form>
 {% endblock %}
