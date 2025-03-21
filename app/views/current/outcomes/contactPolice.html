@@ -19,7 +19,9 @@
       <h1 class="govuk-heading-l">
         Report the problem to the police
       </h1>
-      <p>If you're reporting people fishing on private land without permission or stealing fish, call the police.</p>
+      {% if data.incidentType == "fishing" %}
+      <p>If you're reporting people fishing on private land without permission, or stealing fish, call the police.</p>
+      {% endif %}
       <p>Call:</p>
       <ul class="govuk-list govuk-list--bullet">
           <li>101 if it is not urgent</li>

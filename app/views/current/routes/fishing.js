@@ -18,7 +18,7 @@ router.post('/fishing-test-location-option', function (req, res) {
 router.post('/fishing-test-currentlocation', function (req, res) {
     let answer = req.session.data['GPS-location-check'];
     if (answer == "yes"){
-        res.redirect("fishing-test/optional-location-description")
+        res.redirect("fishing-test/location-description-optional")
     } else if (answer == "edit") {
         res.redirect("fishing-test/location-map")
     }else if (answer == "wrong") {
@@ -42,37 +42,44 @@ router.post('/fishing-when', function (req, res) {
     } else if (when == "Before yesterday") {
         res.redirect("fishing-test/date")
     } else {
-        res.redirect("fishing-test/description")
+        res.redirect("fishing-test/people-fishing")
     }
 })
 
 router.post('/test-reportreason', function (req, res) {
-    let whyillegal = req.session.data['fish-illegality']
+    let whyillegal = req.session.data['fish-reportreason']
     req.session.data.reasonError = [];
     if (whyillegal === undefined || whyillegal.length == 0) {
         req.session.data.reasonError.push({
-        text: "Select why you think the fishing is illegal",
-        href: "#fish-illegality",
+        text: "Select what illegal activity you want to report",
+        href: "#fish-reportreason",
         });
         res.redirect('fishing-test/reportreason')
     }
     else if (whyillegal.length == 1 && whyillegal.includes("Fishing without permission")) {
       res.redirect('outcomes/contactPolice')
       }
-    else if (whyillegal.includes("Use of illegal fishing equipment")){
+    else {
+    res.redirect('fishing-test/location-option')
+    }
+})
+
+router.post('/test-post-location', function (req, res) {
+    let whyillegal = req.session.data['fish-reportreason']
+    if (whyillegal.includes("Use of illegal fishing equipment")){
     res.redirect('fishing-test/equipment')
     }
-    else if (whyillegal.includes("Fishing for protected species") || whyillegal.includes("Fishing out of season")){
+    else if (whyillegal.includes("Fishing for protected species")){
     res.redirect('fishing-test/type-of-fish')
     }
     else {
-    res.redirect('fishing-test/when')
+    res.redirect('fishing-test/caughtorkilled')
     }
 })
 
 router.post('/test-equipment', function (req, res) {
     let equipment = req.session.data['fish-equipment']
-    let whyillegal = req.session.data['fish-illegality']
+    let whyillegal = req.session.data['fish-reportreason']
     req.session.data.equipmentError = [];
     if (equipment === undefined || equipment.length == 0) {
         req.session.data.equipmentError.push({
@@ -81,11 +88,11 @@ router.post('/test-equipment', function (req, res) {
         });
         res.redirect('fishing-test/equipment')
     }
-    else if (whyillegal.includes("Fishing for protected species") || whyillegal.includes("Fishing out of season")){
+    else if (whyillegal.includes("Fishing for protected species")){
     res.redirect('fishing-test/type-of-fish')
     }
     else {
-    res.redirect('fishing-test/when')
+    res.redirect('fishing-test/caughtorkilled')
     }
 })
 
@@ -100,7 +107,7 @@ router.post('/test-typeoffish', function (req, res) {
         res.redirect('fishing-test/type-of-fish')
     }
     else {
-    res.redirect('fishing-test/when')
+    res.redirect('fishing-test/caughtorkilled')
     }
 })
 
@@ -110,7 +117,7 @@ router.post('/test-caughtorkilled', function (req, res) {
         res.redirect('fishing-test/number-of-fish')
     }
     else {
-        res.redirect("fishing-test/contact")
+        res.redirect("fishing-test/when")
     }
 })
 
