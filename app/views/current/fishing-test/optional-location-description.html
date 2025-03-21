@@ -4,7 +4,7 @@
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Add any other location information (optional)" %}
+{% set pageName = "Other location information (optional)" %}
 
 {% block content %}
 
@@ -24,7 +24,7 @@
         {{ govukTextarea({
           name: "location-description",
           id: "location-description",
-          rows: "10",
+          rows: "6",
           label: {
             text: "Enter location information",
             classes: "govuk-label--m",
