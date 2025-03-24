@@ -117,7 +117,7 @@ router.post('/test-caughtorkilled', function (req, res) {
         res.redirect('fishing-test/number-of-fish')
     }
     else {
-        res.redirect("fishing-test/when")
+        res.redirect("fishing-test/contact")
     }
 })
 
@@ -127,7 +127,16 @@ router.post('/test-description-answer', function (req, res) {
         res.redirect('fishing-test/description-details')
     }
     else {
-        res.redirect("fishing-test/contact")
+      let whyillegal = req.session.data['fish-reportreason']
+      if (whyillegal.includes("Use of illegal fishing equipment")){
+      res.redirect('fishing-test/equipment')
+      }
+      else if (whyillegal.includes("Fishing for protected species")){
+      res.redirect('fishing-test/type-of-fish')
+      }
+      else {
+      res.redirect('fishing-test/caughtorkilled')
+      }
     }
 })
 
