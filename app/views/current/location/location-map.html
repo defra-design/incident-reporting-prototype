@@ -60,13 +60,17 @@
 
 {# -------- desktop map -------- #}
 <div class="desktop-layout">
-<form action="location-description-optional" method="POST">  
 <main id="main-content" class="govuk-main-wrapper" role="main">
   <div class="govuk-width-container">
-  {% include "../includes/map-location.html" %}
+    {{ govukBackLink({
+      text: "Back",
+      href: "javascript:window.history.back()"
+    }) }}
+    <form action="location-description-optional" method="POST">  
+      {% include "../includes/map-location.html" %}
+    </form>
   </div>
 </main>
-</form>
 </div>
 {% endblock %} 
 {% endblock %}
