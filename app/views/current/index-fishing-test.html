@@ -38,11 +38,14 @@
 
     {% include "./includes/index-personal-details.html" %}
 
+    <form class="form" action="fishing-test/watertype" method="post">
+    <input type="hidden" id="incidentType" name="incidentType" value="fishing">
     {{ govukButton({
       text: "Start now",
-      href: "fishing-test/watertype.html",
       isStartButton: true
     }) }}
+    </form>
+
 
     {% include "./includes/index-other-ways-to-report.html" %}
 

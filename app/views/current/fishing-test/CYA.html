@@ -91,7 +91,7 @@
                 {
                   href: "contact",
                   text: "Change",
-                  visuallyHiddenText: "Can we contact o=you"
+                  visuallyHiddenText: "Can we contact you"
                 }
               ]
             }
@@ -282,10 +282,61 @@
       {{ govukSummaryList({
         classes: "govuk-!-margin-bottom-6",
         rows: [
+        {
+          key: {
+            text: "What illegal fishing activity do you want to report?"
+          },
+          value: {
+            html: data["fish-reportreason"]
+          },
+          actions: {
+            items: [
+              {
+                href: "reportreason",
+                text: "Change",
+                visuallyHiddenText: "What illegal fishing activity do you want to report"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "What equipment is being used?"
+          },
+          value: {
+            html: data["fish-equipment"]
+          },
+          actions: {
+            items: [
+              {
+                href: "equipment",
+                text: "Change",
+                visuallyHiddenText: "What equipment is being used"
+              }
+            ]
+          }
+        },
 
+        {
+          key: {
+            text: "What type of fish are being caught or targeted?"
+          },
+          value: {
+            html: data["fish-type"]
+          },
+          actions: {
+            items: [
+              {
+                href: "type-of-fish",
+                text: "Change",
+                visuallyHiddenText: "date and time"
+              }
+            ]
+          }
+        },
           {
             key: {
-              text: "Are there people fishing illegally at this location right now?"
+              text: "Are the people responsible at the site?"
             },
             value: {
               text: data["ongoing"]
@@ -295,7 +346,7 @@
                 {
                   href: "people-fishing",
                   text: "Change",
-                  visuallyHiddenText: "Are there people fishing illegally at this location right now"
+                  visuallyHiddenText: "Are the people responsible at the site"
                 }
               ]
             }
@@ -357,7 +408,7 @@
 
           {
             key: {
-              text: "Vehicle registration of people involved"
+              text: "Vehicle registration"
             },
             value: {
               text: data["description-vrn"]
@@ -367,7 +418,7 @@
                 {
                   href: "description",
                   text: "Change",
-                  visuallyHiddenText: "Vehicle registration of people involved"
+                  visuallyHiddenText: "Vehicle registration"
                 }
               ]
             }
@@ -375,7 +426,7 @@
 
           {
             key: {
-              text: "Vehicle registration of people involved"
+              text: "Vehicle registration"
             },
             value: {
               text: "Not given"
@@ -385,7 +436,7 @@
                 {
                   href: "description",
                   text: "Change",
-                  visuallyHiddenText: "Vehicle registration of people involved"
+                  visuallyHiddenText: "Vehicle registration"
                 }
               ]
             }
@@ -463,66 +514,16 @@
             }
           } if data["when"] == "Not known",
 
-          {
-            key: {
-              text: "Why do you think the fishing is illegal?"
-            },
-            value: {
-              html: data["fish-illegality"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "reportreason",
-                  text: "Change",
-                  visuallyHiddenText: "Why do you think the fishing is illegal"
-                }
-              ]
-            }
-          },
 
 
-          {
-            key: {
-              text: "What equipment is being used?"
-            },
-            value: {
-              html: data["fish-equipment"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "equipment",
-                  text: "Change",
-                  visuallyHiddenText: "date and time"
-                }
-              ]
-            }
-          },
 
-          {
-            key: {
-              text: "What type of fish are being caught or targeted?"
-            },
-            value: {
-              html: data["fish-type"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "type-of-fish",
-                  text: "Change",
-                  visuallyHiddenText: "date and time"
-                }
-              ]
-            }
-          },
+
 
 
 
           {
             key: {
-              text: "Have you actually seen fish being taken?"
+              text: "Have you seen fish being taken?"
             },
             value: {
               text: data["fish-taken"]

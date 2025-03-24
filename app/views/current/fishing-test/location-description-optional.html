@@ -4,7 +4,7 @@
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Other location information" %}
+{% set pageName = "Other location information (optional)" %}
 
 {% block content %}
 
@@ -19,14 +19,14 @@
         <li>what side of the river or lake the fishing is taking place on</li>
         <li>local access, such as nearby roads or paths</li>
       </ul>
-      <form class="form" action="reportreason" method="post">
+      <form class="form" action="../test-post-location" method="post">
 
         {{ govukTextarea({
           name: "location-description",
           id: "location-description",
-          rows: "10",
+          rows: "6",
           label: {
-            text: "Enter location information (optional)",
+            text: "Enter location information",
             classes: "govuk-label--m",
             isPageHeading: false
           }
