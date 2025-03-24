@@ -1,37 +1,75 @@
+.desktop-layout {
+	display: none;
+  }
+  @media (min-width: 40.0625em) {
+	.desktop-layout {
+	  display: block;
+	}
+  }
 
-.govuk-template {
-	background-color: #D5EFF8 !important;
+.mobile-layout {
+display: none;
+}
+@media (max-width: 40.0625em) {
+.mobile-layout {
+	display: block;
+}
 }
 
-.sticky-header-container {
-	width: 100%;
-	background-color: white;
-	position: fixed;
-	bottom: top;
+
+
+.mobile-map-container {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
 }
 
-.header {
+.mobile-map-header {
+	flex-grow: 0;
+	background: rgb(255, 255, 255);
 	padding-right: .6rem;
 	padding-left: .6rem;
+}
+
+.mobile-map {
+	flex-grow: 1;
+	flex-shrink: 1;
+	background-color: #D5EFF8;
+}
+
+.mobile-map:focus {
+	border: 6px solid $govuk-focus-colour;
+	
+  }
+
+.mobile-map-footer {
+	flex-grow: 0;
+	flex-shrink: 1;
+	background: rgb(255, 255, 255);
+	text-align: center;
+	padding-top: .5rem;
+	padding-bottom: .5rem;
+	margin: 0 auto;
 }
 
 .heading {
 	@include govuk-font($size: 27, $weight: bold);
 }
 
-.sticky-button-container {
-	width: 100%;
-	background-color: white;
-	padding-top: .5rem;
-	padding-bottom: .5rem;
-	position: fixed;
-	bottom: 0;
-	right: 0;
-	text-align: center;
-}
+// .sticky-button-container {
+// 	width: 100%;
+// 	background-color: white;
+// 	padding-top: .5rem;
+// 	padding-bottom: .5rem;
+// 	position: fixed;
+// 	bottom: 0;
+// 	right: 0;
+// 	text-align: center;
+// }
 
-.sticky-button {
-	width: 92%;
-	margin: 0 auto;
-	display: block;
-}
+// .sticky-button {
+// 	width: 92%;
+// 	margin: 0 auto;
+// 	display: block;
+// }
+
