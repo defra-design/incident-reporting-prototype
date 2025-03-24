@@ -1,19 +1,46 @@
-  <div class="govuk-grid-row">
+  <div class="govuk-grid-row map-blue">
     <div class="govuk-grid-column-full">
 
-    <div class="map-and-search-group">
-      <div class="search-group">
-        {{ govukBackLink({
-          text: "Back",
-          classes: "govuk-!-margin-top-0",
-          href: "#"
-        }) }}
+        {# sticky header #}
+        <div class="sticky-header-container">
+          <div class="header">
 
-      <h1 class="govuk-heading-m govuk-!-margin-bottom-1">Mark the location of the problem</h1>
-        <p>Tap the map to drop a pin.</p>
+            {{ govukBackLink({
+              text: "Back",
+              href: "javascript:window.history.back()",
+              classes: "govuk-!-margin-top-1"
+            }) }}
 
-      <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+          <h1 class="govuk-heading-m govuk-!-margin-bottom-1 heading">Tap the map to mark the location</h1>
+          {# <p class="govuk-body">Tap the map to drop a pin.</p> #}
 
+          {# <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible"> #}
+
+          <p class="govuk-body govuk-!-margin-bottom-2"><a href="#">Show your current location</a></p>
+
+          {# <p class="govuk-body govuk-!-margin-bottom-1">Search for a town, city or postcode in England</p> #}
+          <div class="govuk-form-group govuk-!-margin-bottom-2">
+            <input class="govuk-input" id="event-name" placeholder="Search for a place in England" name="eventName" type="text">
+          </div>
+
+          {# <div class="govuk-form-group govuk-!-margin-bottom-1">
+          {{ govukInput({
+            id: "mapsearch",
+            name: "mapsearch",
+            value: data.mapsearch
+          }) }}
+          </div> #}
+          
+          </div>
+        </div>
+
+        {# sticky button #}
+        <div class="sticky-button-container">
+          <p class="govuk-body sticky-button">Drop a pin to continue</p>
+          {# <button type="submit" class="govuk-button sticky-button" data-module="govuk-button">
+            Continue
+          </button> #}
+        </div>
 
     </div>
   </div>

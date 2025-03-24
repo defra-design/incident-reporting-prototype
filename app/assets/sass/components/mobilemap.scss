@@ -1,0 +1,37 @@
+
+.govuk-template {
+	background-color: #D5EFF8 !important;
+}
+
+.sticky-header-container {
+	width: 100%;
+	background-color: white;
+	position: fixed;
+	bottom: top;
+}
+
+.header {
+	padding-right: .6rem;
+	padding-left: .6rem;
+}
+
+.heading {
+	@include govuk-font($size: 27, $weight: bold);
+}
+
+.sticky-button-container {
+	width: 100%;
+	background-color: white;
+	padding-top: .5rem;
+	padding-bottom: .5rem;
+	position: fixed;
+	bottom: 0;
+	right: 0;
+	text-align: center;
+}
+
+.sticky-button {
+	width: 92%;
+	margin: 0 auto;
+	display: block;
+}
