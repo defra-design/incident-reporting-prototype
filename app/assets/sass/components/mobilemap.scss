@@ -13,12 +13,11 @@ display: none;
 @media (max-width: 40.0625em) {
 .mobile-layout {
 	display: block;
-	// overflow-y: hidden;
 	-ms-content-zooming:none;  
 	touch-action: none;
-	overflow-y: hidden; // hide vertical
+	overflow-y: hidden;
 	overflow-x: hidden; 
-	overflow-y: none; // hide vertical
+	overflow-y: none; 
 	overflow-x: none; 
 }
 }
