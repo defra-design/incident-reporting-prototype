@@ -57,20 +57,20 @@ display: none;
 	@include govuk-font($size: 27, $weight: bold);
 }
 
-// .sticky-button-container {
-// 	width: 100%;
-// 	background-color: white;
-// 	padding-top: .5rem;
-// 	padding-bottom: .5rem;
-// 	position: fixed;
-// 	bottom: 0;
-// 	right: 0;
-// 	text-align: center;
-// }
+.sticky-button-container {
+	width: 100%;
+	background-color: white;
+	padding-top: .5rem;
+	padding-bottom: .5rem;
+	position: fixed;
+	bottom: 0;
+	right: 0;
+	text-align: center;
+}
 
-// .sticky-button {
-// 	width: 92%;
-// 	margin: 0 auto;
-// 	display: block;
-// }
+.sticky-button {
+	width: 92%;
+	margin: 0 auto;
+	display: block;
+}
 

@@ -24,7 +24,7 @@
             classes: "govuk-!-margin-top-1"
           }) }}
           <h1 class="govuk-heading-m govuk-!-margin-bottom-1 heading">Tap the map to mark the location</h1>
-          <p class="govuk-body govuk-!-margin-bottom-2"><a href="#">Use your current location</a></p>
+          <p class="govuk-body govuk-!-margin-bottom-2"><a href="# govuk-link--no-visited-state">Use your current location</a></p>
           <div class="govuk-form-group govuk-!-margin-bottom-2">
             <input class="govuk-input" id="event-name" placeholder="Search for a place in England" name="mapsearch" type="text">
           </div>
@@ -36,21 +36,21 @@
         </div>
 
         {# Map footer - text #}
-        <div class="mobile-map-footer">
+        {# <div class="mobile-map-footer">
           <div class="sticky-button-container">
             <p class="govuk-body govuk-!-margin-bottom-0">Mark the location to continue</p>
           </div>
-        </div>
+        </div> #}
 
         {# Map footer - Continue button #}
-        {# <div class="mobile-map-footer">
+        <div class="mobile-map-footer">
           <div class="sticky-button-container">
             {{ govukButton({
-              text: "Hello",
+              text: "Continue",
               classes: "sticky-button"
             }) }}
           </div>
-        </div> #}
+        </div>
 
       </div>
     </div>
