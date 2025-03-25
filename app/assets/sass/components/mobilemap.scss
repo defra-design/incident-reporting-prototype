@@ -4,7 +4,7 @@
   @media (min-width: 40.0625em) {
 	.desktop-layout {
 	  display: block;
-	  overflow-x: hidden;
+	  overflow-y: hidden;
 	}
   }
 
@@ -14,7 +14,7 @@ display: none;
 @media (max-width: 40.0625em) {
 .mobile-layout {
 	display: block;
-	overflow-x: hidden;
+	overflow-y: hidden;
 }
 }
 
