@@ -1,13 +1,84 @@
-{# I need a way to show different layouts depending on media query #}
-{% extends "../layouts/mobilemap.html" %}
-{# {% extends "../layouts/main.html" %} #}
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 
+{% block header %}
+  <div class="desktop-layout">
+    {{super()}}
+  </div>
+{% endblock %}
+
+{% block main %}
 {% block content %}
-<form action="optional-location-description" method="POST">
 
-  {# I need a way to show different content depending on media query #}
-  {% include "../includes/map-location-mobile.html" %}
-  {# {% include "../includes/map-location.html" %} #}
-  
-</form>
+{# -------- mobile map -------- #}
+<div class="mobile-layout">
+<main id="main-content" role="main">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <div class="mobile-map-container">
+
+        {# Map header #}
+        <div class="mobile-map-header">
+          {{ govukBackLink({
+            text: "Back",
+            href: "javascript:window.history.back()",
+            classes: "govuk-!-margin-top-1"
+          }) }}
+          <h1 class="govuk-heading-m govuk-!-margin-bottom-1 heading">Tap the map to mark the location</h1>
+          <p class="govuk-body govuk-!-margin-bottom-2"><a href="# govuk-link--no-visited-state">Use your current location</a></p>
+          <div class="govuk-form-group govuk-!-margin-bottom-2">
+            <input class="govuk-input" id="event-name" placeholder="Search for a place in England" name="mapsearch" type="text">
+          </div>
+        </div>
+
+        {# Map #}
+        <div class="mobile-map">
+          {# Map goes here #}
+        </div>
+
+        {# Map footer - text #}
+        <div class="mobile-map-footer">
+          <div class="sticky-button-container">
+            <p class="govuk-body govuk-!-margin-bottom-0">
+            Mark the location to continue
+            </p>
+          </div>
+        </div>
+
+        {# Map footer - Continue button #}
+        {# <div class="mobile-map-footer">
+          <div class="sticky-button-container">
+            {{ govukButton({
+              text: "Continue",
+              classes: "sticky-button"
+            }) }}
+          </div>
+        </div> #}
+
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+{# -------- desktop map -------- #}
+<div class="desktop-layout">
+<main id="main-content" class="govuk-main-wrapper" role="main">
+  <div class="govuk-width-container">
+    {{ govukBackLink({
+      text: "Back",
+      href: "javascript:window.history.back()"
+    }) }}
+    <form action="location-description-optional" method="POST">  
+      {% include "../includes/map-location.html" %}
+    </form>
+  </div>
+</main>
+</div>
+{% endblock %} 
+{% endblock %}
+
+{% block footer %}
+  <div class="desktop-layout">
+    {{super()}}
+  </div>
 {% endblock %}
