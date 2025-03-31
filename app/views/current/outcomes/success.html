@@ -22,23 +22,25 @@
         What happens next
       </h2>
 
-      <p>Someone will look into the problem. This involves:</p>
+      <p>The Environment Agency will look into the problem. This involves:</p>
       <ul class="govuk-list govuk-list--bullet">
         <li>checking for similar reports in the area</li>
-        <li>deciding how much danger to the environment is likely</li>
-        <li>deciding an appropriate response</li>
+        <li>deciding how much danger to the environment there is</li>
+        <li>deciding on how best to deal with the problem</li>
       </ul>
       <p>Responses may include:</p>
       <ul class="govuk-list govuk-list--bullet">
         <li>sending people to investigate the problem</li>
+        <li>contacting any people or organisations involved</li>
         <li>passing details of the problem to local teams or other organisations</li>
       </ul>
+      <p>We will only contact you if you've said we can and we need more information - you do not need to call us.</p>
       {% if data['contact'] == 'yes' %}
-      <p>We'll only contact you if we need more information. We will not share your contact details with anyone else.</p>
+      <p>We will not share your contact details with anyone else.</p>
       {% endif %}
       {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
             {{ govukInsetText({
-              text: "Do not call the Environment Agency hotline for updates on your report - they will not be able to give you any details."
+              text: "The Environment Agency incident hotline cannot give updates on your report."
             }) }}
       <!--
       <p><a href="public-report-{{ data['incidentType']}}">See your report and track the response status online</a></p>
