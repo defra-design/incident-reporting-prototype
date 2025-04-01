@@ -1,8 +1,10 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Can we contact you for more information if needed – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName}} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
+
+{% set pageName = "Can we contact you for more information if needed?" %}
 
 {% block content %}
 
@@ -12,10 +14,11 @@
 
         {{ govukRadios({
           classes: "govuk-radios",
-          name: "contact",
+          id: "contact-dev",
+          name: "contact-dev",
           fieldset: {
             legend: {
-              text: "Can we contact you for more information if needed?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

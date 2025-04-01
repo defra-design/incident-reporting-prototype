@@ -128,9 +128,43 @@ router.post('/vermin-source-answer', function (req, res) {
   }
 })
 
+// Contact details
+
+router.post('/anonymous-answer', function (req, res) {
+
+  var anonymous = req.session.data['anonymous']
+
+  if (anonymous == "no"){
+    // Send user to next page
+    res.redirect('updates')
+  }
+  else {
+    res.redirect('outcomes/success')
+  }
+})
+
+router.post('/contact-details-answer', function (req, res) {
+
+  var isdev = req.session.data['contact-dev']
+  var email = req.session.data['contact-by-email']
+  var phone = req.session.data['contact-by-phone']
+
+  if (isdev){
+    // Send user to next page
+    res.redirect('images-and-video')
+  }
+  else if (email || phone){
+    // Send user to next page
+    res.redirect('contact-permission')
+  }
+  else {
+    res.redirect('images-and-video')
+  }
+})
+
 router.post('/contact-answer', function (req, res) {
 
-  var contact = req.session.data['contact']
+  var contact = req.session.data['contact-dev']
 
   if (contact == "Yes"){
     res.redirect('contact-details')
@@ -235,20 +269,7 @@ router.post('/aquaticlife-answer', function (req, res) {
 
 
 
-// Contact details
 
-router.post('/anonymous-answer', function (req, res) {
-
-  var anonymous = req.session.data['anonymous']
-
-  if (anonymous == "no"){
-    // Send user to next page
-    res.redirect('updates')
-  }
-  else {
-    res.redirect('outcomes/success')
-  }
-})
 
 
 // Universal
@@ -394,10 +415,10 @@ router.post('/effect-on-health-answer', function (req, res) {
 
   var check = req.session.data['symptoms']
   if (!(check)){
-    res.redirect('contact')
+    res.redirect('contact-details')
   }
   else if (check.includes("None")){
-    res.redirect('contact')
+    res.redirect('contact-details')
   }
   else {
     res.redirect('smell/medical-help')

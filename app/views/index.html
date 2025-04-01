@@ -22,17 +22,19 @@
       {{ pageName }}
     </h1>
 
-    <br><br>
-
     <table class="govuk-table">
-      <caption class="govuk-table__caption govuk-table__caption--m">Citizen user research</caption>
+      <caption class="govuk-table__caption govuk-table__caption--m">Citizen reporting</caption>
       <tbody class="govuk-table__body">
 
         <tr class="govuk-table__row">
           <td class="govuk-table__cell govuk-!-width-one-half">
             <a href="/current/index-waterquality" class="govuk-link govuk-link--no-visited-state">Report water pollution</a>
           </td>
-         <td class="govuk-table__cell">
+          <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "Improvements",
+            classes: "govuk-tag--blue"
+            }) }}
           </td>
         </tr>
 
@@ -41,6 +43,10 @@
             <a href="/current/index-smell" class="govuk-link govuk-link--no-visited-state">Report a smell</a>
           </td>
           <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "Improvements",
+            classes: "govuk-tag--blue"
+            }) }}
           </td>
         </tr>
 
@@ -67,9 +73,12 @@
             }) }}
           </td>
         </tr>
-
+        </table>
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">Citizen shared features - <a href='/manage-prototype/clear-data'>clear cache</a> before using</caption>
+          <tbody class="govuk-table__body">
         <tr class="govuk-table__row">
-          <td class="govuk-table__cell">
+          <td class="govuk-table__cell govuk-!-width-one-half">
             <a href="/current/date-and-time/when" class="govuk-link govuk-link--no-visited-state">Date and time</a>
           </td>
           <td class="govuk-table__cell">
@@ -86,7 +95,7 @@
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Design in progress",
+            text: "Work in progress",
             classes: "govuk-tag--yellow"
             }) }}
           </td>
@@ -115,14 +124,26 @@
             }) }}
           </td>
         </tr>
-        
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <a href="/current/contact-details" class="govuk-link govuk-link--no-visited-state">Give contact details - v2</a>
+          </td>
+          <td class="govuk-table__cell">
+            {{ govukTag({
+              text: "Work in progress",
+              classes: "govuk-tag--yellow"
+            }) }}
+          </td>
+        </tr>
+
         <tr class="govuk-table__row">
           <td class="govuk-table__cell">
             <a href="/current/location/location-option" class="govuk-link govuk-link--no-visited-state">Location</a>
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Design in progress",
+            text: "Work in progress",
             classes: "govuk-tag--yellow"
             }) }}
           </td>
@@ -152,6 +173,10 @@
             <a href="/current/agent-view-v4/details" class="govuk-link govuk-link--no-visited-state">Create a report – Beyond MVP</a>
           </td>
           <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "Work in progress",
+            classes: "govuk-tag--yellow"
+            }) }}
           </td>
         </tr>
 
@@ -160,24 +185,38 @@
             <a href="/current/agent-view-v2-3/view-reports/waterquality" class="govuk-link govuk-link--no-visited-state">View a report – Water pollution</a>
           </td>
           <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "Ready for dev",
+            classes: "govuk-tag--green"
+            }) }}
           </td>
         </tr>
 
         <tr class="govuk-table__row">
           <td class="govuk-table__cell"><a href="/current/agent-view-v2-3/view-reports/smell" class="govuk-link govuk-link--no-visited-state">View a report – Smell</a></td>
-          <td class="govuk-table__cell"></td>
+          <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "Ready for dev",
+            classes: "govuk-tag--green"
+            }) }}
+          </td>
         </tr>
 
         <tr class="govuk-table__row">
           <td class="govuk-table__cell"><a href="/current/agent-view-v2-3/view-reports/illegalfishing" class="govuk-link govuk-link--no-visited-state">View a report – Illegal fishing</a></td>
-          <td class="govuk-table__cell"></td>
+          <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "Work in progress",
+            classes: "govuk-tag--yellow"
+            }) }}
+          </td>
         </tr>
 
         <tr class="govuk-table__row">
           <td class="govuk-table__cell"><a href="/current/agent-view-v2-3/view-reports/waterquality_manage" class="govuk-link govuk-link--no-visited-state">Manage a report</a></td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Design in progress",
+            text: "Work in progress",
             classes: "govuk-tag--yellow"
             }) }}</td>
         </tr>
@@ -186,7 +225,7 @@
           <td class="govuk-table__cell"><a href="/current/agent-view-v2-3/view-reports/waterquality_manualentry" class="govuk-link govuk-link--no-visited-state">View a report – show categorisation</a></td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Design in progress",
+            text: "Work in progress",
             classes: "govuk-tag--yellow"
             }) }}</td>
         </tr>

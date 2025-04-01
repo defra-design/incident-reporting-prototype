@@ -21,6 +21,10 @@
         <form class="form" action="check-answers/fishing" method="post">
       {% endif %}
 
+      {% if data.incidentType == "fishing-test" %}
+        <form class="form" action="fishing-test/CYA" method="post">
+      {% endif %}
+
       {{ govukTextarea({
         name: "otherInfo",
         id: "otherInfo",
