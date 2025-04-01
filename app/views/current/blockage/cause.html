@@ -1,0 +1,80 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="../blockage-cause-answer" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {% set otherHtml %}
+          {{ govukInput({
+            id: "other-block",
+            name: "other-block",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of what's blocking the river"
+            }
+          }) }}
+          {% endset -%}
+
+
+        {{ govukRadios ({
+          name: "block-cause",
+          fieldset: {
+            legend: {
+              text: "What's causing the blockage?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "tree or vegetation",
+            text: "A fallen tree or other vegetation"
+          },
+          {
+            value: "vehicle",
+            text: "A vehicle"
+          },
+          {
+            value: "debris",
+            text: "A build up of material, such as rubbish, soil or stone"
+          },
+          {
+            value: "structure",
+            text: "Someone has dammed or partially blocked the river, for example with a temporary structure"
+          },
+          {
+            value: "blockage",
+            text: "Something else",
+            conditional: {
+                  html: otherHtml
+                  }
+            },
+            {
+              value: "blockage",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
