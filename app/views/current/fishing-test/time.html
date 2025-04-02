@@ -1,9 +1,5 @@
 {% extends "layouts/main.html" %}
 
-{% block pageTitle %}
-  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
 {% if data["when"] == "Earlier today" %}
   {% set pageName = "What time today?" %}
 {% endif %}
@@ -11,6 +7,10 @@
 {% if data["when"] == "Yesterday" %}
   {% set pageName = "What time yesterday?" %}
 {% endif %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
 
 
 {% block content %}

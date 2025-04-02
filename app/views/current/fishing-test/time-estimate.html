@@ -1,11 +1,10 @@
 {% extends "layouts/main.html" %}
 
+{% set pageName = "What time?" %}
+
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
-
-{% set pageName = "What time?" %}
-
 
 {% block content %}
 
@@ -20,7 +19,7 @@
             text: "Time (optional)"
           },
           hint: {
-          text: "For example, 2.30pm"
+          text: "For example, 9.30am"
         },
           classes: "govuk-input--width-5",
           value: data["morning-time"],
@@ -50,7 +49,7 @@
             text: "Time (optional)"
           },
           hint: {
-          text: "For example, 2.30pm"
+          text: "For example, 6.30pm"
         },
           classes: "govuk-input--width-5",
           value: data["evening-time"],

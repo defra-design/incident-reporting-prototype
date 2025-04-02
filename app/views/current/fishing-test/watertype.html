@@ -1,10 +1,10 @@
 {% extends "../layouts/main.html" %}
 
+{% set pageName = "In what kind of water have you seen illegal fishing?" %}
+
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
-
-{% set pageName = "In what kind of water have you seen illegal fishing?" %}
 
 {% block content %}
 
@@ -12,7 +12,6 @@
     <div class="govuk-grid-column-two-thirds">
 
       <form class="form" action="reportreason" method="post">
-        <!-- default incidentType in case skips the first page -->
 
           {% set rivernameHtml %}
           {{ govukInput({
