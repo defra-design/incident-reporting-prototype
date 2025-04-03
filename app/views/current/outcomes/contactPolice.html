@@ -17,16 +17,22 @@
     <div class="govuk-grid-column-two-thirds">
 
       <h1 class="govuk-heading-l">
-        Report the problem to the police
+        Report the problem to the owner or the police
       </h1>
-      {% if data.incidentType == "fishing" %}
-      <p>If you're reporting people fishing on private land without permission, or stealing fish, call the police.</p>
-      {% endif %}
+      {% if data.incidentType == "fishing-test" %}
+      <p>If you're reporting people fishing on private land without permission, or stealing fish, report it to either:
+        <ul class="govuk-list govuk-list--bullet">
+            <li>the owner</li>
+            <li>the local angling club or bailiff</li>
+            <li>the police, call 101 if it is not urgent or 999 if a crime is in progress</li>
+         </ul>
+      {% else %}
       <p>Call:</p>
       <ul class="govuk-list govuk-list--bullet">
           <li>101 if it is not urgent</li>
           <li>999 if people are at the site or you think anyone is in danger</li>
         </ul>
+      {% endif %}
     </div>
   </div>
 
