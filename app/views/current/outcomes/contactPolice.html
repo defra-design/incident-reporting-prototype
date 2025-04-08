@@ -1,7 +1,14 @@
 {% extends "layouts/main.html" %}
 
+{% if data.incidentType == "fishing-test" %}
+  {% set pageName = "Report the problem to the owner or the police" %}
+{% else %}
+  {% set pageName = "Report the problem to the police" %}
+{% endif %}
+
+
 {% block pageTitle %}
-  Content page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
@@ -17,7 +24,7 @@
     <div class="govuk-grid-column-two-thirds">
 
       <h1 class="govuk-heading-l">
-        Report the problem to the owner or the police
+        {{ pageName }}
       </h1>
       {% if data.incidentType == "fishing-test" %}
       <p>If you're reporting people fishing on private land without permission, or stealing fish, report it to either:

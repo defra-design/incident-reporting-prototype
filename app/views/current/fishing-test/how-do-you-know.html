@@ -1,0 +1,50 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName = "How do you know the people fishing do not have a rod licence?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if data.howknownError > [] %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: data.howknownError
+        }) }}
+      {% endif %}
+      <form class="form" action="../test-licence" method="post">
+
+        {{ govukInput({
+          name: "how-known",
+          id: "how-known",
+          rows: "2",
+          label: {
+            text: pageName,
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          hint: {
+            html: "For example, you're a bailiff and asked to see their licence"
+          },
+          value: data["how-known"],
+          errorMessage: {
+              text: "Describe how you know the people do not have a rod licence"
+            } if data.howknownError > []
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}

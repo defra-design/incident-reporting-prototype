@@ -66,7 +66,32 @@ router.post('/test-reportreason', function (req, res) {
 
 router.post('/test-post-location', function (req, res) {
     let whyillegal = req.session.data['fish-reportreason']
-    if (whyillegal.includes("Use of illegal fishing equipment")){
+    if (whyillegal.includes("Fishing without a rod licence")){
+    res.redirect('fishing-test/how-do-you-know')
+    }
+    else if (whyillegal.includes("Use of illegal fishing equipment")){
+    res.redirect('fishing-test/equipment')
+    }
+    else if (whyillegal.includes("Fishing for protected species")){
+    res.redirect('fishing-test/type-of-fish')
+    }
+    else {
+    res.redirect('fishing-test/caughtorkilled')
+    }
+})
+
+router.post('/test-licence', function (req, res) {
+    let howknown = req.session.data['how-known']
+    let whyillegal = req.session.data['fish-reportreason']
+    req.session.data.howknownError = [];
+    if (howknown.length == 0) {
+        req.session.data.howknownError.push({
+        text: "Describe how you know the people do not have a rod licence",
+        href: "#how-known",
+        });
+        res.redirect('fishing-test/how-do-you-know')
+    }
+    else if (whyillegal.includes("Use of illegal fishing equipment")){
     res.redirect('fishing-test/equipment')
     }
     else if (whyillegal.includes("Fishing for protected species")){
@@ -117,7 +142,7 @@ router.post('/test-caughtorkilled', function (req, res) {
         res.redirect('fishing-test/number-of-fish')
     }
     else {
-        res.redirect("fishing-test/contact")
+        res.redirect("fishing-test/contact-details")
     }
 })
 
@@ -128,7 +153,10 @@ router.post('/test-description-answer', function (req, res) {
     }
     else {
       let whyillegal = req.session.data['fish-reportreason']
-      if (whyillegal.includes("Use of illegal fishing equipment")){
+      if (whyillegal.includes("Fishing without a rod licence")){
+      res.redirect('fishing-test/how-do-you-know')
+      }
+      else if (whyillegal.includes("Use of illegal fishing equipment")){
       res.redirect('fishing-test/equipment')
       }
       else if (whyillegal.includes("Fishing for protected species")){
