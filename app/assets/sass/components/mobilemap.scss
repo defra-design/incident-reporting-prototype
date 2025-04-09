@@ -101,3 +101,11 @@ display: none;
 	display: block;
 }
 
+.mobile-map {
+	height: 110%;
+	position: relative;
+	width: 100%;
+	&:focus {
+	  outline: 0 !important;
+	}
+  }
