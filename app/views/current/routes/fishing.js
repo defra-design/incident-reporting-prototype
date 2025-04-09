@@ -142,7 +142,7 @@ router.post('/test-caughtorkilled', function (req, res) {
         res.redirect('fishing-test/number-of-fish')
     }
     else {
-        res.redirect("fishing-test/contact-details")
+        res.redirect("contact-details")
     }
 })
 
