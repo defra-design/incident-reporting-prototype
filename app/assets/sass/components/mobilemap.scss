@@ -22,13 +22,35 @@ display: none;
 }
 }
 
-
-
 .mobile-map-container {
 	display: flex;
 	flex-direction: column;
 	height: 100vh;
 }
+
+.link-container {
+	display: flex;
+	justify-content: space-between;
+	padding: govuk-spacing(0);
+}
+
+.exit-map-link-colour {
+	color: #0b0c0c !important;
+}
+
+.current-location-icon {
+	display: inline-block;
+	width: 21px;
+	height: 21px;
+	margin-left: .5rem;
+	background-image: url('/public/images/current-location.svg');
+	background-repeat: no-repeat;
+	background-size: 100% 100%;
+ }
+
+ a i {
+	vertical-align: middle;
+  }
 
 .mobile-map-header {
 	flex-grow: 0;
@@ -65,8 +87,8 @@ display: none;
 .sticky-button-container {
 	width: 100%;
 	background-color: white;
-	padding-top: .5rem;
-	padding-bottom: .5rem;
+	padding-top: .75rem;
+	padding-bottom: .75rem;
 	position: fixed;
 	bottom: 0;
 	right: 0;
