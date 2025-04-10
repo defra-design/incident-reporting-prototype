@@ -38,9 +38,15 @@ display: none;
 	color: #0b0c0c !important;
 }
 
-.govuk-back-link {
+.exit-link > .govuk-back-link {
 	font-size: 16px;
 }
+
+.search::placeholder {
+	padding-left: .4rem;
+	color: #505A5F;
+}
+
 
 .mobile-map-header {
 	flex-grow: 0;
