@@ -43,6 +43,19 @@ display: none;
 	color: #505A5F;
 }
 
+.mobile-map {
+	height: 100%;
+	position: relative;
+	width: 100%;
+	margin-bottom: 2em;
+	&:focus {
+	  outline: 0 !important;
+	}
+	.ol-control {
+	display: none;
+	}
+}
+
 .mobile-map-header {
 	flex-grow: 0;
 	background: rgb(255, 255, 255);
@@ -81,16 +94,5 @@ display: none;
 	display: block;
 }
 
-.mobile-map {
-	height: 100%;
-	position: relative;
-	width: 100%;
-	margin-bottom: 2em;
-	&:focus {
-	  outline: 0 !important;
-	}
-	.ol-control {
-	display: none;
-	}
-  }
+
 

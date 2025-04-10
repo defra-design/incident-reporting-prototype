@@ -58,18 +58,32 @@
  }
 
  // Map drawing interaction
- const vectorSource = new ol.source.Vector({ wrapX: false })
- const vectorLayer = new ol.layer.Vector({
-   source: vectorSource,
-   style: new ol.style.Style({
-     image: new ol.style.Icon({
-       anchor: [0.5, 53],
-       anchorXUnits: 'fraction',
-       anchorYUnits: 'pixels',
-       src: '/public/images/marker-black.png'
-     })
-   })
- })
+//  const vectorSource = new ol.source.Vector({ wrapX: false })
+//  const vectorLayer = new ol.layer.Vector({
+//    source: vectorSource,
+//    style: new ol.style.Style({
+//      image: new ol.style.Icon({
+//        anchor: [0.5, 53],
+//        anchorXUnits: 'fraction',
+//        anchorYUnits: 'pixels',
+//        src: '/public/images/marker-black.png'
+//      })
+//    })
+//  })
+
+  // Map drawing interaction
+  const vectorSource = new ol.source.Vector({ wrapX: false })
+  const vectorLayer = new ol.layer.Vector({
+    source: vectorSource,
+    style: new ol.style.Style({
+      image: new ol.style.Icon({
+        anchor: [0.5, 65],
+        anchorXUnits: 'fraction',
+        anchorYUnits: 'pixels',
+        src: '/public/images/marker-pin.svg'
+      })
+    })
+  })
 
  const initialise27700Projection = () => {
    proj4.defs('EPSG:27700', '+proj=tmerc +lat_0=49 +lon_0=-2 +k=0.9996012717 ' +
