@@ -71,13 +71,13 @@
 //    })
 //  })
 
-  // Map drawing interaction
+  // Map drawing interaction - New Pin
   const vectorSource = new ol.source.Vector({ wrapX: false })
   const vectorLayer = new ol.layer.Vector({
     source: vectorSource,
     style: new ol.style.Style({
       image: new ol.style.Icon({
-        anchor: [0.5, 65],
+        anchor: [0.5, 66],
         anchorXUnits: 'fraction',
         anchorYUnits: 'pixels',
         src: '/public/images/marker-pin.svg'
