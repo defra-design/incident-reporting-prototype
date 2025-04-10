@@ -34,10 +34,6 @@ display: none;
 	padding: govuk-spacing(0);
 }
 
-.map-link-colour {
-	color: #0b0c0c !important;
-}
-
 .exit-link > .govuk-back-link {
 	font-size: 16px;
 }
@@ -47,24 +43,12 @@ display: none;
 	color: #505A5F;
 }
 
-
 .mobile-map-header {
 	flex-grow: 0;
 	background: rgb(255, 255, 255);
 	padding-right: .6rem;
 	padding-left: .6rem;
 }
-
-.mobile-map {
-	flex-grow: 1;
-	flex-shrink: 1;
-	background-color: #D5EFF8;
-}
-
-.mobile-map:focus {
-	border: 6px solid $govuk-focus-colour;
-	
-  }
 
 .mobile-map-footer {
 	flex-grow: 0;
