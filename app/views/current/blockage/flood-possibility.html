@@ -1,7 +1,9 @@
 {% extends "layouts/main.html" %}
 
+{% set pageName = "Does it look like the river will flood or overflow if this is not dealt with?" %}
+
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -31,7 +33,7 @@
           name: "flood-possibility",
           fieldset: {
             legend: {
-              text: "Will the river overflow if this is not dealt with?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -39,11 +41,11 @@
           items: [
           {
             value: "flood",
-            text: "There's already flooding because of the blockage"
+            text: "It's already overflowing"
           },
           {
               value: "yes",
-              text: "Yes, there's a risk"
+              text: "Yes"
             },
             {
               value: "no",

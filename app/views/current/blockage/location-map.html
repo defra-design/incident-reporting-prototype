@@ -1,0 +1,11 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  Mark the location – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<form action="location-description-optional" method="POST">
+  {% include "../includes/map-location.html" %}
+</form>
+{% endblock %}

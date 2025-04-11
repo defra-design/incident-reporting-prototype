@@ -314,7 +314,7 @@ router.post('/when-seen-answer', function (req, res) {
       res.redirect('blockage/date')
     }
     else {
-      res.redirect('blockage/flood-possibility')
+      res.redirect('blockage/water-level')
     }
   }
   else {

@@ -23,6 +23,10 @@
         <form class="form" action="CYA" method="post">
       {% endif %}
 
+      {% if data.incidentType == "blockage" %}
+        <form class="form" action="CYA" method="post">
+      {% endif %}
+
       {{ govukTextarea({
         name: "otherInfo",
         id: "otherInfo",

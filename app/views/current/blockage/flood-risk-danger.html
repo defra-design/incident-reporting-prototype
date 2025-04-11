@@ -12,7 +12,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="otherInfo" method="post">
+      <form class="form" action="../contact-details" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -43,9 +43,10 @@
 
         {{ govukCheckboxes({
           name: "flood-danger",
+          value: data['flood-danger'],
           fieldset: {
             legend: {
-              text: "Are any of the following in danger of flooding?",
+              text: "What is at risk from any flooding?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

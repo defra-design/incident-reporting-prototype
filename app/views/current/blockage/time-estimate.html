@@ -1,0 +1,113 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "What time?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+    <form class="form" action="water-level" method="post">
+
+      {% set morningTimeHtml %}
+        {{ govukInput({
+          label: {
+            text: "Time (optional)"
+          },
+          hint: {
+          text: "For example, 9.30am"
+        },
+          classes: "govuk-input--width-5",
+          value: data["morning-time"],
+          id: "morning-time",
+          name: "morning-time"
+        }) }}
+      {% endset -%}
+
+      {% set afternoonTimeHtml %}
+        {{ govukInput({
+          label: {
+            text: "Time (optional)"
+          },
+          hint: {
+          text: "For example, 2.30pm"
+        },
+          classes: "govuk-input--width-5",
+          value: data["afternoon-time"],
+          id: "afternoon-time",
+          name: "afternoon-time"
+        }) }}
+      {% endset -%}
+
+      {% set eveningTimeHtml %}
+        {{ govukInput({
+          label: {
+            text: "Time (optional)"
+          },
+          hint: {
+          text: "For example, 6.30pm"
+        },
+          classes: "govuk-input--width-5",
+          value: data["evening-time"],
+          id: "evening-time",
+          name: "evening-time"
+        }) }}
+      {% endset -%}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "when",
+        fieldset: {
+          legend: {
+            text: pageName,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        value: data["when"],
+        items: [
+          {
+            value: "Morning",
+            text: "Morning",
+            conditional: {
+                html: morningTimeHtml
+                }
+          },
+          {
+            value: "Afternoon",
+            text: "Afternoon",
+            conditional: {
+                html: afternoonTimeHtml
+                }
+          },
+          {
+            value: "Evening",
+            text: "Evening",
+            conditional: {
+                html: eveningTimeHtml
+                }
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "Not known",
+            text: "You do not know"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

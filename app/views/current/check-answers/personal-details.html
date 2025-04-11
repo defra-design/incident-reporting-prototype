@@ -1,0 +1,150 @@
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Your details</h2>
+{{ govukSummaryList({
+  rows: [
+
+    {
+      key: {
+        text: "Name"
+      },
+      value: {
+        text: data["full-name"]
+      },
+      actions: {
+        items: [
+          {
+            href: "../contact-details",
+            text: "Change",
+            visuallyHiddenText: "Name"
+          }
+        ]
+      }
+    } if (data['full-name']),
+
+    {
+      key: {
+        text: "Name"
+      },
+      value: {
+        text: "Not given"
+      },
+      actions: {
+        items: [
+          {
+            href: "../contact-details",
+            text: "Change",
+            visuallyHiddenText: "Name"
+          }
+        ]
+      }
+    } if not(data['full-name']),
+
+    {
+      key: {
+        text: "Phone number"
+      },
+      value: {
+        text: data["contact-by-phone"]
+      },
+      actions: {
+        items: [
+          {
+            href: "../contact-details",
+            text: "Change",
+            visuallyHiddenText: "Phone number"
+          }
+        ]
+      }
+    } if (data['contact-by-phone']),
+
+    {
+      key: {
+        text: "Phone number"
+      },
+      value: {
+        text: "Not given"
+      },
+      actions: {
+        items: [
+          {
+            href: "../contact-details",
+            text: "Change",
+            visuallyHiddenText: "Phone number"
+          }
+        ]
+      }
+    } if not(data['contact-by-phone']),
+
+    {
+      key: {
+        text: "Email address"
+      },
+      value: {
+        text: data["contact-by-email"]
+      },
+      actions: {
+        items: [
+          {
+            href: "../contact-details",
+            text: "Change",
+            visuallyHiddenText: "Email address"
+          }
+        ]
+      }
+    } if (data['contact-by-email']),
+
+    {
+      key: {
+        text: "Email address"
+      },
+      value: {
+        text: "Not given"
+      },
+      actions: {
+        items: [
+          {
+            href: "../contact-details",
+            text: "Change",
+            visuallyHiddenText: "Email address"
+          }
+        ]
+      }
+    } if not(data['contact-by-email']),
+
+    {
+      key: {
+        text: "Can be contacted"
+      },
+      value: {
+        text: data["contact"]
+      },
+      actions: {
+        items: [
+          {
+            href: "../contact-permission",
+            text: "Change",
+            visuallyHiddenText: "Can we contact you"
+          }
+        ]
+      }
+    },
+
+    {
+      key: {
+        text: "Images or videos available"
+      },
+      value: {
+        text: data["media"]
+      },
+      actions: {
+        items: [
+          {
+            href: "../images-and-video",
+            text: "Change",
+            visuallyHiddenText: "Images or videos available"
+          }
+        ]
+      }
+    }
+
+  ]
+}) }}
