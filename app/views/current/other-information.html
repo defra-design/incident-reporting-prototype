@@ -1,7 +1,9 @@
 {% extends "layouts/main.html" %}
 
+{% set pageName = "Is there anything else you'd like to add?" %}
+
 {% block pageTitle %}
-  Is there anything else you'd like to add – {{ serviceName }} – GOV.UK Prototype Kit
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -31,7 +33,7 @@
         value: data["otherInfo"],
         rows: "10",
         label: {
-          text: "Is there anything else you'd like to add?",
+          text: pageName,
           classes: "govuk-label--l",
           isPageHeading: true
         }

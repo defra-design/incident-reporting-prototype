@@ -1,0 +1,47 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Is there anything else you'd like to add?" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if data.incidentType == "water-pollution" %}
+        <form class="form" action="check-answers/water-pollution-v4" method="post">
+      {% endif %}
+
+      {% if data.incidentType == "smell" %}
+        <form class="form" action="check-answers/odour-v1" method="post">
+      {% endif %}
+
+      {% if data.incidentType == "fishing" %}
+        <form class="form" action="CYA" method="post">
+      {% endif %}
+
+      {{ govukTextarea({
+        name: "otherInfo",
+        id: "otherInfo",
+        value: data["otherInfo"],
+        rows: "10",
+        label: {
+          text: pageName,
+          classes: "govuk-label--l",
+          isPageHeading: true
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
