@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Confirmation page template – {{ serviceName }} – GOV.UK Prototype Kit
+  Report sent – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -35,7 +35,7 @@
         <li>passing details of the problem to local teams or other organisations</li>
       </ul>
       <p>We will only contact you if you've said we can and we need more information - you do not need to call us.</p>
-      {% if data['contact'] == 'yes' %}
+      {% if data['contactbyemail'] || data['contactbyphone'] %}
       <p>We will not share your contact details with anyone else.</p>
       {% endif %}
       {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
