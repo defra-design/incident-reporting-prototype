@@ -88,7 +88,7 @@ router.post('/flood-possibility-answer', function (req, res) {
     res.redirect('blockage/flood-risk-danger')
   }
   else if (floodpossibility == "Yes"){
-    res.redirect('blockage/flood-imminence')
+    res.redirect('blockage/flood-risk-danger')
   }
   else {
     res.redirect('contact-details')
