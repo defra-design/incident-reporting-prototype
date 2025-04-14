@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Is the blockage on a large or 'main' river?" %}
+{% set pageName = "Is the blockage in a 'main' river?" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
@@ -26,7 +26,7 @@
             }
           },
           hint: {
-            html: "This decides who's responsible for clearing the blockage. If you're not sure then <a href='https://environment.maps.arcgis.com/apps/webappviewer/index.html?id=17cd53dfc524433980cc333726a56386' target='new'>see a map of what counts as a main river</a>."
+            html: "This can change who's responsible for clearing the blockage and who may need to know about it. <!--If you're not sure then <a href='https://environment.maps.arcgis.com/apps/webappviewer/index.html?id=17cd53dfc524433980cc333726a56386' target='new'>see a map of what counts as a main river</a>.-->"
           },
           items: [
           {
@@ -35,7 +35,11 @@
           },
           {
             value: "no",
-            text: "No"
+            text: "No, it's some other kind of water"
+          },
+          {
+            value: "You're not sure",
+            text: "You're not sure"
           }
           ]
         }) }}
