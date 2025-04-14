@@ -21,7 +21,7 @@ router.post('/fishing-test-currentlocation', function (req, res) {
         res.redirect("fishing-test/location-description-optional")
     } else if (answer == "edit") {
         res.redirect("fishing-test/location-map")
-    }else if (answer == "wrong") {
+    } else if (answer == "wrong") {
         res.redirect("fishing-test/location-option")
     }
 })

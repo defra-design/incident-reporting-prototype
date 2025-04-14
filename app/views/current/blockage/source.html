@@ -1,7 +1,9 @@
 {% extends "layouts/main.html" %}
 
+{% set pageName = "Do you know who's responsible?" %}
+
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -11,7 +13,7 @@
       <h1 class="govuk-heading-l">
         Do you know who's responsible for the {{ data['block-cause']}}?
       </h1>
-      <form class="form" action="location-map-or-desc" method="post">
+      <form class="form" action="location-option" method="post">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
@@ -21,7 +23,7 @@
           name: "source-details",
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Give as many details as you can, including a company name if known."
+            text: "Give details of the person or company responsible"
           }
         }) }}
         {% endset -%}
@@ -30,14 +32,14 @@
           name: "blockage-source",
           items: [
             {
-              value: "yes",
+              value: "Yes",
               text: "Yes",
               conditional: {
                 html: sourcedetailsHtml
               }
             },
             {
-              value: "no",
+              value: "No",
               text: "No"
             }
           ]

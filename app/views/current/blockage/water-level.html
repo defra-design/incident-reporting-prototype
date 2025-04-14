@@ -1,7 +1,9 @@
 {% extends "layouts/main.html" %}
 
+{% set pageName = "Is the water building up behind the blockage?" %}
+
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -19,7 +21,7 @@
           name: "water-level",
           fieldset: {
             legend: {
-              text: "Is the water building up behind the blockage?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

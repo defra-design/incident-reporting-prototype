@@ -1,7 +1,9 @@
 {% extends "layouts/main.html" %}
 
+{% set pageName = "How soon do you think the river will overflow if the blockage is not removed?" %}
+
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -28,26 +30,30 @@
           {% endset -%}
 
         {{ govukCheckboxes({
-          name: "flood-cause",
+          name: "flood-imminence",
           fieldset: {
             legend: {
-              text: "How soon do you think a flood could happen?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
             {
-              value: "imminence-day",
-              text: "Within the next day"
+              value: "Today",
+              text: "Today"
             },
             {
-              value: "imminence-week",
+              value: "Tomorrow",
+              text: "Tomorrow"
+            },
+            {
+              value: "Within the week",
               text: "Within the week"
             },
             {
-              value: "imminence-event",
-              text: "At a certain time, for example if there's a high tide or heavy rainfall forecast",
+              value: "Depending on circumstances",
+              text: "If something happens, for example heavy rainfall or a high tide",
               conditional: {
                   html: otherHtml
                   }
@@ -56,7 +62,7 @@
               divider: "or"
             },
             {
-              value: "do-not-know",
+              value: "Not known",
               text: "You do not know"
             }
           ]

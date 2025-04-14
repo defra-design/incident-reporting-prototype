@@ -1,7 +1,10 @@
 {% extends "layouts/main.html" %}
 
+
+{% set pageName = "Do you know the name of the river?" %}
+
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -31,7 +34,7 @@
           name: "know-name",
           fieldset: {
             legend: {
-              text: "Do you know the name of the river the blockage is on?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

@@ -22,7 +22,12 @@ router.post('/main-river-answer', function (req, res) {
 router.post('/blockage-cause-answer', function (req, res) {
 
   var cause = req.session.data['block-cause']
-  res.redirect('blockage/location-option')
+  if (cause == "tree" || cause == "other") {
+    res.redirect('blockage/location-option')
+  }
+  else {
+    res.redirect('blockage/source')
+  }
 })
 
 router.post('/ea-asset-answer', function (req, res) {
@@ -79,12 +84,10 @@ router.post('/flood-possibility-answer', function (req, res) {
 
   var floodpossibility = req.session.data['flood-possibility']
 
-  if (floodpossibility == "flood"){
-    // Send user to next page
+  if (floodpossibility == "Yes - it's already overflowing"){
     res.redirect('blockage/flood-risk-danger')
   }
-  else if (floodpossibility == "yes"){
-    // Send user to next page
+  else if (floodpossibility == "Yes"){
     res.redirect('blockage/flood-imminence')
   }
   else {

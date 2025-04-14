@@ -1,7 +1,9 @@
 {% extends "layouts/main.html" %}
 
+{% set pageName = "What's causing the blockage?" %}
+
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -30,16 +32,17 @@
 
         {{ govukRadios ({
           name: "block-cause",
+          id: "block-cause",
           fieldset: {
             legend: {
-              text: "What's causing the blockage?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
           {
-            value: "tree or vegetation",
+            value: "tree",
             text: "A fallen tree or other vegetation"
           },
           {
@@ -47,12 +50,12 @@
             text: "A vehicle"
           },
           {
-            value: "debris",
+            value: "material",
             text: "A build up of material, such as rubbish, soil or stone"
           },
           {
-            value: "structure",
-            text: "Someone has dammed or partially blocked the river, for example with a temporary structure"
+            value: "blockage",
+            text: "Someone has deliberately blocked the river, for example with a temporary structure"
           },
           {
             value: "blockage",

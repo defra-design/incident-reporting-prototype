@@ -135,6 +135,74 @@
         },
         {
           key: {
+            text: "Do you know who's responsible?"
+          },
+          value: {
+            html: data["blockage-source"] +":&nbsp;&quot;"+ data["source-details"]+"&quot;"
+          },
+          actions: {
+            items: [
+              {
+                href: "cause",
+                text: "Change",
+                visuallyHiddenText: "Who's responsible?"
+              }
+            ]
+          }
+        } if data["source-details"],
+        {
+          key: {
+            text: "Do you know who's responsible for the blockage?"
+          },
+          value: {
+            html: data["blockage-source"]
+          },
+          actions: {
+            items: [
+              {
+                href: "cause",
+                text: "Change",
+                visuallyHiddenText: "Who's responsible?"
+              }
+            ]
+          }
+        } if data['blockage-source'] == "No",
+        {
+          key: {
+            text: "Does it look like the river will overflow?"
+          },
+          value: {
+            html: data["flood-possibility"]
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-possibility",
+                text: "Change",
+                visuallyHiddenText: "Risk of flooding"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "How soon do you think the river will overflow if the blockage is not removed?"
+          },
+          value: {
+            html: data["flood-imminence"]
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-imminence",
+                text: "Change",
+                visuallyHiddenText: "Time until flooding"
+              }
+            ]
+          }
+        } if data['flood-imminence'],
+        {
+          key: {
             text: "What is at risk from any flooding?"
           },
           value: {
