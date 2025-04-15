@@ -54,21 +54,24 @@
 
   </div>
 </div>
-
+{% call govukFieldset({
+  legend: {
+    text: pageName,
+    classes: "govuk-fieldset__legend--l govuk-!-padding-top-7",
+    isPageHeading: true
+  }
+}) %}
 <div class="govuk-grid-row">
-
+  <div class="govuk-grid-column-full">
+    <div class="govuk-inset-text agent-note">
+    If the reporter wants a reference number they must give an email address. The reference will be emailed to them once the report is complete.
+    </div>
+  </div>
+</div>
+<div class="govuk-grid-row">
   {# LEFT COLUMN #}
   <div class="govuk-grid-column-one-half">
 
-    {% call govukFieldset({
-      legend: {
-        text: pageName,
-        classes: "govuk-fieldset__legend--l govuk-!-padding-top-7 govuk-!-padding-bottom-4",
-        isPageHeading: true
-      }
-    }) %}
-
-    <p class="govuk-body">If the reporter wants a reference number or wants to share images they must give an email address, so we can contact them.</p>
     <p class="govuk-body">If the reporter does not want to give any details, leave blank.</p>
 
 
