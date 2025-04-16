@@ -56,15 +56,9 @@
 </div>
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-    {% call govukFieldset({
-      legend: {
-        text: pageName,
-        classes: "govuk-fieldset__legend--l govuk-!-padding-top-7",
-        isPageHeading: true
-      }
-    }) %}
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">Reporter</h1>
     <div class="govuk-inset-text agent-note">
-    If the reporter wants a reference number they must give an email address. The reference will be emailed to them once the report is complete.
+    If the reporter wants a reference number they must give an email address. The reference will be emailed to them after the report is sent to NIRS.
     </div>
   </div>
 </div>
@@ -72,7 +66,16 @@
 <div class="govuk-grid-row">
   {# LEFT COLUMN #}
   <div class="govuk-grid-column-one-half">
-
+    {% call govukFieldset({
+      legend: {
+        text: "Reporter details",
+        classes: "govuk-fieldset__legend--m govuk-!-padding-top-7",
+        isPageHeading: false
+      },
+      hint: {
+        html: "For example, if you've had to visit your doctor"
+      }
+    }) %}
     <p class="govuk-body">If the reporter does not want to give any details, leave blank.</p>
     {{ govukInput({
       id: "create-reporter-first-name",
@@ -155,10 +158,9 @@
 
   {# RIGHT COLUMN #}
   <div class="govuk-grid-column-one-half govuk-!-padding-left-7">
-
     <div class="govuk-form-group">
       <fieldset class="govuk-fieldset">
-        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m govuk-!-padding-top-7">
         <h1 class="govuk-fieldset__heading">
         External organisation report
         </h1>
@@ -191,7 +193,7 @@
 
         </div>
       </fieldset>
-    </div>
+
 
 
     <div class="govuk-!-padding-bottom-3"></div>
