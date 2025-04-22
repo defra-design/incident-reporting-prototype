@@ -10,24 +10,35 @@
   <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-xl">
-      Report water pollution
+      Report water pollution in England
     </h1>
-    <p>Use this service to tell the Environment Agency about pollution in the sea, lakes, rivers or other watercourses in England.</p>
-    <p>Pollution can include:</p>
+    <p>Use this service to report water pollution in:
+      <ul class="govuk-list govuk-list--bullet">
+        <li>rivers</li>
+        <li>the sea</li>
+        <li>lakes or reservoirs</li>
+        <li>canals</li>
+        <li>smaller streams or other watercourses (for example a brook or culvert).</p>
+    <p>Water pollution can include:</p>
     <ul class="govuk-list govuk-list--bullet">
       <li>sewage</li>
-      <li>agricultural waste and 'run-off' from farms</li>
+      <li>waste from farms</li>
       <li>waste from factories or other industry</li>
-      <li>leaks from objects in the river</li>
+      <li>spills or leaks from objects</li>
     </ul>
 
-    {% include "./includes/index-devolved-admin.html" %}
+    {% include "./includes/index-devolved-admin-water.html" %}
 
     <h2 class="govuk-heading-m">Before you start</h2>
-    <p>You'll need to give the location of the pollution, either using an online map or by giving a detailed description of the location.</p>
+    <p>You'll need to know:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>where the pollution is</li>
+      <li>when you noticed it</li>
+    </ul>
+    <p>You'll need to give the location of the pollution, either by describing where it is or using the map in the service.</p>
     {% include "./includes/index-personal-details.html" %}
 
-    <div class="govuk-inset-text">Do not use this service to report littering in rivers. <a href="https://www.gov.uk/find-local-council">Contact your local council</a> instead.</div>
+    <div class="govuk-inset-text">You cannot use this service to report rubbish in water. <a href="https://www.gov.uk/find-local-council">Report this your local council</a>.</div>
 
     <!--<p>You can <a href="#">search recent reports</a> to see if the pollution has already been reported.</p>-->
 
@@ -37,8 +48,9 @@
       isStartButton: true
     }) }}
 
+    <h2 class="govuk-heading-m">Report water pollution by phone</h2>
     {% include "./includes/index-other-ways-to-report.html" %}
-
+    {% include "./includes/index-what-happens.html" %}
     {% include "./includes/index-other-incidents.html" %}
 
   </div>

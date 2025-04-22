@@ -10,30 +10,34 @@
   <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-xl">
-      Report a smell from waste management, large industry or farming in England
+      Report a smell from waste sites, industry or farming in England
     </h1>
-    <p>Use this service to tell the Environmen Agency about unpleasant smells from environmentally regulated industries and activities.</p>
+    <p>Use this service to report unpleasant smells from waste processing, large industrial sites and farming activities.</p>
       <p>This includes smells from:</p>
       <ul class="govuk-list govuk-list--bullet">
        <li>rubbish tips</li>
        <li>recycling centres</li>
-       <li>animal farming ('livestock')</li>
-       <li>industrial food processing</li>
+       <li>large industrial sites or factories, such as food processing</li>
+       <li>farming activity, such as rearing pigs or poultry</li>
       </ul>
 
-          {% include "./includes/index-devolved-admin.html" %}
-
+      {% include "./includes/index-devolved-admin-smell.html" %}
+    <h2 class="govuk-heading-m">Report other types of smells</h2>
+    <p>You cannot use this service to report smells from:</p>
+    <ul class="govuk-list govuk-list--bullet">
+     <li>neighbours</li>
+     <li>domestic rubbish</li>
+     <li>small or local businesses such as restaurants.</li>
+    </ul>
+    <p>You'll need to <a href="https://www.gov.uk/find-local-council">contact your local council</a> and ask for their environmental health department.</p>
     <h2 class="govuk-heading-m">Before you start</h2>
 
     <p>You'll need to know:</p>
     <ul class="govuk-list govuk-list--bullet">
-      <li>where the smell is coming from, for example the name of the site or business responsible</li>
-      <li>where you noticed the smell</li>
-      <li>when you noticed the smell</li>
+      <li>where the smell is coming from</li>
+      <li>where you noticed it</li>
+      <li>when you noticed it</li>
     </ul>
-    <div class="govuk-inset-text">
-    Do not use this service to report nuisance smells from your neighbours, domestic rubbish or small local businesses, such as restaurants. <a href="https://www.gov.uk/guidance/nuisance-smells-how-councils-deal-with-complaints">Report these to your local council's environmental health department</a>.
-    </div>
     {% include "./includes/index-personal-details.html" %}
 
     <form class="form" action="smell/smell-source-activity" method="post">
@@ -43,9 +47,9 @@
       isStartButton: true
     }) }}
     </form>
-
+    <h2 class="govuk-heading-m">Report a smell by phone</h2>
     {% include "./includes/index-other-ways-to-report.html" %}
-
+    {% include "./includes/index-what-happens.html" %}
     {% include "./includes/index-other-incidents.html" %}
 
   </div>
