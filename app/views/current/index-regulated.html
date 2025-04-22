@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName="Report a problem with waste management, industry or farming in England" %}
+{% set pageName="Report an environmental problem from waste management, industry or farming in England" %}
 
 {% block content %}
 
@@ -10,7 +10,7 @@
     <h1 class="govuk-heading-xl">
       {{ pageName }}
     </h1>
-    <p>Use this service to tell the Environment Agency about problems coming from environmentally regulated sites or activities.</p>
+    <p>Use this service to tell the Environment Agency about problems from environmentally-regulated sites or activities.</p>
     <p>These include:</p>
     <ul class="govuk-list govuk-list--bullet">
      <li>rubbish tips</li>
@@ -42,39 +42,10 @@
       href: "./regulated-sites/hotsites.html",
       isStartButton: true
     }) }}
-<h2 class="govuk-heading-l">Other environmental issues or reporting by phone</h2>
-<p>You can report the following issues to the Environment Agency over the phone, including:</p>
-  <ul class="govuk-list govuk-list--bullet">
-<li>damage to major rivers or river banks</li>
-<li>dead fish</li>
-<li>flooding or risk of flooding from major rivers or the sea</li>
-<li>people taking water illegally from the environment</li>
-<li>incidents at waste sites</li>
-<li>poaching or illegal fishing</li>
-<li>pollution</li>
-<li>changes in river levels or flow</li>
-</ul>
-<div class="govuk-inset-text">
-<ul class="govuk-list">
-  <li>Environment Agency incident hotline</li>
-  <li>Telephone: 020 7946 0101</li>
-  <li>24 hours</li>
-</ul>
-</div>
-<h2 class="govuk-heading-l">Other incidents</h2>
-<p>Report the following issues directly to your council or utilities company:</p>
-<ul class="govuk-list govuk-list--bullet">
-<li><a href="/report-flooding-burst-water-mains">burst water mains</a></li>
-<li><a href="/report-dangerous-building-structure">dangerous buildings or structures</a></li>
-<li><a href="/report-syringes">discarded syringes</a></li>
-<li>
-<a href="/report-flood-cause">flooding from streams, smaller rivers or other water courses</a></li>
-<li><a href="/report-flytipping">fly-tipping</a></li>
-<li><a href="/report-litter">a litter problem</a></li>
-<li><a href="/report-noise-pollution-to-council">noise</a></li>
-<li><a href="/report-pest-problem">pest nuisances</a></li>
-</ul>
-  </div>
+    <h2 class="govuk-heading-m">Report problems by phone</h2>
+    {% include "./includes/index-other-ways-to-report.html" %}
+    {% include "./includes/index-what-happens.html" %}
+    {% include "./includes/index-other-incidents.html" %}
 
 </div>
 

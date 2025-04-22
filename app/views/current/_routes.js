@@ -222,16 +222,15 @@ router.post('/smells-source-answer', function (req, res) {
   }
 })
 
-router.post('/smell-hotsite-answer', function (req, res) {
+router.post('/hotsite-answer', function (req, res) {
 
   var source = req.session.data['hotsites']
-  var incidenttype = req.session.data['incidentType']
 
   if (source == 'no'){
     res.redirect('smell/smell-source-details')
   }
   else {
-    res.redirect(incidenttype+'/location')
+    res.redirect('incident-type')
   }
 })
 
