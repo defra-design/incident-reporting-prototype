@@ -8,7 +8,7 @@
   <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-xl">
-      Report someone fishing illegally
+      Report illegal fishing in England
     </h1>
     <p>Use this service to report:</p>
 
@@ -18,11 +18,7 @@
       <li>the use of illegal equipment to catch fish, for example fixed lines or nets </li>
       <li>the catching or trapping of protected types of fish</li>
     </ul>
-    {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
-    {{ govukWarningText({
-      text: "Dial 999 if people are using explosives, firearms or other dangerous weapons to catch fish.",
-      iconFallbackText: "Warning"
-    }) }}
+    {% include "./includes/index-devolved-admin-fishing.html" %}
 
     <h2 class="govuk-heading-m">Before you start</h2>
 
