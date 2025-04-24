@@ -84,7 +84,7 @@ router.post('/flood-possibility-answer', function (req, res) {
 
   var floodpossibility = req.session.data['flood-possibility']
 
-  if (floodpossibility == "Yes - it's already overflowing"){
+  if (floodpossibility == "There's already flooding"){
     res.redirect('blockage/flood-risk-danger')
   }
   else if (floodpossibility == "Yes"){
