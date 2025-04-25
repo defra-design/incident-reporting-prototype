@@ -1,0 +1,172 @@
+{% extends "../../layouts/view-main.html" %}
+
+{% set pageName="Environmental problem reports - admin" %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper " id="main-content" role="main">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full-from-desktop">
+        <h1 class="govuk-heading-l"><span class="govuk-caption-xl">Potential incident</span>
+        Water pollution</h1>
+        <h2 class="govuk-heading-l"><span class="govuk-caption-xl">Reported</span>
+        12 October 2023, 2:09pm</h2>
+
+        <div class="govuk-inset-text app-inset-text">
+          {% include "./includes/kbprompt-pollution.html" %}
+        </div>
+
+          {% set nirsRef %}
+          {{ govukInput({
+            id: "nirs-reference",
+            name: "nirs-reference",
+            spellcheck: false,
+            classes: "govuk-!-width-one-third",
+            label: {
+              text: "NIRS reference number"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set noEntry %}
+          {{ govukInput({
+            id: "noEntry",
+            name: "noEntry",
+            spellcheck: false,
+            label: {
+              text: "Reason for not adding to NIRS"
+            }
+          }) }}
+          {% endset -%}
+
+
+        {% include "./includes/viewreport-personaldetails-organisation.html" %}
+        {% include "./includes/viewreport-locationDescription.html" %}
+        {% include "./includes/viewreport-pollution-details.html" %}
+        {% include "./includes/viewreport-timeanddate.html" %}
+
+        {{ govukRadios ({
+          classes: "govuk-radios--inline",
+          name: "nirsEntry",
+          fieldset: {
+            legend: {
+              text: "Added to NIRS?",
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
+        <div id="noNIRS" style="display: none;">
+          <div class="govuk-radios__conditional">
+          {{ govukInput({
+            id: "noEntry",
+            name: "noEntry",
+            spellcheck: false,
+            label: {
+              text: "Reason for not adding to NIRS"
+            }
+          }) }}
+          </div>
+
+          {{ govukButton({
+            text: "Complete",
+            href: "success"
+          }) }}
+
+        </div>
+
+        <div id="yesNIRS" style="display: none;">
+         <div class="govuk-radios__conditional">
+          {{ govukInput({
+            id: "nirs-reference",
+            name: "nirs-reference",
+            spellcheck: false,
+            classes: "govuk-!-width-one-third",
+            label: {
+              text: "NIRS reference number"
+            }
+          }) }}
+         </div>
+          {{ govukButton({
+            text: "Complete",
+            href: "success"
+          }) }}
+       </div>
+
+        <div id="defaultCTA" style="display: block;">
+          {{ govukButton({
+            text: "Complete",
+            href: "success"
+          }) }}
+        </div>
+
+        <p>You will not be able to return to this report once you hit complete.</p>
+        </div>
+        <div class="govuk-!-padding-bottom-3"></div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  let text = document.getElementById('myText').innerHTML;
+  const copyContent = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      console.log('Content copied to clipboard');
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+    }
+  }
+</script>
+
+<!--listeners-->
+
+<script>
+  const checknoNIRS = document.getElementById("nirsEntry")
+  const checkyesNIRS = document.getElementById("nirsEntry-2")
+  window.addEventListener('load', () => {
+    ShowHideMe()
+  })
+  checknoNIRS.addEventListener('change', () => {
+    ShowHideMe()
+  })
+  checkyesNIRS.addEventListener('change', () => {
+    ShowHideMe()
+  })
+  function ShowHideMe() {
+    let noNIRS = document.getElementById("noNIRS");
+    let yesNIRS = document.getElementById("yesNIRS");
+    let defaultCTA = document.getElementById("defaultCTA");
+
+    if(document.getElementById("nirsEntry").checked) {
+      yesNIRS.style.display = "block";
+      noNIRS.style.display = "none";
+      defaultCTA.style.display = "none";
+    }
+    if(document.getElementById("nirsEntry-2").checked) {
+      yesNIRS.style.display = "none";
+      noNIRS.style.display = "block";
+      defaultCTA.style.display = "none";
+    }
+  }
+</script>
+
+{% endblock %}
