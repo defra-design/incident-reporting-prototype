@@ -1,7 +1,9 @@
 {% extends "layouts/main.html" %}
 
+{% set pageName = "What type of problem are you reporting?" %}
+
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -9,59 +11,39 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../other-incident-type-answer" method="post">
+      <form class="form" action="../regulated-incident-answer" method="post">
         {{ govukRadios({
-          name: "other-incident-type",
+          name: "incident-type",
           fieldset: {
             legend: {
-              text: "Are you reporting any of these environmental problems?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
           {
+            value: "smell",
+            text: "A smell"
+          },
+          {
+            value: "noise",
+            text: "Noise"
+          },
+          {
             value: "vermin",
-            text: "Vermin problem, for example rats or flies"
+            text: "Vermin, for example rats or flies"
           },
           {
-            value: "damage",
-            text: "Deliberate damage to nature"
-          },
-          {
-            value: "invasive",
-            text: "An invasive species"
-          },
-          {
-            value: "littering",
-            text: "Litter"
-          },
-          {
-            value: "beach",
-            text: "Pollution on a beach"
-          },
-          {
-            value: "radioactive",
-            text: "Suspected radiation"
-          },
-          {
-            value: "mud",
-            text: "Problem with mud"
-          },
-          {
-            value: "traffic",
-            text: "Road traffic"
-          },
-          {
-            value: "reservoir",
-            text: "A problem in or with a reservoir"
+            value: "dust",
+            text: "Litter, dust or debris"
           },
           {
             divider: "or"
           },
             {
               value: "other",
-              text: "No, it's something else"
+              text: "Something else"
             }
           ]
         }) }}
