@@ -20,7 +20,9 @@
           }
         }) %}
         {% if (not(data['contact-dev']=='Yes')) %}
-        <p>Leave any details blank if you do not want to give them. We will not share any details you give with anyone else.</p>
+
+        <p>You do not have to give any of the below details, but we cannot send you a reference number unless you provide an email address.</p>
+        <p>We will not share your details with anyone else.</p>
         {{ govukInput({
           label: {
             text: "Your name"
@@ -41,9 +43,6 @@
           classes: "govuk-!-width-two-thirds",
           label: {
             text: "Email"
-          },
-          hint: {
-            text: "You must give an email address if you want a reference number for your report"
           }
         }) }}
         {{ govukInput({
