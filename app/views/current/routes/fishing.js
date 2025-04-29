@@ -4,13 +4,59 @@ module.exports = (router) => {
 // fishing-test routes
 // - - - - - - - -
 
+
+router.post('/test-reportreason', function (req, res) {
+    let whyillegal = req.session.data['fish-reportreason']
+    req.session.data.reasonError = [];
+    if (whyillegal === undefined || whyillegal.length == 0) {
+        req.session.data.reasonError.push({
+        text: "Select what illegal activity you want to report",
+        href: "#fish-reportreason",
+        });
+        res.redirect('fishing-test/reportreason')
+    }
+    else if (whyillegal.length == 1 && whyillegal.includes("Fishing without permission")) {
+      res.redirect('outcomes/contactPolice')
+      }
+    else if  (whyillegal.includes("Fishing without a rod licence")){
+      res.redirect('fishing-test/how-do-you-know')
+      }
+    else {
+    res.redirect('fishing-test/location-option')
+    }
+})
+
+router.post('/test-licence', function (req, res) {
+    let howknown = req.session.data['how-known']
+    let whyillegal = req.session.data['fish-reportreason']
+    req.session.data.howknownError = [];
+    if (howknown.length == 0) {
+        req.session.data.howknownError.push({
+        text: "Describe how you know the people do not have a rod licence",
+        href: "#how-known",
+        });
+        res.redirect('fishing-test/how-do-you-know')
+    }
+    else if (whyillegal.includes("Use of illegal fishing equipment")){
+    res.redirect('fishing-test/equipment')
+    }
+    else if (whyillegal.includes("Fishing for protected species")){
+    res.redirect('fishing-test/type-of-fish')
+    }
+    else {
+    res.redirect('fishing-test/location-option')
+    }
+})
+
 router.post('/fishing-test-location-option', function (req, res) {
     let answer = req.session.data['location-method'];
     if (answer == "map"){
         res.redirect("fishing-test/location-map")
-    } else if (answer == "GPS") {
+    }
+    else if (answer == "GPS") {
         res.redirect("fishing-test/location-current")
-    }else if (answer == "desc") {
+    }
+    else if (answer == "desc") {
         res.redirect("fishing-test/location-description")
     }
 })
@@ -46,52 +92,38 @@ router.post('/fishing-when', function (req, res) {
     }
 })
 
-router.post('/test-reportreason', function (req, res) {
-    let whyillegal = req.session.data['fish-reportreason']
-    req.session.data.reasonError = [];
-    if (whyillegal === undefined || whyillegal.length == 0) {
-        req.session.data.reasonError.push({
-        text: "Select what illegal activity you want to report",
-        href: "#fish-reportreason",
-        });
-        res.redirect('fishing-test/reportreason')
+router.post('/test-caughtorkilled', function (req, res) {
+    let fishtaken = req.session.data['fish-taken']
+    if (fishtaken == 'Yes'){
+        res.redirect('fishing-test/number-of-fish')
     }
-    else if (whyillegal.length == 1 && whyillegal.includes("Fishing without permission")) {
-      res.redirect('outcomes/contactPolice')
+    else {
+        res.redirect("contact-details")
+    }
+})
+
+router.post('/test-description-answer', function (req, res) {
+    let description = req.session.data['description']
+    if (description == 'Yes'){
+        res.redirect('fishing-test/description-details')
+    }
+    else {
+      let whyillegal = req.session.data['fish-reportreason']
+      if (whyillegal.includes("Use of illegal fishing equipment")){
+      res.redirect('fishing-test/equipment')
       }
-    else {
-    res.redirect('fishing-test/location-option')
+      else if (whyillegal.includes("Fishing for protected species")){
+      res.redirect('fishing-test/type-of-fish')
+      }
+      else {
+      res.redirect('fishing-test/caughtorkilled')
+      }
     }
 })
 
-router.post('/test-post-location', function (req, res) {
+router.post('/test-description-details-answer', function (req, res) {
     let whyillegal = req.session.data['fish-reportreason']
-    if (whyillegal.includes("Fishing without a rod licence")){
-    res.redirect('fishing-test/how-do-you-know')
-    }
-    else if (whyillegal.includes("Use of illegal fishing equipment")){
-    res.redirect('fishing-test/equipment')
-    }
-    else if (whyillegal.includes("Fishing for protected species")){
-    res.redirect('fishing-test/type-of-fish')
-    }
-    else {
-    res.redirect('fishing-test/caughtorkilled')
-    }
-})
-
-router.post('/test-licence', function (req, res) {
-    let howknown = req.session.data['how-known']
-    let whyillegal = req.session.data['fish-reportreason']
-    req.session.data.howknownError = [];
-    if (howknown.length == 0) {
-        req.session.data.howknownError.push({
-        text: "Describe how you know the people do not have a rod licence",
-        href: "#how-known",
-        });
-        res.redirect('fishing-test/how-do-you-know')
-    }
-    else if (whyillegal.includes("Use of illegal fishing equipment")){
+    if (whyillegal.includes("Use of illegal fishing equipment")){
     res.redirect('fishing-test/equipment')
     }
     else if (whyillegal.includes("Fishing for protected species")){
@@ -133,38 +165,6 @@ router.post('/test-typeoffish', function (req, res) {
     }
     else {
     res.redirect('fishing-test/caughtorkilled')
-    }
-})
-
-router.post('/test-caughtorkilled', function (req, res) {
-    let fishtaken = req.session.data['fish-taken']
-    if (fishtaken == 'Yes'){
-        res.redirect('fishing-test/number-of-fish')
-    }
-    else {
-        res.redirect("contact-details")
-    }
-})
-
-router.post('/test-description-answer', function (req, res) {
-    let description = req.session.data['description']
-    if (description == 'Yes'){
-        res.redirect('fishing-test/description-details')
-    }
-    else {
-      let whyillegal = req.session.data['fish-reportreason']
-      if (whyillegal.includes("Fishing without a rod licence")){
-      res.redirect('fishing-test/how-do-you-know')
-      }
-      else if (whyillegal.includes("Use of illegal fishing equipment")){
-      res.redirect('fishing-test/equipment')
-      }
-      else if (whyillegal.includes("Fishing for protected species")){
-      res.redirect('fishing-test/type-of-fish')
-      }
-      else {
-      res.redirect('fishing-test/caughtorkilled')
-      }
     }
 })
 
