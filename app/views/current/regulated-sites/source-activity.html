@@ -1,7 +1,9 @@
 {% extends "layouts/main.html" %}
 
+{% set pageName = "What type of site is causing the problem?" %}
+
 {% block pageTitle %}
-  Where is the smell coming from – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block content %}
@@ -9,7 +11,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../smell-regulated-answer" method="post">
+      <form class="form" action="../regulated-source-answer" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
@@ -17,7 +19,7 @@
           name: "ea-regulated",
           fieldset: {
             legend: {
-              text: "What type of activity is causing the problem?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

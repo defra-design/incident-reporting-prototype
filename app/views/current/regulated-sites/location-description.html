@@ -1,0 +1,44 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Describe the location" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+    <p>Include any information that will help us find the location.</p>
+    <p>For example:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>nearest town</li>
+      <li>local landmarks</li>
+      <li>nearby road names or paths</li>
+      <li>what3words or map references, if you have them</li>
+    </ul>
+    <form class="form" action="when" method="post">
+
+      {{ govukTextarea({
+        name: "location-description",
+        id: "location-description",
+        rows: "10",
+        label: {
+          text: "Enter location information",
+          classes: "govuk-label--m",
+          isPageHeading: false
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+  </div>
+</div>
+
+
+{% endblock %}

@@ -1,42 +1,54 @@
 module.exports = (router) => {
 
-  router.post('/source-details-answer', function (req, res) {
+  router.post('/regulated-hotsite-answer', function (req, res) {
 
-    var response = req.session.data['smell-details']
+    var source = req.session.data['hotsites']
+
+    if (source == 'no'){
+      res.redirect('regulated-sites/source-activity')
+    }
+    else {
+      res.redirect('regulated-sites/incident-type')
+    }
+  })
+
+  router.post('/regulated-source-answer', function (req, res) {
+
+    var response = req.session.data['ea-regulated']
     var incidenttype = req.session.data['incidentType']
 
     if (response == 'no'){
       res.redirect('outcomes/la_smell_unknownsource')
     }
     else {
-      res.redirect(incidenttype+'/location')
+      res.redirect('regulated-sites/source-details')
     }
   })
 
-  router.post('/source-answer', function (req, res) {
+  router.post('/regulated-source-details-answer', function (req, res) {
 
-    var source = req.session.data['smell-source']
-    var incidenttype = req.session.data['incidentType']
+    var response = req.session.data['source-details']
 
-    if (source == 'no'){
-      res.redirect('outcomes/la_smell_unknownsource')
+    if (response == 'no'){
+      res.redirect('regulated-sites/call-us')
     }
     else {
-      res.redirect(incidenttype+'/smell-description')
+      res.redirect('regulated-sites/incident-type')
     }
   })
 
-  router.post('/hotsite-answer', function (req, res) {
+  router.post('/regulated-incident-answer', function (req, res) {
 
-    var source = req.session.data['hotsites']
+    var response = req.session.data['incident-type']
 
-    if (source == 'no'){
-      res.redirect('before-you-start/source-activity')
+    if (response == 'other'){
+      res.redirect('regulated-sites/call-us')
     }
     else {
-      res.redirect('before-you-start/incident-type')
+      res.redirect('regulated-sites/location-option')
     }
   })
+
 
   router.post('/regulated-answer', function (req, res) {
 
@@ -52,7 +64,20 @@ module.exports = (router) => {
       res.redirect('outcomes/contact-local-council')
     }
     else {
-      res.redirect('before-you-start/source-details')
+      res.redirect('regulated-sites/source-details')
+    }
+  })
+
+  router.post('/source-answer', function (req, res) {
+
+    var source = req.session.data['smell-source']
+    var incidenttype = req.session.data['incidentType']
+
+    if (source == 'no'){
+      res.redirect('outcomes/la_smell_unknownsource')
+    }
+    else {
+      res.redirect(incidenttype+'/smell-description')
     }
   })
 
