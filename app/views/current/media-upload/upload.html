@@ -4,7 +4,7 @@
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Upload photos or videos of the problem" %}
+{% set pageName = "Add an image" %}
 
 {% block content %}
 
@@ -15,25 +15,31 @@
 
       <h1 class="govuk-heading-l">{{pageName}}</h1>
 
+      <p class="govuk-body">You must add photos one at a time, up to a total of 5.</p>
+
+      <p class="govuk-body">The photo must be:</p>
+
       <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
         <li>
-          Maximum of 3 images or 1 video
+          in JPG or PNG format
         </li>
         <li>
-          The file size must not be more than 1MB
+          smaller than 10MB
         </li>
         <li>
-          Jpeg, tiff, gif, png or bmp file types
+          should not include any person
         </li>
       </ul>
+      
+      {% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
 
       {{ govukFileUpload({
         id: "file-upload-1",
         name: "fileUpload1",
         label: {
-          text: "Upload a file",
-          classes: "govuk-fieldset__legend--m"
-        }
+          text: "Upload a file"
+        },
+        javascript: true
       }) }}
 
       {{ govukButton({

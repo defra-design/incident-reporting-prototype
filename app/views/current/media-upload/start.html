@@ -1,0 +1,24 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Do you want to upload any images or videos of the problem?" %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Media upload</h1>
+
+    <p class="govuk-body"><a href="test" class="govuk-link">Report sent</a></p>
+    <p class="govuk-body"><a href="test" class="govuk-link">Email</a></p>
+    <p class="govuk-body"><a href="upload" class="govuk-link">Add images to your report</a></p>
+    <p class="govuk-body"><a href="test" class="govuk-link">Report viewer</a></p>
+
+    </div>
+  </div>
+
+{% endblock %}
