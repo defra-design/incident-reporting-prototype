@@ -1,7 +1,7 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  {{ serviceName }} – upload images sign in
+  {{ serviceName }} – upload photos sign in
 {% endblock %}
 
 {% block content %}
@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        Add images
+        Add photos
       </h1>
         <form class="form" action="home" method="post">
         {% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}

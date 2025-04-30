@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  {{ serviceName }} – upload images sign in
+  {{ serviceName }} – upload photos sign in
 {% endblock %}
 
 {% block content %}
@@ -11,8 +11,8 @@
       <h1 class="govuk-heading-l">
         Sign in
       </h1>
-      <p>This service if for people who have reported a problem to the Environment Agency to upload images and videos.</p>
-      <p>If you do not have an email asking you to upload images then you cannot use this service - <a href="../../browse.html">report a problem in your environment on GOV.UK</a>.</p>
+      <p>This service if for people who have reported a problem to the Environment Agency to upload photos and videos.</p>
+      <p>If you do not have an email asking you to upload photos then you cannot use this service - <a href="../../browse.html">report a problem in your environment on GOV.UK</a>.</p>
       <p>
         <form class="form" action="add" method="post">
         {% from "govuk/components/input/macro.njk" import govukInput %}
