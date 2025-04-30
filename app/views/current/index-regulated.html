@@ -37,11 +37,16 @@
     <div class="govuk-inset-text">
     Do not use this service to report problems coming from your neighbours, domestic rubbish or local businesses, such as restaurants. <a href="https://www.gov.uk/guidance/statutory-nuisances-how-councils-deal-with-complaints">Report these to your local council's environmental health department</a>.
     </div>
+
+    <form class="form" action="regulated-sites/hotsites" method="post">
+    <input type="hidden" id="incidentType" name="incidentType" value="smell">
     {{ govukButton({
       text: "Start now",
-      href: "./regulated-sites/hotsites.html",
       isStartButton: true
     }) }}
+    </form>
+
+    <input type="hidden" id="incidentType" name="incidentType" value="regulated-sites">
     <h2 class="govuk-heading-m">Report problems by phone</h2>
     {% include "./includes/index-other-ways-to-report.html" %}
     {% include "./includes/index-what-happens.html" %}

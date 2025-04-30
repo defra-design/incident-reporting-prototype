@@ -268,9 +268,38 @@ router.post('/aquaticlife-answer', function (req, res) {
 })
 
 
+//time and date
 
+router.post('/date-and-time-next', function (req, res) {
+    let when = req.session.data['when'];
 
-
+    if (req.session.data['recent-time'])
+      {
+        let incidentype = req.session.data['incident-type'];
+        if ((incidentype == "noise") || (incidentype == "vermin") || (incidentype == "dust") )
+          {
+          res.redirect("regulated-sites/recurring")
+        }
+        else {
+          res.redirect("date-and-time/next-question")
+        }
+      }
+    else if (when == "Earlier today" || when == "Yesterday"){
+        res.redirect("date-and-time/time")
+    }
+    else if (when == "Before yesterday") {
+        res.redirect("date-and-time/date")
+    } else {
+        let incidentype = req.session.data['incident-type'];
+        if ((incidentype == "noise") || (incidentype == "vermin") || (incidentype == "dust") )
+          {
+          res.redirect("regulated-sites/recurring")
+        }
+        else {
+          res.redirect("date-and-time/next-question")
+        }
+    }
+})
 
 // Universal
 
@@ -354,7 +383,7 @@ router.post('/location-home-or-away', function (req, res) {
       res.redirect(incidenttype+'/'+risk+'/location-address')
     }
   }
-  else {
+  else if (incidenttype == "smell"){
     if (check == "no"){
       res.redirect(incidenttype+'/location-option')
     }
@@ -362,9 +391,15 @@ router.post('/location-home-or-away', function (req, res) {
       res.redirect('address-lookup/address-search')
     }
   }
+  else {
+    if (check == "no"){
+      res.redirect('location/location-option')
+    }
+    else {
+      res.redirect('location/address-search')
+    }
+  }
 })
-
-// Location
 
 router.post('/location-option-answer', function (req, res) {
 

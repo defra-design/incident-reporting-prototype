@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/main.html" %}
 
 {% set pageName = "Describe the location" %}
 
@@ -19,7 +19,7 @@
       <li>nearby road names or paths</li>
       <li>what3words or map references, if you have them</li>
     </ul>
-    <form class="form" action="when" method="post">
+    <form class="form" action="../date-and-time/when" method="post">
 
       {{ govukTextarea({
         name: "location-description",

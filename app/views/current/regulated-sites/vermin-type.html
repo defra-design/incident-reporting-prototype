@@ -1,0 +1,84 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "What type of vermin or pests?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if data.verminError > [] %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: data.equipmentError
+        }) }}
+      {% endif %}
+
+      <form class="form" action="home" method="post">
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-vermin",
+            name: "other-vermin",
+            value: data["other-vermin"],
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details of the vermin"
+            }
+          }) }}
+          {% endset -%}
+
+        {{ govukRadios({
+          name: "vermin-type",
+          id: "vermin-type",
+          values: data["vermin-type"],
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          errorMessage: {
+              text: "Select the type of vermin or pests"
+            } if data.equipmentError > [],
+          items: [
+            {
+              value: "rats",
+              text: "Rats"
+            },
+            {
+              value: "flies",
+              text: "Flies"
+            },
+            {
+              value: "gulls",
+              text: "Sea gulls"
+            },
+            {
+              value: "Something else",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            }
+          ]
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+    </div>
+  </div>
+
+{% endblock %}

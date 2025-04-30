@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/main.html" %}
 
 {% set pageName="How do you want to tell us where you've experienced the problem?" %}
 
@@ -53,6 +53,9 @@
                     text: "Describe the location"
                   }
                 ]
+              }) }}
+              {{ govukButton({
+                text: "Continue"
               }) }}
 
             </form>
