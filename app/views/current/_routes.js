@@ -1,9 +1,31 @@
-//
-// For guidance on how to create routes see:
-// https://prototype-kit.service.gov.uk/docs/create-routes
-//
 const express = require('express')
 const router = express.Router()
+
+
+// Media upload route
+  const multer = require('multer')
+  const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+      cb(null, 'app/assets/uploads/')
+    },
+    filename: function (req, file, cb) {
+      cb(null, file.originalname)
+    }
+  })
+  const upload = multer({storage: storage})
+  
+  router.post('/media-upload/upload', upload.single('fileUpload'), function (req, res) {
+      console.log(req.file)
+      console.log("test!")
+      
+      
+      req.session.data.fileName = req.file.filename
+      
+      console.log(req.file.fileName)
+
+      res.redirect('check');
+  })
+
 
 
 // incident specific routes
@@ -12,7 +34,7 @@ require("./routes/waterpollution")(router);
 require("./routes/regulated-activity")(router);
 require("./routes/blockage")(router);
 require("./routes/date-and-time")(router);
-require("./routes/media-upload")(router);
+// require("./routes/media-upload")(router);
 require("./routes/location")(router);
 
 
