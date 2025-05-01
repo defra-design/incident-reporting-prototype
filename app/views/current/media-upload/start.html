@@ -11,12 +11,19 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-xl">Media upload</h1>
+    <h1 class="govuk-heading-xl">Add photos to your report of water pollution</h1>
 
-    <p class="govuk-body"><a href="test" class="govuk-link">Report sent</a></p>
-    <p class="govuk-body"><a href="test" class="govuk-link">Email</a></p>
-    <p class="govuk-body"><a href="upload" class="govuk-link">Add photos to your report</a></p>
-    <p class="govuk-body"><a href="test" class="govuk-link">Report viewer</a></p>
+    <p class="govuk-heading-s">Reported – 2:48pm on Wednesday 30th April 2025<br><br>Location – Long Dean, SN14 7EX</p><br>
+
+    <p class="govuk-body">You can add up to 5 photos.</p>
+
+    <p class="govuk-body">You can only add in 1 session, then the link will expire.</p>
+    <br>
+    {{ govukButton({
+      text: "Start now",
+      href: "upload",
+      isStartButton: true
+    }) }}
 
     </div>
   </div>
