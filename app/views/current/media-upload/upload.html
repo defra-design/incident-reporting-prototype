@@ -11,8 +11,6 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="check" method="post">
-
       <h1 class="govuk-heading-l">{{pageName}}</h1>
 
       <p class="govuk-body">You must add photos one at a time, up to a total of 5.</p>
@@ -31,19 +29,19 @@
         </li>
       </ul>
       
-      {% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
+      <form method="post" novalidate enctype="multipart/form-data">
 
       {{ govukFileUpload({
-        id: "file-upload-1",
-        name: "fileUpload1",
+        id: "fileUpload",
+        name: "fileUpload",
         label: {
-          text: "Upload a file"
+          text: "Upload a photo"
         },
         javascript: true
       }) }}
 
       {{ govukButton({
-        text: "Continue"
+        text: "Save and continue"
       }) }}
 
       </form>

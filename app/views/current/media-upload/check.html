@@ -8,8 +8,8 @@
 
 {% block content %}
 
-{% set locationMap %}
-<img src="/public/images/sewage.png" alt="" width="100%">
+{% set uploadedPhoto %}
+<img src="public/uploads/{{data['fileName']}}" alt="" width="100%">
 {% endset %}
 
 <div class="govuk-grid-row">
@@ -26,11 +26,11 @@
         rows: [
           {
             key: {
-              text: "7265520.png",
+              text: "filename.png",
               classes: "vertical-align-top"
             },
             value: {
-              html: locationMap
+              html: uploadedPhoto
             },
             actions: {
               classes: "vertical-align-top",

@@ -1,12 +1,25 @@
 module.exports = (router) => {
 
-    router.post('/images', function (req, res) {
-    let photos = req.session.data['image-upload'];
-    if (images == "Yes"){
-        res.redirect("media-upload/upload")
-    } else {
-        res.redirect("media-upload/next-question")
-    }
+    const multer = require('multer')
+    const storage = multer.diskStorage({
+      destination: function (req, file, cb) {
+        cb(null, 'app/assets/uploads/')
+      },
+      filename: function (req, file, cb) {
+        cb(null, file.originalname)
+      }
+    })
+    const upload = multer({storage: storage})
+    
+    
+    // Add your routes here
+    router.post('/upload', upload.single('fileUpload'), function (req, res) {
+    
+       console.log(req.file)
+    
+       req.session.data.fileName = req.file.filename
+    
+        res.redirect('media-upload/check');
     })
 
 };

@@ -8,10 +8,6 @@
 
 {% block content %}
 
-{% set locationMap %}
-<img src="/public/images/sewage.png" alt="" width="100%">
-{% endset %}
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
@@ -21,12 +17,11 @@
 
     <p class="govuk-body">You have added 2 photos.</p><br>
 
+    <p class="govuk-body"><a href="upload" class="govuk-link govuk-link--no-visited-state">Add another photo</a></p><br>
 
-      <p class="govuk-body"><a href="upload" class="govuk-link govuk-link--no-visited-state">Add another photo</a></p><br>
-
-      {{ govukButton({
-        text: "Send photos"
-      }) }}
+    {{ govukButton({
+      text: "Send photos"
+    }) }}
 
     </form>
 
