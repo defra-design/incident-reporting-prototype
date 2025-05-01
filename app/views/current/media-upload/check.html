@@ -15,7 +15,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <form class="form" action="success" method="post">
+    <form class="form" action="confirm" method="post">
 
     <h1 class="govuk-heading-l">{{pageName}}</h1>
 
@@ -37,7 +37,7 @@
               items: [
                 {
                   href: "/current/water-pollution/select-location-method",
-                  text: "Change",
+                  text: "Remove",
                   visuallyHiddenText: "Location"
                 }
               ]
@@ -51,7 +51,7 @@
       <p class="govuk-body"><a href="upload" class="govuk-link govuk-link--no-visited-state">Add another photo</a></p><br>
 
       {{ govukButton({
-        text: "Send photos"
+        text: "Continue"
       }) }}
 
     </form>

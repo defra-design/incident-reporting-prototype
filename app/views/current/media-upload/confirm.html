@@ -1,0 +1,36 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Send photos" %}
+
+{% block content %}
+
+{% set locationMap %}
+<img src="/public/images/sewage.png" alt="" width="100%">
+{% endset %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form class="form" action="success" method="post">
+
+    <h1 class="govuk-heading-l">{{pageName}}</h1>
+
+    <p class="govuk-body">You have added 2 photos.</p><br>
+
+
+      <p class="govuk-body"><a href="upload" class="govuk-link govuk-link--no-visited-state">Add another photo</a></p><br>
+
+      {{ govukButton({
+        text: "Send photos"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
