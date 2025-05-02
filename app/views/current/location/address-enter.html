@@ -1,6 +1,10 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/main.html" %}
 
+{% if (data['home']=='home') %}
+{% set pageName = "Enter your address" %}
+{% else %}
 {% set pageName = "Enter address" %}
+{% endif %}
 
 {% block pageTitle %}
   {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
@@ -11,7 +15,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <h1 class="govuk-heading-l">{{pageName}}</h1>
-    <form class="form" action="#" method="post">
+    <form class="form" action="../location-exit" method="post">
 
       {{ govukInput({
         label: {
@@ -62,7 +66,6 @@
 
     {{ govukButton({
       text: "Continue",
-      href: "next-question.html",
       isStartButton: false
     }) }}
     </form>

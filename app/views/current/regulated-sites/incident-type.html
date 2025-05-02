@@ -13,7 +13,7 @@
 
       <form class="form" action="../regulated-incident-answer" method="post">
         {{ govukRadios({
-          name: "incident-type",
+          name: "regulated-incident-type",
           fieldset: {
             legend: {
               text: pageName,
@@ -36,7 +36,15 @@
           },
           {
             value: "dust",
-            text: "Litter, dust or debris"
+            text: "Dust"
+          },
+          {
+            value: "mud",
+            text: "Mud"
+          },
+          {
+            value: "litter or debris",
+            text: "Litter"
           },
           {
             divider: "or"

@@ -14,16 +14,21 @@ module.exports = (router) => {
 
   router.post('/regulated-source-answer', function (req, res) {
 
-    var response = req.session.data['ea-regulated']
-    var incidenttype = req.session.data['incidentType']
+    var amenity = req.session.data['ea-regulated']
 
-    if (response == 'no'){
-      res.redirect('outcomes/la_smell_unknownsource')
+    if (amenity == 'neighbour' || amenity == 'local' || amenity == 'rubbish') {
+      // Send user to next page
+      res.redirect('outcomes/la_smell_localsource')
+    }
+    else if (amenity == 'unknown'){
+      // Send user to next page
+      res.redirect('outcomes/call-us')
     }
     else {
       res.redirect('regulated-sites/source-details')
     }
   })
+
 
   router.post('/regulated-source-details-answer', function (req, res) {
 
@@ -39,7 +44,7 @@ module.exports = (router) => {
 
   router.post('/regulated-incident-answer', function (req, res) {
 
-    var response = req.session.data['incident-type']
+    var response = req.session.data['regulated-incident-type']
 
     if (response == 'other'){
       res.redirect('regulated-sites/call-us')
@@ -51,40 +56,37 @@ module.exports = (router) => {
       res.redirect('regulated-sites/vermin-type')
     }
     else {
-      res.redirect('regulated-sites/home')
+      res.redirect('regulated-sites/description')
     }
   })
 
+  router.post('/regulated-recurring-answer', function (req, res) {
 
-  router.post('/regulated-answer', function (req, res) {
+    var recurrence = req.session.data['recurring']
 
-    var amenity = req.session.data['ea-regulated']
-    var incidenttype = req.session.data['incidentType']
-
-    if (amenity == 'neighbour' || amenity == 'local' || amenity == 'rubbish') {
-      // Send user to next page
-      res.redirect('outcomes/la_smell_localsource')
-    }
-    else if (amenity == 'unknown'){
-      // Send user to next page
-      res.redirect('outcomes/contact-local-council')
+    if (recurrence == 'no')
+    {
+      res.redirect('regulated-sites/effect-on-daily-life')
     }
     else {
-      res.redirect('regulated-sites/source-details')
+      res.redirect('regulated-sites/time-of-day')
     }
   })
 
-  router.post('/source-answer', function (req, res) {
+  router.post('/regulated-recurring-answer', function (req, res) {
 
-    var source = req.session.data['smell-source']
-    var incidenttype = req.session.data['incidentType']
+    var incidenttype = req.session.data['regulated-incident-type']
 
-    if (source == 'no'){
-      res.redirect('outcomes/la_smell_unknownsource')
+    if (incidenttype == 'dust' || incidenttype == 'mud' || incidenttype == 'litter' || incidenttype == 'noise')
+    {
+      // Send user to next page
+      res.redirect('regulated-sites/description-'+incidenttype)
     }
     else {
-      res.redirect(incidenttype+'/smell-description')
+      res.redirect('regulated-sites/effect-on-daily-life')
     }
   })
+
+
 
 };

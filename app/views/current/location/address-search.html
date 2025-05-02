@@ -1,6 +1,10 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/main.html" %}
 
+{% if (data['home']=='home') %}
+{% set pageName = "Find your address" %}
+{% else %}
 {% set pageName = "Find an address" %}
+{% endif %}
 
 {% block pageTitle %}
   {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit

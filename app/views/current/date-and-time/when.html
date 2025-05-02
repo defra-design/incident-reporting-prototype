@@ -1,5 +1,9 @@
 {% extends "layouts/main.html" %}
+{% if (data['incidentType']=='regulated') %}
+{% set pageName = "When did you most recently notice the problem here?" %}
+{% else %}
 {% set pageName = "When did you notice this?" %}
+{% endif %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
@@ -10,12 +14,14 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        {% if (data['incident-type']=='vermin') %}
-        When did you most recently notice {{ data['vermin-type']}} here?
+        {% if (data['regulated-incident-type']=='vermin') %}
+        When did you most recently see {{ data['vermin-type']}} here?
         {% elseif (data['incident-type']=='smell') %}
-        When did you most recently notice the {{ data['incident-type']}} here?
+        When did you most recently notice the {{ data['regulated-incident-type']}} here?
+        {% elseif (data['incident-type']=='noise') %}
+        When did you most recently notice the {{ data['regulated-incident-type']}} here?
         {% else %}
-        When did you notice this?
+        {{pageName}}
         {% endif %}
       </h1>
 

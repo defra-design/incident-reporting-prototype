@@ -1,0 +1,129 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName = "How does this affect your daily life?" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data.dailylifeError > [] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: data.dailylifeError
+      }) }}
+    {% endif %}
+
+    <form class="form" action="../contact-details" method="post">
+
+      {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+      {% from "govuk/components/input/macro.njk" import govukInput %}
+
+      {% set otherHtmlPutoff %}
+      {{ govukInput({
+        id: "other-daily-life-impact",
+        name: "other-daily-life-impact",
+        classes: "govuk-!-width-two-third",
+        label: {
+          text: "Give details about what you put off doing"
+        }
+      }) }}
+      {% endset -%}
+
+      {% set otherHtmlEvent %}
+      {{ govukInput({
+        id: "other-daily-life-impact",
+        name: "other-daily-life-impact",
+        classes: "govuk-!-width-two-third",
+        label: {
+          text: "Give details about the event"
+        }
+      }) }}
+      {% endset -%}
+
+      {% set otherHtml %}
+      {{ govukInput({
+        id: "other-daily-life-impact",
+        name: "other-daily-life-impact",
+        classes: "govuk-!-width-two-third",
+        label: {
+          text: "Give details about what happened"
+        }
+      }) }}
+      {% endset -%}
+
+        {{ govukCheckboxes({
+          classes: "govuk-checkboxes",
+          name: "dailylife",
+          id: "dailylife",
+          values: data["daily-life"],
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            },
+            hint: {
+              html: "Include anything that could help us deal with the problem, including the impact on you or others."
+            }
+          },
+          items: [
+          {
+            value: "leave",
+            text: "Leave the area"
+          },
+          {
+            value: "windows",
+            text: "Keep windows or doors closed"
+          },
+          {
+            value: "goingoutside",
+            text: "Avoid using parts of your property, for example your garden"
+          },
+            {
+              value: "goingelsewhere",
+              text: "Put off doing something, for example going to the shops",
+              conditional: {
+                  html: otherHtmlPutoff
+                  }
+            },
+            {
+              value: "cancel-event",
+              text: "Cancel or not attend an event",
+              conditional: {
+                  html: otherHtmlEvent
+                  }
+            },
+            {
+              value: "other",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "noimpact",
+              text: "None of these",
+              behaviour: "exclusive"
+            }
+
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

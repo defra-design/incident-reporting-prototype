@@ -1,28 +1,28 @@
 {% extends "../layouts/main.html" %}
 
-{% set pageName = "Are you experiencing the problem at home" %}
+{% set pageName = "Is the problem at home" %}
 
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        {% if (data['incident-type']=='vermin') %}
-        Have you seen the {{ data['vermin-type']}} at your home?
-        {% elseif (data['incident-type']=='noise') %}
-        Are you experiencing the {{ data['incident-type']}} at your home?
+        {% if (data['regulated-incident-type']=='vermin') %}
+        Are the {{ data['vermin-type']}} causing a problem at your home?
+        {% elseif (data['regulated-incident-type']=='noise') %}
+        Are you experiencing the {{ data['regulated-incident-type']}} at your home?
         {% else %}
-        {{ pageName }}
+        Is the {{ data['regulated-incident-type']}} causing a problem at your home?
         {% endif %}
       </h1>
       <form class="form" action="../location-home-or-away" method="post">
-        <!-- set incidentType in case skips the first page -->
+        <!-- set incidentType in case skips the first page before sending to a shared feature -->
         <input type="hidden" id="incidentType" name="incidentType" value="regulated">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
         {{ govukRadios({
           classes: "govuk-radios",
-          name: "location-home-or-away",
+          name: "at-home",
           items: [
             {
               value: "Yes",

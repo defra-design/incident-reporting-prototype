@@ -1,0 +1,53 @@
+{% extends "../layouts/main.html" %}
+
+{% if (data['regulated-incident-type']=='dust') %}
+{% set pageName = "Can you describe the dust?" %}
+{% elseif (data['regulated-incident-type']=='litter') %}
+{% set pageName = "Can you describe the litter or debris?" %}
+{% elseif (data['regulated-incident-type']=='mud') %}
+{% set pageName = "Can you describe the mud?" %}
+{% elseif (data['regulated-incident-type']=='noise') %}
+{% set pageName = "Can you describe the noise?" %}
+{% elseif (data['regulated-incident-type']=='litter') %}
+{% set pageName = "Can you describe the noise?" %}
+{% else %}
+{% set pageName = "Can you describe the problem?" %}
+{% endif %}
+
+
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="home" method="post">
+        {{ govukTextarea({
+          id: "problem-description",
+          name: "problem-description",
+          value: data["problem-description"],
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: pageName,
+            classes: "govuk-label--l",
+            isPageHeading: true
+          }
+        }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

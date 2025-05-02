@@ -264,19 +264,20 @@ router.post('/aquaticlife-answer', function (req, res) {
 })
 
 
-//time and date
+//SHARED FEATURE date-and-time
 
 router.post('/date-and-time-next', function (req, res) {
     let when = req.session.data['when'];
 
-    if (req.session.data['recent-time'])
+    if (req.session.data['recent-time'] || req.session.data['time-of-day'])
       {
-        let incidentype = req.session.data['incident-type'];
-        if ((incidentype == "noise") || (incidentype == "vermin") || (incidentype == "dust") )
+        let incidentype = req.session.data['incidentType'];
+        if (incidentype == "regulated")
           {
           res.redirect("regulated-sites/recurring")
         }
-        else {
+        else
+          {
           res.redirect("date-and-time/next-question")
         }
       }
@@ -285,15 +286,52 @@ router.post('/date-and-time-next', function (req, res) {
     }
     else if (when == "Before yesterday") {
         res.redirect("date-and-time/date")
-    } else {
-        let incidentype = req.session.data['incident-type'];
-        if ((incidentype == "noise") || (incidentype == "vermin") || (incidentype == "dust") )
+    }
+    else {
+        let incidentype = req.session.data['incidentType'];
+        if (incidentype == "regulated")
           {
           res.redirect("regulated-sites/recurring")
         }
         else {
           res.redirect("date-and-time/next-question")
         }
+    }
+})
+
+//SHARED FEATURE location
+
+router.post('/location-option-answer', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var check = req.session.data['location-method']
+
+
+    if (check == "map"){
+      res.redirect(incidenttype+'/location-map')
+    }
+    else if (check == "GPS"){
+      res.redirect(incidenttype+'/location-current')
+    }
+    else if (check == "address"){
+      res.redirect(incidenttype+'/location-address')
+    }
+    else {
+      res.redirect(incidenttype+'/location-description')
+    }
+})
+
+router.post('/location-exit', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var check = req.session.data['location-method']
+
+
+    if (req.session.data['incidentType']){
+      res.redirect('date-and-time/when')
+    }
+    else {
+      res.redirect('location/next-question')
     }
 })
 
@@ -370,7 +408,7 @@ router.post('/location-home-or-away', function (req, res) {
 
   var incidenttype = req.session.data['incidentType']
   var risk = req.session.data['flood-or-risk']
-  var check = req.session.data['location-home-or-away']
+  var check = req.session.data['at-home']
   if (incidenttype == "flooding"){
     if (check == "no"){
       res.redirect(incidenttype+'/'+risk+'/location-option')
@@ -397,39 +435,8 @@ router.post('/location-home-or-away', function (req, res) {
   }
 })
 
-router.post('/location-option-answer', function (req, res) {
-
-  var incidenttype = req.session.data['incidentType']
-  var check = req.session.data['location-method']
 
 
-    if (check == "map"){
-      res.redirect(incidenttype+'/location-map')
-    }
-    else if (check == "GPS"){
-      res.redirect(incidenttype+'/location-current')
-    }
-    else if (check == "address"){
-      res.redirect(incidenttype+'/location-address')
-    }
-    else {
-      res.redirect(incidenttype+'/location-description')
-    }
-})
-
-router.post('/location-home-or-away', function (req, res) {
-
-  var incidenttype = req.session.data['incidentType']
-  var risk = req.session.data['flood-or-risk']
-  var check = req.session.data['location-home-or-away']
-
-  if (check == "no"){
-    res.redirect(incidenttype+'/'+risk+'/location-map-or-desc')
-  }
-  else {
-    res.redirect(incidenttype+'/'+risk+'/location-address')
-  }
-})
 
 router.post('/check-answers-routing', function (req, res) {
 

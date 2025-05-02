@@ -1,6 +1,10 @@
 {% extends "layouts/main.html" %}
 
+{% if (data['home']=='home') %}
+{% set pageName = "Confirm your address" %}
+{% else %}
 {% set pageName = "Confirm address" %}
+{% endif %}
 
 {% block pageTitle %}
   {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
@@ -15,10 +19,11 @@
 html: data['address-selection']+" Washington Street<br>Worcester<br>"+data['searchPostcode']
 }) }}
 
+<form class="form" action="../location-exit" method="post">
 {{ govukButton({
-text: "Use this address",
-href: "next-question.html"
+text: "Use this address"
 }) }}
+</form>
 
 <p class="govuk-body"><a href="address-result" class="govuk-link">Choose a different address</a></p>
 <p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link">Enter address manually</a></p>
