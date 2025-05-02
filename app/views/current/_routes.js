@@ -11,6 +11,7 @@ require("./routes/date-and-time")(router);
 require("./routes/media-upload")(router);
 require("./routes/location")(router);
 
+// ALL INCIDENTS - one service for all incidents
 
 router.post('/incident-type-answer', function (req, res) {
 
@@ -32,8 +33,6 @@ router.post('/incident-type-answer', function (req, res) {
     res.redirect(incidenttype+'/location-map-or-desc')
   }
 })
-
-// ALL INCIDENTS
 
 router.post('/other-incident-type-answer', function (req, res) {
 
@@ -125,20 +124,7 @@ router.post('/vermin-source-answer', function (req, res) {
   }
 })
 
-// Contact details
-
-router.post('/anonymous-answer', function (req, res) {
-
-  var anonymous = req.session.data['anonymous']
-
-  if (anonymous == "no"){
-    // Send user to next page
-    res.redirect('updates')
-  }
-  else {
-    res.redirect('outcomes/success')
-  }
-})
+// SHARED FEATURE Contact details
 
 router.post('/contact-details-answer', function (req, res) {
 
@@ -172,12 +158,7 @@ router.post('/contact-answer', function (req, res) {
 })
 
 
-
-
-// optional - exit loop to whether in EA remit
-
-
-// SMELL REMIT
+// SMELL IF IN REMIT
 
 router.post('/smell-source-answer', function (req, res) {
 
@@ -248,55 +229,37 @@ router.post('/smell-regulated-answer', function (req, res) {
   }
 })
 
+// Location - if at home
 
-// Water quality
+router.post('/location-home-or-away', function (req, res) {
 
-router.post('/aquaticlife-answer', function (req, res) {
-
-  var deadfish = req.session.data['deadfish']
-
-  if (deadfish == 'no'){
-    res.redirect('contact')
-  }
-  else {
-    res.redirect("water-pollution/impact/aquaticlife02")
-  }
-})
-
-
-//SHARED FEATURE date-and-time
-
-router.post('/date-and-time-next', function (req, res) {
-    let when = req.session.data['when'];
-
-    if (req.session.data['recent-time'] || req.session.data['time-of-day'])
-      {
-        let incidentype = req.session.data['incidentType'];
-        if (incidentype == "regulated")
-          {
-          res.redirect("regulated-sites/recurring")
-        }
-        else
-          {
-          res.redirect("date-and-time/next-question")
-        }
-      }
-    else if (when == "Earlier today" || when == "Yesterday"){
-        res.redirect("date-and-time/time")
-    }
-    else if (when == "Before yesterday") {
-        res.redirect("date-and-time/date")
+  var incidenttype = req.session.data['incidentType']
+  var risk = req.session.data['flood-or-risk']
+  var check = req.session.data['at-home']
+  if (incidenttype == "flooding"){
+    if (check == "no"){
+      res.redirect(incidenttype+'/'+risk+'/location-option')
     }
     else {
-        let incidentype = req.session.data['incidentType'];
-        if (incidentype == "regulated")
-          {
-          res.redirect("regulated-sites/recurring")
-        }
-        else {
-          res.redirect("date-and-time/next-question")
-        }
+      res.redirect(incidenttype+'/'+risk+'/location-address')
     }
+  }
+  else if (incidenttype == "smell"){
+    if (check == "no"){
+      res.redirect(incidenttype+'/location-option')
+    }
+    else {
+      res.redirect('address-lookup/address-search')
+    }
+  }
+  else {
+    if (check == "no"){
+      res.redirect('location/location-option')
+    }
+    else {
+      res.redirect('location/address-search')
+    }
+  }
 })
 
 //SHARED FEATURE location
@@ -402,38 +365,7 @@ router.post('/recurring-answer', function (req, res) {
   }
 })
 
-// Location
 
-router.post('/location-home-or-away', function (req, res) {
-
-  var incidenttype = req.session.data['incidentType']
-  var risk = req.session.data['flood-or-risk']
-  var check = req.session.data['at-home']
-  if (incidenttype == "flooding"){
-    if (check == "no"){
-      res.redirect(incidenttype+'/'+risk+'/location-option')
-    }
-    else {
-      res.redirect(incidenttype+'/'+risk+'/location-address')
-    }
-  }
-  else if (incidenttype == "smell"){
-    if (check == "no"){
-      res.redirect(incidenttype+'/location-option')
-    }
-    else {
-      res.redirect('address-lookup/address-search')
-    }
-  }
-  else {
-    if (check == "no"){
-      res.redirect('location/location-option')
-    }
-    else {
-      res.redirect('location/address-search')
-    }
-  }
-})
 
 
 

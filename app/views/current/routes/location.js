@@ -27,10 +27,27 @@ router.post('/location-current-confirm', function (req, res) {
     else if (GPSLocationCheck == "edit")
       {
         res.redirect("location/location-map-showGPS")
-      } 
+      }
     else {
         res.redirect("location/next-question")
-      } 
-      })
+      }
+})
+
+router.post('/location-end', function (req, res) {
+    let GPSLocationCheck = req.session.data['GPS-location-check']
+
+    var incidenttype = req.session.data['incidentType']
+    if (GPSLocationCheck == "wrong")
+      {
+        res.redirect("location/location-option")
+      }
+    else if (GPSLocationCheck == "edit")
+      {
+        res.redirect("location/location-map-showGPS")
+      }
+    else {
+        res.redirect("location/next-question")
+      }
+})
 
 };
