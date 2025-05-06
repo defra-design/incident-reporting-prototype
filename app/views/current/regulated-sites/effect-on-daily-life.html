@@ -1,6 +1,6 @@
 {% extends "../layouts/main.html" %}
 
-{% set pageName = "How does this affect your daily life?" %}
+{% set pageName = "Did you have to do any of the following because of the problem?" %}
 
 {% block pageTitle %}
   {{ pageName }} – {{ serviceName }} – GOV.UK
@@ -66,15 +66,12 @@
               text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
-            },
-            hint: {
-              html: "Include anything that could help us deal with the problem, including the impact on you or others."
             }
           },
           items: [
           {
             value: "leave",
-            text: "Leave the area"
+            text: "Leave or avoid the area"
           },
           {
             value: "windows",
