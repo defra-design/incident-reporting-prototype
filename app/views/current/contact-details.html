@@ -10,7 +10,7 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="contact-details-answer" method="post">
+      <form class="form" action="images-and-video" method="post">
         {% from "govuk/components/fieldset/macro.njk" import govukFieldset %}
         {% call govukFieldset({
           legend: {
@@ -20,12 +20,16 @@
           }
         }) %}
         {% if (not(data['contact-dev']=='Yes')) %}
-
-        <p>You do not have to give any of these details to use this service.</p>
-        <p>We can only send confirmation of your report and a reference number if you give an email address.</p>
+        <p>We will only use your details to:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>email you a confirmation of your report and a reference number</li>
+          <li>ask for more information about your report if needed</li>
+        </ul>
+        <p>We will not share your personal details with anyone else.</p>
+        <p>You can leave any details blank if you want to.</p>
         {{ govukInput({
           label: {
-            text: "Your name"
+            text: "Your name (optional)"
           },
           id: "full-name",
           name: "full-name",
@@ -42,7 +46,7 @@
           spellcheck: false,
           classes: "govuk-!-width-two-thirds",
           label: {
-            text: "Email"
+            text: "Email (optional)"
           }
         }) }}
         {{ govukInput({
@@ -53,7 +57,7 @@
           autocomplete: "tel",
           classes: "govuk-!-width-two-thirds",
           label: {
-            text: "Phone"
+            text: "Phone (optional)"
           }
         }) }}
         {% else %}

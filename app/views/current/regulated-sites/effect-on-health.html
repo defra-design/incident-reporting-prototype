@@ -1,0 +1,92 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Has the problem caused any health issues?" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../regulated-effect-on-health-answer" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-symptoms",
+            name: "other-symptoms",
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details about the health problem (optional)"
+            }
+          }) }}
+          {% endset -%}
+
+          {{ govukCheckboxes ({
+            classes: "govuk-checkboxes",
+            name: "health-issues",
+            id: "health-issues",
+            values: data["health-issues"],
+            fieldset: {
+              legend: {
+                text: pageName,
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              },
+              hint: {
+                html: "Include anything that could help us deal with the problem, including the impact on you or others."
+              }
+            },
+            items: [
+            {
+              value: "Headache",
+              text: "Headache"
+            },
+            {
+              value: "Watering eyes",
+              text: "Watering eyes"
+            },
+              {
+                value: "Sickness or nausea",
+                text: "Sickness or nausea"
+              },
+              {
+                value: "Mental health issues",
+                text: "Mental health issues, for example stress"
+              },
+              {
+                value: "Vomiting",
+                text: "Vomiting"
+              },
+              {
+                value: "other",
+                text: "Something else or you'd prefer not to say",
+                conditional: {
+                    html: otherHtml
+                    }
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "None",
+                text: "None of these",
+                behaviour: "exclusive"
+              }
+            ]
+          }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

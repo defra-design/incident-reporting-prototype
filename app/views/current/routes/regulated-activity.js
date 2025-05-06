@@ -87,6 +87,19 @@ module.exports = (router) => {
     }
   })
 
+  router.post('/regulated-effect-on-health-answer', function (req, res) {
+
+    var check = req.session.data['health-issues']
+    if (!(check)){
+      res.redirect('contact-details')
+    }
+    else if (check.includes("None")){
+      res.redirect('contact-details')
+    }
+    else {
+      res.redirect('regulated-sites/medical-help')
+    }
+  })
 
 
 };
