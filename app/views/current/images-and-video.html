@@ -4,7 +4,7 @@
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Do you want to add photos or videos to your report?" %}
+{% set pageName = "Do you want to add any photos to your report?" %}
 
 {% block content %}
 
@@ -15,13 +15,13 @@
         {% if data['contact-by-email'] %}
 
           {% set contactHtml %}
-            <p>We will send a message to <strong>{{ data['contact-by-email']}}</strong> with details on where to send these, if we need them.</p>
+            <p>We will send a message to <strong>{{ data['contact-by-email']}}</strong> with instructions on how to add photos, after you send your report.</p>
           {% endset -%}
 
         {% else %}
 
           {% set contactHtml %}
-            <p>We need your email to send you instructions on how to share photos and videos, after you send your report.</p>
+            <p>We need your email to send you instructions on how to add photos, after you send your report.</p>
             {{ govukInput({
               id: "contact-by-email",
               name: "contact-by-email",

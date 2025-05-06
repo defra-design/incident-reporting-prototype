@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Has the problem caused any health issues?" %}
+{% set pageName = "Has the problem caused any of the following health issues?" %}
 
 {% block pageTitle %}
   {{ pageName }} – {{ serviceName }} – GOV.UK
@@ -21,7 +21,7 @@
             name: "other-symptoms",
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details about the health problem (optional)"
+              text: "Give details about the health issue (optional)"
             }
           }) }}
           {% endset -%}

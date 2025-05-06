@@ -16,9 +16,9 @@
       <h1 class="govuk-heading-l">
         {% if (data['regulated-incident-type']=='vermin') %}
         When did you most recently see {{ data['vermin-type']}} here?
-        {% elseif (data['incident-type']=='smell') %}
+        {% elseif (data['regulated-incident-type']=='smell') %}
         When did you most recently notice the {{ data['regulated-incident-type']}} here?
-        {% elseif (data['incident-type']=='noise') %}
+        {% elseif (data['regulated-incident-type']=='noise') %}
         When did you most recently notice the {{ data['regulated-incident-type']}} here?
         {% else %}
         {{pageName}}
