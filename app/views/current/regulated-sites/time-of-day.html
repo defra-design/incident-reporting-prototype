@@ -1,6 +1,6 @@
 {% extends "../layouts/main.html" %}
 
-{% set pageName = "Are there particular times of day when you notice the problem?" %}
+{% set pageName = "Are there particular times of day when you notice the problem is worse?" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
@@ -10,7 +10,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../contact-details" method="post">
+      <form class="form" action="effect-on-daily-life" method="post">
         {{ govukCheckboxes({
           classes: "govuk-radios",
           name: "recurring-time-of-day",

@@ -1,0 +1,342 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Check your answers" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set locationMap %}
+<img src="/public/images/map-CYA.png" alt="" width="100%">
+{% endset %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds-from-desktop">
+
+      <h1 class="govuk-heading-l">
+        {{ pageName }}
+      </h1>
+
+      {% set dateYesterday %}
+      {{ "today" | duration(-1, "days") | govukDate }}
+      {% endset -%}
+
+      {% set dateToday %}
+      {{ "today" | govukDateTime }}
+      {% endset -%}
+
+      {# Your details #}
+      {% include "../check-answers/personal-details.html" %}
+
+      {# Location of incident #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Location</h2>
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
+        rows: [
+
+          {
+            key: {
+              text: "Name of river"
+            },
+            value: {
+              text: data["river-name"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "rivername",
+                  text: "Change",
+                  visuallyHiddenText: "Name of river"
+                }
+              ]
+            }
+          } if (data["river-name"]),
+          {
+            key: {
+              text: "Name of river"
+            },
+            value: {
+              text: "Not known"
+            },
+            actions: {
+              items: [
+                {
+                  href: "watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Name of river"
+                }
+              ]
+            }
+          } if (data["know-name"]=="No"),
+          {
+            key: {
+              text: "Map location",
+              classes: "vertical-align-top"
+            },
+            value: {
+              html: locationMap
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "../blockage/location-option",
+                  text: "Change",
+                  visuallyHiddenText: "Location"
+                }
+              ]
+            }
+          } if data['location-method'] == "map",
+          {
+            key: {
+              text: "Location",
+              classes: "vertical-align-top"
+            },
+            value: {
+              text: data["location-description"]
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "location-description",
+                  text: "Change",
+                  visuallyHiddenText: "Location"
+                }
+              ]
+            }
+          } if data["location-description"]
+        ]
+      }) }}
+
+
+      {# About the incident #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the blockage</h2>
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-6",
+        rows: [
+        {
+          key: {
+            text: "What's blocking the river?"
+          },
+          value: {
+            html: data["block-cause"]
+          },
+          actions: {
+            items: [
+              {
+                href: "cause",
+                text: "Change",
+                visuallyHiddenText: "What's causing the blockage?"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Do you know who's responsible?"
+          },
+          value: {
+            html: data["blockage-source"] +":&nbsp;&quot;"+ data["source-details"]+"&quot;"
+          },
+          actions: {
+            items: [
+              {
+                href: "cause",
+                text: "Change",
+                visuallyHiddenText: "Who's responsible?"
+              }
+            ]
+          }
+        } if data["source-details"],
+        {
+          key: {
+            text: "Do you know who's responsible for the blockage?"
+          },
+          value: {
+            html: data["blockage-source"]
+          },
+          actions: {
+            items: [
+              {
+                href: "cause",
+                text: "Change",
+                visuallyHiddenText: "Who's responsible?"
+              }
+            ]
+          }
+        } if data['blockage-source'] == "No",
+        {
+          key: {
+            text: "Does it look like the river will overflow?"
+          },
+          value: {
+            html: data["flood-possibility"]
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-possibility",
+                text: "Change",
+                visuallyHiddenText: "Risk of flooding"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "How soon do you think the river will overflow if the blockage is not removed?"
+          },
+          value: {
+            html: data["flood-imminence"]
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-imminence",
+                text: "Change",
+                visuallyHiddenText: "Time until flooding"
+              }
+            ]
+          }
+        } if data['flood-imminence'],
+        {
+          key: {
+            text: "What is at risk from any flooding?"
+          },
+          value: {
+            html: data["flood-danger"]
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-risk-danger",
+                text: "Change",
+                visuallyHiddenText: "What is at risk from flooding"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "When did you see this?"
+          },
+          value: {
+            text: dateToday
+          },
+          actions: {
+            items: [
+              {
+                href: "when",
+                text: "Change",
+                visuallyHiddenText: "When did you see this happen"
+              }
+            ]
+          }
+        } if data["when"] == "Now",
+
+          {
+            key: {
+              text: "When did you see this?"
+            },
+            value: {
+              text: "Yesterday at " + data["yesterday-time"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "when",
+                  text: "Change",
+                  visuallyHiddenText: "When did you see this happen"
+                }
+              ]
+            }
+          } if data["when"] == "Yesterday",
+
+          {
+            key: {
+              text: "When did you see this happen?"
+            },
+            value: {
+              text: "Before " + dateYesterday
+            },
+            actions: {
+              items: [
+                {
+                  href: "when",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if data["when"] == "Before then",
+
+          {
+            key: {
+              text: "When did you see this happen?"
+            },
+            value: {
+              text: "Not known"
+            },
+            actions: {
+              items: [
+                {
+                  href: "when",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if data["when"] == "Not known",
+          {
+            key: {
+              text: "Is there anything else you'd like to add?"
+            },
+            value: {
+              text: data["otherInfo"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "other-information",
+                  text: "Change",
+                  visuallyHiddenText: "anything else"
+                }
+              ]
+            }
+          } if data["otherInfo"],
+
+                    {
+            key: {
+              text: "Is there anything else you'd like to add?"
+            },
+            value: {
+              text: "No"
+            },
+            actions: {
+              items: [
+                {
+                  href: "other-information",
+                  text: "Change",
+                  visuallyHiddenText: "anything else"
+                }
+              ]
+            }
+          } if not data["otherInfo"]
+
+        ]
+      }) }}
+
+
+      <form action="/current/outcomes/success" method="post" novalidate>
+
+      {{ govukButton({
+        text: "Finish and send report"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

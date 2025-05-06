@@ -31,6 +31,10 @@
         <form class="form" action="blockage/CYA" method="post">
       {% endif %}
 
+      {% if data.incidentType == "regulated" %}
+        <form class="form" action="blockage/CYA" method="post">
+      {% endif %}
+
       {{ govukTextarea({
         name: "otherInfo",
         id: "otherInfo",
