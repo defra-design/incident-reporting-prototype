@@ -12,21 +12,26 @@ module.exports = (router) => {
   })
   // Initialize Multer with the storage configuration
   const upload = multer({storage: storage})
-
-  // Create an empty array for the files
-    let uploadedFiles = [
-    ]
   
   // Upload the file
   router.post('/media-upload/upload', upload.single('fileUpload'), function (req, res) {
-    // console.log(req.session.data.fileName)
     
+  console.log("boo")
+
+    // Create array for the files
+    if (!req.session.data.uploadedFiles) {
+      req.session.data.uploadedFiles = [];
+    }
+
     // push the new file into the array
-    uploadedFiles.push(req.session.data.file)
-    console.log(uploadedFiles.length)
+    req.session.data.uploadedFiles.push(req.session.data.file)
+    console.log(req.session.data.uploadedFiles.length)
     
-    // overwrite the previous file???
+    
+    // overwrite the previous file
     req.session.data.fileName = req.file.filename
+    console.log(req.file)
+    
 
     res.redirect('check');
   })
