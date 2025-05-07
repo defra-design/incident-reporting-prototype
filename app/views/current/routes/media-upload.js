@@ -15,7 +15,6 @@ module.exports = (router) => {
   
   // Upload the file
   router.post('/media-upload/upload', upload.single('fileUpload'), function (req, res) {
-    console.log("boo")
     console.log(req.file)
 
     // 1. Create array for the files
@@ -27,6 +26,17 @@ module.exports = (router) => {
     req.session.data.uploadedFiles.push(req.file)
 
     res.redirect('check');
+  })
+
+
+  // Delete the file
+  router.get('/media-upload/:filename/removeimage', function (req, res) {
+    
+    // delete the correct file
+    let fileNameToBeDeleted = req.params.filename
+    console.log("remove – " + fileNameToBeDeleted)
+
+    res.redirect('/');
   })
 
 };
