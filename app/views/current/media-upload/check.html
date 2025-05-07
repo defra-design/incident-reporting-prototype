@@ -17,8 +17,8 @@
 
     {% for photo in data.uploadedFiles %}
 
-    {% set uploadedPhoto %}
-    <img src="/public/uploads/{{data['fileName']}}" alt="" width="100%">
+    {% set image %}
+    <img src=/public/uploads/{{photo.filename}} alt="" width="100%">
     {% endset %}
 
     {{ govukSummaryList({
@@ -26,11 +26,11 @@
         rows: [
           {
             key: {
-              text: data['fileName'],
+              text: photo.filename,
               classes: "vertical-align-top"
             },
             value: {
-              html: uploadedPhoto | safe
+              html: image | safe
             },
             actions: {
               classes: "vertical-align-top",
