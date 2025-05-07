@@ -28,10 +28,9 @@ module.exports = (router) => {
     console.log(req.session.data.uploadedFiles.length)
     
     
-    // overwrite the previous file
     req.session.data.fileName = req.file.filename
-    console.log(req.file)
-    
+    console.log(req.file.fileName)
+    // delete req.session.data.file;
 
     res.redirect('check');
   })

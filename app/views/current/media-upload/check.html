@@ -8,19 +8,18 @@
 
 {% block content %}
 
-{% set uploadedPhoto %}
-<img src="/public/uploads/{{data['fileName']}}" alt="" width="100%">
-{% endset %}
-
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+  <h1 class="govuk-heading-l">{{pageName}}</h1>
+    <p class="govuk-body">You can add 4 more photos.</p><br>
     <form class="form" action="confirm" method="post">
 
-    <h1 class="govuk-heading-l">{{pageName}}</h1>
+    {% for photo in data.uploadedFiles %}
 
-    <p class="govuk-body">You can add 4 more photos.</p><br>
+    {% set uploadedPhoto %}
+    <img src="/public/uploads/{{data['fileName']}}" alt="" width="100%">
+    {% endset %}
 
     {{ govukSummaryList({
         classes: "govuk-!-margin-bottom-0",
@@ -46,6 +45,7 @@
           }
           ]
         }) }}
+      {% endfor %}
 
       <br>
 
