@@ -36,7 +36,11 @@ module.exports = (router) => {
     let fileNameToBeDeleted = req.params.filename
     console.log("remove – " + fileNameToBeDeleted)
 
-    res.redirect('/');
+    // find the file in uploadedFiles and delete the object which has a matching file name
+    let uploadedFiles = req.session.data.uploadedFiles
+    uploadedFiles.pop(uploadedFiles.fileNameToBeDeleted)
+
+    res.redirect('/current/media-upload/check');
   })
 
 };
