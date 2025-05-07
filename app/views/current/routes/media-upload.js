@@ -25,6 +25,9 @@ module.exports = (router) => {
     // 2. push the new file into the array
     req.session.data.uploadedFiles.push(req.file)
 
+    // Counter
+    req.session.data.numUploaded = req.session.data.uploadedFiles.length
+    req.session.data.numAvailable = 5 - req.session.data.uploadedFiles.length
     res.redirect('check');
   })
 
@@ -44,6 +47,9 @@ module.exports = (router) => {
     console.log("Index: " + index); 
     uploadedFiles.splice(index,1);
 
+    // Counter
+    req.session.data.numUploaded = req.session.data.uploadedFiles.length
+    req.session.data.numAvailable = 5 - req.session.data.uploadedFiles.length
     res.redirect('/current/media-upload/check');
   })
 
