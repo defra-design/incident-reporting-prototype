@@ -32,13 +32,17 @@ module.exports = (router) => {
   // Delete the file
   router.get('/media-upload/:filename/removeimage', function (req, res) {
     
-    // delete the correct file
+    // get the file to be deleted
     let fileNameToBeDeleted = req.params.filename
-    console.log("remove – " + fileNameToBeDeleted)
+    console.log("filename to be deleted: " + fileNameToBeDeleted)
 
-    // find the file in uploadedFiles and delete the object which has a matching file name
+    // get all the files
     let uploadedFiles = req.session.data.uploadedFiles
-    uploadedFiles.pop(uploadedFiles.fileNameToBeDeleted)
+
+    // remove file
+    const index = uploadedFiles.findIndex(key => key.filename === fileNameToBeDeleted);
+    console.log("Index: " + index); 
+    uploadedFiles.splice(index,1);
 
     res.redirect('/current/media-upload/check');
   })
