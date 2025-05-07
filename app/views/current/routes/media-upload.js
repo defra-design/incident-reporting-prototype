@@ -15,25 +15,33 @@ module.exports = (router) => {
   
   // Upload the file
   router.post('/media-upload/upload', upload.single('fileUpload'), function (req, res) {
-    
-  console.log("boo")
+    console.log("boo")
+    console.log(req.file)
+    // {
+    //   fieldname: 'fileUpload',
+    //   originalname: 'baby-bear.jpg',
+    //   encoding: '7bit',
+    //   mimetype: 'image/jpeg',
+    //   destination: 'app/assets/uploads/',
+    //   filename: 'baby-bear.jpg',
+    //   path: 'app/assets/uploads/baby-bear.jpg',
+    //   size: 66217
+    // }
 
-    // Create array for the files
+    // 1. Create array for the files
     if (!req.session.data.uploadedFiles) {
       req.session.data.uploadedFiles = [];
     }
+    
+    // 2. push the new file into the array
+    req.session.data.uploadedFiles.push(req.file)
 
-    // push the new file into the array
-    req.session.data.uploadedFiles.push(req.session.data.file)
-    console.log(req.session.data.uploadedFiles.length)
     
     
-    req.session.data.fileName = req.file.filename
-    console.log(req.file.fileName)
-    // delete req.session.data.file;
+    // req.session.data.fileName = req.file.filename
+    // console.log(req.session.data.uploadedFiles.length)
 
     res.redirect('check');
   })
 
 };
-
