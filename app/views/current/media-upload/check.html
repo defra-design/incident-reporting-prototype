@@ -12,10 +12,10 @@
   <div class="govuk-grid-column-two-thirds">
 
   <h1 class="govuk-heading-l">{{pageName}}</h1>
-    <p class="govuk-body">You can add 4 more photos.</p><br>
+    <p class="govuk-body">You can add {{data.numAvailable}} more photos.</p><br>
     <form class="form" action="confirm" method="post">
 
-    {% for photo in data.uploadedFiles %}
+    {% for photo in data.uploadedFiles | reverse %}
 
     {% set image %}
     <img src=/public/uploads/{{photo.filename}} alt="" width="100%">
@@ -36,7 +36,7 @@
               classes: "vertical-align-top",
               items: [
                 {
-                  href: "upload",
+                  href: photo.filename + "/removeimage/",
                   text: "Remove",
                   visuallyHiddenText: "Location"
                 }
