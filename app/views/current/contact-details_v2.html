@@ -20,12 +20,12 @@
           }
         }) %}
 
-        <p>We will only use your details to:</p>
+        <p>We will only use your email and phone number to:</p>
         <ul class="govuk-list govuk-list--bullet">
-          <li>email you a confirmation of your report and a reference number</li>
+          <li>email your report confirmation and reference</li>
           <li>ask for more information about your report if needed</li>
         </ul>
-        <p>You do not have to give any details. We will not share any details you do give with anyone else.</p>
+        <p>You do not have to give any details you do not want to. We will not share any details you do give with anyone else.</p>
         {{ govukInput({
           label: {
             text: "Your name (optional)"
@@ -46,6 +46,9 @@
           classes: "govuk-!-width-two-thirds",
           label: {
             text: "Email (optional)"
+          },
+          hint: {
+            text: "You will not get a reference number if you leave email blank"
           }
         }) }}
         {{ govukInput({
