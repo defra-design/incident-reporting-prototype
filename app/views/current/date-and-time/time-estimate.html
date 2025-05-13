@@ -12,102 +12,41 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
     <!--update routes if including new time and date in testing-->
-    <form class="form" action="../date-and-time-next" method="post">
+        {% if data.recenttimeError > [] %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: data.recenttimeError
+        }) }}
+      {% endif %}
+    <h1 class="govuk-heading-l">
+      {{pageName}}
+    </h1>
 
-      {% set morningTimeHtml %}
-        {{ govukInput({
-          label: {
-            text: "Time (optional)"
-          },
-          hint: {
+    <p class="govuk-body govuk-!-margin-bottom-6">
+    If you do not know the exact time, enter a rough or estimated time.
+    </p>
+
+    <form action="../recent-time-next" method="post" novalidate>
+
+    {{ govukInput({
+        id: "recent-time",
+        name: "recent-time",
+        label: {
+          text: "Time",
+          isPageHeading: false,
+          classes: "govuk-label--m govuk-!-margin-bottom-1"
+        },
+        classes: "govuk-input--width-5 govuk-!-margin-bottom-0",
+        hint: {
           text: "For example, 2.30pm"
         },
-          classes: "govuk-input--width-5",
-          value: data["morning-time"],
-          id: "morning-time",
-          name: "morning-time"
-        }) }}
-      {% endset -%}
-
-      {% set afternoonTimeHtml %}
-        {{ govukInput({
-          label: {
-            text: "Time (optional)"
-          },
-          hint: {
-          text: "For example, 2.30pm"
-        },
-          classes: "govuk-input--width-5",
-          value: data["afternoon-time"],
-          id: "afternoon-time",
-          name: "afternoon-time"
-        }) }}
-      {% endset -%}
-
-      {% set eveningTimeHtml %}
-        {{ govukInput({
-          label: {
-            text: "Time (optional)"
-          },
-          hint: {
-          text: "For example, 2.30pm"
-        },
-          classes: "govuk-input--width-5",
-          value: data["evening-time"],
-          id: "evening-time",
-          name: "evening-time"
-        }) }}
-      {% endset -%}
-
-      {{ govukRadios({
-        classes: "govuk-radios",
-        name: "time-of-day",
-        fieldset: {
-          legend: {
-            text: pageName,
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
-          }
-        },
-        value: data["time-of-day"],
-        items: [
-          {
-            value: "Morning",
-            text: "Morning",
-            conditional: {
-                html: morningTimeHtml
-                }
-          },
-          {
-            value: "Afternoon",
-            text: "Afternoon",
-            conditional: {
-                html: afternoonTimeHtml
-                }
-          },
-          {
-            value: "Evening",
-            text: "Evening",
-            conditional: {
-                html: eveningTimeHtml
-                }
-          },
-          {
-            divider: "or"
-          },
-          {
-            value: "Not known",
-            text: "You do not know"
-          }
-        ]
+        value: data["recent-time"]
       }) }}
 
       {{ govukButton({
         text: "Continue"
       }) }}
-
-      </form>
-
+    </form>
     </div>
   </div>
 
