@@ -14,19 +14,7 @@ module.exports = (router) => {
 router.post('/date-and-time-next', function (req, res) {
     let when = req.session.data['when']
     let recenttime = req.session.data['recent-time']
-    if (req.session.data['recent-time'] || req.session.data['time-of-day'])
-      {
-        let incidentype = req.session.data['incidentType']
-        if (incidentype == "regulated")
-          {
-          res.redirect("regulated-sites/recurring")
-        }
-        else
-          {
-          res.redirect("date-and-time/next-question")
-        }
-      }
-    else if (when == "Earlier today" || when == "Yesterday"){
+    if (when == "Earlier today" || when == "Yesterday"){
         res.redirect("date-and-time/time")
     }
     else if (when == "Before yesterday") {
@@ -38,13 +26,21 @@ router.post('/date-and-time-next', function (req, res) {
           {
           res.redirect("regulated-sites/recurring")
         }
+        else if (incidentype == "smell")
+          {
+          res.redirect("smell/smell-strength")
+        }
+        else if (incidentype == "water-pollution")
+          {
+          res.redirect("water-pollution/substance")
+        }
         else {
           res.redirect("date-and-time/next-question")
         }
     }
 })
 
-router.post('/recent-time-next', function (req, res) {
+router.post('/time-next', function (req, res) {
     let recenttime = req.session.data['recent-time']
     req.session.data.recenttimeError = [];
     if (recenttime === undefined || recenttime.length == 0) {
@@ -59,6 +55,14 @@ router.post('/recent-time-next', function (req, res) {
         if (incidentype == "regulated")
           {
           res.redirect("regulated-sites/recurring")
+        }
+        else if (incidentype == "smell")
+          {
+          res.redirect("smell/current")
+        }
+        else if (incidentype == "water-pollution")
+          {
+          res.redirect("water-pollution/substance")
         }
         else
           {

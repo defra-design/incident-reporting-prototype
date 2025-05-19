@@ -1,8 +1,12 @@
 {% extends "layouts/main.html" %}
 {% if (data['incidentType']=='regulated') %}
-{% set pageName = "When did you most recently notice the problem here?" %}
+  {% set pageName = "When did you most recently notice the problem here?" %}
+{% elseif (data['incidentType']=='smell') %}
+  {% set pageName = "When did you first notice the smell, on this occasion?" %}
+{% elseif (data['incidentType']=='water-pollution') %}
+  {% set pageName = "When did you see the pollution?" %}
 {% else %}
-{% set pageName = "When did you notice this?" %}
+  {% set pageName = "When did you notice this?" %}
 {% endif %}
 
 {% block pageTitle %}

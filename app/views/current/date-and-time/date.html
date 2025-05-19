@@ -1,6 +1,10 @@
 {% extends "layouts/main.html" %}
 
+{% if (data['incidentType']=='smell') %}
+{% set pageName = "What date did the smell start?" %}
+{% else %}
 {% set pageName = "What date?" %}
+{% endif %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
@@ -11,7 +15,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-    <form action="time-estimate" method="post" novalidate>
+    <form action="time" method="post" novalidate>
 
     {{ govukDateInput({
       id: "date-of-incident",

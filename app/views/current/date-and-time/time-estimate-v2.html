@@ -12,7 +12,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
     <!--update routes if including new time and date in testing-->
-    <form class="form" action="../date-and-time-next" method="post">
+    <form class="form" action="../time-next" method="post">
 
       {% set morningTimeHtml %}
         {{ govukInput({
@@ -20,7 +20,7 @@
             text: "Time (optional)"
           },
           hint: {
-          text: "For example, 2.30pm"
+          text: "For example, 11:35am"
         },
           classes: "govuk-input--width-5",
           value: data["morning-time"],
@@ -35,7 +35,7 @@
             text: "Time (optional)"
           },
           hint: {
-          text: "For example, 2.30pm"
+          text: "For example, 2.35pm"
         },
           classes: "govuk-input--width-5",
           value: data["afternoon-time"],
@@ -50,7 +50,7 @@
             text: "Time (optional)"
           },
           hint: {
-          text: "For example, 2.30pm"
+          text: "For example, 9.35pm"
         },
           classes: "govuk-input--width-5",
           value: data["evening-time"],

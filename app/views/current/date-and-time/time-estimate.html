@@ -1,6 +1,10 @@
 {% extends "layouts/main.html" %}
 
+{% if (data['incidentType']=='smell') %}
 {% set pageName = "What time?" %}
+{% else %}
+{% set pageName = "What time?" %}
+{% endif %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
@@ -26,7 +30,7 @@
     If you do not know the exact time, enter a rough or estimated time.
     </p>
 
-    <form action="../recent-time-next" method="post" novalidate>
+    <form action="../time-next" method="post" novalidate>
 
     {{ govukInput({
         id: "recent-time",
@@ -38,7 +42,7 @@
         },
         classes: "govuk-input--width-5 govuk-!-margin-bottom-0",
         hint: {
-          text: "For example, 2.30pm"
+          text: "For example, 11:35am or 2:35pm"
         },
         value: data["recent-time"]
       }) }}
