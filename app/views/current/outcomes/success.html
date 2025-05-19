@@ -35,16 +35,13 @@
         <li>pass details of the problem to local teams or other organisations</li>
       </ul>
       <!-- conditional if the user has given some contact details -->
-      {% if data['contact-by-email'] %}
-      <p>Check your email for:</p>
+      <p>If you gave an email address, check your email for:</p>
       <ul class="govuk-list govuk-list--bullet">
         <li>confirmation of your report and a reference number</li>
         <li>instructions for how to add photos to your report</li>
       </ul>
-      <p>We will only contact you if we need more information about the problem - you do not need to call us.</p>
-      {% elseif data['contact-by-phone'] %}
-      <p>We will only contact you if we need more information about the problem - you do not need to call us.</p>
-      {% endif %}
+      <p>Otherwise, we will only contact you if we need more information about the problem - you do not need to call us.</p>
+
       {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
             {{ govukInsetText({
               text: "The Environment Agency incident hotline cannot give updates on your report."
