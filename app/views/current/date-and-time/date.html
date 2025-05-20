@@ -1,7 +1,9 @@
 {% extends "layouts/main.html" %}
 
 {% if (data['incidentType']=='smell') %}
-{% set pageName = "What date did the smell start?" %}
+{% set pageName = "What date did the smell start, on this occasion?" %}
+{% elseif (data['incidentType']=='water-pollution') %}
+  {% set pageName = "What date did you see the pollution?" %}
 {% else %}
 {% set pageName = "What date?" %}
 {% endif %}
