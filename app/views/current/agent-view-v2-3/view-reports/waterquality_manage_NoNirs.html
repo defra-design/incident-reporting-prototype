@@ -1,0 +1,232 @@
+{% extends "../../layouts/manage-main.html" %}
+
+{% set pageName="Environmental problem reports - admin" %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper " id="main-content" role="main">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full-from-desktop">
+        <h1 class="govuk-heading-l"><span class="govuk-caption-xl">Potential incident</span>
+        Water pollution</h1>
+        <h2 class="govuk-heading-l"><span class="govuk-caption-xl">Reported</span>
+        12 October 2023, 2:09pm</h2>
+        {% if data.nirsEntryError > [] %}
+          {{ govukErrorSummary({
+            titleText: "There is a problem",
+            errorList: data.nirsEntryError
+          }) }}
+        {% endif %}
+
+        <div class="govuk-inset-text app-inset-text">
+
+          <h2 class="govuk-heading-m">What to do</h2>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>Use the location information to find and add a national grid reference if missing.</li>
+            <li>Send the report to NIRS, if it needs to be recorded as an incident according to the knowledge base.</li>
+            <li>Categorise the incident, or mark as "No category" if you cannot categorise it.</li>
+            <li>If you do not think you should record the incident in NIRS, select "No" and explain why.</li>
+          </ul>
+          <p><a href="https://defra.sharepoint.com/teams/Team3360/SitePages/ICS-Knowledge-Base.aspx" target="_new">Open the knowledge base</a>.</p>
+        </div>
+        <form class="form" action="../../manage-report-routing" method="post">
+          {% set NGRinput %}
+          {{ govukInput({
+            id: "ngr",
+            name: "ngr",
+            value: data.ngr,
+            spellcheck: false,
+            classes: "govuk-!-width-one-half"
+          }) }}
+          {% endset -%}
+
+          {% set noEntry %}
+          {{ govukRadios({
+            name: "category",
+            fieldset: {
+              legend: {
+                text: "Incident category",
+                classes: "govuk-fieldset__legend--m"
+              }
+            },
+            value: data.category,
+            items: [
+              {
+                value: "Category 1",
+                text: "Not in geographic area, for example in Scotland"
+              },
+              {
+                value: "Category 2",
+                text: "Source of problem not a regulated activity"
+              },
+              {
+                value: "Category 3",
+                text: "Local council responsibility"
+              },
+              {
+                value: "Something else",
+                text: "Something else"
+              }
+            ]
+          }) }}
+          {{ govukInput({
+            id: "noEntry",
+            name: "noEntry",
+            spellcheck: false,
+            label: {
+              text: "Reason for not adding to NIRS"
+            }
+          }) }}
+          {% endset -%}
+
+        {% include "./includes/managereport-personaldetails.html" %}
+        {% include "./includes/managereport-location-no-ngr.html" %}
+        {% include "./includes/managereport-pollution-details.html" %}
+        {% include "./includes/managereport-timeanddate.html" %}
+
+        {{ govukRadios ({
+          classes: "govuk-radios--inline",
+          name: "nirsEntry",
+          fieldset: {
+            legend: {
+              text: "Send to NIRS?",
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          errorMessage: {
+              text: "Select 'yes' if you want to send the report to NIRS"
+            } if data.nirsEntryError > [],
+          value: data.nirsEntry,
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+        <div id="noNIRS" style="display: none;">
+          <div class="govuk-radios__conditional">
+          {{ govukInput({
+            id: "noEntry",
+            classes: "govuk-!-width-two-thirds",
+            name: "noEntry",
+            spellcheck: false,
+            label: {
+              text: "Reason for not adding to NIRS"
+            }
+          }) }}
+          </div>
+        </div>
+        <div id="yesNIRS" style="display: none;">
+          <div class="govuk-radios__conditional">
+          {{ govukRadios({
+            name: "category",
+            fieldset: {
+              legend: {
+                text: "Incident category",
+                classes: "govuk-fieldset__legend--m"
+              }
+            },
+            value: data.category,
+            items: [
+              {
+                value: "Category 1",
+                text: "Category 1 – Major"
+              },
+              {
+                value: "Category 2",
+                text: "Category 2 – Significant"
+              },
+              {
+                value: "Category 3",
+                text: "Category 3 – Minor"
+              },
+              {
+                value: "Category 4",
+                text: "Category 4 – No impact"
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "No category",
+                text: "No category"
+              }
+            ]
+          }) }}
+
+          {{ govukInput({
+            id: "category-reason",
+            classes: "govuk-!-width-two-thirds",
+            name: "category-reason",
+            label: {
+              text: "Reason for categorisation",
+              classes: "govuk-label"
+            },
+            value: data["category-reason"]
+          }) }}
+          </div>
+        </div>
+
+        <div id="defaultCTA" style="display: block;">
+          {{ govukButton({
+            text: "Submit"
+          }) }}
+        </div>
+        </form>
+        </div>
+    </div>
+
+  </main>
+</div>
+
+
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  let text = document.getElementById('myText').innerHTML;
+  const copyContent = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      console.log('Content copied to clipboard');
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+    }
+  }
+</script>
+
+<!--listeners-->
+
+<script>
+  const checknoNIRS = document.getElementById("nirsEntry")
+  const checkyesNIRS = document.getElementById("nirsEntry-2")
+  window.addEventListener('load', () => {
+    ShowHideMe()
+  })
+  checknoNIRS.addEventListener('change', () => {
+    ShowHideMe()
+  })
+  checkyesNIRS.addEventListener('change', () => {
+    ShowHideMe()
+  })
+  function ShowHideMe() {
+    let noNIRS = document.getElementById("noNIRS");
+    let yesNIRS = document.getElementById("yesNIRS");
+
+    if(document.getElementById("nirsEntry").checked) {
+      yesNIRS.style.display = "block";
+      noNIRS.style.display = "none";
+    }
+    if(document.getElementById("nirsEntry-2").checked) {
+      yesNIRS.style.display = "none";
+      noNIRS.style.display = "block";
+    }
+  }
+</script>
+{% endblock %}
