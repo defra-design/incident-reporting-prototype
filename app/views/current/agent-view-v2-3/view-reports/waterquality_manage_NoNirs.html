@@ -41,6 +41,20 @@
           }) }}
           {% endset -%}
 
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-daily-life-impact",
+            name: "other-daily-life-impact",
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details"
+            },
+            hint: {
+              text: "The reporter may see this comment"
+            }
+          }) }}
+          {% endset -%}
+
           {% set noEntry %}
           {{ govukRadios({
             name: "category",
@@ -75,7 +89,7 @@
             name: "noEntry",
             spellcheck: false,
             label: {
-              text: "Reason for not adding to NIRS"
+              text: "Reason for not sending to NIRS"
             }
           }) }}
           {% endset -%}
@@ -111,15 +125,37 @@
         }) }}
         <div id="noNIRS" style="display: none;">
           <div class="govuk-radios__conditional">
-          {{ govukInput({
-            id: "noEntry",
-            classes: "govuk-!-width-two-thirds",
-            name: "noEntry",
-            spellcheck: false,
-            label: {
-              text: "Reason for not adding to NIRS"
-            }
-          }) }}
+            {{ govukCheckboxes({
+              name: "category",
+              fieldset: {
+                legend: {
+                  text: "Reason for not adding to NIRS",
+                  classes: "govuk-fieldset__legend--m"
+                }
+              },
+              value: data.category,
+              items: [
+                {
+                  value: "devolved",
+                  text: "Not in EA's geographic area, for example in Scotland"
+                },
+                {
+                  value: "unregulated",
+                  text: "Identified source not a regulated activity"
+                },
+                {
+                  value: "local_council",
+                  text: "Local council responsibility"
+                },
+                {
+                  value: "other",
+                  text: "Something else",
+                  conditional: {
+                      html: otherHtml
+                      }
+                }
+              ]
+            }) }}
           </div>
         </div>
         <div id="yesNIRS" style="display: none;">
