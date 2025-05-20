@@ -1,9 +1,6 @@
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Reporter contact details</h2>
+
 {{ govukSummaryList({
-  card: {
-    title: {
-      text: "Reporter"
-    }
-  },
   rows: [
     {
       key: {
@@ -27,7 +24,25 @@
       },
       value: {
         html: "gen.heald@email.com"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy",
+            visuallyHiddenText: "reporter email"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Can contact reporter"
+      },
+      value: {
+        html: "Yes"
       }
     }
   ]
 }) }}
+

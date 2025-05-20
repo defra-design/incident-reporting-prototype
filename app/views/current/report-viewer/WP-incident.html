@@ -1,0 +1,104 @@
+{% extends "../layouts/view-main.html" %}
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: view report",
+    serviceUrl: "/current/report-viewer/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+        <h1 class="govuk-heading-l">Water pollution report</h1>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: " NIRS reference"
+              },
+              value: {
+                text: "29463750"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy",
+                    visuallyHiddenText: "NIRS reference"
+                  }
+                ]
+              }
+            },
+
+            {
+              key: {
+                text: "Category"
+              },
+              value: {
+                html: "2 – significant<br>Close to the Upton Warren Pools (SSSI)"
+              }
+            },
+
+            {
+              key: {
+                text: "Reported"
+              },
+              value: {
+                text: "12 October 2023, 2:09pm"
+              }
+            },
+            {
+              key: {
+                text: "Grid reference"
+              },
+              value: {
+                text: "TQ 21587 77372"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "View in Easimaps"
+                  }
+                ]
+              }
+            },
+            {
+            key: {
+              text: "Photos available"
+            },
+            value: {
+              html: "Yes"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "View 3 photos"
+                }
+              ]
+            }
+          }
+
+          ]
+        }) }}
+        
+        {% include "./includes/WP-details.html" %}
+        {% include "./includes/WP-reporter.html" %}
+
+      </div>
+    </div>
+
+
+  </main>
+</div>
+
+
+{% endblock %}
+
+

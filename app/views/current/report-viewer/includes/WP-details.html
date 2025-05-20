@@ -1,10 +1,6 @@
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Incident details</h2>
 
 {{ govukSummaryList({
-  card: {
-    title: {
-      text: "Reported incident details"
-    }
-  },
   rows: [
     {
       key: {
@@ -58,26 +54,18 @@
     },
     {
       key: {
-        text: "Can contact reporter"
+        text: "Date observed"
       },
       value: {
-        html: "Yes"
+        html: "10 October 2023"
       }
     },
     {
       key: {
-        text: "Photos available"
+        text: "Time observed"
       },
       value: {
-        html: "Yes"
-      },
-      actions: {
-        items: [
-          {
-            href: "#",
-            text: "View 3 photos"
-          }
-        ]
+        html: "2:00pm"
       }
     },
     {
@@ -85,8 +73,9 @@
         text: "Other information"
       },
       value: {
-        html: "I've seen this before a few times but never this much of it"
+        html: "I've seen this before a few times but never this much of it. I've reported it several times but nothing seems to be done about it."
       }
     }
   ]
 }) }}
+
