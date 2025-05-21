@@ -5,11 +5,19 @@
 {% endblock %}
 
 {% if data["when"] == "Earlier today" %}
-  {% set pageName = "What time today?" %}
+  {% set pageName = "What time today" %}
 {% elseif data["when"] == "Yesterday" %}
-  {% set pageName = "What time yesterday?" %}
+  {% set pageName = "What time yesterday" %}
 {% else %}
-  {% set pageName = "What time on 1 Janary 2025?" %}
+  {% set pageName = "What time on 1 Janary 2025" %}
+{% endif %}
+
+{% if (data['incidentType']=='smell') %}
+  {% set pageNameEnd = " did you first notice the smell?" %}
+{% elseif (data['incidentType']=='water-pollution') %}
+  {% set pageNameEnd = " did you see the pollution?" %}
+{% else %}
+  {% set pageNameEnd = "?" %}
 {% endif %}
 
 
@@ -24,7 +32,7 @@
         }) }}
       {% endif %}
     <h1 class="govuk-heading-l">
-      {{pageName}}
+      {{pageName}}{{pageNameEnd}}
     </h1>
 
     <p class="govuk-body govuk-!-margin-bottom-6">
