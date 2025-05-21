@@ -37,40 +37,6 @@
 
           {
             key: {
-              text: "Name of river"
-            },
-            value: {
-              text: data["river-name"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "rivername",
-                  text: "Change",
-                  visuallyHiddenText: "Name of river"
-                }
-              ]
-            }
-          } if (data["river-name"]),
-          {
-            key: {
-              text: "Name of river"
-            },
-            value: {
-              text: "Not known"
-            },
-            actions: {
-              items: [
-                {
-                  href: "watertype",
-                  text: "Change",
-                  visuallyHiddenText: "Name of river"
-                }
-              ]
-            }
-          } if (data["know-name"]=="No"),
-          {
-            key: {
               text: "Map location",
               classes: "vertical-align-top"
             },
@@ -112,7 +78,7 @@
 
 
       {# About the incident #}
-      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the blockage</h2>
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the problem</h2>
       {{ govukSummaryList({
         classes: "govuk-!-margin-bottom-6",
         rows: [
