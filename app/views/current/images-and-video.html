@@ -66,11 +66,12 @@
           ]
         }) }}
 
-        {% elseif data['incidentType']=='water-pollution' %}
+        {% else %}
 
         {{ govukRadios({
           classes: "govuk-radios",
           name: "media",
+          value: data["media"],
           fieldset: {
             legend: {
               text: pageName,
@@ -91,37 +92,6 @@
             },
             {
               value: "no",
-              text: "No"
-            }
-          ]
-        }) }}
-
-        {% else %}
-
-        {{ govukRadios({
-          classes: "govuk-radios",
-          name: "media",
-          fieldset: {
-            legend: {
-              text: pageName,
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
-            }
-          },
-          hint: {
-            text: "You must be able to send these by email"
-          },
-          value: data["media"],
-          items: [
-            {
-              value: "Yes",
-              text: "Yes",
-              conditional: {
-                html: contactHtml
-              }
-            },
-            {
-              value: "No",
               text: "No"
             }
           ]

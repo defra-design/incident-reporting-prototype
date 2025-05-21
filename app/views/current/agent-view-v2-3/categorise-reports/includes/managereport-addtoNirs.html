@@ -1,0 +1,99 @@
+{% set otherHtml %}
+{{ govukInput({
+  id: "other-daily-life-impact",
+  name: "other-daily-life-impact",
+  classes: "govuk-!-width-two-third",
+  label: {
+    text: "Give a reason"
+  },
+  hint: {
+    text: "The reporter may see this comment"
+  }
+}) }}
+{% endset -%}
+
+<div id="noNIRS" style="display: none;">
+  <div class="govuk-radios__conditional">
+    {{ govukCheckboxes({
+      name: "category",
+      fieldset: {
+        legend: {
+          text: "Reason for not adding to NIRS",
+          classes: "govuk-fieldset__legend--m"
+        }
+      },
+      value: data.category,
+      items: [
+        {
+          value: "devolved",
+          text: "Not in EA's geographic area, for example in Scotland"
+        },
+        {
+          value: "unregulated",
+          text: "Identified source not a regulated activity"
+        },
+        {
+          value: "local_council",
+          text: "Local council responsibility"
+        },
+        {
+          value: "other",
+          text: "Something else",
+          conditional: {
+              html: otherHtml
+              }
+        }
+      ]
+    }) }}
+  </div>
+</div>
+<div id="yesNIRS" style="display: none;">
+  <div class="govuk-radios__conditional">
+  {{ govukRadios({
+    name: "category",
+    fieldset: {
+      legend: {
+        text: "Incident category",
+        classes: "govuk-fieldset__legend--m"
+      }
+    },
+    value: data.category,
+    items: [
+      {
+        value: "Category 1",
+        text: "Category 1 – Major"
+      },
+      {
+        value: "Category 2",
+        text: "Category 2 – Significant"
+      },
+      {
+        value: "Category 3",
+        text: "Category 3 – Minor"
+      },
+      {
+        value: "Category 4",
+        text: "Category 4 – No impact"
+      },
+      {
+        divider: "or"
+      },
+      {
+        value: "No category",
+        text: "No category"
+      }
+    ]
+  }) }}
+
+  {{ govukInput({
+    id: "category-reason",
+    classes: "govuk-!-width-two-thirds",
+    name: "category-reason",
+    label: {
+      text: "Reason for categorisation",
+      classes: "govuk-label"
+    },
+    value: data["category-reason"]
+  }) }}
+  </div>
+</div>
