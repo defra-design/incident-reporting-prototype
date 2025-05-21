@@ -19,7 +19,7 @@
 <div class="govuk-width-container">
   <main class="govuk-main-wrapper">
     <div class="govuk-grid-row">
-      <div class="govuk-grid-column-full">
+      <div class="govuk-grid-column-three-quarters">
 
       <h1 class="govuk-heading-xl">
         <span class="govuk-caption-l">NIRS Incident – 29463750</span>
@@ -28,53 +28,125 @@
       
       <figure>
         <img src="/public/images/oil-river-1.png" class="figimage" alt="">
-        <figcaption class="govuk-body">
-          <ul class="govuk-list">
-            <li>
-              riverpic1.png
-            </li>
-            <li>
-              10 October 2023 13:12pm
-            </li>
-            <li>
-              52.9442° N, -2.0044° W
-            </li>
-          </ul>
-        </figcaption>
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "File name"
+              },
+              value: {
+                text: "riverpic1.png"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Delete this photo",
+                    visuallyHiddenText: "name"
+                  }
+                ]
+              }
+            },
+            {
+              key: {
+                text: "Date"
+              },
+              value: {
+                text: "10 October 2023 13:12pm"
+              }
+            },
+            {
+              key: {
+                text: "Geotag"
+              },
+              value: {
+                html: "52.9442° N, -2.0044° W"
+              }
+            }
+          ]
+        }) }}
       </figure>
 
       <figure>
         <img src="/public/images/oil-river-2.png" class="figimage" alt="">
-        <figcaption class="govuk-body">
-          <ul class="govuk-list">
-            <li>
-              riverpic2.png
-            </li>
-            <li>
-              10 October 2023 13:12pm
-            </li>
-            <li>
-              52.9442° N, -2.0044° W
-            </li>
-          </ul>
-        </figcaption>
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "File name"
+              },
+              value: {
+                text: "riverpic2.png"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Delete this photo",
+                    visuallyHiddenText: "name"
+                  }
+                ]
+              }
+            },
+            {
+              key: {
+                text: "Date"
+              },
+              value: {
+                text: "10 October 2023 13:17pm"
+              }
+            },
+            {
+              key: {
+                text: "Geotag"
+              },
+              value: {
+                html: "52.9442° N, -2.0044° W"
+              }
+            }
+          ]
+        }) }}
       </figure>
 
       <figure>
         <img src="/public/images/oil-river-3.png" class="figimage" alt="">
-        <figcaption class="govuk-body">
-          <ul class="govuk-list">
-            <li>
-              riverpic3.png
-            </li>
-            <li>
-              10 October 2023 13:16pm
-            </li>
-            <li>
-              52.9442° N, -2.0044° W
-            </li>
-          </ul>
-        </figcaption>
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "File name"
+              },
+              value: {
+                text: "riverpic3.png"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Delete this photo",
+                    visuallyHiddenText: "name"
+                  }
+                ]
+              }
+            },
+            {
+              key: {
+                text: "Date"
+              },
+              value: {
+                text: "10 October 2023 13:19pm"
+              }
+            },
+            {
+              key: {
+                text: "Geotag"
+              },
+              value: {
+                html: "52.9442° N, -2.0044° W"
+              }
+            }
+          ]
+        }) }}
       </figure>
 
       </div>

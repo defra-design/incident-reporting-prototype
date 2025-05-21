@@ -491,19 +491,14 @@
 
 figure {
   margin: 2rem 0 2rem 0;
+  padding-bottom: .5rem;
   img {
-    width: 75%;
+    width: 100%;
     @media screen and (max-device-width: 700px) {
       width: 100%;
     }
   }
 }
-
-// figcaption {
-//   font-size: 1.25rem!important;
-//   color: govuk-colour("dark-grey")!important;
-// }
-
 
 
 //////////////////////////////////////////////////
