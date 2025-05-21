@@ -489,6 +489,23 @@
 
  
 
+figure {
+  margin: 2rem 0 2rem 0;
+  img {
+    width: 75%;
+    @media screen and (max-device-width: 700px) {
+      width: 100%;
+    }
+  }
+}
+
+// figcaption {
+//   font-size: 1.25rem!important;
+//   color: govuk-colour("dark-grey")!important;
+// }
+
+
+
 //////////////////////////////////////////////////
 // AGENT VIEW STYLES END /////////////////////////////
 //////////////////////////////////////////////////
