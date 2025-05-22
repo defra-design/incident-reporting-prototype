@@ -22,10 +22,11 @@
 
         <p>We will only use your email and phone number to:</p>
         <ul class="govuk-list govuk-list--bullet">
-          <li>email you confirmation of your report, including a reference number</li>
+          <li>send you confirmation of your report, including a reference number</li>
           <li>ask for more information about the problem, if needed</li>
         </ul>
-        <p>You do not have to give any details you do not want to. <a href='../notices/privacy'>Find out how we use your personal data</a>.</p>
+        <p>You do not have to give any details, but we cannot send you a reference number without an email.</p>
+        <p><a href='../notices/privacy'>Find out how we use your personal data</a>.</p>
         {{ govukInput({
           label: {
             text: "Your name (optional)"
@@ -48,7 +49,7 @@
             text: "Email (optional)"
           },
           hint: {
-            text: "You will not get a reference number if you do not give an email address"
+            text: "We will send your reference number to this email address"
           }
         }) }}
         {{ govukInput({
