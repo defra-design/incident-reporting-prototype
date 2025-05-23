@@ -2,10 +2,10 @@
 
 {% if data["when"] == "Earlier today" %}
   {% set pageName = "What time today?" %}
-{% endif %}
-
-{% if data["when"] == "Yesterday" %}
+{% elseif data["when"] == "Yesterday" %}
   {% set pageName = "What time yesterday?" %}
+{% else %}
+  {% set pageName = "What time on 1 January 2025" %}
 {% endif %}
 
 {% block pageTitle %}
