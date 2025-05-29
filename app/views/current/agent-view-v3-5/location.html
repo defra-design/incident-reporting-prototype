@@ -1,0 +1,78 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Location of incident" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+  
+  <div class="govuk-form-group">
+  <form method="post">
+
+    {# Cancel and check buttons #}
+    <div class="button-container">
+      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
+        Cancel report
+      </button>
+      
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
+        Check report
+      </button>
+    </div>
+
+    {# Tabs – links are actually buttons in order to save data easiily #}
+    <div class="govuk-tabs" data-module="govuk-tabs">
+      <h2 class="govuk-tabs__title">
+        Contents
+      </h2>
+      <ul class="govuk-tabs__list">
+        <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="description">
+            Incident description
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="reporter">
+            Reporter
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink-currentpage" formaction="location">
+            Location of incident
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="date">
+            Date observed
+          </button>
+        </li>
+      </ul>
+      
+      {# Content #}
+      <div class="govuk-tabs__panel">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            <h1 class="govuk-label-wrapper">
+              <label class="govuk-label govuk-label--l govuk-!-margin-bottom-4 govuk-!-margin-top-7" for="create-description">
+                {{ pageName }}
+              </label>
+              <p class="govuk-body">Content</p>
+            </h1>
+          </div>
+        </div>
+      </div>
+    
+    </div>
+
+  </form>
+  </div>
+
+</div>
+</div>
+
+{% endblock %}

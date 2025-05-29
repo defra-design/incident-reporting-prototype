@@ -10,6 +10,7 @@ require("./routes/blockage")(router);
 require("./routes/date-and-time")(router);
 require("./routes/media-upload")(router);
 require("./routes/location")(router);
+require("./routes/car")(router);
 
 // ALL INCIDENTS - one service for all incidents
 
