@@ -141,8 +141,7 @@
 
           <div class="govuk-!-padding-bottom-8"></div>
 
-          {{ govukRadios({
-            classes: "govuk-radios--small",
+          {{ govukCheckboxes({
             name: "create-reporter-photos",
             fieldset: {
               legend: {
@@ -150,18 +149,17 @@
                 classes: "govuk-fieldset__legend--m"
               }
             },
-            value: data['create-reporter-photos'],
+            hint: {
+              text: "Reporter must give their email"
+            },
+            values: data['create-reporter-photos'],
             errorMessage: {
             text: "Select 'yes' if reporter has photos or videos"
             } if (not data['create-reporter-photos']) and (data.reporterError > []),
             items: [
               {
                 value: "Yes",
-                text: "Yes — reporter must give their email"
-              },
-              {
-                value: "No",
-                text: "No"
+                text: "Yes"
               }
             ]
           }) }}

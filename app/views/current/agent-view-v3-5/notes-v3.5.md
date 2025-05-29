@@ -9,6 +9,9 @@ Changes from previous version:
 * Increased size of textarea from 12 to 20 rows
 * Incident types shown by default incident types changed to show most common 5
 
+### Reporter
+* Photos or videos question changed to checkbox 
+
 ### Check
 * Margin bottom reduced to 3 in last "Date observed" card `govuk-!-margin-bottom-3`
 
