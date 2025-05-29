@@ -56,13 +56,48 @@
       {# Content #}
       <div class="govuk-tabs__panel">
         <div class="govuk-grid-row">
-          <div class="govuk-grid-column-two-thirds">
-            <h1 class="govuk-label-wrapper">
-              <label class="govuk-label govuk-label--l govuk-!-margin-bottom-4 govuk-!-margin-top-7" for="create-description">
-                {{ pageName }}
-              </label>
-              <p class="govuk-body">Content</p>
-            </h1>
+          <div class="govuk-grid-column-full">
+
+            {% if data.locationError > [] and (not data['create-location-gridref']) %}
+            {{ govukErrorSummary({
+              titleText: "There is a problem",
+              errorList: data.locationError,
+              classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+            }) }}
+            {% endif %}
+
+            <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
+
+            {{ govukInput({
+              name: "create-location-gridref",
+              id: "create-location-gridref",
+              label: {
+                text: "National grid reference"
+              },
+              classes: "govuk-input--width-10",
+              value: data['create-location-gridref'],
+              errorMessage: {
+              text: "Enter a grid reference"
+              } if (not data['create-location-gridref']) and (data.locationError > []),
+              autocomplete: "off"
+            }) }}
+
+          <div class="govuk-!-padding-bottom-4"></div>
+
+            {{ govukTextarea({
+              name: "create-location-description",
+              id: "create-location-description",
+              rows: "6",
+              label: {
+                text: "Location description (optional)"
+              },
+              hint: {
+                html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+              },
+              value: data['create-location-description']
+            }) }}
+
+
           </div>
         </div>
       </div>
@@ -74,5 +109,29 @@
 
 </div>
 </div>
+
+{% endblock %}
+
+
+{% block bodyEnd %}
+
+<script>
+  window.addEventListener('load', () => {
+    ShowHideMe()
+  })
+  function ShowHideMe() {
+    let gridRefInput = document.getElementById("gridRefInput");
+    let addressInput = document.getElementById("addressInput");
+
+    if(document.getElementById("create-location-choice-gridref").checked) {
+      gridRefInput.style.display = "block";
+      addressInput.style.display = "none";
+    }
+    else if(document.getElementById("create-location-choice-address").checked) {
+      addressInput.style.display = "block";
+      gridRefInput.style.display = "none";
+    }
+  }
+</script>
 
 {% endblock %}
