@@ -96,7 +96,7 @@ module.exports = (router) => {
       // Reporter validation
       if (!photos) {
         req.session.data.reporterError.push({
-          text: "Select 'yes' if reporter has photos or videos",
+          text: "Select 'yes' if the reporter has images or videos",
           href: "#create-reporter-photos",
         });
       }
