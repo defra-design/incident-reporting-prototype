@@ -31,7 +31,7 @@
         Contents
       </h2>
       <ul class="govuk-tabs__list">
-        <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+        <li class="govuk-tabs__list-item">
           <button type="submit" class="govuk-body tabpretendlink" formaction="description">
             Incident description
           </button>
@@ -92,7 +92,7 @@
           }) }}
           {% endif %}
 
-            <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
+            <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
 
             <div class="govuk-grid-row">
               <div class="govuk-grid-column-one-quarter">
@@ -124,13 +124,6 @@
                         Before then
                       </label>
                     </div>
-                    {# <div class="govuk-radios__divider">or</div>
-                    <div class="govuk-radios__item">
-                      <input class="govuk-radios__input" id="create-date-observed-choice-notknown" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-notknown" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-notknown' %}checked{% endif %}>
-                      <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-notknown">
-                        Not known
-                      </label>
-                    </div> #}
                   </div>
                   
                 </fieldset>

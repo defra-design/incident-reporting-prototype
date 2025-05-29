@@ -73,20 +73,19 @@
             {# Textarea with error #}
             {% if (not data['create-description']) and (data.descriptionError > []) %}
               <div class="govuk-form-group govuk-form-group--error">
-                <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
+                <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
                 <p id="create-description-error" class="govuk-error-message">
                   <span class="govuk-visually-hidden">Error:</span> Enter an incident description
                 </p>
-                  <textarea class="govuk-textarea govuk-textarea--error" id="create-description" name="create-description" rows="22">{{data['create-description']}}</textarea>
+                <textarea class="govuk-textarea govuk-textarea--error" id="create-description" name="create-description" rows="22">{{data['create-description']}}</textarea>
               </div>
 
             {% else %}
 
             {# Textarea without error #}
             <div class="govuk-form-group">
-               <h1 class="govuk-heading-l govuk-!-margin-bottom-4 govuk-!-margin-top-7">{{ pageName }}</h1>
-                <textarea class="govuk-textarea" id="create-description" name="create-description" rows="22">{{data['create-description']}}</textarea>
-              </textarea>
+              <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
+              <textarea class="govuk-textarea" id="create-description" name="create-description" rows="22">{{data['create-description']}}</textarea>
             </div>
 
             {% endif %}
@@ -466,7 +465,6 @@
 
           {# RIGHT COLUMN #}
           <div class="govuk-grid-column-one-third">
-            <div class="govuk-!-padding-bottom-7"></div>
             <div class="govuk-!-padding-bottom-9"></div>
 
             {{ govukRadios({
@@ -485,16 +483,24 @@
               } if (not data['create-type']) and (data.descriptionError),
               items: [
                 {
-                  value: "Water pollution",
-                  text: "Water pollution, including sewage"
-                },
-                {
                   value: "Odour",
                   text: "Odour (unpleasant smell)"
                 },
                 {
+                  value: "Water pollution",
+                  text: "Water pollution, including sewage"
+                },
+                {
+                  value: "Noise",
+                  text: "Noise"
+                },
+                {
                   value: "Blockage in a watercourse",
                   text: "Blockage in a watercourse"
+                },
+                {
+                  value: "Burning of waste",
+                  text: "Burning of waste"
                 }
               ]
             }) }}
