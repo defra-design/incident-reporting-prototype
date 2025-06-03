@@ -156,9 +156,19 @@
           text: "Photos or videos"
         },
         value: {
-          html: data['create-reporter-photos']
+          text: "Yes"
         }
-      }
+      } if data["create-reporter-photos"] == "Yes",
+
+      {
+        key: {
+          text: "Photos or videos"
+        },
+        value: {
+          text: "No"
+        }
+      } if not data["create-reporter-photos"]
+
     ]
   }) }}
 
@@ -290,20 +300,6 @@
 
     {# -------------------- CATEGORISING -------------------- #}
 
-    {# {% set cat1tag %}
-    {{ govukTag({
-      text: "Category 1",
-      classes: "govuk-tag--red"
-    }) }}
-    {% endset %}
-
-    {% set cat2tag %}
-    {{ govukTag({
-      text: "Category 2",
-      classes: "govuk-tag--yellow"
-    }) }}
-    {% endset %} #}
-
     {{ govukRadios({
       name: "category",
       fieldset: {
@@ -350,20 +346,6 @@
       },
       value: data["category-reason"]
     }) }}
-
-    {# {{ govukTextarea({
-      id: "category-reason",
-      classes: "govuk-!-width-two-thirds",
-      name: "category-reason",
-      rows: 3,
-      label: {
-        text: "Reason for categorisation",
-        classes: "govuk-label--m"
-      },
-      value: data["category-reason"]
-    }) }} #}
-
-
 
   <div class="govuk-button-group">
     {{ govukButton({

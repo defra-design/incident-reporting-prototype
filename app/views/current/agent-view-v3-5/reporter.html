@@ -84,12 +84,11 @@
               text: "Reporter details",
               classes: "govuk-fieldset__legend--m govuk-!-padding-top-7",
               isPageHeading: false
-            },
-            hint: {
-              html: "For example, if you've had to visit your doctor"
             }
           }) %}
-          <p class="govuk-body">If the reporter does not want to give any details, leave blank.</p>
+
+          <p class="govuk-body">If the reporter wants to remain anonymous, leave blank.</p>
+
           {{ govukInput({
             id: "create-reporter-first-name",
             name: "create-reporter-first-name",
