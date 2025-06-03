@@ -4,7 +4,7 @@
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Date observed" %}
+{% set pageName = "Date of incident" %}
 
 {% block content %}
 
@@ -48,7 +48,7 @@
         </li>
         <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
           <button type="submit" class="govuk-body tabpretendlink-currentpage" formaction="date">
-            Date observed
+            Date of incident
           </button>
         </li>
       </ul>
@@ -134,10 +134,16 @@
               <div class="govuk-form-group">
                 <fieldset class="govuk-fieldset">
                   <div class="govuk-radios--small" data-module="govuk-radios">
+                      <div class="govuk-radios__item">
+                      <input class="govuk-radios__input" id="create-date-observed-choice-todaytime" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-todaytime" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-todaytime' %}checked{% endif %}>
+                      <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-todaytime">
+                        Now
+                      </label>
+                    </div>
                     <div class="govuk-radios__item">
                       <input class="govuk-radios__input" id="create-date-observed-choice-todaytime" name="create-date-observed-choice" type="radio" value="create-date-observed-choice-todaytime" onclick="ShowHideMe()" {% if data['create-date-observed-choice'] === 'create-date-observed-choice-todaytime' %}checked{% endif %}>
                       <label class="govuk-label govuk-radios__label" for="create-date-observed-choice-todaytime">
-                        Today
+                        Earlier today
                       </label>
                     </div>
                     <div class="govuk-radios__item">
