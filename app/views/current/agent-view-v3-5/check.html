@@ -257,15 +257,6 @@
       }
     } if (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate"),
 
-    {
-      key: {
-        text: "Date"
-      },
-      value: {
-        text: "Not known"
-      }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-notknown"),
-
 
 
     {
@@ -273,27 +264,27 @@
         text: "Time"
       },
       value: {
-        html: data['create-date-observed-time']
+        html: data['create-date-observed-time-today']
       }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-todaytime" and (data["create-date-observed-time"])),
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-todaytime" and (data["create-date-observed-time-today"])),
 
     {
       key: {
         text: "Time"
       },
       value: {
-        html: data['create-date-observed-time']
+        html: data['create-date-observed-time-yesterday']
       }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime" and (data["create-date-observed-time"])),
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime" and (data["create-date-observed-time-yesterday"])),
 
     {
       key: {
         text: "Time"
       },
       value: {
-        html: data['create-date-observed-otherdate-time']
+        html: data['create-date-observed-time-before']
       }
-    } if (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate" and (data["create-date-observed-otherdate-time"]))
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate" and (data["create-date-observed-time-before"]))
 
     ]
   }) }}
