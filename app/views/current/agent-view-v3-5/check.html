@@ -237,6 +237,15 @@
       value: {
         text: "Today"
       }
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-now"),
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        text: "Today"
+      }
     } if (data['create-date-observed-choice'] == "create-date-observed-choice-todaytime"),
 
     {
@@ -258,6 +267,15 @@
     } if (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate"),
 
 
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['dateTimeNow'] | govukTime
+      }
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-now"),
 
     {
       key: {

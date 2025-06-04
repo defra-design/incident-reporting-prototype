@@ -11,12 +11,23 @@ Changes from previous version:
 
 ### Reporter
 * Photos or videos question changed to checkbox 
+* ??? Conditional reveals added to checkboxes
+* ??? Org name and Water company switched in order
+
+### Location
+* ??? Address picker
+
+### Date
+* Section retitled from "Date observed" to "Date of incident"
+* Conditional reveals added to radios
+* Now added
+* "Today" changed to "Earlier today"
 
 ### Check
 * Margin bottom reduced to 3 in last "Date observed" card `govuk-!-margin-bottom-3`
+* Content changes
 
-
-#### Bugs (tickets created)
+### Bugs (tickets created)
 * Check report “Images or photos” – https://eaflood.atlassian.net/browse/SIR-1511 
 * Line indents and formatting – https://eaflood.atlassian.net/browse/SIR-1531
 * Category and reason not persisting - https://eaflood.atlassian.net/browse/SIR-1530
