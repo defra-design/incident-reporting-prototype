@@ -165,6 +165,14 @@
         {# /LEFT COLUMN #}
 
         {# RIGHT COLUMN #}
+          {% call govukFieldset({
+            legend: {
+              text: "External organisation report",
+              classes: "govuk-fieldset__legend--m govuk-!-padding-top-7",
+              isPageHeading: false
+            }
+          }) %}
+          {% endcall %}
         {# /RIGHT COLUMN #}
         </div>
         

@@ -71,6 +71,8 @@
 
             <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
 
+        {# RIGHT COLUMN #}
+
             {{ govukInput({
               name: "create-location-gridref",
               id: "create-location-gridref",
@@ -85,7 +87,9 @@
               autocomplete: "off"
             }) }}
 
-            <h2 class="govuk-heading-m govuk-!-margin-top-7">Find an address</h2>
+            <p class="govuk-body">or</p>
+            
+            <h2 class="govuk-heading-m">Find an address</h2>
 
             {{ govukInput({
               name: "create-location-building",
@@ -108,20 +112,21 @@
               value: data['create-location-postcode'],
               autocomplete: "off"
             }) }}
-            <br>
+
             {{ govukButton({
               text: "Find address"
             }) }}
 
-          {# <div class="govuk-!-padding-bottom-4"></div>
+          <div class="govuk-!-padding-bottom-4"></div>
+
+          <a href="#" class="govuk-link">Add an incident description</a>
+
+          {# <h2 class="govuk-heading-m">Location description (optional)</h2>
 
             {{ govukTextarea({
               name: "create-location-description",
               id: "create-location-description",
               rows: "6",
-              label: {
-                text: "Location description (optional)"
-              },
               hint: {
                 html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
               },
