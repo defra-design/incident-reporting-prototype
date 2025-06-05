@@ -12,7 +12,7 @@
 <div class="govuk-grid-column-full">
   
   <div class="govuk-form-group">
-  <form method="post">
+  <form method="post" action="location-lookup-choice">
 
     {# Cancel and check buttons #}
     <div class="button-container">
@@ -113,26 +113,12 @@
 
             {{ govukButton({
               text: "Find address",
-              classes: "govuk-button--secondary",
-              href: "location-lookup-choice"
+              classes: "govuk-button--secondary"
             }) }}
 
           <div class="govuk-!-padding-bottom-4"></div>
 
-          <a href="#" class="govuk-link govuk-link--no-visited-state">Add an incident description</a>
-
-          {# <h2 class="govuk-heading-m">Location description (optional)</h2>
-
-            {{ govukTextarea({
-              name: "create-location-description",
-              id: "create-location-description",
-              rows: "6",
-              hint: {
-                html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
-              },
-              value: data['create-location-description']
-            }) }} #}
-
+          <a href="#" class="govuk-link govuk-link--no-visited-state">Add a location description</a>
 
           </div>
         </div>

@@ -12,7 +12,7 @@
 <div class="govuk-grid-column-full">
   
   <div class="govuk-form-group">
-  <form method="post">
+  <form method="post" action="location-lookup-address">
 
     {# Cancel and check buttons #}
     <div class="button-container">
@@ -69,19 +69,21 @@
 
           <div class="govuk-grid-column-two-thirds">
 
-            <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
+          {{ govukBackLink({
+            text: "Back",
+            href: "location"
+          }) }}
 
-            <a href="location" class="govuk-link govuk-link--no-visited-state">Use a grid reference</a>
+            <h1 class="govuk-heading-l govuk-!-margin-bottom-6">{{ pageName }}</h1>
 
-            <div class="govuk-!-padding-bottom-6"></div>
-
-            <h2 class="govuk-heading-m govuk-!-margin-bottom-4">Choose and address</h2>
+            <h2 class="govuk-heading-m govuk-!-margin-bottom-4">Choose an address</h2>
 
             <p class="govuk-body">3 addresses found for <b>5</b> and <b>SK3 9ES</b>.</p>
 
             {{ govukRadios({
               classes: "govuk-radios--small",
               name: "create-location-address",
+              id: "create-location-address",
               value: data["create-location-address"],
               items: [
                 {

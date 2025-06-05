@@ -11,6 +11,7 @@ Changes from previous version:
 
 ### Reporter
 * Photos or videos question changed to checkbox 
+* First name input shortened
 * ??? Conditional reveals added to checkboxes
 * ??? Org name and Water company switched in order
 
@@ -25,7 +26,8 @@ Changes from previous version:
 
 ### Check
 * Margin bottom reduced to 3 in last "Date observed" card `govuk-!-margin-bottom-3`
-* Content changes
+* Content changes (check at end)
+* ??? Display date of report creation/current date time somewhere to reassure them it is being captured?
 
 ### Bugs (tickets created)
 * Check report “Images or photos” – https://eaflood.atlassian.net/browse/SIR-1511 
