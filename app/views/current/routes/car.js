@@ -13,7 +13,7 @@ module.exports = (router) => {
   router.post("/agent-view-v3-5/description", (req, res) => {
     let incidenttype = req.session.data["create-type"]
 
-    if ((!incidenttype) || (incidenttype == "Water pollution") || (incidenttype == "Odour") || (incidenttype == "Blockage in a watercourse") ){
+    if ((!incidenttype) || (incidenttype == "Water pollution") || (incidenttype == "Odour") || (incidenttype == "Blockage in a watercourse") || (incidenttype == "Noise") || (incidenttype == "Burning of waste") ){
       res.redirect('description')
     }
     else {
@@ -149,19 +149,13 @@ module.exports = (router) => {
               href: "#create-date-observed-time-yesterday",
             });
           }
-          if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherDateTime)) {
-            req.session.data.dateError.push({
-              text: "Enter a time BY",
-              href: "#create-date-observed-time-before",
-            });
-          }
           if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherDateDay)) {
             req.session.data.dateError.push({
               text: "Enter a day",
               href: "#create-date-observed-otherdate-day",
             });
           }
-            if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherDateMonth)) {
+          if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherDateMonth)) {
             req.session.data.dateError.push({
               text: "Enter a month",
               href: "#create-date-observed-otherdate-month",
@@ -171,6 +165,12 @@ module.exports = (router) => {
             req.session.data.dateError.push({
               text: "Enter a year",
               href: "#create-date-observed-otherdate-year",
+            });
+          }
+          if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherDateTime)) {
+            req.session.data.dateError.push({
+              text: "Enter a time",
+              href: "#create-date-observed-time-before",
             });
           }
           if (req.session.data.dateError.length > []) {

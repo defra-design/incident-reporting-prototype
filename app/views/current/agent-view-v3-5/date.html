@@ -99,7 +99,7 @@
                 (data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime")
                 and 
                 (
-                (not data['create-date-observed-time-today']) 
+                (not data['create-date-observed-time-yesterday']) 
                 and 
                 (data.dateError > [])
                 )
@@ -240,7 +240,9 @@
               },
               errorMessage: {
                 text: "Select a date"
-              } if ((not data["create-date-observed-choice"])),
+              } if ((not data["create-date-observed-choice"] and 
+                (data.dateError > [])
+                )),
               items: 
               [
               {
