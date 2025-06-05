@@ -43,11 +43,11 @@ module.exports = (router) => {
     let dateObserved = req.session.data["create-date-observed-choice"]
     let todayTime = req.session.data["create-date-observed-time-today"]
     let yesterdayTime = req.session.data["create-date-observed-time-yesterday"]
-    let otherdateDay = req.session.data["create-date-observed-otherdate-day"]
-    let otherdateMonth = req.session.data["create-date-observed-otherdate-month"]
-    let otherdateYear = req.session.data["create-date-observed-otherdate-year"]
-    let otherdateTime = req.session.data["create-date-observed-otherdate-time"]
-
+    let otherDateDay = req.session.data["create-date-observed-otherdate-day"]
+    let otherDateMonth = req.session.data["create-date-observed-otherdate-month"]
+    let otherDateYear = req.session.data["create-date-observed-otherdate-year"]
+    let otherDateTime = req.session.data["create-date-observed-time-before"]
+    
     let dateTimeNow = new Date()
 
 
@@ -134,7 +134,7 @@ module.exports = (router) => {
           if (!dateObserved) {
             req.session.data.dateError.push({
               text: "Select a date",
-              href: "#create-date-observed-choice-todaytime",
+              href: "#create-date-observed-choice",
             });
           }
           if ((dateObserved == "create-date-observed-choice-todaytime") & (!todayTime)) {
@@ -149,28 +149,28 @@ module.exports = (router) => {
               href: "#create-date-observed-time-yesterday",
             });
           }
-          if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateDay)) {
+          if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherDateTime)) {
+            req.session.data.dateError.push({
+              text: "Enter a time BY",
+              href: "#create-date-observed-time-before",
+            });
+          }
+          if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherDateDay)) {
             req.session.data.dateError.push({
               text: "Enter a day",
               href: "#create-date-observed-otherdate-day",
             });
           }
-          if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateMonth)) {
+            if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherDateMonth)) {
             req.session.data.dateError.push({
               text: "Enter a month",
               href: "#create-date-observed-otherdate-month",
             });
           }
-          if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateYear)) {
+          if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherDateYear)) {
             req.session.data.dateError.push({
               text: "Enter a year",
               href: "#create-date-observed-otherdate-year",
-            });
-          }
-          if ((dateObserved == "create-date-observed-choice-otherdate") & (!otherdateTime)) {
-            req.session.data.dateError.push({
-              text: "Enter a time",
-              href: "#create-date-observed-time-before",
             });
           }
           if (req.session.data.dateError.length > []) {

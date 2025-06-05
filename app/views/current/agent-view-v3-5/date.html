@@ -58,7 +58,7 @@
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-full">
 
-          {# Today time input #}
+          {# Earlier today time input #}
           {% set todayTimeInput %}
             {{ govukInput({
               classes: "govuk-input--width-5",
@@ -124,6 +124,17 @@
                   classes: "govuk-!-padding-top-3"
                 }
               },
+              errorMessage: {
+              text: "Enter a date"
+              } if ( 
+                (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate")
+                and 
+                (
+                (not data['create-date-observed-time-before']) 
+                and 
+                (data.dateError > [])
+                )
+              ),
               items: [
                 {
                   name: "create-date-observed-otherdate-day",
@@ -174,6 +185,7 @@
             }) }}
           {% endset -%}
 
+
           {# Summary errors #}
           {% if data.dateError > [] and ((not data['create-date-observed-choice']) 
 
@@ -199,14 +211,9 @@
               (not data['create-date-observed-otherdate-month'])
               or 
               (not data['create-date-observed-otherdate-year'])
-              )
-            ) 
-
-            or
-            
-            ((data['create-date-observed-choice'] == "create-date-observed-choice-otherdate") 
-              and 
+              or 
               (not data['create-date-observed-otherdate-time'])
+              )
             )) 
             %}
             {{ govukErrorSummary({
@@ -233,8 +240,9 @@
               },
               errorMessage: {
                 text: "Select a date"
-              } if (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate" and not (data["create-date-observed-time-before"])),
-              items: [
+              } if ((not data["create-date-observed-choice"])),
+              items: 
+              [
               {
                 value: "create-date-observed-choice-now",
                 text: "Now"
