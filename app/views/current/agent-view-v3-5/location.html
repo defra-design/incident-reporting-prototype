@@ -48,7 +48,7 @@
         </li>
         <li class="govuk-tabs__list-item">
           <button type="submit" class="govuk-body tabpretendlink" formaction="date">
-            Date observed
+            Date of incident
           </button>
         </li>
       </ul>
@@ -85,7 +85,35 @@
               autocomplete: "off"
             }) }}
 
-          <div class="govuk-!-padding-bottom-4"></div>
+            <h2 class="govuk-heading-m govuk-!-margin-top-7">Find an address</h2>
+
+            {{ govukInput({
+              name: "create-location-building",
+              id: "create-location-building",
+              label: {
+                text: "Building number or name"
+              },
+              classes: "govuk-input--width-20",
+              value: data['create-location-building'],
+              autocomplete: "off"
+            }) }}
+
+            {{ govukInput({
+              name: "create-location-postcode",
+              id: "create-location-postcode",
+              label: {
+                text: "Postcode"
+              },
+              classes: "govuk-input--width-10",
+              value: data['create-location-postcode'],
+              autocomplete: "off"
+            }) }}
+            <br>
+            {{ govukButton({
+              text: "Find address"
+            }) }}
+
+          {# <div class="govuk-!-padding-bottom-4"></div>
 
             {{ govukTextarea({
               name: "create-location-description",
@@ -98,7 +126,7 @@
                 html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
               },
               value: data['create-location-description']
-            }) }}
+            }) }} #}
 
 
           </div>

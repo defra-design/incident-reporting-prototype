@@ -31,5 +31,4 @@ Changes from previous version:
 * Check report “Images or photos” – https://eaflood.atlassian.net/browse/SIR-1511 
 * Line indents and formatting – https://eaflood.atlassian.net/browse/SIR-1531
 * Category and reason not persisting - https://eaflood.atlassian.net/browse/SIR-1530
-* not adding cat details to top of NIRS description – done?
 
