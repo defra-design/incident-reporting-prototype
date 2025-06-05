@@ -71,8 +71,6 @@
 
             <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
 
-        {# RIGHT COLUMN #}
-
             {{ govukInput({
               name: "create-location-gridref",
               id: "create-location-gridref",
@@ -115,7 +113,8 @@
 
             {{ govukButton({
               text: "Find address",
-               classes: "govuk-button--secondary"
+              classes: "govuk-button--secondary",
+              href: "location-lookup-choice"
             }) }}
 
           <div class="govuk-!-padding-bottom-4"></div>
