@@ -1,9 +1,9 @@
 {
-  "serviceName": "Report an environmental problem"
-}
+  "serviceName": "Report an environmental problem",
 
-"plugins": {
+  "plugins": {
   "govuk-frontend": {
-	"rebrand": true
+  "rebrand": true
   }
+ }
 }

@@ -2,6 +2,16 @@
 	padding-top: 16px;
 }
 
+.signin-text {
+	padding-top: 1rem;
+	display: flex;
+	align-items: center;	
+	p {
+	color: white; 
+	cursor: pointer;
+	}
+}
+
 .header-container {
 	display: flex;
 	justify-content: space-between;
