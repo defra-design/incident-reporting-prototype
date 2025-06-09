@@ -1,0 +1,149 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Location of incident" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+  
+  <div class="govuk-form-group">
+  <form method="post" action="location-lookup-address">
+
+    {# Cancel and check buttons #}
+    <div class="button-container">
+      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
+        Cancel report
+      </button>
+      
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
+        Check report
+      </button>
+    </div>
+
+    {# Tabs – links are actually buttons in order to save data easiily #}
+    <div class="govuk-tabs" data-module="govuk-tabs">
+      <h2 class="govuk-tabs__title">
+        Contents
+      </h2>
+      <ul class="govuk-tabs__list">
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="description">
+            Incident description
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="reporter">
+            Reporter
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+          <button type="submit" class="govuk-body tabpretendlink-currentpage" formaction="location">
+            Location of incident
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="date">
+            Date of incident
+          </button>
+        </li>
+      </ul>
+      
+      {# Content #}
+      <div class="govuk-tabs__panel">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-full">
+
+            {% if data.locationError > [] and (not data['create-location-gridref']) %}
+            {{ govukErrorSummary({
+              titleText: "There is a problem",
+              errorList: data.locationError,
+              classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+            }) }}
+            {% endif %}
+          </div>
+
+          <div class="govuk-grid-column-two-thirds">
+
+          {{ govukBackLink({
+            text: "Back",
+            href: "location"
+          }) }}
+
+            <h1 class="govuk-heading-l govuk-!-margin-bottom-6">{{ pageName }}</h1>
+
+            <h2 class="govuk-heading-m govuk-!-margin-bottom-4">Choose an address</h2>
+
+            <p class="govuk-body">3 addresses found for <b>5</b> and <b>SK3 9ES</b>.</p>
+
+            {{ govukRadios({
+              classes: "govuk-radios--small",
+              name: "create-location-address",
+              id: "create-location-address",
+              value: data["create-location-address"],
+              items: [
+                {
+                  value: "50, Ash Street, Stockport, SK3 9ES",
+                  text: "50, Ash Street, Stockport, SK3 9ES"
+                },
+                {
+                  value: "52, Ash Street, Stockport, SK3 9ES",
+                  text: "52, Ash Street, Stockport, SK3 9ES"
+                },
+                {
+                  value: "54, Ash Street, Stockport, SK3 9ES",
+                  text: "54, Ash Street, Stockport, SK3 9ES"
+                }
+              ]
+            }) }}
+    
+            {{ govukButton({
+              text: "Use this address",
+              classes: "govuk-button--secondary",
+              href: "location-lookup-address"
+            }) }}
+
+          <div class="govuk-!-padding-bottom-4"></div>
+
+
+          </div>
+        </div>
+      </div>
+    
+    </div>
+
+  </form>
+  </div>
+
+</div>
+</div>
+
+{% endblock %}
+
+
+{% block bodyEnd %}
+
+<script>
+  window.addEventListener('load', () => {
+    ShowHideMe()
+  })
+  function ShowHideMe() {
+    let gridRefInput = document.getElementById("gridRefInput");
+    let addressInput = document.getElementById("addressInput");
+
+    if(document.getElementById("create-location-choice-gridref").checked) {
+      gridRefInput.style.display = "block";
+      addressInput.style.display = "none";
+    }
+    else if(document.getElementById("create-location-choice-address").checked) {
+      addressInput.style.display = "block";
+      gridRefInput.style.display = "none";
+    }
+  }
+</script>
+
+{% endblock %}

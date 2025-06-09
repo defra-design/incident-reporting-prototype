@@ -2,6 +2,16 @@
 	padding-top: 16px;
 }
 
+.signin-text {
+	padding-top: 1rem;
+	display: flex;
+	align-items: center;	
+	p {
+	color: white; 
+	cursor: pointer;
+	}
+}
+
 .header-container {
 	display: flex;
 	justify-content: space-between;
@@ -69,13 +79,14 @@
 }
 
 .govuk-summary-card__title {
-	font-size: 1.25rem;
+	font-size: 1.5rem;
 }
 
 .govuk-panel__title {
 	font-size: 36px;
 }
 
+// buttons styled as links so data saves (v3-4)
 .pretendlink {
 	border: 0;
 	background: none!important;
@@ -107,18 +118,69 @@
 		top: 0px!important;
 	  }
   }
+  
+.pretendlink-currentpage {
+border: 0;
+background: none!important;
+padding: 2px 0px 2px;
+margin-top: 0;
+box-shadow: none;
+color: #0b0c0c;
+text-decoration: none;
+}
 
-  .pretendlink-currentpage {
+
+// tab buttons styled as links so data saves (v3-5)
+.tabpretendlink {
 	border: 0;
 	background: none!important;
-	padding: 2px 0px 2px;
+	padding-top: 1px;
+	padding-right: 0;
+	padding-left: 0;
+	margin-bottom: 0;
+	margin-top: 0;
+	box-shadow: none;
+	// color: #1d70b8;
+	text-decoration: underline;
+	text-decoration-thickness: max(1px, .0625rem);
+	text-underline-offset: 0.1578em;
+	// text-decoration-color: #1d70b8;
+	cursor: pointer;
+	  &:hover {
+		// color: #003078;
+		text-decoration: underline;
+		text-decoration-thickness: max(3px, .1875rem, .12em);
+		text-decoration-skip: none;
+		text-decoration-skip-ink: none;
+		// text-decoration-color: #003078;
+	  }
+	  &:focus {
+		text-decoration: none;
+		background: #ffdd00!important;
+		background-color: #ffdd00;
+		box-shadow: 0 0px #ffdd00, 0 4px #0b0c0c;
+	  }
+	  &:active {
+		color: #0b0c0c;
+		top: 0px!important;
+	  }
+  }
+  
+.tabpretendlink-currentpage {
+	border: 0;
+	background: none!important;
+	padding-top: 1px;
+	padding-right: 0;
+	padding-left: 0;
+	margin-bottom: 0;
 	margin-top: 0;
 	box-shadow: none;
 	color: #0b0c0c;
 	text-decoration: none;
-  }
+}
 
-	.agent-note {
-		background: #FFEFE0;
-		border-left: 10px solid #FBBA9C;
-	}
+
+.agent-note {
+	background: #FFEFE0;
+	border-left: 10px solid #FBBA9C;
+}
