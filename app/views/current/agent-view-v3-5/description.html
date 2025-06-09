@@ -72,20 +72,26 @@
 
             {# Textarea with error #}
             {% if (not data['create-description']) and (data.descriptionError > []) %}
-              <div class="govuk-form-group govuk-form-group--error">
-                <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
-                <p id="create-description-error" class="govuk-error-message">
-                  <span class="govuk-visually-hidden">Error:</span> Enter an incident description
-                </p>
-                <textarea class="govuk-textarea govuk-textarea--error" id="create-description" name="create-description" rows="22">{{data['create-description']}}</textarea>
-              </div>
+
+            <div class="govuk-form-group govuk-form-group--error">
+              <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
+              <p id="create-description-error" class="govuk-error-message">
+                <span class="govuk-visually-hidden">Error:</span> Enter an incident description
+              </p>
+              <textarea class="govuk-textarea govuk-textarea--error" id="create-description" name="create-description" rows="22">{{data['create-description']}}</textarea>
+            </div>
 
             {% else %}
 
             {# Textarea without error #}
             <div class="govuk-form-group">
-              <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
-              <textarea class="govuk-textarea" id="create-description" name="create-description" rows="22">{{data['create-description']}}</textarea>
+              <h1 class="govuk-label-wrapper">
+                <label class="govuk-label govuk-label--l govuk-!-margin-bottom-4" for="create-description">
+                  {{ pageName }}
+                </label>
+              </h1>
+                <textarea class="govuk-textarea" id="create-description" name="create-description" rows="22">{{data['create-description']}}</textarea>
+              </textarea>
             </div>
 
             {% endif %}
