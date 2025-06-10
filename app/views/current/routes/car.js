@@ -1,16 +1,16 @@
 module.exports = (router) => {
 
-  router.get("/agent-view-v3-5/new-report", (req, res) => {
+  router.get("/agent-view-v3-5-NO/new-report", (req, res) => {
     req.session.data = null
   res.redirect('description');
   });
 
-  router.post("/agent-view-v3-5/report-submitted", (req, res) => {
+  router.post("/agent-view-v3-5-NO/report-submitted", (req, res) => {
     req.session.data = null
   res.redirect('description');
   });
 
-  router.post("/agent-view-v3-5/description", (req, res) => {
+  router.post("/agent-view-v3-5-NO/description", (req, res) => {
     let incidenttype = req.session.data["create-type"]
 
     if ((!incidenttype) || (incidenttype == "Water pollution") || (incidenttype == "Odour") || (incidenttype == "Blockage in a watercourse") || (incidenttype == "Noise") || (incidenttype == "Burning of waste") ){
@@ -22,7 +22,7 @@ module.exports = (router) => {
   });
 
   // Validation on "Check report" v 3.5 button click:
-  router.post("/agent-view-v3-5/checkreport", (req, res) => {
+  router.post("/agent-view-v3-5-NO/checkreport", (req, res) => {
 
     let description = req.session.data["create-description"]
     let type = req.session.data["create-type"]
