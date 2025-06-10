@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% if data.incidentType == "fishing-test" %}
-  {% set pageName = "Report the problem to the owner or the police" %}
+  {% set pageName = "Report the problem to a bailiff or the police" %}
 {% else %}
   {% set pageName = "Report the problem to the police" %}
 {% endif %}
@@ -26,13 +26,18 @@
       <h1 class="govuk-heading-l">
         {{ pageName }}
       </h1>
-      {% if data.incidentType == "fishing-test" %}
+      {% if data.incidentType == "fishing" %}
       <p>If you're reporting people fishing on private land without permission, or stealing fish, report it to either:
         <ul class="govuk-list govuk-list--bullet">
-            <li>the owner</li>
             <li>the local angling club or bailiff</li>
             <li>the police, call 101 if it is not urgent or 999 if a crime is in progress</li>
          </ul>
+      {% elseif data.incidentType == "fishing-test" %}
+         <p>If you're reporting people fishing on private land without permission, or stealing fish, report it to either:
+           <ul class="govuk-list govuk-list--bullet">
+               <li>the local angling club or bailiff</li>
+               <li>the police, call 101 if it is not urgent or 999 if a crime is in progress</li>
+            </ul>
       {% else %}
       <p>Call:</p>
       <ul class="govuk-list govuk-list--bullet">
