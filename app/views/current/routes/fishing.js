@@ -7,6 +7,7 @@ module.exports = (router) => {
 
 router.post('/test-reportreason', function (req, res) {
     let whyillegal = req.session.data['fish-reportreason']
+    let watertype = req.session.data['fishing-watertype']
     req.session.data.reasonError = [];
     if (whyillegal === undefined || whyillegal.length == 0) {
         req.session.data.reasonError.push({
@@ -15,7 +16,7 @@ router.post('/test-reportreason', function (req, res) {
         });
         res.redirect('fishing-test/reportreason')
     }
-    else if (whyillegal.length == 1 && whyillegal.includes("Fishing without permission")) {
+    else if (whyillegal.length == 1 && whyillegal.includes("Fishing without permission") && watertype == "A pond, lake or reservoir") {
       res.redirect('outcomes/contactPolice')
       }
     else if  (whyillegal.includes("Fishing without a rod licence")){
