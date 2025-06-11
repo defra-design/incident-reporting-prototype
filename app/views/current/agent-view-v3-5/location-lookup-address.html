@@ -12,7 +12,7 @@
 <div class="govuk-grid-column-full">
   
   <div class="govuk-form-group">
-  <form method="post" action="location-lookup-address">
+  <form method="post" action="location-lookup-choice">
 
     {# Cancel and check buttons #}
     <div class="button-container">
@@ -56,35 +56,79 @@
       {# Content #}
       <div class="govuk-tabs__panel">
         <div class="govuk-grid-row">
-          <div class="govuk-grid-column-full">
+          <div class="govuk-grid-column-three-quarters">
 
-            {% if data.locationError > [] and (not data['create-location-gridref']) %}
-            {{ govukErrorSummary({
-              titleText: "There is a problem",
-              errorList: data.locationError,
-              classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+            {% set gridref %}
+            {{ govukInput({
+              name: "create-location-gridref",
+              id: "create-location-gridref",
+              label: {
+                text: "National grid reference"
+              },
+              classes: "govuk-input--width-10",
+              value: data['create-location-gridref'],
+              errorMessage: {
+              text: "Enter a grid reference"
+              } if (not data['create-location-gridref']) and (data.locationError > []),
+              autocomplete: "off"
             }) }}
-            {% endif %}
-          </div>
 
-          <div class="govuk-grid-column-two-thirds">
+            <div class="govuk-!-padding-bottom-0"></div>
 
-            <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
+            {{ govukTextarea({
+              name: "create-location-description",
+              id: "create-location-description",
+              rows: "4",
+              label: {
+                text: "Location description (optional)"
+              },
+              hint: {
+                html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+              },
+              value: data['create-location-description']
+            }) }}
 
-            <a href="location" class="govuk-link govuk-link--no-visited-state">Use a grid reference</a>
+            {% endset -%}
 
-            <div class="govuk-!-padding-bottom-6"></div>
+            {% set address %}
 
-            <h2 class="govuk-heading-m govuk-!-padding-bottom-0">Address</h2>
+            <div class="govuk-!-padding-bottom-3"></div>
+            52, Ash Street<br>Stockport<br>SK3 9ES
+            <div class="govuk-!-padding-bottom-3"></div>
+            <a href="location" class="govuk-link govuk-link--no-visited-state">Find a different address</a>
+          
+            {% endset -%}
 
-            <div class="govuk-inset-text">52, Ash Street<br>Stockport<br>SK3 9ES</div>
-    
-            <a href="location-lookup-choice" class="govuk-link govuk-link--no-visited-state">Choose a different address</a>
+            {{ govukRadios({
+              classes: "govuk-radios--small",
+              name: "create-location-choice",
+              value: data["create-location-choice"],
+              fieldset: {
+                legend: {
+                  text: pageName,
+                  isPageHeading: true,
+                  classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-4"
+                }
+              },
+              items: [
+                {
+                  value: "gridref",
+                  text: "Grid reference",
+                  conditional: {
+                    html: gridref
+                  }
+                },
+                {
+                  value: "address",
+                  text: "Address",
+                  conditional: {
+                    html: address
+                  }
+                }
+              ]
+            }) }}
 
-            <div class="govuk-!-padding-bottom-4"></div>
-
-
-          </div>
+        
         </div>
       </div>
     
@@ -95,29 +139,5 @@
 
 </div>
 </div>
-
-{% endblock %}
-
-
-{% block bodyEnd %}
-
-<script>
-  window.addEventListener('load', () => {
-    ShowHideMe()
-  })
-  function ShowHideMe() {
-    let gridRefInput = document.getElementById("gridRefInput");
-    let addressInput = document.getElementById("addressInput");
-
-    if(document.getElementById("create-location-choice-gridref").checked) {
-      gridRefInput.style.display = "block";
-      addressInput.style.display = "none";
-    }
-    else if(document.getElementById("create-location-choice-address").checked) {
-      addressInput.style.display = "block";
-      gridRefInput.style.display = "none";
-    }
-  }
-</script>
 
 {% endblock %}
