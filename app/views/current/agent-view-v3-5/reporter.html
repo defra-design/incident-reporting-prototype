@@ -79,6 +79,7 @@
         <div class="govuk-grid-row">
         {# LEFT COLUMN #}
         <div class="govuk-grid-column-one-half">
+          
           {% call govukFieldset({
             legend: {
               text: "Reporter details",
@@ -95,7 +96,7 @@
             label: {
               text: "First name"
             },
-            classes: "govuk-!-width-one-half",
+            classes: "govuk-input--width-10",
             value: data['create-reporter-first-name'],
             autocomplete: "off"
           }) }}
@@ -106,7 +107,7 @@
             label: {
               text: "Last name"
             },
-            classes: "govuk-!-width-full",
+            classes: "govuk-input--width-20",
             value: data['create-reporter-last-name'],
             autocomplete: "off"
           }) }}
@@ -120,7 +121,7 @@
             errorMessage: {
               text: "Enter an email address"
               } if (data['create-reporter-photos'] == "Yes") and (not data['create-reporter-email']) and (data.reporterError > []),
-            classes: "govuk-!-width-full",
+            classes: "govuk-input--width-20",
             value: data['create-reporter-email'],
             autocomplete: "off"
           }) }}
@@ -145,18 +146,15 @@
             classes: "govuk-checkboxes--small",
             fieldset: {
               legend: {
-                text: "Has photos or videos of problem",
+                text: "Photos or videos of problem",
                 classes: "govuk-fieldset__legend--m"
               }
-            },
-            hint: {
-              text: "Reporter must give their email"
             },
             values: data["create-reporter-photos"],
             items: [
               {
                 value: "Yes",
-                text: "Yes"
+                text: "Yes – reporter must give their email"
               }
             ]
           }) }}
@@ -166,176 +164,178 @@
 
         {# RIGHT COLUMN #}
         <div class="govuk-grid-column-one-half">
+
         {% call govukFieldset({
           legend: {
-            text: "Type of report",
+            text: "Type of reporter",
             classes: "govuk-fieldset__legend--m govuk-!-padding-top-3",
             isPageHeading: false
           }
         }) %}
 
-        {% set publicorg %}
-        <div class="govuk-!-padding-bottom-4"></div>
-        {{ govukInput({
-          id: "create-reporter-org-name",
-          name: "create-reporter-org-name",
-          value: data['create-reporter-org-name'],
-          label: {
-            text: "Organisation name"
-          },
-          classes: "govuk-input--width-20",
-          value: data['create-location-building'],
-          autocomplete: "off"
-        }) }}
-        {% endset -%}
+          {% set publicorg %}
+          <div class="govuk-!-padding-bottom-4"></div>
+          {{ govukInput({
+            id: "create-reporter-org-name",
+            name: "create-reporter-org-name",
+            value: data['create-reporter-org-name'],
+            label: {
+              text: "Organisation name"
+            },
+            classes: "govuk-input--width-20",
+            value: data['create-location-building'],
+            autocomplete: "off"
+          }) }}
+          {% endset -%}
 
-        {% set watercomp %}
-        {{ govukRadios({
-          classes: "govuk-radios--small",
-          name: "create-reporter-watercompanyname",
-          id: "create-reporter-watercompanyname",
-          value: data['create-reporter-watercompanyname'],
-          errorMessage: {
-          text: "Select a water company"
-          } if (data['create-reporter-org-type'] == "water-company") and (not data['create-reporter-watercompanyname']) and (data.reporterError > []),
-          items: [
-          {
-              value: "Southern Water Services Ltd",
-              text: "Southern Water Services Ltd"
-            },
-            {
-              value: "Anglian Water Services Limited",
-              text: "Anglian Water Services Limited"
-            },
-            {
-              value: "United Utilities Water Ltd",
-              text: "United Utilities Water Ltd"
-            },
-            {
-              value: "Severn Trent Water Ltd",
-              text: "Severn Trent Water Ltd"
-            },
-            {
-              value: "Thames Water Utilities Ltd",
-              text: "Thames Water Utilities Ltd"
-            },
-            {
-              value: "Northumbrian Water plc",
-              text: "Northumbrian Water plc"
-            },
-            {
-              value: "South West Water Ltd",
-              text: "South West Water Ltd"
-            },
-            {
-              value: "Wessex Water Service Ltd",
-              text: "Wessex Water Service Ltd"
-            },
-            {
-              value: "Yorkshire Water Services Ltd",
-              text: "Yorkshire Water Services Ltd"
-            },
-            {
-              value: "South East Water Ltd",
-              text: "South East Water Ltd"
-            },
-            {
-              value: "Dwr Cymru (Welsh Water)",
-              text: "Dwr Cymru (Welsh Water)"
-            },
-            {
-              value: "Bristol Water plc",
-              text: "Bristol Water plc"
-            },
-            {
-              value: "Albion Water Ltd",
-              text: "Albion Water Ltd"
-            },
-            {
-              value: "Veolia Water South East",
-              text: "Veolia Water South East"
-            },
-            {
-              value: "Veolia Water Central Ltd",
-              text: "Veolia Water Central Ltd"
-            },
-            {
-              value: "Portsmouth Water plc",
-              text: "Portsmouth Water plc"
-            },
-            {
-              value: "Affinity Water Limited",
-              text: "Affinity Water Limited"
-            },
-            {
-              value: "Cambridge Water Company plc",
-              text: "Cambridge Water Company plc"
-            },
-            {
-              value: "Essex & Suffolk Water plc",
-              text: "Essex & Suffolk Water plc"
-            },
-            {
-              value: "Sutton and East Surrey Water plc",
-              text: "Sutton and East Surrey Water plc"
-            },
-            {
-              value: "Veolia Water East Ltd",
-              text: "Veolia Water East Ltd"
-            },
-            {
-              value: "Dee Valley Water",
-              text: "Dee Valley Water"
-            },
-            {
-              value: "Hartlepool Water plc",
-              text: "Hartlepool Water plc"
-            },
-            {
-              value: "Northumbrian Water plc",
-              text: "Northumbrian Water plc"
-            },
-            {
-              value: "Sembcorp Bournemouth Water",
-              text: "Sembcorp Bournemouth Water"
-            },
-            {
-              value: "South Staffordshire Water plc",
-              text: "South Staffordshire Water plc"
-            }
-          ]
-        }) }}
-        {% endset -%}
-
-        {{ govukRadios({
+          {% set watercomp %}
+          {{ govukRadios({
             classes: "govuk-radios--small",
-            name: "creater-reporter-type",
-            value: data["creater-reporter-type"],
+            name: "create-reporter-watercompanyname",
+            id: "create-reporter-watercompanyname",
+            value: data['create-reporter-watercompanyname'],
+            errorMessage: {
+            text: "Select a water company"
+            } if (data['create-reporter-org-type'] == "water-company") and (not data['create-reporter-watercompanyname']) and (data.reporterError > []),
             items: [
-              {
-                value: "citizen",
-                text: "Citizen report",
-                checked: true
+            {
+                value: "Southern Water Services Ltd",
+                text: "Southern Water Services Ltd"
               },
               {
-                value: "publicorg",
-                text: "Public organisation",
-                hint: {
-                  text: "For example the fire service or a local authority"
-                },
-                conditional: {
-                  html: publicorg
-                }
+                value: "Anglian Water Services Limited",
+                text: "Anglian Water Services Limited"
               },
               {
-                value: "watercomp",
-                text: "Water company",
-                conditional: {
-                  html: watercomp
-                }
+                value: "United Utilities Water Ltd",
+                text: "United Utilities Water Ltd"
+              },
+              {
+                value: "Severn Trent Water Ltd",
+                text: "Severn Trent Water Ltd"
+              },
+              {
+                value: "Thames Water Utilities Ltd",
+                text: "Thames Water Utilities Ltd"
+              },
+              {
+                value: "Northumbrian Water plc",
+                text: "Northumbrian Water plc"
+              },
+              {
+                value: "South West Water Ltd",
+                text: "South West Water Ltd"
+              },
+              {
+                value: "Wessex Water Service Ltd",
+                text: "Wessex Water Service Ltd"
+              },
+              {
+                value: "Yorkshire Water Services Ltd",
+                text: "Yorkshire Water Services Ltd"
+              },
+              {
+                value: "South East Water Ltd",
+                text: "South East Water Ltd"
+              },
+              {
+                value: "Dwr Cymru (Welsh Water)",
+                text: "Dwr Cymru (Welsh Water)"
+              },
+              {
+                value: "Bristol Water plc",
+                text: "Bristol Water plc"
+              },
+              {
+                value: "Albion Water Ltd",
+                text: "Albion Water Ltd"
+              },
+              {
+                value: "Veolia Water South East",
+                text: "Veolia Water South East"
+              },
+              {
+                value: "Veolia Water Central Ltd",
+                text: "Veolia Water Central Ltd"
+              },
+              {
+                value: "Portsmouth Water plc",
+                text: "Portsmouth Water plc"
+              },
+              {
+                value: "Affinity Water Limited",
+                text: "Affinity Water Limited"
+              },
+              {
+                value: "Cambridge Water Company plc",
+                text: "Cambridge Water Company plc"
+              },
+              {
+                value: "Essex & Suffolk Water plc",
+                text: "Essex & Suffolk Water plc"
+              },
+              {
+                value: "Sutton and East Surrey Water plc",
+                text: "Sutton and East Surrey Water plc"
+              },
+              {
+                value: "Veolia Water East Ltd",
+                text: "Veolia Water East Ltd"
+              },
+              {
+                value: "Dee Valley Water",
+                text: "Dee Valley Water"
+              },
+              {
+                value: "Hartlepool Water plc",
+                text: "Hartlepool Water plc"
+              },
+              {
+                value: "Northumbrian Water plc",
+                text: "Northumbrian Water plc"
+              },
+              {
+                value: "Sembcorp Bournemouth Water",
+                text: "Sembcorp Bournemouth Water"
+              },
+              {
+                value: "South Staffordshire Water plc",
+                text: "South Staffordshire Water plc"
               }
             ]
-          }) }}   
+          }) }}
+          {% endset -%}
+
+          {{ govukRadios({
+              classes: "govuk-radios--small",
+              name: "creater-reporter-type",
+              value: data["creater-reporter-type"],
+              items: [
+                {
+                  value: "citizen",
+                  text: "Member of public",
+                  checked: true
+                },
+                {
+                  value: "publicorg",
+                  text: "Public organisation",
+                  hint: {
+                    text: "For example the fire service or a local authority"
+                  },
+                  conditional: {
+                    html: publicorg
+                  }
+                },
+                {
+                  value: "watercomp",
+                  text: "Water company",
+                  conditional: {
+                    html: watercomp
+                  }
+                }
+              ]
+          }) }} 
+
         {% endcall %}
 
         </div>
