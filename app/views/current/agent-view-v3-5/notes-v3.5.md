@@ -12,11 +12,12 @@ Changes from previous version:
 ### Reporter
 * Photos or videos question changed to checkbox 
 * First name input shortened
+* Reduced space between banner and the H2s
 * ??? Conditional reveals added to checkboxes
 * ??? Org name and Water company switched in order
 
 ### Location
-* ??? Address picker
+* Added address picker
 
 ### Date
 * Section retitled from "Date observed" to "Date of incident"
