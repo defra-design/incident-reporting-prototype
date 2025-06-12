@@ -34,7 +34,7 @@ module.exports = (router) => {
 
     let photos = req.session.data["create-reporter-photos"]
     let email = req.session.data["create-reporter-email"]
-    let orgType = req.session.data["create-reporter-org-type"]
+    let reporterType = req.session.data["create-reporter-type"]
     let waterCompanyName = req.session.data["create-reporter-watercompanyname"]
     let organisationName = req.session.data["create-reporter-org-name"]
 
@@ -104,13 +104,13 @@ module.exports = (router) => {
           href: "#create-reporter-email",
         });
       }
-      if ((orgType == "water-company") & (!waterCompanyName)) {
+      if ((reporterType == "watercomp") & (!waterCompanyName)) {
         req.session.data.reporterError.push({
           text: "Select a water company",
           href: "#create-reporter-watercompanyname",
         });
       }
-      if ((orgType == "other-org") & (!organisationName)) {
+      if ((reporterType == "publicorg") & (!organisationName)) {
         req.session.data.reporterError.push({
           text: "Enter an organisation name",
           href: "#create-reporter-org-name",

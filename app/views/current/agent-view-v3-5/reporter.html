@@ -174,14 +174,16 @@
         }) %}
 
           {% set publicorg %}
-          <div class="govuk-!-padding-bottom-4"></div>
           {{ govukInput({
-            id: "create-reporter-org-name",
             name: "create-reporter-org-name",
+            id: "create-reporter-org-name",
             value: data['create-reporter-org-name'],
             label: {
               text: "Organisation name"
             },
+            errorMessage: {
+              text: "Enter an organisation name"
+              } if (data['create-reporter-type'] == "publicorg") and (not data['create-reporter-org-name']) and (data.reporterError > []),
             classes: "govuk-input--width-20",
             value: data['create-location-building'],
             autocomplete: "off"
@@ -190,13 +192,13 @@
 
           {% set watercomp %}
           {{ govukRadios({
-            classes: "govuk-radios--small",
             name: "create-reporter-watercompanyname",
             id: "create-reporter-watercompanyname",
             value: data['create-reporter-watercompanyname'],
+            classes: "govuk-radios--small",
             errorMessage: {
             text: "Select a water company"
-            } if (data['create-reporter-org-type'] == "water-company") and (not data['create-reporter-watercompanyname']) and (data.reporterError > []),
+            } if (data['create-reporter-type'] == "watercomp") and (not data['create-reporter-watercompanyname']) and (data.reporterError > []),
             items: [
             {
                 value: "Southern Water Services Ltd",
@@ -308,19 +310,24 @@
 
           {{ govukRadios({
               classes: "govuk-radios--small",
-              name: "creater-reporter-type",
-              value: data["creater-reporter-type"],
+              name: "create-reporter-type",
+              value: data["create-reporter-type"],
               items: [
                 {
                   value: "citizen",
                   text: "Member of public",
+                  hint: {
+                    text: "Including internal staff or expert reporters",
+                    classes: "govuk-!-padding-bottom-2"
+                  },
                   checked: true
                 },
                 {
                   value: "publicorg",
                   text: "Public organisation",
                   hint: {
-                    text: "For example the fire service or a local authority"
+                    text: "For example the fire service or a local authority",
+                    classes: "govuk-!-padding-bottom-2"
                   },
                   conditional: {
                     html: publicorg
@@ -335,7 +342,6 @@
                 }
               ]
           }) }} 
-
         {% endcall %}
 
         </div>
