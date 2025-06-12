@@ -16,7 +16,7 @@ router.post('/test-reportreason', function (req, res) {
         });
         res.redirect('fishing-test/reportreason')
     }
-    else if (whyillegal.length == 1 && whyillegal.includes("Fishing without permission") && watertype == "A pond, lake or reservoir") {
+    else if (whyillegal.length == 1 && whyillegal.includes("Fishing without permission")) {
       res.redirect('outcomes/contactPolice')
       }
     else if  (whyillegal.includes("Fishing without a rod licence")){
