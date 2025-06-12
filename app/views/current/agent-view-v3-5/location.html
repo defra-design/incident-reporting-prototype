@@ -131,13 +131,11 @@
           
             {% endset -%}
 
-            {% if (data.locationError > []) 
-            and 
-            (not data['create-location-choice']) 
+            {% if (data.locationError > []) and (not data['create-location-choice']) 
             or
             ((data['create-location-choice'] == "gridref") and (not data["create-location-gridref"])) 
             or 
-            ((data['create-location-choice'] == "address") and (not data["create-location-building"]) or (not data["create-location-postcode"])) %}
+            ((data['create-location-choice'] == "address") and (not data["create-location-building"]) and (not data["create-location-postcode"])) %}
             {{ govukErrorSummary({
               titleText: "There is a problem",
               errorList: data.locationError,
