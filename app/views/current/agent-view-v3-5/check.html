@@ -99,21 +99,30 @@
     rows: [
       {
         key: {
-          text: "Water company name"
+          text: "Reporter type"
         },
         value: {
-          text: data["create-reporter-watercompanyname"]
+          text: "Member of public"
         }
-      } if ((data["create-reporter-org-type"] == "water-company") and (data["create-reporter-watercompanyname"])),
+      } if (data["create-reporter-type"] == "citizen"),
 
       {
         key: {
-          text: "Organisation name"
+          text: "Public organisation"
         },
         value: {
           text: data["create-reporter-org-name"]
         }
-      } if ((data["create-reporter-org-type"] == "other-org") and (data["create-reporter-org-name"])),
+      } if (data["create-reporter-type"] == "publicorg"),
+
+      {
+        key: {
+          text: "Water company"
+        },
+        value: {
+          text: data["create-reporter-watercompanyname"]
+        }
+      } if (data["create-reporter-type"] == "watercomp"),
 
       {
         key: {
@@ -135,21 +144,21 @@
 
       {
         key: {
-          text: "Phone number"
-        },
-        value: {
-          text: data["create-reporter-phone"]
-        }
-      } if data["create-reporter-phone"],
-
-      {
-        key: {
           text: "Email address"
         },
         value: {
           text: data["create-reporter-email"]
         }
       } if data["create-reporter-email"],
+
+      {
+        key: {
+          text: "Phone number"
+        },
+        value: {
+          text: data["create-reporter-phone"]
+        }
+      } if data["create-reporter-phone"],
 
       {
         key: {
@@ -197,7 +206,7 @@
         value: {
           text: data["create-location-gridref"]
         }
-      },
+      } if data["create-location-choice"] == "gridref",
 
       {
         key: {
@@ -206,7 +215,16 @@
         value: {
           text: data["create-location-description"]
         }
-      } if data["create-location-description"]
+      } if ((data["create-location-choice"] == "gridref") and (data["create-location-description"])),
+
+      {
+        key: {
+          text: "Address"
+        },
+        value: {
+           html: '<p class="govuk-body">52, Ash Street<br>Stockport<br>SK3 9ES</p>'
+        }
+      } if data["create-location-choice"] == "address"
 
     ]
   }) }}

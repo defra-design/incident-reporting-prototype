@@ -12,7 +12,7 @@
 <div class="govuk-grid-column-full">
   
   <div class="govuk-form-group">
-  <form method="post" action="location-lookup-choice">
+  <form method="post" action="location-lookup-address">
 
     {# Cancel and check buttons #}
     <div class="button-container">
@@ -69,56 +69,13 @@
 
           <div class="govuk-grid-column-two-thirds">
 
-            <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
+            <h1 class="govuk-heading-l govuk-!-margin-bottom-6 govuk-!-margin-top-4">No address found</h1>
 
-            {{ govukInput({
-              name: "create-location-gridref",
-              id: "create-location-gridref",
-              label: {
-                text: "National grid reference"
-              },
-              classes: "govuk-input--width-10",
-              value: data['create-location-gridref'],
-              errorMessage: {
-              text: "Enter a grid reference"
-              } if (not data['create-location-gridref']) and (data.locationError > []),
-              autocomplete: "off"
-            }) }}
+            <p class="govuk-body">We could not find an address that matches <b>5</b> and <b>SK3 9ES</b>.</p>
 
-            <p class="govuk-body">or</p>
-            
-            <h2 class="govuk-heading-m">Find an address</h2>
+            <p><a href="location" class="govuk-link govuk-link--no-visited-state">Change your search</a> or <a href="location-ngr-selected" class="govuk-link govuk-link--no-visited-state">use a grid reference</a>.</p>
 
-            {{ govukInput({
-              name: "create-location-building",
-              id: "create-location-building",
-              label: {
-                text: "Building number or name"
-              },
-              classes: "govuk-input--width-20",
-              value: data['create-location-building'],
-              autocomplete: "off"
-            }) }}
-
-            {{ govukInput({
-              name: "create-location-postcode",
-              id: "create-location-postcode",
-              label: {
-                text: "Postcode"
-              },
-              classes: "govuk-input--width-10",
-              value: data['create-location-postcode'],
-              autocomplete: "off"
-            }) }}
-
-            {{ govukButton({
-              text: "Find address",
-              classes: "govuk-button--secondary"
-            }) }}
-
-          <div class="govuk-!-padding-bottom-4"></div>
-
-          <a href="#" class="govuk-link govuk-link--no-visited-state">Add a location description</a>
+            <div class="govuk-!-padding-bottom-4"></div>
 
           </div>
         </div>

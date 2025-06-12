@@ -10,13 +10,18 @@ Changes from previous version:
 * Incident types shown by default incident types changed to show most common 5
 
 ### Reporter
+* Reduced space between banner and the H2s
+* First name input shortened to `govuk-input--width-10`
+* Last name and email shortened to `govuk-input--width-20`
 * Photos or videos question changed to checkbox 
-* First name input shortened
-* ??? Conditional reveals added to checkboxes
-* ??? Org name and Water company switched in order
+* Radios with conditional reveals replacing checkboxes
+* Option for "Member of public" added
+* Org name and Water company switched in order
+* ??? Input for a water company reference
 
 ### Location
-* ??? Address picker
+* Radios with conditional reveals added
+* Address picker added
 
 ### Date
 * Section retitled from "Date observed" to "Date of incident"

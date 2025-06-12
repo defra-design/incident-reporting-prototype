@@ -34,11 +34,14 @@ module.exports = (router) => {
 
     let photos = req.session.data["create-reporter-photos"]
     let email = req.session.data["create-reporter-email"]
-    let orgType = req.session.data["create-reporter-org-type"]
+    let reporterType = req.session.data["create-reporter-type"]
     let waterCompanyName = req.session.data["create-reporter-watercompanyname"]
     let organisationName = req.session.data["create-reporter-org-name"]
 
+    let locationChoice = req.session.data["create-location-choice"]
     let gridref = req.session.data["create-location-gridref"]
+    let building = req.session.data["create-location-building"]
+    let postcode = req.session.data["create-location-postcode"]
 
     let dateObserved = req.session.data["create-date-observed-choice"]
     let todayTime = req.session.data["create-date-observed-time-today"]
@@ -104,13 +107,13 @@ module.exports = (router) => {
           href: "#create-reporter-email",
         });
       }
-      if ((orgType == "water-company") & (!waterCompanyName)) {
+      if ((reporterType == "watercomp") & (!waterCompanyName)) {
         req.session.data.reporterError.push({
           text: "Select a water company",
           href: "#create-reporter-watercompanyname",
         });
       }
-      if ((orgType == "other-org") & (!organisationName)) {
+      if ((reporterType == "publicorg") & (!organisationName)) {
         req.session.data.reporterError.push({
           text: "Enter an organisation name",
           href: "#create-reporter-org-name",
@@ -121,12 +124,31 @@ module.exports = (router) => {
       } else {
 
         // Location validation
-        if (!gridref) {
+          if (!locationChoice) {
+            req.session.data.locationError.push({
+              text: "Select grid reference or address",
+              href: "#create-location-choice",
+            });
+          }
+        if ((locationChoice == "gridref") & (!gridref)) {
           req.session.data.locationError.push({
             text: "Enter a grid reference",
             href: "#create-location-gridref",
           });
-        } if (req.session.data.locationError.length > []) {
+        } 
+        if ((locationChoice == "address") & (!building)) {
+          req.session.data.locationError.push({
+            text: "Enter a building number or name",
+            href: "#create-location-building",
+          });
+        } 
+        if ((locationChoice == "address") & (!postcode)) {
+          req.session.data.locationError.push({
+            text: "Enter a postcode",
+            href: "#create-location-postcode",
+          });
+        } 
+        if (req.session.data.locationError.length > []) {
           res.redirect("location");
         } else {
 

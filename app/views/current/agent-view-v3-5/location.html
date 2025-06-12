@@ -56,7 +56,7 @@
       {# Content #}
       <div class="govuk-tabs__panel">
         <div class="govuk-grid-row">
-          <div class="govuk-grid-column-three-quarters">
+          <div class="govuk-grid-column-full">
 
             {% set gridref %}
             {{ govukInput({
@@ -69,7 +69,7 @@
               value: data['create-location-gridref'],
               errorMessage: {
               text: "Enter a grid reference"
-              } if (not data['create-location-gridref']) and (data.locationError > []),
+              } if (data['create-location-choice'] == "gridref") and (not data['create-location-gridref']) and (data.locationError > []),
               autocomplete: "off"
             }) }}
 
@@ -79,11 +79,13 @@
               name: "create-location-description",
               id: "create-location-description",
               rows: "4",
+              classes: "govuk-!-width-three-quarters",
               label: {
                 text: "Location description (optional)"
               },
               hint: {
-                html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+                html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references.",
+                classes: "govuk-!-width-three-quarters"
               },
               value: data['create-location-description']
             }) }}
@@ -98,6 +100,9 @@
               label: {
                 text: "Building number or name"
               },
+              errorMessage: {
+              text: "Enter a building number or name"
+              } if (data['create-location-choice'] == "address") and (not data['create-location-building']) and (data.locationError > []),
               classes: "govuk-input--width-20",
               value: data['create-location-building'],
               autocomplete: "off"
@@ -109,6 +114,9 @@
               label: {
                 text: "Postcode"
               },
+              errorMessage: {
+              text: "Enter a postcode"
+              } if (data['create-location-choice'] == "address") and (not data['create-location-postcode']) and (data.locationError > []),
               classes: "govuk-input--width-10",
               value: data['create-location-postcode'],
               autocomplete: "off"
@@ -120,16 +128,29 @@
               text: "Find address",
               classes: "govuk-button--secondary"
             }) }}
-
-            
-
           
             {% endset -%}
+
+            {% if (data.locationError > []) and (not data['create-location-choice']) 
+            or
+            (((data.locationError > []) and (not data['create-location-choice'])) and (data['create-location-choice'] == "gridref") and (not data["create-location-gridref"])) 
+            or 
+            (((data.locationError > []) and (not data['create-location-choice'])) and (data['create-location-choice'] == "address") and (not data["create-location-building"]) and (not data["create-location-postcode"])) %}
+            {{ govukErrorSummary({
+              titleText: "There is a problem",
+              errorList: data.locationError,
+              classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+            }) }}
+            {% endif %}
 
             {{ govukRadios({
               classes: "govuk-radios--small",
               name: "create-location-choice",
+              id: "create-location-choice",              
               value: data["create-location-choice"],
+              errorMessage: {
+              text: "Select grid reference or address"
+              } if (not data['create-location-choice']) and (data.locationError),
               fieldset: {
                 legend: {
                   text: pageName,
