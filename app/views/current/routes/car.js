@@ -38,6 +38,7 @@ module.exports = (router) => {
     let waterCompanyName = req.session.data["create-reporter-watercompanyname"]
     let organisationName = req.session.data["create-reporter-org-name"]
 
+    let locationChoice = req.session.data["create-location-choice"]
     let gridref = req.session.data["create-location-gridref"]
 
     let dateObserved = req.session.data["create-date-observed-choice"]
@@ -121,12 +122,19 @@ module.exports = (router) => {
       } else {
 
         // Location validation
-        if (!gridref) {
+          if (!locationChoice) {
+            req.session.data.locationError.push({
+              text: "Select grid reference or address",
+              href: "#create-location-choice",
+            });
+          }
+        if ((locationChoice == "gridref") & (!gridref)) {
           req.session.data.locationError.push({
             text: "Enter a grid reference",
             href: "#create-location-gridref",
           });
-        } if (req.session.data.locationError.length > []) {
+        } 
+        if (req.session.data.locationError.length > []) {
           res.redirect("location");
         } else {
 
