@@ -133,9 +133,9 @@
 
             {% if (data.locationError > []) and (not data['create-location-choice']) 
             or
-            ((data['create-location-choice'] == "gridref") and (not data["create-location-gridref"])) 
+            (((data.locationError > []) and (not data['create-location-choice'])) and (data['create-location-choice'] == "gridref") and (not data["create-location-gridref"])) 
             or 
-            ((data['create-location-choice'] == "address") and (not data["create-location-building"]) and (not data["create-location-postcode"])) %}
+            (((data.locationError > []) and (not data['create-location-choice'])) and (data['create-location-choice'] == "address") and (not data["create-location-building"]) and (not data["create-location-postcode"])) %}
             {{ govukErrorSummary({
               titleText: "There is a problem",
               errorList: data.locationError,
