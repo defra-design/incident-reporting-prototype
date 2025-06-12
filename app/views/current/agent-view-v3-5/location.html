@@ -100,6 +100,9 @@
               label: {
                 text: "Building number or name"
               },
+              errorMessage: {
+              text: "Enter a building number or name"
+              } if (data['create-location-choice'] == "address") and (not data['create-location-building']) and (data.locationError > []),
               classes: "govuk-input--width-20",
               value: data['create-location-building'],
               autocomplete: "off"
@@ -111,6 +114,9 @@
               label: {
                 text: "Postcode"
               },
+              errorMessage: {
+              text: "Enter a postcode"
+              } if (data['create-location-choice'] == "address") and (not data['create-location-postcode']) and (data.locationError > []),
               classes: "govuk-input--width-10",
               value: data['create-location-postcode'],
               autocomplete: "off"
@@ -125,7 +131,13 @@
           
             {% endset -%}
 
-            {% if (data.locationError > []) and (not data['create-location-choice']) or (data['create-location-choice'] == "gridref") and (not data["create-location-gridref"])%}
+            {% if (data.locationError > []) 
+            and 
+            (not data['create-location-choice']) 
+            or
+            ((data['create-location-choice'] == "gridref") and (not data["create-location-gridref"])) 
+            or 
+            ((data['create-location-choice'] == "address") and (not data["create-location-building"]) or (not data["create-location-postcode"])) %}
             {{ govukErrorSummary({
               titleText: "There is a problem",
               errorList: data.locationError,

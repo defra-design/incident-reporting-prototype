@@ -40,6 +40,8 @@ module.exports = (router) => {
 
     let locationChoice = req.session.data["create-location-choice"]
     let gridref = req.session.data["create-location-gridref"]
+    let building = req.session.data["create-location-building"]
+    let postcode = req.session.data["create-location-postcode"]
 
     let dateObserved = req.session.data["create-date-observed-choice"]
     let todayTime = req.session.data["create-date-observed-time-today"]
@@ -132,6 +134,18 @@ module.exports = (router) => {
           req.session.data.locationError.push({
             text: "Enter a grid reference",
             href: "#create-location-gridref",
+          });
+        } 
+        if ((locationChoice == "address") & (!building)) {
+          req.session.data.locationError.push({
+            text: "Enter a building number or name",
+            href: "#create-location-building",
+          });
+        } 
+        if ((locationChoice == "address") & (!postcode)) {
+          req.session.data.locationError.push({
+            text: "Enter a postcode",
+            href: "#create-location-postcode",
           });
         } 
         if (req.session.data.locationError.length > []) {
