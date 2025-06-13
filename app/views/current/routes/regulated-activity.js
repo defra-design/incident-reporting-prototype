@@ -35,7 +35,7 @@ module.exports = (router) => {
     var response = req.session.data['source-details']
 
     if (response == 'no'){
-      res.redirect('regulated-sites/call-us')
+      res.redirect('outcomes/call-us')
     }
     else {
       res.redirect('regulated-sites/incident-type')
@@ -47,7 +47,7 @@ module.exports = (router) => {
     var response = req.session.data['regulated-incident-type']
 
     if (response == 'other'){
-      res.redirect('regulated-sites/call-us')
+      res.redirect('outcomes/call-us')
     }
     else if (response == 'smell'){
       res.redirect('smell/location')
