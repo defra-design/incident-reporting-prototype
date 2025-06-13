@@ -2,13 +2,13 @@
 
 {% if (data['regulated-incident-type']=='dust') %}
 {% set pageName = "Can you describe the dust?" %}
+{% set hintText = "For example the colour, or if it has a smell" %}
 {% elseif (data['regulated-incident-type']=='litter') %}
 {% set pageName = "Can you describe the litter or debris?" %}
 {% elseif (data['regulated-incident-type']=='mud') %}
 {% set pageName = "Can you describe the mud?" %}
+{% set hintText = "For example the colour, or how thick it is" %}
 {% elseif (data['regulated-incident-type']=='noise') %}
-{% set pageName = "Can you describe the noise?" %}
-{% elseif (data['regulated-incident-type']=='litter') %}
 {% set pageName = "Can you describe the noise?" %}
 {% else %}
 {% set pageName = "Can you describe the problem?" %}
@@ -38,6 +38,9 @@
             text: pageName,
             classes: "govuk-label--l",
             isPageHeading: true
+          },
+          hint: {
+                text: hintText
           }
         }) }}
 
