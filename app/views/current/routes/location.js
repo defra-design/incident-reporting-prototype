@@ -9,7 +9,7 @@ router.post('/location-option', function (req, res) {
     if (answer == "map"){
         res.redirect("location/location-map")
     } else if (answer == "GPS") {
-        res.redirect("location/location-current")
+        res.redirect("location/location-map")
       } else if (answer == "address") {
         res.redirect("location/address-search")
     }else if (answer == "desc") {
