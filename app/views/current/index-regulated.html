@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName="Report an environmental problem from waste management, industry or farming in England" %}
+{% set pageName="Report an environmental problem from an Environment Agency regulated site" %}
 
 {% block content %}
 
@@ -10,15 +10,18 @@
     <h1 class="govuk-heading-xl">
       {{ pageName }}
     </h1>
-    <p>Use this service to tell the Environment Agency about problems from environmentally-regulated sites or activities.</p>
-    <p>These include:</p>
+    <p>Use this service to tell the Environment Agency about problems from environmentally regulated sites or activities.</p>
+    <p>Regulated sites and activities include:</p>
     <ul class="govuk-list govuk-list--bullet">
-     <li>rubbish tips</li>
-     <li>recycling centres</li>
-     <li>animal farming, such as pigs or poultry</li>
-     <li>industrial food processing</li>
+     <li>rubbish tips and recycling centres</li>
+     <li>waste management and disposal, such as skip hire companies</li>
+     <li>intensive pig or poultry farming</li>
+     <li>industrial food processing, for example abbatoirs</li>
     </ul>
-    <p>Problems can include things like:</p>
+    <div class="govuk-inset-text">
+    Do not use this service to report problems coming from your neighbours, domestic rubbish or local businesses, such as restaurants. <a href="https://www.gov.uk/guidance/statutory-nuisances-how-councils-deal-with-complaints">Report these to your local council's environmental health department</a>.
+    </div>
+    <p>Problems from regulated sites can include things like:</p>
     <ul class="govuk-list govuk-list--bullet">
       <li>unpleasant smells</li>
       <li>pollution</li>
@@ -32,11 +35,9 @@
     <p>You'll need to know:</p>
     <ul class="govuk-list govuk-list--bullet">
       <li>the type of activity causing the problem</li>
-      <li>the name of the site or business responsible</li>
+      <li>details about the site or business responsible</li>
     </ul>
-    <div class="govuk-inset-text">
-    Do not use this service to report problems coming from your neighbours, domestic rubbish or local businesses, such as restaurants. <a href="https://www.gov.uk/guidance/statutory-nuisances-how-councils-deal-with-complaints">Report these to your local council's environmental health department</a>.
-    </div>
+
 
     <form class="form" action="regulated-sites/hotsites" method="post">
     <input type="hidden" id="incidentType" name="incidentType" value="regulated">
