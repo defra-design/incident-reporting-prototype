@@ -108,24 +108,6 @@
 
       {
         key: {
-          text: "Public organisation"
-        },
-        value: {
-          text: data["create-reporter-org-name"]
-        }
-      } if (data["create-reporter-type"] == "publicorg"),
-
-      {
-        key: {
-          text: "Water company"
-        },
-        value: {
-          text: data["create-reporter-watercompanyname"]
-        }
-      } if (data["create-reporter-type"] == "watercomp"),
-
-      {
-        key: {
           text: "First name"
         },
         value: {
@@ -159,6 +141,42 @@
           text: data["create-reporter-phone"]
         }
       } if data["create-reporter-phone"],
+
+      {
+        key: {
+          text: "Public organisation name"
+        },
+        value: {
+          text: data["create-reporter-org-name"]
+        }
+      } if (data["create-reporter-type"] == "publicorg"),
+
+      {
+        key: {
+          text: "Reporter role or job title"
+        },
+        value: {
+          text: data["create-reporter-role"]
+        }
+      } if ((data["create-reporter-type"] == "publicorg") and (data["create-reporter-role"])),
+
+      {
+        key: {
+          text: "Reporter's reference"
+        },
+        value: {
+          text: data["create-reporter-reference"]
+        }
+      } if (data["create-reporter-reference"]),
+
+      {
+        key: {
+          text: "Water company"
+        },
+        value: {
+          text: data["create-reporter-watercompanyname"]
+        }
+      } if (data["create-reporter-type"] == "watercomp"),
 
       {
         key: {
