@@ -8,6 +8,7 @@ Changes from previous version:
 * Removal of KB link
 * Increased size of textarea from 12 to 20 rows
 * Incident types shown by default incident types changed to show most common 5
+* Character count added for purpose of reducing errors caused through email pasting
 
 #### Reporter
 * Reduced space between banner and the H2s
