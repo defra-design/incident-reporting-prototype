@@ -10,7 +10,7 @@
 
 <div class="govuk-grid-row">
 <div class="govuk-grid-column-full">
-
+  
   <div class="govuk-form-group">
   <form method="post">
 
@@ -19,7 +19,7 @@
       <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
         Cancel report
       </button>
-
+      
       <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
         Check report
       </button>
@@ -52,7 +52,7 @@
           </button>
         </li>
       </ul>
-
+      
       {# Content #}
       <div class="govuk-tabs__panel">
 
@@ -69,7 +69,7 @@
           {% endif %}
 
           <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
-
+        
           <div class="govuk-inset-text agent-note">
           If the reporter wants a reference number they must give an email address. The reference will be emailed to them after the report is sent to NIRS.
           </div>
@@ -79,7 +79,7 @@
         <div class="govuk-grid-row">
         {# LEFT COLUMN #}
         <div class="govuk-grid-column-one-half">
-
+          
           {% call govukFieldset({
             legend: {
               text: "Reporter details",
@@ -137,20 +137,6 @@
             autocomplete: "off"
           }) }}
 
-          {{ govukInput({
-            id: "create-reporter-reference",
-            name: "create-reporter-reference",
-            label: {
-              text: "Reporter's reference (optional)"
-            },
-            hint: {
-              text: "For example, an internal reference number if a water company report"
-            },
-            classes: "govuk-input--width-10",
-            value: data['create-reporter-reference'],
-            autocomplete: "off"
-          }) }}
-
           {% endcall %}
 
           <div class="govuk-!-padding-bottom-8"></div>
@@ -200,17 +186,6 @@
               } if (data['create-reporter-type'] == "publicorg") and (not data['create-reporter-org-name']) and (data.reporterError > []),
             classes: "govuk-input--width-20",
             value: data['create-location-building'],
-            autocomplete: "off"
-          }) }}
-
-          {{ govukInput({
-            id: "create-reporter-role",
-            name: "create-reporter-role",
-            label: {
-              text: "Reporter role or job title (optional)"
-            },
-            classes: "govuk-input--width-10",
-            value: data['create-reporter-role'],
             autocomplete: "off"
           }) }}
           {% endset -%}
@@ -341,13 +316,17 @@
                 {
                   value: "citizen",
                   text: "Member of public",
+                  hint: {
+                    text: "Including internal staff or expert reporters",
+                    classes: "govuk-!-padding-bottom-2"
+                  },
                   checked: true
                 },
                 {
                   value: "publicorg",
-                  text: "Company or organisation",
+                  text: "Public organisation",
                   hint: {
-                    text: "For example the Environment Agency (internal reports), fire service or a local authority",
+                    text: "For example the fire service or a local authority",
                     classes: "govuk-!-padding-bottom-2"
                   },
                   conditional: {
@@ -362,15 +341,15 @@
                   }
                 }
               ]
-          }) }}
+          }) }} 
         {% endcall %}
 
         </div>
         {# /RIGHT COLUMN #}
         </div>
-
+        
       </div>
-
+    
     </div>
 
   </form>

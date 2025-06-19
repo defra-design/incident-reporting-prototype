@@ -37,6 +37,8 @@ module.exports = (router) => {
     let reporterType = req.session.data["create-reporter-type"]
     let waterCompanyName = req.session.data["create-reporter-watercompanyname"]
     let organisationName = req.session.data["create-reporter-org-name"]
+    let firstName = req.session.data["create-reporter-first-name"]
+    let lastName = req.session.data["create-reporter-last-name"]
 
     let locationChoice = req.session.data["create-location-choice"]
     let gridref = req.session.data["create-location-gridref"]
@@ -116,6 +118,24 @@ module.exports = (router) => {
       if ((reporterType == "publicorg") & (!organisationName)) {
         req.session.data.reporterError.push({
           text: "Enter an organisation name",
+          href: "#create-reporter-org-name",
+        });
+      }
+      if (firstName.length > 20) {
+        req.session.data.reporterError.push({
+          text: "First name must be 20 characters or less",
+          href: "#create-reporter-first-name",
+        });
+      }
+      if (lastName.length > 40) {
+        req.session.data.reporterError.push({
+          text: "Last name must be 40 characters or less",
+          href: "#create-reporter-last-name",
+        });
+      }
+      if (organisationName.length > 50) {
+        req.session.data.reporterError.push({
+          text: "Organisation name must be 50 characters or less",
           href: "#create-reporter-org-name",
         });
       }
