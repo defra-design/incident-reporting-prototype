@@ -109,6 +109,12 @@ module.exports = (router) => {
           href: "#create-reporter-email",
         });
       }
+      if (!reporterType) {
+        req.session.data.reporterError.push({
+          text: "Select a type of reporter",
+          href: "#create-reporter-type",
+        });
+      }
       if ((reporterType == "watercomp") & (!waterCompanyName)) {
         req.session.data.reporterError.push({
           text: "Select a water company",

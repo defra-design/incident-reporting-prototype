@@ -17,6 +17,9 @@ Changes from previous version:
 * Radios with conditional reveals replacing checkboxes
 * Option for "Member of public" added
 * Org name and Water company switched in order
+* Validation for character count added to first name (20) last name (40) and org name (50)
+* Reporter's reference added
+* Reporter role or job title added to Org conditional reveal
 
 #### Location
 * Radios with conditional reveals added
@@ -36,4 +39,3 @@ Changes from previous version:
 * Line indents and formatting – https://eaflood.atlassian.net/browse/SIR-1531 In Sprint 55
 * Check report “Images or photos” – https://eaflood.atlassian.net/browse/SIR-1511 On backlog
 * Category and reason not persisting - https://eaflood.atlassian.net/browse/SIR-1530 On backlog
-
