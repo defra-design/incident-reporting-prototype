@@ -68,6 +68,12 @@ module.exports = (router) => {
         href: "#create-description",
       });
     }
+    if (description.length > 1750) {
+      req.session.data.descriptionError.push({
+        text: "Incident description is too long",
+        href: "#create-description",
+      });
+    }
     if (!type) {
       req.session.data.descriptionError.push({
         text: "Select an incident type",

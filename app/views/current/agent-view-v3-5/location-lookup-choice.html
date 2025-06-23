@@ -116,27 +116,3 @@
 </div>
 
 {% endblock %}
-
-
-{% block bodyEnd %}
-
-<script>
-  window.addEventListener('load', () => {
-    ShowHideMe()
-  })
-  function ShowHideMe() {
-    let gridRefInput = document.getElementById("gridRefInput");
-    let addressInput = document.getElementById("addressInput");
-
-    if(document.getElementById("create-location-choice-gridref").checked) {
-      gridRefInput.style.display = "block";
-      addressInput.style.display = "none";
-    }
-    else if(document.getElementById("create-location-choice-address").checked) {
-      addressInput.style.display = "block";
-      gridRefInput.style.display = "none";
-    }
-  }
-</script>
-
-{% endblock %}
