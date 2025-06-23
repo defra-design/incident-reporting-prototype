@@ -458,7 +458,10 @@ router.post('/manage-report-routing', function (req, res) {
     let category = req.session.data['category']
     let categoryReason = req.session.data['category-reason']
     req.session.data.nirsEntryError = [];
-    if (nirs === undefined || ngrEntry.length == 0 ) {
+    if (nirs == "no") {
+        res.redirect('agent-view-v2-3/view-reports/archived')
+    }
+    else if (nirs === undefined || ngrEntry.length == 0 ) {
         if (ngrEntry.length == 0) {
           req.session.data.nirsEntryError.push({
           text: "Enter a national grid reference, like SP 23916 82277",
@@ -498,9 +501,6 @@ router.post('/manage-report-routing', function (req, res) {
         else {
           res.redirect('agent-view-v2-3/view-reports/report-submitted')
         }
-    }
-    else if (nirs == "no") {
-        res.redirect('agent-view-v2-3/view-reports/archived')
     }
 })
 
