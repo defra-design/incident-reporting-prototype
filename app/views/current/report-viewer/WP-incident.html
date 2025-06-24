@@ -14,17 +14,18 @@
 
 
     {# Share report button #}
-    <div class="button-container">     
-      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
+    <div class="button-container"> 
+      <form method="post">
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="share">
         Share report
       </button>
+      </form>
     </div>
 
 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-xl">
-        {# <span class="govuk-caption-l">Incident type</span> #}
         <span class="govuk-caption-l">NIRS Incident – 29463750</span>       
         Water pollution
       </h1>
@@ -118,23 +119,6 @@
 
       </div>
     </div>
-
-    {# <h2 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-2">Share this report</h2>
-    <p class="govuk-body">[Content]</p>
-    {{ govukInput({
-      id: "share-report-email",
-      name: "share-report-email",
-      label: {
-        text: "Email address"
-      },
-      classes: "govuk-input--width-20",
-      value: data['share-report-email'],
-      autocomplete: "off"
-    }) }}
-    {{ govukButton({
-      text: "Share report"
-    }) }} #}
-
 
   </main>
 </div>
