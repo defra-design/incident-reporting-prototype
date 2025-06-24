@@ -1,0 +1,43 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName="Report shared" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: view report",
+    serviceUrl: "/current/report-viewer/"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back to report",
+  href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        <span class="govuk-caption-l">NIRS Incident – 29463750</span>       
+        {{ pageName }}
+      </h1>
+
+      <p class="govuk-body govuk-!-margin-bottom-7">The report has been shared with {{ data['share-report-email']}} </p>
+      
+      <p><a href="WP-incident" class="govuk-link govuk-link--no-visited-state">Back to report</a></p>
+
+    </div>
+  </div>
+</main>
+</div>
+{% endblock %}
+
+

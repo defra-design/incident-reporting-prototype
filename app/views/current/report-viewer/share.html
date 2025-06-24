@@ -27,10 +27,12 @@
 
       <h1 class="govuk-heading-xl">
         <span class="govuk-caption-l">NIRS Incident – 29463750</span>       
-        Share report
+        {{ pageName }}
       </h1>
 
     <p class="govuk-body govuk-!-margin-bottom-7">[Content about sharing. No reporter details will be shared.]</p>
+    
+    <form method="post" action="share-success">
     
     {{ govukInput({
       id: "share-report-email",
@@ -55,6 +57,8 @@
     {{ govukButton({
       text: "Share report"
     }) }}
+
+    </form>
       
     </div>
   </div>
