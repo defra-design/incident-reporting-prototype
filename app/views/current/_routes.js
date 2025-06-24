@@ -499,7 +499,7 @@ router.post('/manage-report-routing', function (req, res) {
             res.redirect('agent-view-v2-3/view-reports/waterquality_manage')
         }
         else {
-          res.redirect('agent-view-v2-3/view-reports/report-submitted')
+          res.redirect('agent-view-v2-3/view-reports/check_pass')
         }
     }
 })

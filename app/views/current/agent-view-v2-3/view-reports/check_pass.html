@@ -1,0 +1,143 @@
+{% extends "../../layouts/manage-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "What would you like to do with this report?" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{{ data | log }}
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+
+    {# -------------------- Passing -------------------- #}
+
+    {% set assigneeHtml %}
+    {% from "govuk/components/select/macro.njk" import govukSelect %}
+
+        {{ govukSelect({
+        id: "region-picker",
+        name: "region-picker",
+        label: {
+          text: "Region"
+        },
+        items: [
+          {
+            value: "sw",
+            text: "Southwest"
+          },
+          {
+            value: "se",
+            text: "Southeast"
+          },
+          {
+            value: "nw",
+            text: "Northwest"
+          },
+          {
+            value: "ne",
+            text: "Northeast"
+          }
+        ]
+        }) }}
+      {{ govukInput({
+        label: {
+          text: "Name of assignee",
+          classes: "govuk-label--m"
+        },
+        id: "officer",
+        name: "officer",
+        autocomplete: "name",
+        spellcheck: false,
+        classes: "govuk-!-width-two-thirds"
+      }) }}
+
+      {{ govukInput({
+        id: "officer-role",
+        name: "officer-role",
+        autocomplete: "role",
+        spellcheck: false,
+        classes: "govuk-!-width-two-thirds",
+        label: {
+          text: "Role",
+          classes: "govuk-label--m"
+        }
+      }) }}
+
+    {% endset %}
+
+    {% set passingNotesHtml %}
+      {{ govukTextarea({
+        name: "reason",
+        id: "reason",
+        label: {
+          text: "Passing notes (optional)",
+          classes: "govuk-label--m"
+        }
+      }) }}
+    {% endset %}
+
+    {{ govukRadios({
+      name: "passing",
+      fieldset: {
+        legend: {
+          text:  pageName,
+          isPageHeading: true,
+          classes: "govuk-fieldset__legend--l"
+        }
+      },
+      value: data.passing,
+      items: [
+        {
+          value: "Close",
+          text: "Log incident and close"
+        },
+        {
+          value: "Assign",
+          text: "Assign to area ('silent pass')",
+          conditional: {
+            html: assigneeHtml
+          }
+        },
+        {
+          value: "ICSICS",
+          text: "Send to queue for passing by a colleague",
+          hint: {
+            text: "For example, if this report needs to be called through to officer or you are not trained to pass"
+          },
+          conditional: {
+            html: passingNotesHtml
+          }
+        }
+      ]
+    }) }}
+
+  <div class="govuk-button-group">
+    {{ govukButton({
+      text: "Confirm",
+      href: "report-submitted"
+    }) }}
+    {{ govukButton({
+      text: "Go back",
+      href: "waterquality_manage",
+      classes: "govuk-button--secondary govuk-!-margin-right-5"
+    }) }}
+  </div>
+
+</div>
+</div>
+
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/leaflet@1/dist/leaflet.css">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/leaflet@1/dist/leaflet-src.js"></script>
+
+{% endblock %}
