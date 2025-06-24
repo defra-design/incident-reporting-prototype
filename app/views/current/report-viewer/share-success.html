@@ -11,10 +11,10 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {{ govukBackLink({
+  {# {{ govukBackLink({
   text: "Back to report",
   href: "javascript:window.history.back()"
-  }) }}
+  }) }} #}
 {% endblock %}
 
 {% block content %}
@@ -30,9 +30,9 @@
         {{ pageName }}
       </h1>
 
-      <p class="govuk-body govuk-!-margin-bottom-7">The report has been shared with {{ data['share-report-email']}} </p>
+      <p class="govuk-body govuk-!-margin-bottom-7">The report has been shared with <b>{{ data['share-report-email']}}</b>.</p>
       
-      <p><a href="WP-incident" class="govuk-link govuk-link--no-visited-state">Back to report</a></p>
+      <p><a href="WP-incident" class="govuk-link govuk-link--no-visited-state">View report</a></p>
 
     </div>
   </div>
