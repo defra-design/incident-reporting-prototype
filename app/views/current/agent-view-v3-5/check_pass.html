@@ -88,7 +88,7 @@
         name: "reason",
         id: "reason",
         label: {
-          text: "Notes on passing (optional)",
+          text: "Passing notes (optional)",
           classes: "govuk-label--m"
         }
       }) }}
@@ -107,7 +107,7 @@
       items: [
         {
           value: "Close",
-          text: "Add to NIRS and close"
+          text: "Log incident and close"
         },
         {
           value: "Assign",
@@ -118,7 +118,10 @@
         },
         {
           value: "ICSICS",
-          text: "Send to colleague for passing (ICS ICS)",
+          text: "Send to queue for passing by a colleague",
+          hint: {
+            text: "For example, if this report needs to be called through to officer or you are not trained to pass"
+          },
           conditional: {
             html: passingNotesHtml
           }
