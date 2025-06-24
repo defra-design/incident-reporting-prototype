@@ -133,19 +133,19 @@ module.exports = (router) => {
           href: "#create-reporter-org-name",
         });
       }
-      if (firstName.length > 20) {
+      if ((firstName) && (firstName.length > 20)) {
         req.session.data.reporterError.push({
           text: "First name must be 20 characters or less",
           href: "#create-reporter-first-name",
         });
       }
-      if (lastName.length > 40) {
+      if ((lastName) && (lastName.length > 40)) {
         req.session.data.reporterError.push({
           text: "Last name must be 40 characters or less",
           href: "#create-reporter-last-name",
         });
       }
-      if (organisationName.length > 50) {
+      if ((organisationName) && (organisationName.length > 50)) {
         req.session.data.reporterError.push({
           text: "Organisation name must be 50 characters or less",
           href: "#create-reporter-org-name",
