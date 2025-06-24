@@ -1,0 +1,76 @@
+{% block pageScripts %}
+<script src="/public/javascripts/autocomplete.min.js"></script>
+<script type="text/javascript">
+  var regions = [
+    'South West',
+    'South east',
+    'Midlands',
+    'North west',
+    'North east',
+    'London'
+    ]
+</script>
+
+<script type="text/javascript">
+  var officers = [
+    'James P Goodyear, Team leader',
+    'James Goodyear, Deputy director',
+    'James Goodyear, Machine operator',
+    'James Goodyear, Centre forward',
+    'Sandra Tooli, Water monitor',
+    'Fred F Dibner, Steeplejack',
+    'Ben Whethers, Team leader',
+    'Sally Fortescue, Managing director',
+    'Jenny Johns, Water liasion',
+    'Bassas Yacht, Waste specialist',
+    'Forbes MacAllister, Bon vivant',
+    'Jessie Johns, Managing director',
+    'Tommy Sundance, Machine operator',
+    'Violet Buragard, Investigating officer',
+    'Christmas Island, Fictional officer',
+    'Johnny Vatican, Supherhero',
+    'Fred Honduras, Watchman',
+    'Sarah Iceland, Environmental specialist',
+    'Billy Ireland, Environmental specialist',
+    'Rory Isle, Environmental specialist',
+    'Juan de Nova, Environmental specialist',
+    'Kimi Kenya, Environmental specialist',
+    'Steve Kiribati, Team lead',
+    'Matthew Korea, Environmental specialist',
+    'Emma Korea, Team leader',
+    'Robyn Lesotho, Environmental specialist',
+    'John Liechtenstein, Team leader',
+    'Simon Macau, Environmental specialist',
+    'Martin Macedonia, Team leader',
+    'Yamal Madagascar, Environmental specialist',
+    'Margot Pecan, Team leader',
+    'Ben Moldova, Operator',
+    'Montserrat de Moneo, Team leader',
+    'Navassa Island, Specialist',
+    'Naomi Caledonia, Environmental specialist',
+    'Pitcairn St Vincent, Customer relations',
+    'Sao Tome Principe, Operator'
+  ]
+</script>
+
+<script type="text/javascript">
+  element = document.querySelector('#tt-region')
+  id = 'autocomplete-region'
+  accessibleAutocomplete({
+    element: element,
+    id: id,
+    placeholder: 'Start typing a region',
+    source: regions,
+  })
+</script>
+
+<script type="text/javascript">
+element = document.querySelector('#tt-officer')
+id = 'autocomplete-officer'
+accessibleAutocomplete({
+element: element,
+id: id,
+placeholder: 'Start typing a name',
+source: officers,
+})
+</script>

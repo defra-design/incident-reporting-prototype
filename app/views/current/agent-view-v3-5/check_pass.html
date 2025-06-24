@@ -20,125 +20,157 @@
 
 <div class="govuk-grid-row">
 <div class="govuk-grid-column-full">
+  {# -------------------- Passing -------------------- #}
 
-    {# -------------------- Passing -------------------- #}
+  {% set assigneeHtml %}
+    <label class="govuk-label" for="autocomplete-region">
+        Region/area</label>
+      <div id="tt-region"></div>
+  <p>&nbsp;</p>
+  <label class="govuk-label" for="autocomplete-officer">Name of person</label>
+          <div id="tt-officer"></div>
 
-    {% set assigneeHtml %}
-    {% from "govuk/components/select/macro.njk" import govukSelect %}
+  {% endset %}
 
-        {{ govukSelect({
-        id: "region-picker",
-        name: "region-picker",
-        label: {
-          text: "Region"
-        },
-        items: [
-          {
-            value: "sw",
-            text: "Southwest"
-          },
-          {
-            value: "se",
-            text: "Southeast"
-          },
-          {
-            value: "nw",
-            text: "Northwest"
-          },
-          {
-            value: "ne",
-            text: "Northeast"
-          }
-        ]
-        }) }}
-      {{ govukInput({
-        label: {
-          text: "Name of assignee",
-          classes: "govuk-label--m"
-        },
-        id: "officer",
-        name: "officer",
-        autocomplete: "name",
-        spellcheck: false,
-        classes: "govuk-!-width-two-thirds"
-      }) }}
 
-      {{ govukInput({
-        id: "officer-role",
-        name: "officer-role",
-        autocomplete: "role",
-        spellcheck: false,
-        classes: "govuk-!-width-two-thirds",
-        label: {
-          text: "Role",
-          classes: "govuk-label--m"
-        }
-      }) }}
 
-    {% endset %}
+  {% set passingNotesHtml %}
+    {{ govukTextarea({
+      name: "reason",
+      id: "reason",
+      label: {
+        text: "Passing notes (optional)",
+        classes: "govuk-label--m"
+      }
+    }) }}
+  {% endset %}
 
-    {% set passingNotesHtml %}
-      {{ govukTextarea({
-        name: "reason",
-        id: "reason",
-        label: {
-          text: "Passing notes (optional)",
-          classes: "govuk-label--m"
-        }
-      }) }}
-    {% endset %}
-
-    {{ govukRadios({
-      name: "passing",
-      fieldset: {
-        legend: {
-          text:  pageName,
-          isPageHeading: true,
-          classes: "govuk-fieldset__legend--l"
+  {{ govukRadios({
+    name: "passing",
+    fieldset: {
+      legend: {
+        text:  pageName,
+        isPageHeading: true,
+        classes: "govuk-fieldset__legend--l"
+      }
+    },
+    value: data.passing,
+    items: [
+      {
+        value: "Close",
+        text: "Log incident and close"
+      },
+      {
+        value: "Assign",
+        text: "Assign to area ('silent pass')",
+        conditional: {
+          html: assigneeHtml
         }
       },
-      value: data.passing,
-      items: [
-        {
-          value: "Close",
-          text: "Log incident and close"
+      {
+        value: "ICSICS",
+        text: "Send to queue for passing by a colleague",
+        hint: {
+          text: "For example, if this report needs to be called through to officer or you are not trained to pass"
         },
-        {
-          value: "Assign",
-          text: "Assign to area ('silent pass')",
-          conditional: {
-            html: assigneeHtml
-          }
-        },
-        {
-          value: "ICSICS",
-          text: "Send to queue for passing by a colleague",
-          hint: {
-            text: "For example, if this report needs to be called through to officer or you are not trained to pass"
-          },
-          conditional: {
-            html: passingNotesHtml
-          }
+        conditional: {
+          html: passingNotesHtml
         }
+      }
+    ]
+  }) }}
+
+<div class="govuk-button-group">
+  {{ govukButton({
+    text: "Confirm",
+    href: "report-submitted"
+  }) }}
+  {{ govukButton({
+    text: "Go back",
+    href: "waterquality_manage",
+    classes: "govuk-button--secondary govuk-!-margin-right-5"
+  }) }}
+</div>
+
+</div>
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="/public/javascripts/autocomplete.min.js"></script>
+<script type="text/javascript">
+    var regions = [
+      'South West',
+      'South east',
+      'Midlands',
+      'North west',
+      'North east',
+      'London'
       ]
-    }) }}
+</script>
 
-  <div class="govuk-button-group">
-    {{ govukButton({
-      text: "Confirm",
-      href: "report-submitted"
-    }) }}
-    {{ govukButton({
-      text: "Go back",
-      href: "check",
-      classes: "govuk-button--secondary govuk-!-margin-right-5"
-    }) }}
-  </div>
+<script type="text/javascript">
+    var officers = [
+      'James P Goodyear, Team leader',
+      'James Goodyear, Deputy director',
+      'James Goodyear, Machine operator',
+      'James Goodyear, Centre forward',
+      'Sandra Tooli, Water monitor',
+      'Fred F Dibner, Steeplejack',
+      'Ben Whethers, Team leader',
+      'Sally Fortescue, Managing director',
+      'Jenny Johns, Water liasion',
+      'Bassas Yacht, Waste specialist',
+      'Forbes MacAllister, Bon vivant',
+      'Jessie Johns, Managing director',
+      'Tommy Sundance, Machine operator',
+      'Violet Buragard, Investigating officer',
+      'Christmas Island, Fictional officer',
+      'Johnny Vatican, Supherhero',
+      'Fred Honduras, Watchman',
+      'Sarah Iceland, Environmental specialist',
+      'Billy Ireland, Environmental specialist',
+      'Rory Isle, Environmental specialist',
+      'Juan de Nova, Environmental specialist',
+      'Kimi Kenya, Environmental specialist',
+      'Steve Kiribati, Team lead',
+      'Matthew Korea, Environmental specialist',
+      'Emma Korea, Team leader',
+      'Robyn Lesotho, Environmental specialist',
+      'John Liechtenstein, Team leader',
+      'Simon Macau, Environmental specialist',
+      'Martin Macedonia, Team leader',
+      'Yamal Madagascar, Environmental specialist',
+      'Margot Pecan, Team leader',
+      'Ben Moldova, Operator',
+      'Montserrat de Moneo, Team leader',
+      'Navassa Island, Specialist',
+      'Naomi Caledonia, Environmental specialist',
+      'Pitcairn St Vincent, Customer relations',
+      'Sao Tome Principe, Operator'
+    ]
+  </script>
 
-</div>
-</div>
+  <script type="text/javascript">
+    element = document.querySelector('#tt-region')
+    id = 'autocomplete-region'
+    accessibleAutocomplete({
+      element: element,
+      id: id,
+      placeholder: 'Start typing a region',
+      source: regions,
+    })
+  </script>
 
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/leaflet@1/dist/leaflet.css">
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/leaflet@1/dist/leaflet-src.js"></script>
-
+<script type="text/javascript">
+element = document.querySelector('#tt-officer')
+id = 'autocomplete-officer'
+accessibleAutocomplete({
+  element: element,
+  id: id,
+  placeholder: 'Start typing a name',
+  source: officers,
+})
+</script>
 {% endblock %}
