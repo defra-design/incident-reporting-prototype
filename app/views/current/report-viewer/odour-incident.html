@@ -1,0 +1,276 @@
+{% extends "../layouts/view-main.html" %}
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: view report",
+    serviceUrl: "/current/report-viewer/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+
+    {# Share report button #}
+    <div class="button-container"> 
+      <form method="post">
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="share">
+        Share report
+      </button>
+      </form>
+    </div>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+
+      <h1 class="govuk-heading-xl">
+        <span class="govuk-caption-l">NIRS Incident – 29463750</span>       
+        Odour
+      </h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: " NIRS reference"
+            },
+            value: {
+              text: "29463750"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Copy",
+                  visuallyHiddenText: "NIRS reference"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Category"
+            },
+            value: {
+              html: "3 – minor<br>Minimal impact"
+            }
+          },
+
+          {
+            key: {
+              text: "Grid reference"
+            },
+            value: {
+              text: "TQ 21587 77372"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Copy",
+                  visuallyHiddenText: "Grid reference"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Address"
+            },
+            value: {
+              html: "12 Adelaide road<br>SK3 LBW"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Copy",
+                  visuallyHiddenText: "Grid reference"
+                }
+              ]
+            }
+          },
+
+          {
+          key: {
+            text: "Date observed"
+          },
+          value: {
+            html: "3 June 2025, 1:30pm"
+          }
+          },
+
+          {
+            key: {
+              text: "Date reported"
+            },
+            value: {
+              text: "3 June 2025, 6:29pm"
+            }
+          },
+          
+
+          {
+          key: {
+            text: "Photos available"
+          },
+          value: {
+            html: "Yes – waiting for upload"
+          }
+        }
+
+        ]
+      }) }}
+        
+      <h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
+
+      {{ govukSummaryList({
+        rows: [
+        {
+          key: {
+            text: "Source of smell"
+          },
+          value: {
+            html: "Walleys Quarry landfill<br />
+                  Newcastle-under-lyme<br />
+                  ST5 6SB"
+          }
+        },
+        {
+          key: {
+            text: "Smell description"
+          },
+          value: {
+            html: "Rubbish or refuse"
+          }
+        },
+          {
+            key: {
+              text: "Strength of smell"
+            },
+            value: {
+              html: "Distinct - can smell when breathing normally"
+            }
+          },
+          {
+            key: {
+              text: "Noticeable inside buildings"
+            },
+            value: {
+              html: "No"
+            }
+          },
+          {
+            key: {
+              text: "Noticeable on clothing or hair"
+            },
+            value: {
+              html: "No"
+            }
+          },
+          {
+            key: {
+              text: "Effect on reporter"
+            },
+            value: {
+              html: "Closed windows and doors<br />
+                    Could not use parts of home or garden<br/>
+                    Cancelled event or activity: &quot;Could not attend son's football game&quot;"
+            }
+          },
+          {
+            key: {
+              text: "Effect on health"
+            },
+            value: {
+              html: "Nausea"
+            }
+          },
+          {
+            key: {
+              text: "Medical help needed"
+            },
+            value: {
+              html: "No"
+            }
+          },
+          {
+            key: {
+              text: "Intensity score (1 to 6)"
+            },
+            value: {
+              html: "3"
+            }
+          },
+          {
+            key: {
+              text: "Recurrence"
+            },
+            value: {
+              html: "Occasional"
+            }
+          },
+          {
+            key: {
+              text: "Other information"
+            },
+            value: {
+              html: "&quot;This happens every Wednesday&quot;"
+            }
+          }
+        ]
+      }) }}
+
+      <h2 class="govuk-heading-l govuk-!-margin-top-9">Reporter contact details</h2>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "Name"
+            },
+            value: {
+              html: "Bob Scott"
+            }
+          },
+          {
+            key: {
+              text: "Phone number"
+            },
+            value: {
+              html: "07883 123456"
+            }
+          },
+          {
+            key: {
+              text: "Email"
+            },
+            value: {
+              html: "bob.scott55@gmail.com"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Copy",
+                  visuallyHiddenText: "reporter email"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+
+{% endblock %}
+
+

@@ -1,0 +1,196 @@
+{% extends "../layouts/view-main.html" %}
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: view report",
+    serviceUrl: "/current/report-viewer/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+
+    {# Share report button #}
+    <div class="button-container"> 
+      <form method="post">
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="share">
+        Share report
+      </button>
+      </form>
+    </div>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+
+      <h1 class="govuk-heading-xl">
+        <span class="govuk-caption-l">NIRS Incident – 29463750</span>       
+        Odour
+      </h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: " NIRS reference"
+            },
+            value: {
+              text: "29463750"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Copy",
+                  visuallyHiddenText: "NIRS reference"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Category"
+            },
+            value: {
+              html: "3 – minor<br>Minimal impact"
+            }
+          },
+
+          {
+            key: {
+              text: "Grid reference"
+            },
+            value: {
+              text: "TQ 21587 77372"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Copy",
+                  visuallyHiddenText: "Grid reference"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Address"
+            },
+            value: {
+              html: "12 Adelaide road<br>SK3 LBW"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Copy",
+                  visuallyHiddenText: "Grid reference"
+                }
+              ]
+            }
+          },
+
+          {
+          key: {
+            text: "Date observed"
+          },
+          value: {
+            html: "3 June 2025, 1:30pm"
+          }
+          },
+
+          {
+            key: {
+              text: "Date reported"
+            },
+            value: {
+              text: "3 June 2025, 6:29pm"
+            }
+          },
+          
+
+          {
+          key: {
+            text: "Photos available"
+          },
+          value: {
+            html: "Yes"
+          }
+        }
+
+        ]
+      }) }}
+        
+    <h2 class="govuk-heading-l govuk-!-margin-top-9">Incident description</h2>
+
+    <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        <p class="govuk-body govuk-!-margin-bottom-0">
+        Caller is reporting an odour <br>
+        Caller states there is gas being released coming from a cover<br>
+        Caller states not sure when they first noticed this smell<br>
+        Caller states 4/5 people have been complaining to the local council<br>
+        Caller states they have noticed covered and it is blowing up like a balloon and could cause an explosion<br>
+        Caller states the smell is a gassy smell<br>
+        Caller states they are about 500 meters from the site location<br>
+        Caller states not sure what the weather conditions<br>
+        Caller states can't describe the odour rating as it is a second hand information</p>
+
+    </div>
+    </div>
+
+      <h2 class="govuk-heading-l govuk-!-margin-top-9">Reporter contact details</h2>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "Name"
+            },
+            value: {
+              html: "Bob Scott"
+            }
+          },
+          {
+            key: {
+              text: "Phone number"
+            },
+            value: {
+              html: "Not given"
+            }
+          },
+          {
+            key: {
+              text: "Email"
+            },
+            value: {
+              html: "bob.scott55@gmail.com"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Copy",
+                  visuallyHiddenText: "reporter email"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+
+{% endblock %}
+
+

@@ -19,7 +19,7 @@
 {{ data | log }}
 
 <div class="govuk-grid-row">
-<div class="govuk-grid-column-full">
+<div class="govuk-grid-column-three-quarters">
   {# -------------------- Passing -------------------- #}
 
   {% set assigneeHtml %}
@@ -39,8 +39,7 @@
       name: "reason",
       id: "reason",
       label: {
-        text: "Passing notes (optional)",
-        classes: "govuk-label--m"
+        text: "Passing notes (optional)"
       }
     }) }}
   {% endset %}

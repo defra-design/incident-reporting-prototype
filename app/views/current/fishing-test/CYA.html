@@ -37,13 +37,13 @@
             actions: {
               items: [
                 {
-                  href: "contact",
+                  href: "../contact-details",
                   text: "Change",
                   visuallyHiddenText: "Name"
                 }
               ]
             }
-          } if (data['contact'] == "Yes") and (data['full-name']),
+          } if (data['full-name']),
 
           {
             key: {
@@ -55,13 +55,13 @@
             actions: {
               items: [
                 {
-                  href: "contact",
+                  href: "../contact-details",
                   text: "Change",
                   visuallyHiddenText: "Phone number"
                 }
               ]
             }
-          } if (data['contact'] == "Yes") and (data['contact-by-phone']),
+          } if (data['contact-by-phone']),
 
           {
             key: {
@@ -73,31 +73,13 @@
             actions: {
               items: [
                 {
-                  href: "contact",
+                  href: "../contact-details",
                   text: "Change",
                   visuallyHiddenText: "Email address"
                 }
               ]
             }
-          } if ((data['contact'] == "Yes") and (data['contact-by-email'])) or (data['media'] == "Yes"),
-
-          {
-            key: {
-              text: "Can be contacted"
-            },
-            value: {
-              text: data["contact"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "contact",
-                  text: "Change",
-                  visuallyHiddenText: "Can we contact you"
-                }
-              ]
-            }
-          },
+          } if data["contact-by-email"],
 
           {
             key: {
@@ -109,7 +91,7 @@
             actions: {
               items: [
                 {
-                  href: "images-and-video",
+                  href: "../images-and-video",
                   text: "Change",
                   visuallyHiddenText: "Images or videos available"
                 }
@@ -303,6 +285,150 @@
         },
         {
           key: {
+            text: "How do you know the people fishing do not have a rod licence?"
+          },
+          value: {
+            html: data["how-known"]
+          },
+          actions: {
+            items: [
+              {
+                href: "reportreason",
+                text: "Change",
+                visuallyHiddenText: "What illegal fishing activity do you want to report"
+              }
+            ]
+          }
+        } if (data["how-known"]),
+
+        {
+          key: {
+            text: "When did you see this?"
+          },
+          value: {
+            html: data["when"]
+          },
+          actions: {
+            items: [
+              {
+                href: "when",
+                text: "Change",
+                visuallyHiddenText: "date and time"
+              }
+            ]
+          }
+        },
+
+        {
+          key: {
+            text: "What time today?"
+          },
+          value: {
+            html: data["recent-time"]
+          },
+          actions: {
+            items: [
+              {
+                href: "when",
+                text: "Change",
+                visuallyHiddenText: "date and time"
+              }
+            ]
+          }
+        } if data["when"] == "Earlier today",
+
+        {
+          key: {
+            text: "What time yesterday?"
+          },
+          value: {
+            html: data["recent-time"]
+          },
+          actions: {
+            items: [
+              {
+                href: "when",
+                text: "Change",
+                visuallyHiddenText: "date and time"
+              }
+            ]
+          }
+        } if data["when"] == "Yesterday",
+
+        {
+          key: {
+            text: "Are the people responsible still there?"
+          },
+          value: {
+            text: data["ongoing"]
+          },
+          actions: {
+            items: [
+              {
+                href: "people-fishing",
+                text: "Change",
+                visuallyHiddenText: "Are the people responsible still there"
+              }
+            ]
+          }
+        },
+
+        {
+          key: {
+            text: "How many people are there?"
+          },
+          value: {
+            text: data["current-number"]
+          },
+          actions: {
+            items: [
+              {
+                href: "number-of-people",
+                text: "Change",
+                visuallyHiddenText: "How many people are there"
+              }
+            ]
+          }
+        } if data["ongoing"] == "Yes",
+
+        {
+          key: {
+            text: "Can you describe anyone involved?"
+          },
+          value: {
+            html: "Yes – " + data["description-appearance"]
+          },
+          actions: {
+            items: [
+              {
+                href: "description",
+                text: "Change",
+                visuallyHiddenText: "Can you describe anyone involved"
+              }
+            ]
+          }
+        } if (data["description"] == "Yes") and (data["description-appearance"]),
+
+        {
+          key: {
+            text: "Vehicle registration"
+          },
+          value: {
+            text: data["description-vrn"]
+          },
+          actions: {
+            items: [
+              {
+                href: "description",
+                text: "Change",
+                visuallyHiddenText: "Vehicle registration"
+              }
+            ]
+          }
+        } if (data["description"] == "Yes") and data["description-vrn"],
+
+        {
+          key: {
             text: "What equipment is being used?"
           },
           value: {
@@ -335,96 +461,9 @@
               }
             ]
           }
-        },
-          {
-            key: {
-              text: "Are the people responsible at the site?"
-            },
-            value: {
-              text: data["ongoing"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "people-fishing",
-                  text: "Change",
-                  visuallyHiddenText: "Are the people responsible at the site"
-                }
-              ]
-            }
-          },
+        }, 
 
-          {
-            key: {
-              text: "How many people are there?"
-            },
-            value: {
-              text: data["current-number"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "number-of-people",
-                  text: "Change",
-                  visuallyHiddenText: "How many people are there"
-                }
-              ]
-            }
-          } if data["ongoing"] == "Yes",
 
-          {
-            key: {
-              text: "Can you describe anyone involved?"
-            },
-            value: {
-              text: data["description"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "description",
-                  text: "Change",
-                  visuallyHiddenText: "Can you describe anyone involved"
-                }
-              ]
-            }
-          },
-
-          {
-            key: {
-              text: "Description of people involved"
-            },
-            value: {
-              text: data["description-appearance"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "description",
-                  text: "Change",
-                  visuallyHiddenText: "Description of people involved"
-                }
-              ]
-            }
-          } if (data["description"] == "Yes") and (data["description-appearance"]),
-
-          {
-            key: {
-              text: "Vehicle registration"
-            },
-            value: {
-              text: data["description-vrn"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "description",
-                  text: "Change",
-                  visuallyHiddenText: "Vehicle registration"
-                }
-              ]
-            }
-          } if (data["description"] == "Yes") and data["description-vrn"],
 
           {
             key: {
@@ -443,85 +482,6 @@
               ]
             }
           } if (data["description"] == "Yes") and not data["description-vrn"],
-
-          {
-            key: {
-              text: "When did you see this happen?"
-            },
-            value: {
-              text: "Today at " + data["today-time"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "when",
-                  text: "Change",
-                  visuallyHiddenText: "When did you see this happen"
-                }
-              ]
-            }
-          } if data["when"] == "Today",
-
-          {
-            key: {
-              text: "When did you see this happen?"
-            },
-            value: {
-              text: "Yesterday at " + data["yesterday-time"]
-            },
-            actions: {
-              items: [
-                {
-                  href: "when",
-                  text: "Change",
-                  visuallyHiddenText: "When did you see this happen"
-                }
-              ]
-            }
-          } if data["when"] == "Yesterday",
-
-          {
-            key: {
-              text: "When did you see this happen?"
-            },
-            value: {
-              text: "Before " + dateYesterday
-            },
-            actions: {
-              items: [
-                {
-                  href: "when",
-                  text: "Change",
-                  visuallyHiddenText: "date and time"
-                }
-              ]
-            }
-          } if data["when"] == "Before then",
-
-          {
-            key: {
-              text: "When did you see this happen?"
-            },
-            value: {
-              text: "Not known"
-            },
-            actions: {
-              items: [
-                {
-                  href: "when",
-                  text: "Change",
-                  visuallyHiddenText: "date and time"
-                }
-              ]
-            }
-          } if data["when"] == "Not known",
-
-
-
-
-
-
-
 
           {
             key: {
@@ -577,7 +537,7 @@
             }
           } if data["otherInfo"],
 
-                    {
+          {
             key: {
               text: "Is there anything else you'd like to add?"
             },
