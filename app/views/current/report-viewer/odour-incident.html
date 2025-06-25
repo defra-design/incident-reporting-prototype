@@ -1,0 +1,122 @@
+{% extends "../layouts/view-main.html" %}
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: view report",
+    serviceUrl: "/current/report-viewer/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+
+
+    {# Share report button #}
+    <div class="button-container"> 
+      <form method="post">
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="share">
+        Share report
+      </button>
+      </form>
+    </div>
+
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-xl">
+        <span class="govuk-caption-l">NIRS Incident – 22873644</span>       
+        Odour
+      </h1>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: " NIRS reference"
+              },
+              value: {
+                text: "22873644"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy",
+                    visuallyHiddenText: "NIRS reference"
+                  }
+                ]
+              }
+            },
+
+            {
+              key: {
+                text: "Category"
+              },
+              value: {
+                html: "3 – minor<br>Minimal impact"
+              }
+            },
+
+            {
+              key: {
+                text: "Grid reference"
+              },
+              value: {
+                text: "ST 59452 99351"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy",
+                    visuallyHiddenText: "Grid reference"
+                  }
+                ]
+              }
+            },
+
+            {
+            key: {
+              text: "Date observed"
+            },
+            value: {
+              html: "23 July 2025, 12:30pm"
+            }
+            },
+
+            {
+              key: {
+                text: "Date reported"
+              },
+              value: {
+                text: "23 July 2025, 13:29pm"
+              }
+            },
+            
+            {
+            key: {
+              text: "Photos available"
+            },
+            value: {
+              html: "Yes – not shared yet"
+            }
+          }
+
+          ]
+        }) }}
+        
+    {% include "./includes/odour-details.html" %}
+    {% include "./includes/odour-reporter.html" %}
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+
+{% endblock %}
+
+
