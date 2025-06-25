@@ -69,7 +69,10 @@
         },
         {
           value: "Assign",
-          text: "Assign to area ('silent pass')",
+          text: "Log incident and assign in NIRS",
+          hint: {
+            text: "For example, if 'silent passing' or you've already called through and know who to assign it to"
+          },
           conditional: {
             html: assigneeHtml
           }
@@ -78,7 +81,7 @@
           value: "ICSICS",
           text: "Send to queue for passing by a colleague",
           hint: {
-            text: "For example, if this report needs to be called through to officer or you are not trained to pass"
+            text: "For example, if this report needs to be called through or you are not trained to pass"
           },
           conditional: {
             html: passingNotesHtml
