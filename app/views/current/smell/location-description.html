@@ -1,30 +1,42 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  {{ serviceName }} – GOV.UK Prototype Kit
+  {{ pageName }} - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Location description" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report a smell",
+    serviceUrl: "/current/index-smell"
+  }) }}
 {% endblock %}
 
 {% block content %}
 
   <div class="govuk-grid-row">
-
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="recurring" method="post">
-
-        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
-        {% from "govuk/components/input/macro.njk" import govukInput %}
+      <h1 class="govuk-heading-l">{{ pageName }}</h1>
+      <p>Enter as detailed a description of the location where you noticed the smell as you can.</p>
+      <p>You could include:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>the nearest town or village</li>
+        <li>landmarks</li>
+        <li>a postcode or address</li>
+        <li><a href="http://www.what3words.co.uk">what3words</a> or map references, if you have them</li>
+      </ul>
+      <form class="form" action="smell-description" method="post">
 
         {{ govukTextarea({
-          name: "more-detail",
-          id: "more-detail",
+          name: "location-description",
+          id: "location-description",
           rows: "10",
           label: {
-            text: "Describe the location where you noticed the smell",
-            classes: "govuk-label--l",
-            isPageHeading: true
-          },
-          hint: {
-                html: "Include things like the nearest town or landmarks, you can also include what3words or map references if you have them"
+            text: "Describe where you've noticed the smell",
+            classes: "govuk-label--m",
+            isPageHeading: false
           }
         }) }}
 
@@ -33,9 +45,7 @@
         }) }}
 
       </form>
-
     </div>
-
   </div>
 
 

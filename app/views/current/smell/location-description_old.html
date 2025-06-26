@@ -1,0 +1,42 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="smell-description" method="post">
+
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukTextarea({
+          name: "more-detail",
+          id: "more-detail",
+          rows: "10",
+          label: {
+            text: "Describe the location where you noticed the smell",
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          hint: {
+                html: "Include things like the nearest town or landmarks, you can also include what3words or map references if you have them"
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}
