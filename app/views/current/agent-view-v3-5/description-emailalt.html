@@ -199,26 +199,28 @@
               name: "create-email-date",
               fieldset: {
                 legend: {
-                  text: "Reported by email",
+                  text: "Report method",
                   classes: "govuk-fieldset__legend--m"
                 }
               },
               value: data["create-email-date"],
-                hint: {
-                  text: "Leave this blank if the report was by phone"
-                },
               items:
               [
-              {
+                {
                   value: "create-email-date-todaytime",
-                  text: "Today",
+                  text: "Phone",
+                  checked: true
+                },
+                {
+                  value: "create-email-date-todaytime",
+                  text: "Email today",
                   conditional: {
                     html: todayTimeInput
                   }
                 },
                 {
                   value: "create-email-date-todaytime",
-                  text: "Before today",
+                  text: "Email before today",
                   conditional: {
                     html: beforeTodayInputs
                   }
