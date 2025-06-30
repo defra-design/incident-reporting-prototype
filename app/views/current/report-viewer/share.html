@@ -30,19 +30,24 @@
         {{ pageName }}
       </h1>
 
-    <p class="govuk-body govuk-!-margin-bottom-7">[Content about sharing. No reporter details will be shared.]</p>
+    <p class="govuk-body govuk-!-margin-bottom-7">[Content about sharing by email. No reporter details will be shared.]</p>
     
     <form method="post" action="share-success">
     
     {{ govukInput({
-      id: "share-report-email",
-      name: "share-report-email",
+      id: "share-report-email-1",
+      name: "share-report-email-1",
       label: {
         text: "Email address"
       },
-      value: data['share-report-email'],
+      value: data['share-report-email-1'],
       autocomplete: "off"
     }) }}
+
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="share-2">
+      Add another email address
+    </button>
+
 
     {{ govukTextarea({
       id: "share-report-message",
@@ -50,7 +55,7 @@
       label: {
         text: "Message (optional)"
       },
-      rows: 3,
+      rows: 4,
       value: data['share-report-message']
     }) }}
 

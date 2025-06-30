@@ -33,7 +33,7 @@
         rows: [
           {
             key: {
-              text: " NIRS reference"
+              text: "NIRS reference"
             },
             value: {
               text: "29463750"
@@ -42,8 +42,7 @@
               items: [
                 {
                   href: "#",
-                  text: "Copy",
-                  visuallyHiddenText: "NIRS reference"
+                  text: "Copy NIRS reference"
                 }
               ]
             }
@@ -51,7 +50,7 @@
 
           {
             key: {
-              text: "Category"
+              text: "Suggested category"
             },
             value: {
               html: "Not categorised"
@@ -69,8 +68,7 @@
               items: [
                 {
                   href: "#",
-                  text: "Copy",
-                  visuallyHiddenText: "Grid reference"
+                  text: "View in EasiMap"
                 }
               ]
             }
@@ -214,14 +212,14 @@
 
       <h2 class="govuk-heading-l govuk-!-margin-top-9">Reporter contact details</h2>
 
-      {{ govukSummaryList({
+{{ govukSummaryList({
         rows: [
           {
             key: {
               text: "Name"
             },
             value: {
-              html: "Gen Heald"
+              html: "Mary Poppins"
             }
           },
           {
@@ -229,7 +227,15 @@
               text: "Phone number"
             },
             value: {
-              html: "Not given"
+              html: "07661 223956"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Copy phone number"
+                }
+              ]
             }
           },
           {
@@ -237,14 +243,13 @@
               text: "Email"
             },
             value: {
-              html: "gen.heald@email.com"
+              html: "mary.poppins@email.com"
             },
             actions: {
               items: [
                 {
                   href: "#",
-                  text: "Copy",
-                  visuallyHiddenText: "reporter email"
+                  text: "Copy email"
                 }
               ]
             }
