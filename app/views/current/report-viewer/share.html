@@ -33,22 +33,21 @@
     <p class="govuk-body govuk-!-margin-bottom-7">[Content about sharing by email. No reporter details will be shared.]</p>
     
     <form method="post" action="share-success">
-    
-    {{ govukInput({
-      id: "share-report-email-1",
-      name: "share-report-email-1",
-      label: {
-        text: "Email address"
-      },
-      value: data['share-report-email-1'],
-      autocomplete: "off"
-    }) }}
+  
 
-    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="share-2">
-      Add another email address
+    <div class="govuk-form-group govuk-!-margin-bottom-2">
+      <label class="govuk-label" for="event-name">
+        Email address
+      </label>
+      <input class="govuk-input" id="share-report-email-1" name="share-report-email-1" type="email">
+    </div>
+
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="share-multi">
+      Add more email addresses
     </button>
-
-
+    
+    <div class="govuk-!-margin-bottom-3"></div>
+    
     {{ govukTextarea({
       id: "share-report-message",
       name: "share-report-message",

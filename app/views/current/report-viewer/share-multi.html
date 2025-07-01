@@ -13,7 +13,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
   text: "Back to report",
-  href: "javascript:window.history.back()"
+  href: "WP-incident"
   }) }}
 {% endblock %}
 
@@ -34,27 +34,28 @@
     
     <form method="post" action="share-success">
     
-    {{ govukInput({
-      id: "share-report-email-1",
-      name: "share-report-email-1",
-      label: {
-        text: "Email address"
-      },
-      value: data['share-report-email-1'],
-      autocomplete: "off"
-    }) }}
+    <div class="govuk-form-group govuk-!-margin-bottom-2">
+      <label class="govuk-label" for="event-name">
+        Email address
+      </label>
+      <input class="govuk-input" id="share-report-email-1" name="share-report-email-1" type="email">
+    </div>
 
-    {{ govukInput({
-      id: "share-report-email-2",
-      name: "share-report-email-2",
-      label: {
-        text: "Email address"
-      },
-      value: data['share-report-email-2'],
-      autocomplete: "off"
-    }) }}
+    <div class="govuk-form-group govuk-!-margin-bottom-2">
+      <label class="govuk-label" for="event-name">
+        Email address (optional)
+      </label>
+      <input class="govuk-input" id="share-report-email-2" name="share-report-email-2" type="email">
+    </div>
 
-   <p class="govuk-body govuk-!-margin-bottom-7"><a href="share-2" class="govuk-link govuk-!-margin-top-0">Add another email address</a></p>
+    <div class="govuk-form-group govuk-!-margin-bottom-2">
+      <label class="govuk-label" for="event-name">
+        Email address (optional)
+      </label>
+      <input class="govuk-input" id="share-report-email-3" name="share-report-email-3" type="email">
+    </div>
+
+    <div class="govuk-!-margin-bottom-7"></div>
 
     {{ govukTextarea({
       id: "share-report-message",

@@ -1,0 +1,346 @@
+{% extends "../layouts/view-main.html" %}
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: view report",
+    serviceUrl: "/current/report-viewer/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+
+      <h1 class="govuk-heading-xl">
+        <span class="govuk-caption-l">Potential incident</span>       
+        Odour
+      </h1>
+
+      {{ govukInsetText({
+        html: "Only create a NIRS record if you can confirm the source as a regulated site or amenity.
+        <div class='govuk-!-margin-bottom-2'></div>
+        <a href='##'' class='govuk-link'>Open the knowledge base</a>"
+      }) }}
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "Grid reference"
+            },
+            value: {
+              text: "TQ 21587 77372"
+            },
+            actions: {
+              items: [
+                {
+                  href: "##",
+                  text: "View in EasiMap"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Address"
+            },
+            value: {
+              html: "12 Adelaide road<br>SK3 LBW"
+            }
+          },
+
+          {
+          key: {
+            text: "Date observed"
+          },
+          value: {
+            html: "3 June 2025, 1:30pm"
+          }
+          },
+
+          {
+            key: {
+              text: "Date reported"
+            },
+            value: {
+              text: "3 June 2025, 6:29pm"
+            }
+          }
+
+        ]
+      }) }}
+        
+      <div class="button-container-space-between govuk-!-margin-top-9">
+        <h2 class="govuk-heading-l">Incident details</h2>
+        <p class="govuk-body"><a href="##" class="govuk-link">Copy incident details</a></p>
+      </div>
+
+      {{ govukSummaryList({
+        rows: [
+        {
+          key: {
+            text: "Source of smell"
+          },
+          value: {
+            html: "Walleys Quarry landfill<br />
+                  Newcastle-under-lyme<br />
+                  ST5 6SB"
+          }
+        },
+        {
+          key: {
+            text: "Smell description"
+          },
+          value: {
+            html: "Rubbish or refuse"
+          }
+        },
+          {
+            key: {
+              text: "Strength of smell"
+            },
+            value: {
+              html: "Distinct - can smell when breathing normally"
+            }
+          },
+          {
+            key: {
+              text: "Noticeable inside buildings"
+            },
+            value: {
+              html: "No"
+            }
+          },
+          {
+            key: {
+              text: "Noticeable on clothing or hair"
+            },
+            value: {
+              html: "No"
+            }
+          },
+          {
+            key: {
+              text: "Effect on reporter"
+            },
+            value: {
+              html: "Closed windows and doors<br />
+                    Could not use parts of home or garden<br/>
+                    Cancelled event or activity: &quot;Could not attend son's football game&quot;"
+            }
+          },
+          {
+            key: {
+              text: "Effect on health"
+            },
+            value: {
+              html: "Nausea"
+            }
+          },
+          {
+            key: {
+              text: "Medical help needed"
+            },
+            value: {
+              html: "No"
+            }
+          },
+          {
+            key: {
+              text: "Intensity score (1 to 6)"
+            },
+            value: {
+              html: "3"
+            }
+          },
+          {
+            key: {
+              text: "Recurrence"
+            },
+            value: {
+              html: "Occasional"
+            }
+          },
+          {
+            key: {
+              text: "Photos available"
+            },
+            value: {
+              html: "Yes"
+            }
+          },
+          {
+            key: {
+              text: "Other information"
+            },
+            value: {
+              html: "&quot;This happens every Wednesday&quot;"
+            }
+          }
+        ]
+      }) }}
+
+      <h2 class="govuk-heading-l govuk-!-padding-top-6">Reporter contact details</h2>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "Name"
+            },
+            value: {
+              html: "Mary Poppins"
+            },            
+            actions: {
+              items: [
+                {
+                  href: "##",
+                  text: "Copy reporter name"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Phone number"
+            },
+            value: {
+              html: "07661 223956"
+            },
+            actions: {
+              items: [
+                {
+                  href: "##",
+                  text: "Copy phone number"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Email"
+            },
+            value: {
+              html: "mary.poppins@email.com"
+            },
+            actions: {
+              items: [
+                {
+                  href: "##",
+                  text: "Copy email"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      <div class='govuk-!-margin-bottom-9'></div>
+
+      {% set yesHtml %}
+      {{ govukRadios({
+        name: "category",
+        fieldset: {
+          legend: {
+            text: "Incident category",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        value: data.category,
+        items: [
+          {
+            value: "Category 1",
+            text: "1 – Major"
+          },
+          {
+            value: "Category 2",
+            text: "2 – Significant"
+          },
+          {
+            value: "Category 3",
+            text: "3 – Minor"
+          },
+          {
+            value: "Category 4",
+            text: "4 – No impact"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "No category",
+            text: "No category"
+          }
+        ]
+      }) }}
+      {{ govukInput({
+        id: "added-to-NIRS-yes",
+        name: "added-to-NIRS-yes",
+        type: "text",
+        autocomplete: "off",
+        spellcheck: false,
+        classes: "govuk-!-width-20",
+        label: {
+          text: "Reason for categorisation"
+        }
+      }) }}
+      {% endset -%}
+
+      {% set noHtml %}
+      {{ govukInput({
+        id: "added-to-NIRS-no",
+        name: "added-to-NIRS-no",
+        type: "tel",
+        autocomplete: "tel",
+        classes: "govuk-!-width-20",
+        label: {
+          text: "Reason"
+        }
+      }) }}
+      {% endset -%}
+
+      {{ govukRadios({
+        name: "contact",
+        fieldset: {
+          legend: {
+            text: "Send to NIRS?",
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "Yes",
+            text: "Yes",
+            conditional: {
+              html: yesHtml
+            }
+          },
+          {
+            value: "No",
+            text: "No",
+            conditional: {
+              html: noHtml
+            }
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Submit"
+      }) }}
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+
+{% endblock %}
+
+
