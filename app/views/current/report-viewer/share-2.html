@@ -1,0 +1,81 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName="Share report" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: view report",
+    serviceUrl: "/current/report-viewer/"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back to report",
+  href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">
+        <span class="govuk-caption-l">NIRS Incident – 29463750</span>       
+        {{ pageName }}
+      </h1>
+
+    <p class="govuk-body govuk-!-margin-bottom-7">[Content about sharing by email. No reporter details will be shared.]</p>
+    
+    <form method="post" action="share-success">
+    
+    {{ govukInput({
+      id: "share-report-email-1",
+      name: "share-report-email-1",
+      label: {
+        text: "Email address"
+      },
+      value: data['share-report-email-1'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukInput({
+      id: "share-report-email-2",
+      name: "share-report-email-2",
+      label: {
+        text: "Email address"
+      },
+      value: data['share-report-email-2'],
+      autocomplete: "off"
+    }) }}
+
+   <p class="govuk-body govuk-!-margin-bottom-7"><a href="share-2" class="govuk-link govuk-!-margin-top-0">Add another email address</a></p>
+
+    {{ govukTextarea({
+      id: "share-report-message",
+      name: "share-report-message",
+      label: {
+        text: "Message (optional)"
+      },
+      rows: 4,
+      value: data['share-report-message']
+    }) }}
+
+    {{ govukButton({
+      text: "Share report"
+    }) }}
+
+    </form>
+      
+    </div>
+  </div>
+</main>
+</div>
+{% endblock %}
+
+

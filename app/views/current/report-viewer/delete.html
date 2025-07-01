@@ -1,0 +1,55 @@
+{% extends "../layouts/view-main.html" %}
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: view report",
+    serviceUrl: "/current/report-viewer/"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    href: "javascript:window.history.back()",
+    text: "Back to photos"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-three-quarters">
+
+      <h1 class="govuk-heading-xl">
+        Hide photo
+      </h1>
+      
+      <p class="govuk-body">Are you sure you want to hide <b>riverpic1.png</b>?</p>
+
+      <p class="govuk-body">[This will hide it for all viewers of this report, but will not delete it.]</p>
+
+      <figure>
+        <a href="/public/images/oil-river-1.png" class="govuk-link">
+          <img src="/public/images/oil-river-1.png" class="figimage" alt="">
+        </a>
+      </figure>
+
+      <form method="post" action="photos-deleted">
+      {{ govukButton({
+        text: "Yes, hide this photo",
+        classes: "govuk-button--warning"
+      }) }}
+      </form>
+
+      </div>
+    </div>
+
+
+  </main>
+</div>
+
+
+{% endblock %}
+
+
