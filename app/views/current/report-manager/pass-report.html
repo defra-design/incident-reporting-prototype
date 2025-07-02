@@ -1,0 +1,190 @@
+{% extends "../layouts/manage-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "What would you like to do with this report?" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block stylesheets %}
+  {{ super() }}
+  <link rel="stylesheet" href="/public/css/accessible-autocomplete.min.css" />
+{% endblock %}
+
+{% block content %}
+
+
+
+{{ data | log }}
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+
+    {# -------------------- Passing -------------------- #}
+    <form class="form" action="success" method="post">
+    {% set assigneeHtml %}
+      <label class="govuk-label" for="autocomplete-region">
+          Area</label>
+        <div id="tt-region"></div>
+    <p>&nbsp;</p>
+    <label class="govuk-label" for="autocomplete-officer">Name of person</label>
+            <div id="tt-officer"></div>
+
+    {% endset %}
+
+
+
+    {% set passingNotesHtml %}
+      {{ govukTextarea({
+        name: "reason",
+        id: "reason",
+        label: {
+          text: "Passing notes (optional)",
+          classes: "govuk-label--m"
+        }
+      }) }}
+    {% endset %}
+
+    {{ govukRadios({
+      name: "passing",
+      ID: "passing",
+      fieldset: {
+        legend: {
+          text:  pageName,
+          isPageHeading: true,
+          classes: "govuk-fieldset__legend--l"
+        }
+      },
+      value: data.passing,
+      items: [
+        {
+          value: "Close",
+          text: "Log incident and close"
+        },
+        {
+          value: "Assign",
+          text: "Log incident and assign in NIRS",
+          hint: {
+            text: "For example, if 'silent passing' or you've already called through and know who to assign it to"
+          },
+          conditional: {
+            html: assigneeHtml
+          }
+        },
+        {
+          value: "ICSICS",
+          text: "Send to queue for passing by a colleague",
+          hint: {
+            text: "For example, if this report needs to be called through or you are not trained to pass"
+          },
+          conditional: {
+            html: passingNotesHtml
+          }
+        }
+      ]
+    }) }}
+
+  <div class="govuk-button-group">
+    {{ govukButton({
+      text: "Confirm",
+      href: "success"
+    }) }}
+    {{ govukButton({
+      text: "Go back",
+      href: "javascript:window.history.back()",
+      classes: "govuk-button--secondary govuk-!-margin-right-5"
+    }) }}
+  </div>
+  </form>
+
+</div>
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+  <script src="/public/javascripts/autocomplete.min.js"></script>
+  <script type="text/javascript">
+      var regions = [
+        'South West',
+        'South east',
+        'Midlands',
+        'North west',
+        'North east',
+        'London'
+        ]
+  </script>
+
+  <script type="text/javascript">
+    var officers = [
+      'James P Goodyear, Team leader',
+      'James Goodyear, Deputy director',
+      'James Goodyear, Machine operator',
+      'James Goodyear, Flood defence officer',
+      'Sandra Tooli, Water monitor',
+      'Fred F Dibner, Duty FIDO',
+      'Ben Whethers, Team leader',
+      'Sally Fortescue, Managing director',
+      'Jenny Johns, Water liasion',
+      'Bassas Yacht, Waste specialist',
+      'Forbes MacAllister, Spcialist',
+      'Jessie Johns, Managing director',
+      'Tommy Sundance, Machine operator',
+      'Violet Buragard, Investigating officer',
+      'Christmas Island, Customer adviser',
+      'Johnny Vatican, Duty FIDO',
+      'Fred Honduras, Watchman',
+      'Sarah Ireland, Environmental specialist',
+      'Billy Ireland, Environmental specialist',
+      'Rory Fairisle, Environmental specialist',
+      'Juan de Nova, Environmental specialist',
+      'Kimi Kenya, Environmental specialist',
+      'Steve Kiribati, Team leader',
+      'Matthew Korea, Environmental specialist',
+      'Emma Korea, Team leader',
+      'Robyn Lesotho, Duty FIDO',
+      'John Liechtenstein, Team leader',
+      'Simon Macau, Environmental specialist',
+      'Martin Macedonia, Team leader',
+      'Yamal Madagascar, Environmental specialist',
+      'Margot Pecan, Team leader',
+      'Ben Moldova, Operator',
+      'Montserrat de Moneo, Team leader',
+      'Naomi Pitcairn, Specialist',
+      'Naomi Caledonia, Environmental specialist',
+      'Pitcairn St Vincent, Customer adviser',
+      'Sao Tome Principe, Duty FIDO'
+    ]
+    </script>
+
+    <script type="text/javascript">
+      element = document.querySelector('#tt-region')
+      id = 'autocomplete-region'
+      accessibleAutocomplete({
+        element: element,
+        id: id,
+        placeholder: 'Start typing a region',
+        source: regions,
+      })
+    </script>
+
+<script type="text/javascript">
+  element = document.querySelector('#tt-officer')
+  id = 'autocomplete-officer'
+  name = 'autocomplete-officer'
+  accessibleAutocomplete({
+    element: element,
+    id: id,
+    name: name,
+    placeholder: 'Start typing a name',
+    source: officers,
+  })
+</script>
+{% endblock %}

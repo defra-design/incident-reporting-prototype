@@ -1,0 +1,57 @@
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Location of incident"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Address"
+      },
+      value: {
+        html: "10 Acacia Avenue"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy address"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Postcode"
+      },
+      value: {
+        html: "ST4 6AN"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy postcode"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Grid reference"
+      },
+      value: {
+        html: "TQ 21587 77372"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy grid reference"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
