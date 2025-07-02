@@ -1,0 +1,114 @@
+
+
+
+
+
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Incident details"
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Copy incident details"
+        }
+      ]
+    }
+  },
+  rows: [
+  {
+    key: {
+      text: "Source of smell"
+    },
+    value: {
+      html: "Walleys Quarry landfill<br />
+            Newcastle-under-lyme<br />
+            ST5 6SB"
+    }
+  },
+  {
+    key: {
+      text: "Smell description"
+    },
+    value: {
+      html: "Rubbish or refuse"
+    }
+  },
+    {
+      key: {
+        text: "Strength of smell"
+      },
+      value: {
+        html: "Distinct - can smell when breathing normally"
+      }
+    },
+    {
+      key: {
+        text: "Noticeable inside buildings"
+      },
+      value: {
+        html: "No"
+      }
+    },
+    {
+      key: {
+        text: "Noticeable on clothing or hair"
+      },
+      value: {
+        html: "No"
+      }
+    },
+    {
+      key: {
+        text: "Effect on reporter"
+      },
+      value: {
+        html: "Closed windows and doors<br />
+              Could not use parts of home or garden<br/>
+              Cancelled event or activity: &quot;Could not attend son's football game&quot;"
+      }
+    },
+    {
+      key: {
+        text: "Effect on health"
+      },
+      value: {
+        html: "Nausea"
+      }
+    },
+    {
+      key: {
+        text: "Medical help needed"
+      },
+      value: {
+        html: "No"
+      }
+    },
+    {
+      key: {
+        text: "Intensity score (1 to 6)"
+      },
+      value: {
+        html: "3"
+      }
+    },
+    {
+      key: {
+        text: "Recurrence"
+      },
+      value: {
+        html: "Occasional"
+      }
+    },
+    {
+      key: {
+        text: "Other information"
+      },
+      value: {
+        html: "&quot;This happens every Wednesday&quot;"
+      }
+    }
+  ]
+}) }}

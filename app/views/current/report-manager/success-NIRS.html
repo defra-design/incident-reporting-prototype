@@ -1,0 +1,41 @@
+{% extends "../layouts/manage-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Report submitted" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/manage-report"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-!-margin-bottom-5"></div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+
+    {% set panelHtml %}
+      <p class="govuk-body-l govuk-!-margin-top-7" style="color: white;">Ref: 9878656</p>
+    {% endset %}
+
+    {{ govukPanel({
+      titleText: "Report created in NIRS",
+      classes: "govuk-heading-s govuk-!-padding-bottom-3",
+      html: panelHtml
+    }) }}
+    <p>An incident has been created in NIRS assigned to James Goodyear. </p>
+          <p>They have been sent an email with details of the report.</p>
+<p class="govuk-body"><a href="/">Close window</a></p>
+
+
+  </div>
+</div>
+
+{% endblock %}

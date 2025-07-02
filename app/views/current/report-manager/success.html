@@ -1,0 +1,21 @@
+{% extends "../layouts/view-main.html" %}
+
+{% set pageName="Report sent to NIRS" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l"> {{ pageName }} </h1>
+      <p>An incident has been created in NIRS assigned to James Goodyear. </p>
+      <p>They have been sent an email with details of the report.</p>
+      <!-- <p>If you need to see a copy of this report email smartincidentreporting@environment-agency.gov.uk.</p> -->
+      <p class="govuk-body"><a href="#">Close window</a></p>
+  </div>
+</div>
+
+{% endblock %}
