@@ -457,9 +457,10 @@ router.post('/manage-report-routing', function (req, res) {
     let ngrEntry = req.session.data['ngr']
     let category = req.session.data['category']
     let categoryReason = req.session.data['category-reason']
+    let pagePath = req.session.data['pagePath']
     req.session.data.nirsEntryError = [];
     if (nirs == "no") {
-        res.redirect('agent-view-v2-3/view-reports/archived')
+        res.redirect('report-manager/archived')
     }
     else if (nirs === undefined || ngrEntry.length == 0 ) {
         if (ngrEntry.length == 0) {
@@ -474,7 +475,7 @@ router.post('/manage-report-routing', function (req, res) {
           href: "#nirsEntry"
           })
         }
-    res.redirect('agent-view-v2-3/view-reports/waterquality_manage')
+    res.redirect('report-manager/'+pagePath)
     }
     else if (nirs == "yes") {
         if (ngrEntry.length == 0 || category === undefined || categoryReason.length == 0) {
@@ -496,10 +497,10 @@ router.post('/manage-report-routing', function (req, res) {
               href: "#nirsEntry"
               })
             }
-            res.redirect('agent-view-v2-3/view-reports/waterquality_manage')
+            res.redirect('report-manager/'+pagePath)
         }
         else {
-          res.redirect('agent-view-v2-3/view-reports/check_pass')
+          res.redirect('report-manager/pass-report')
         }
     }
 })
