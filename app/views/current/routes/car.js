@@ -27,10 +27,11 @@ module.exports = (router) => {
     let description = req.session.data["create-description"]
     let type = req.session.data["create-type"]
     let notifyMethod = req.session.data["create-method-notified"]
-    let notifyDay = req.session.data["create-date-notified-day"]
-    let notifyMonth = req.session.data["create-date-notified-month"]
-    let notifyYear = req.session.data["create-date-notified-year"]
-    let notifyTime = req.session.data["create-date-notified-time"]
+    let notifyTodayTime = req.session.data["create-notified-today-time"]
+    let notifyDay = req.session.data["create-notified-date-day"]
+    let notifyMonth = req.session.data["create-notified-date-month"]
+    let notifyYear = req.session.data["create-notified-date-year"]
+    let notifyBeforeTodayTime = req.session.data["create-notified-before-today-time"]
 
     let photos = req.session.data["create-reporter-photos"]
     let email = req.session.data["create-reporter-email"]
@@ -80,28 +81,34 @@ module.exports = (router) => {
         href: "#create-type",
       });
     }
-    if ((notifyMethod == "Email") & (!notifyDay)) {
+    if ((notifyMethod == "Email today") & (!notifyTodayTime)) {
+      req.session.data.descriptionError.push({
+        text: "Enter the time the email was received today",
+        href: "#create-notified-today-time",
+      });
+    }
+    if ((notifyMethod == "Email before today") & (!notifyDay)) {
       req.session.data.descriptionError.push({
         text: "Enter the day the email was received",
-        href: "#create-date-notified-day",
+        href: "#create-notified-date-day",
       });
     }
-    if ((notifyMethod == "Email") & (!notifyMonth)) {
+    if ((notifyMethod == "Email before today") & (!notifyMonth)) {
       req.session.data.descriptionError.push({
         text: "Enter the month the email was received",
-        href: "#create-date-notified-month",
+        href: "#create-notified-date-month",
       });
     }
-    if ((notifyMethod == "Email") & (!notifyYear)) {
+    if ((notifyMethod == "Email before today") & (!notifyYear)) {
       req.session.data.descriptionError.push({
         text: "Enter the year the email was received",
-        href: "#create-date-notified-year",
+        href: "#create-notified-date-year",
       });
     }
-    if ((notifyMethod == "Email") & (!notifyTime)) {
+    if ((notifyMethod == "Email before today") & (!notifyBeforeTodayTime)) {
       req.session.data.descriptionError.push({
         text: "Enter the time the email was received",
-        href: "#create-date-notified-time",
+        href: "#create-notified-before-today-time",
       });
     }
     if (req.session.data.descriptionError.length > []) {

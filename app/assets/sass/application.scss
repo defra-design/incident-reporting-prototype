@@ -500,6 +500,12 @@ figure {
   }
 }
 
+.button-container-space-between {
+	display: flex;
+	justify-content: space-between;
+    padding: govuk-spacing(0);
+}
+
 
 //////////////////////////////////////////////////
 // AGENT VIEW STYLES END /////////////////////////////
