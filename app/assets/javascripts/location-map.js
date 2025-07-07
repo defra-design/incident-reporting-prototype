@@ -1,11 +1,12 @@
  // This code is throw away prototype stuff btw a lot of caveats. Keys in use are free OS open data keys that can be generated from OS datahub.
- let token, map, autoCompleteValue
+ let token, map, map1, autoCompleteValue
  const locationSearchButton = document.getElementById('search-location')
  const locationTextBox = document.getElementById('location')
  const currentLocationButton = document.getElementById('current-location')
  const mapElement = document.getElementById('map')
  const continueButton = document.getElementById('continue')
  const pointElement = document.getElementById('point')
+ const tapToMarkInfo = document.getElementById('tap-to-mark-info')
 
  ///// Events
  locationSearchButton.addEventListener('click', async (e) => {
@@ -196,6 +197,36 @@
        map.on('click', (e) => {
         dropPin(e.coordinate)
        })
+
+       map1 = new ol.Map({
+         target: 'map1',
+         interactions: ol.interaction.defaults.defaults({
+          altShiftDragRotate: false,
+          pinchRotate: false
+        }),
+         controls: ol.control.defaults.defaults().extend([
+          new ol.control.ScaleLine({
+            units: 'metric',
+            minWidth: 100
+          })
+         ]),
+         layers: [
+           oSLayer,
+           vectorLayer
+         ],
+         view: new ol.View({
+           projection: 'EPSG:27700',
+           center: [360589, 175650],
+           extent: [0, 0, 700000, 1300000],
+           zoom: 1,
+           maxZoom: 13,
+           showFullExtent: false
+         })
+       })
+
+       map1.on('click', (e) => {
+        dropPin(e.coordinate)
+       })
      }
    )()
  }
@@ -212,6 +243,8 @@
     continueButton.removeAttribute('disabled')
     continueButton.classList.remove('govuk-button--disabled')
     continueButton.setAttribute('aria-disabled', 'false')
+    continueButton.classList.add('show-button')
+    tapToMarkInfo.classList.add('hide-button')
  }
 
  const getLocationName = (value) => {
