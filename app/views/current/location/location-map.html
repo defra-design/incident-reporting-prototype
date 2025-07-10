@@ -1,9 +1,9 @@
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 
 {% block header %}
-  <div class="desktop-layout">
-    {{super()}}
-  </div>
+<div class="desktop-layout">
+  {{super()}}
+</div>
 {% endblock %}
 
 {% block main %}
@@ -11,91 +11,84 @@
 
 {# -------- mobile map -------- #}
 <div class="mobile-layout">
-<main id="main-content" role="main">
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full">
-      <div class="mobile-map-container">
+  <main id="main-content" role="main">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+        <div class="mobile-map-container">
 
-        {# Map header #}
-        <div class="mobile-map-header">
-
-          <div class="link-container govuk-!-margin-top-1">
-            <p class="govuk-body govuk-!-margin-bottom-3 exit-link">
-              <a href="javascript:window.history.back()" class="govuk-back-link govuk-link govuk-link--no-visited-state govuk-!-margin-0">Exit map</a>
-            </p>
-            <p class="govuk-body">
-              <a href="#" id="current-location" class="govuk-link govuk-link--no-visited-state">                
-                Use your current location</a>
-            </p>
+          {# Map header #}
+          <div class="mobile-map-header">
+            <div class="link-container govuk-!-margin-top-1">
+              <p class="govuk-body govuk-!-margin-bottom-3 exit-link">
+                <a href="javascript:window.history.back()"
+                  class="govuk-back-link govuk-link govuk-link--no-visited-state govuk-!-margin-0">Exit map</a>
+              </p>
+              <p class="govuk-body">
+                <a href="#" id="current-location" class="govuk-link govuk-link--no-visited-state">
+                  Use your current location</a>
+              </p>
+            </div>
+            <div class="govuk-form-group govuk-!-margin-bottom-1">
+            </div>
+            <div class="search-group">
+              <div class="search-box-and-button">
+                <div id="location-container-mobile"></div>
+              </div>
+            </div>
           </div>
 
-          <div class="govuk-form-group govuk-!-margin-bottom-1">
-            <input class="govuk-input search" id="event-name" placeholder="Search for a place in England" name="mapsearch" type="text">
+          {# Map #}
+          <div class="mobile-map">
+            {# Fullscreen mobile map #}
+            {# For some reason including this kills the desktop map! #}
+            {% include "../includes/map-fullscreen.html" %}
           </div>
-        </div>
 
-        {# Map #}
-        <div class="mobile-map">
-          {# Fullscreen mobile map #}
-          {# For some reason including this kills the desktop map! #}
-          {% include "../includes/map-fullscreen.html" %}
-        </div>
-
-        {# Map footer - text #}
-        <div class="mobile-map-footer">
-          <div class="sticky-button-container">
-            <p id="tap-to-mark-info" class="tap-to-mark-info govuk-heading-s govuk-!-margin-bottom-0">
-            Tap the map to mark the location
-            </p>
-            <div class="govuk-!-padding-bottom-2"></div>
-            {{ govukButton({
+          {# Map footer - text #}
+          <div class="mobile-map-footer">
+            <div class="sticky-button-container">
+              <p id="tap-to-mark-info" class="tap-to-mark-info govuk-heading-s govuk-!-margin-bottom-0">
+                Tap the map to mark the location
+              </p>
+              <div class="govuk-!-padding-bottom-2"></div>
+              {{ govukButton({
               text: "Confirm location",
               classes: "govuk-!-margin-bottom-0",
+              href: "location-description-optional.html",
               attributes: {
-                id: "continue",
-                classes: "govuk-!-margin-bottom-9",
-                "data-testid": "continue"
-                }
-            }) }}
-          <div class="govuk-!-padding-bottom-2"></div>
+              id: "continue",
+              classes: "govuk-!-margin-bottom-9",
+              "data-testid": "continue"
+              }
+              }) }}
+              <div class="govuk-!-padding-bottom-2"></div>
+            </div>
           </div>
         </div>
-
-        {# Map footer - Continue button #}
-        {# <div class="mobile-map-footer">
-          <div class="sticky-button-container">
-            {{ govukButton({
-              text: "Continue",
-              classes: "sticky-button"
-            }) }}
-          </div>
-        </div> #}
-
       </div>
     </div>
-  </div>
-</main>
+  </main>
 </div>
 
 {# -------- desktop map -------- #}
 <div class="desktop-layout">
-<main id="main-content" class="govuk-main-wrapper" role="main">
-  <div class="govuk-width-container">
-    {{ govukBackLink({
+  <main id="main-content" class="govuk-main-wrapper" role="main">
+    <div class="govuk-width-container">
+      {{ govukBackLink({
       text: "Back",
       href: "javascript:window.history.back()"
-    }) }}
-    <form action="location-description-optional" method="POST">  
-      {% include "../includes/map-location.html" %}
-    </form>
-  </div>
-</main>
+      }) }}
+      <form action="location-description-optional" method="POST">
+        {% include "../includes/map-location.html" %}
+      </form>
+    </div>
+  </main>
 </div>
-{% endblock %} 
+{% endblock %}
 {% endblock %}
 
 {% block footer %}
-  <div class="desktop-layout">
-    {{super()}}
-  </div>
+<div class="desktop-layout">
+  {{super()}}
+</div>
 {% endblock %}
