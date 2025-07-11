@@ -91,6 +91,18 @@ display: none;
 	text-align: center;
 }
 
+.sticky-button-container .tap-to-mark-info.hide-button {
+	display: none;
+} 
+
+.sticky-button-container a {
+	display: none;
+}
+
+.sticky-button-container a.show-button {
+	display: block;
+}
+
 .sticky-button {
 	width: 92%;
 	margin: 0 auto;

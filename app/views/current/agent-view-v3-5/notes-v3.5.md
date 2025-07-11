@@ -22,6 +22,7 @@ Changes from previous version:
 * Validation for character count added to first name (20) last name (40) and org name (50)
 * Reporter's reference added
 * Reporter role or job title added to Org conditional reveal
+* List of water companies alphabetised
 
 #### Location
 * Radios with conditional reveals added

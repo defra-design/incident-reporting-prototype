@@ -1,11 +1,12 @@
  // This code is throw away prototype stuff btw a lot of caveats. Keys in use are free OS open data keys that can be generated from OS datahub.
- let token, map, autoCompleteValue
+ let token, map, map1, autoCompleteValue, autoCompleteValue1
  const locationSearchButton = document.getElementById('search-location')
  const locationTextBox = document.getElementById('location')
  const currentLocationButton = document.getElementById('current-location')
  const mapElement = document.getElementById('map')
  const continueButton = document.getElementById('continue')
  const pointElement = document.getElementById('point')
+ const tapToMarkInfo = document.getElementById('tap-to-mark-info')
 
  ///// Events
  locationSearchButton.addEventListener('click', async (e) => {
@@ -41,6 +42,25 @@
       panToBbox([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
     } else {
       panToPoint([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
+    }
+  } else {
+    throw new Error('No Location results found')
+  }
+ }
+
+  const searchLocationMobile = async () => {
+   const locationString = document.getElementById('location-mobile').value
+   const response = await fetch(`https://api.os.uk/search/names/v1/find?query=${locationString}&key=rAupKgO6Zh51feoEpNMhxTaR6wYAOAb7&maxresults=20&fq=LOCAL_TYPE:Postcode LOCAL_TYPE:City LOCAL_TYPE:Town LOCAL_TYPE:Village LOCAL_TYPE:Other_Settlement LOCAL_TYPE:Hamlet LOCAL_TYPE:Suburban_Area`)
+   const data = await response.json()
+   if (!data.results || data.results.length === 0) {
+     throw new Error('No location results found')
+   }
+   const value = data.results.find(item => item.GAZETTEER_ENTRY.COUNTRY === 'England')
+   if (value?.GAZETTEER_ENTRY) {
+    if(value.GAZETTEER_ENTRY.MBR_XMIN) {
+      panToBboxMobile([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
+    } else {
+      panToPointMobile([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
     }
   } else {
     throw new Error('No Location results found')
@@ -148,6 +168,14 @@
   map.getView().fit(bbox)
  }
 
+ const panToPointMobile = (point, extentBuffer = 250) => {
+   map1.getView().fit([point[0] - extentBuffer, point[1] - extentBuffer, point[0] + extentBuffer, point[1] + extentBuffer])
+ }
+
+ const panToBboxMobile = (bbox) => {
+  map1.getView().fit(bbox)
+ }
+
  const transformPoint = (point) => {
    return ol.proj.fromLonLat(point, 'EPSG:27700')
  }
@@ -196,6 +224,36 @@
        map.on('click', (e) => {
         dropPin(e.coordinate)
        })
+
+       map1 = new ol.Map({
+         target: 'map1',
+         interactions: ol.interaction.defaults.defaults({
+          altShiftDragRotate: false,
+          pinchRotate: false
+        }),
+         controls: ol.control.defaults.defaults().extend([
+          new ol.control.ScaleLine({
+            units: 'metric',
+            minWidth: 100
+          })
+         ]),
+         layers: [
+           oSLayer,
+           vectorLayer
+         ],
+         view: new ol.View({
+           projection: 'EPSG:27700',
+           center: [360589, 175650],
+           extent: [0, 0, 700000, 1300000],
+           zoom: 1,
+           maxZoom: 13,
+           showFullExtent: false
+         })
+       })
+
+       map1.on('click', (e) => {
+        dropPin(e.coordinate)
+       })
      }
    )()
  }
@@ -212,6 +270,8 @@
     continueButton.removeAttribute('disabled')
     continueButton.classList.remove('govuk-button--disabled')
     continueButton.setAttribute('aria-disabled', 'false')
+    continueButton.classList.add('show-button')
+    tapToMarkInfo.classList.add('hide-button')
  }
 
  const getLocationName = (value) => {
@@ -234,6 +294,18 @@ const panToOSValue = (value) => {
         panToBbox([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
       } else {
          panToPoint([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
+      }
+    }
+  }
+}
+
+const panToOSValueMobile = (value) => {
+  if (value) {
+    if (value?.GAZETTEER_ENTRY) {
+      if(value.GAZETTEER_ENTRY.MBR_XMIN) {
+        panToBboxMobile([value.GAZETTEER_ENTRY.MBR_XMIN, value.GAZETTEER_ENTRY.MBR_YMIN, value.GAZETTEER_ENTRY.MBR_XMAX, value.GAZETTEER_ENTRY.MBR_YMAX])
+      } else {
+         panToPointMobile([value.GAZETTEER_ENTRY.GEOMETRY_X, value.GAZETTEER_ENTRY.GEOMETRY_Y])
       }
     }
   }
@@ -328,11 +400,66 @@ const panToOSValue = (value) => {
     //  }
     }
   })
+  accessibleAutocomplete({
+    element: document.querySelector('#location-container-mobile'),
+    id: 'location-mobile',
+    minLength: 3,
+    placeholder: 'Search for a place in England',
+    autoselect: false,
+    showNoOptionsFound: true,
+    templates: {
+      suggestion: getLocationName,
+      inputValue: (value) => {
+        return value?.GAZETTEER_ENTRY.NAME1
+      }
+    },
+    source: async (query, populateResults) => {
+      autoCompleteValue1 = undefined
+      console.log(`Search query: ${query}`)
+      // get results for query
+      console.log('SEARCHING')
+      const response = await fetch(`https://api.os.uk/search/names/v1/find?query=${query}&key=rAupKgO6Zh51feoEpNMhxTaR6wYAOAb7&maxResults=100&fq=LOCAL_TYPE:Postcode LOCAL_TYPE:City LOCAL_TYPE:Town LOCAL_TYPE:Village LOCAL_TYPE:Other_Settlement LOCAL_TYPE:Hamlet LOCAL_TYPE:Suburban_Area`)
+      // Filter results to exact string matches
+      const data = await response.json()
+      if (!data.results || data.results.length === 0) {
+        throw new Error('No location results found')
+      }
 
-//   document.getElementById('location').addEventListener('keyup', async (e) => {
-//    e.preventDefault()
-//    if (e.key === 'Enter') {
-//      await searchLocation()
-//    }
-//  })
+      // Strip out any non England results
+      const englandmatches = data.results.filter(item => {
+        return (item.GAZETTEER_ENTRY.COUNTRY === 'England' && item.GAZETTEER_ENTRY.NAME1.toLowerCase().replaceAll(' ', '').includes(query.toLowerCase().replaceAll(' ', '')))
+      })
+      populateResults(englandmatches)
+    },
+    onConfirm: (value) => {
+      if (value) { 
+        panToOSValueMobile(value)
+      } else {
+        autoCompleteValue1 = value
+      }
+    }
+  })
+
+  /* document.getElementById('location-mobile').addEventListener('keyup', async (e) => {
+   e.preventDefault()
+   if (e.key === 'Enter') {
+    console.log('Enter button clicked')
+     await searchLocationMobile()
+   }
+ }) */
 }
+setTimeout(() => { locationInputMobile = document.getElementById('location-mobile') 
+// Mobile
+document.getElementById('location-mobile').addEventListener('keyup', async (e) => {
+   e.preventDefault()
+   if (e.key === 'Enter') {
+     if (autoCompleteValue1) {
+    panToOSValueMobile(autoCompleteValue1)
+   } else {
+    await searchLocationMobile()
+   } 
+   }
+ })
+ }, 2000);
+ 
+
