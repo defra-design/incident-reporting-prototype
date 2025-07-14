@@ -52,22 +52,22 @@ router.post('/blockage-location-option', function (req, res) {
     if (answer == "map"){
         res.redirect("blockage/location-map")
     } else if (answer == "GPS") {
-        res.redirect("blockage/location-current")
+        res.redirect("blockage/location-map-gps")
     }else if (answer == "desc") {
         res.redirect("blockage/location-description")
     }
 })
 
-router.post('/blockage-currentlocation', function (req, res) {
-    let answer = req.session.data['GPS-location-check'];
-    if (answer == "yes"){
-        res.redirect("blockage/location-description-optional")
-    } else if (answer == "edit") {
-        res.redirect("blockage/location-map")
-    }else if (answer == "wrong") {
-        res.redirect("blockage/location-option")
-    }
-})
+// router.post('/blockage-currentlocation', function (req, res) {
+//     let answer = req.session.data['GPS-location-check'];
+//     if (answer == "yes"){
+//         res.redirect("blockage/location-description-optional")
+//     } else if (answer == "edit") {
+//         res.redirect("blockage/location-map")
+//     }else if (answer == "wrong") {
+//         res.redirect("blockage/location-option")
+//     }
+// })
 
 router.post('/blockage-when', function (req, res) {
     let when = req.session.data['when'];
