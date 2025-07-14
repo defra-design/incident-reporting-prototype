@@ -12,6 +12,8 @@
     <div class="govuk-grid-column-two-thirds">
       <form class="form" action="../location-option" method="post">
 
+        {# Temp removed address option for testing map #}
+
         {{ govukRadios({
           classes: "govuk-radios",
           name: "location-method",
@@ -34,10 +36,6 @@
             {
               value: "map",
               text: "Mark the location on an online map"
-            },
-            {
-              value: "address",
-              text: "Use an address"
             },
             {
               value: "desc",
