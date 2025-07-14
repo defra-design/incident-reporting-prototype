@@ -40,7 +40,6 @@
           {# Map #}
           <div class="mobile-map">
             {# Fullscreen mobile map #}
-            {# For some reason including this kills the desktop map! #}
             {% include "../includes/map-fullscreen.html" %}
           </div>
 
@@ -50,7 +49,7 @@
               <p id="tap-to-mark-info" class="tap-to-mark-info govuk-heading-s govuk-!-margin-bottom-0">
                 Tap the map to mark the location
               </p>
-              <div class="govuk-!-padding-bottom-2"></div>
+              <div class="govuk-!-padding-bottom-0"></div>
               {{ govukButton({
               text: "Confirm location",
               classes: "govuk-!-margin-bottom-0",
@@ -61,7 +60,6 @@
               "data-testid": "continue"
               }
               }) }}
-              <div class="govuk-!-padding-bottom-2"></div>
             </div>
           </div>
         </div>

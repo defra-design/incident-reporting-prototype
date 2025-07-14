@@ -45,24 +45,23 @@
 
           {# Map footer - text #}
           <div class="mobile-map-footer">
-            <div class="sticky-button-container">
+            <div class="sticky-button-container govuk-grid-column-full">
               <p id="tap-to-mark-info" class="tap-to-mark-info govuk-heading-s govuk-!-margin-bottom-0">
                 Tap the map to mark the location
               </p>
-              <div class="govuk-!-padding-bottom-2"></div>
               {{ govukButton({
               text: "Confirm location",
-              classes: "govuk-!-margin-bottom-0",
+              classes: "govuk-!-margin-bottom-0 govuk-!-margin-right-2",
               href: "location-description-optional.html",
               attributes: {
               id: "continue",
-              classes: "govuk-!-margin-bottom-9",
+              classes: "govuk-!-margin-bottom-0",
               "data-testid": "continue"
               }
               }) }}
-              <div class="govuk-!-padding-bottom-2"></div>
             </div>
           </div>
+
         </div>
       </div>
     </div>
