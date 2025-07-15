@@ -279,7 +279,7 @@
 <script src="/public/javascripts/autocomplete.min.js"></script>
 
 <script type="text/javascript">
-  var officers = [
+  var watercompanies = [
     'Affinity Water Limited',
     'Albion Water Ltd',
     'Anglian Water Services Limited',
@@ -312,12 +312,14 @@
   element = document.querySelector('#water-company')
   id = 'create-reporter-watercompanyname'
   name = 'create-reporter-watercompanyname'
+  value = "data['create-reporter-watercompanyname']"
   accessibleAutocomplete({
     element: element,
     id: id,
     name: name,
+    value: value,
     placeholder: 'Start typing a water company',
-    source: officers,
+    source: watercompanies,
   })
 </script>
 
