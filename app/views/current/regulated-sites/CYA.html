@@ -84,38 +84,55 @@
         rows: [
         {
           key: {
-            text: "What's blocking the river?"
+            text: "What's the problem?"
           },
           value: {
-            html: data["block-cause"]
+            html: data["regulated-incident-type"]
           },
           actions: {
             items: [
               {
                 href: "cause",
                 text: "Change",
-                visuallyHiddenText: "What's causing the blockage?"
+                visuallyHiddenText: "What's the problem?"
               }
             ]
           }
         },
         {
           key: {
-            text: "Do you know who's responsible?"
+            text: "Where is it coming from?"
           },
           value: {
-            html: data["blockage-source"] +":&nbsp;&quot;"+ data["source-details"]+"&quot;"
+            html: data["hotsites"]
           },
           actions: {
             items: [
               {
                 href: "cause",
                 text: "Change",
-                visuallyHiddenText: "Who's responsible?"
+                visuallyHiddenText: "source"
               }
             ]
           }
-        } if data["source-details"],
+        } if data["hotsites"],
+        {
+          key: {
+            text: "Where is it coming from?"
+          },
+          value: {
+            html: data["hotsites"] + data["ea-regulated"] + data["source-name"]
+          },
+          actions: {
+            items: [
+              {
+                href: "cause",
+                text: "Change",
+                visuallyHiddenText: "source"
+              }
+            ]
+          }
+        } if data["ea-regulated"],
         {
           key: {
             text: "Do you know who's responsible for the blockage?"
