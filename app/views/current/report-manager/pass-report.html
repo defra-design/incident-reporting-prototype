@@ -30,13 +30,77 @@
     {# -------------------- Passing -------------------- #}
     <form class="form" action="success" method="post">
     {% set assigneeHtml %}
-      <label class="govuk-label" for="autocomplete-region">
-          Area</label>
-        <div id="tt-region"></div>
-    <p>&nbsp;</p>
-    <label class="govuk-label" for="autocomplete-officer">Name of person</label>
-            <div id="tt-officer"></div>
-
+        {{ xGovukAutocomplete({
+        id: "area",
+        name: "area",
+        allowEmpty: false,
+        minLength: 2,
+        defaultValue: data['area'],
+        label: {
+          text: "Name of area",
+          classes: "govuk-!-padding-bottom-0"
+        },
+        items: [
+          { text: "South west" },
+          { text: "South east" },
+          { text: "East midlands" },
+          { text: "West midlands" },
+          { text: "North west" },
+          { text: "North east" },
+          { text: "London" }
+          ]
+        }) }}
+        {{ xGovukAutocomplete({
+        id: "officer-assignee",
+        name: "officer-assignee",
+        allowEmpty: false,
+        minLength: 3,
+        value: data['officer-assignee'],
+        label: {
+          text: "Assignee in NIRS",
+          classes: "govuk-!-padding-bottom-0"
+        },
+        items: [
+          { text: "James P Goodyear, Team leader" },
+          { text: "James Goodyear, Deputy director" },
+          { text: "James Goodyear, Machine operator" },
+          { text: "James Goodyear, Flood defence officer" },
+          { text: "Sandra Tooli, Water monitor" },
+          { text: "Fred F Dibner, Duty FIDO" },
+          { text: "Ben Whethers, Team leader" },
+          { text: "Sally Fortescue, Managing director" },
+          { text: "Jenny Johns, Water liasion" },
+          { text: "Bassas Yacht, Waste specialist" },
+          { text: "Forbes MacAllister, Spcialist" },
+          { text: "Jessie Johns, Managing director" },
+          { text: "Tommy Sundance, Customer adviser" },
+          { text: "Violet Buragard, Investigating officer" },
+          { text: "Christmas Island, Customer adviser" },
+          { text: "Johnny Vatican, Duty FIDO" },
+          { text: "Fred Honduras, Watchman" },
+          { text: "Sarah Ireland, Environmental specialist" },
+          { text: "Billy Ireland, Environmental specialist" },
+          { text: "Rory Fairisle, Environmental specialist" },
+          { text: "Juan de Nova, Environmental specialist" },
+          { text: "Riordan Kenya, Environmental specialist" },
+          { text: "Steve Kiribati, Team leader" },
+          { text: "Matthew Korea, Environmental specialist" },
+          { text: "Emma Korea, Team leader" },
+          { text: "Robyn Lesotho, Duty FIDO" },
+          { text: "John Liechtenstein, Team leader" },
+          { text: "Simon Macau, Environmental specialist" },
+          { text: "Martina Macedon, Team leader" },
+          { text: "Yamal Madagascar, Environmental specialist'" },
+          { text: "Margot Pecan, Team leader" },
+          { text: "Ben Moldova, Operator" },
+          { text: "Montserrat de Moneo, Team leader" },
+          { text: "Naomi Pitcairn, Specialist" },
+          { text: "Fletcher Christian, Mutineer" },
+          { text: "Naomi Caledonia, Environmental specialist" },
+          { text: "Pitt St Vincent, Customer adviser" },
+          { text: "Sao Tome Principe, Duty FIDO" }
+        ]
+      }) }}
     {% endset %}
 
 
@@ -111,80 +175,5 @@
 
 {% block pageScripts %}
   <script src="/public/javascripts/autocomplete.min.js"></script>
-  <script type="text/javascript">
-      var regions = [
-        'South West',
-        'South east',
-        'Midlands',
-        'North west',
-        'North east',
-        'London'
-        ]
-  </script>
 
-  <script type="text/javascript">
-    var officers = [
-      'James P Goodyear, Team leader',
-      'James Goodyear, Deputy director',
-      'James Goodyear, Machine operator',
-      'James Goodyear, Flood defence officer',
-      'Sandra Tooli, Water monitor',
-      'Fred F Dibner, Duty FIDO',
-      'Ben Whethers, Team leader',
-      'Sally Fortescue, Managing director',
-      'Jenny Johns, Water liasion',
-      'Bassas Yacht, Waste specialist',
-      'Forbes MacAllister, Spcialist',
-      'Jessie Johns, Managing director',
-      'Tommy Sundance, Machine operator',
-      'Violet Buragard, Investigating officer',
-      'Christmas Island, Customer adviser',
-      'Johnny Vatican, Duty FIDO',
-      'Fred Honduras, Watchman',
-      'Sarah Ireland, Environmental specialist',
-      'Billy Ireland, Environmental specialist',
-      'Rory Fairisle, Environmental specialist',
-      'Juan de Nova, Environmental specialist',
-      'Kimi Kenya, Environmental specialist',
-      'Steve Kiribati, Team leader',
-      'Matthew Korea, Environmental specialist',
-      'Emma Korea, Team leader',
-      'Robyn Lesotho, Duty FIDO',
-      'John Liechtenstein, Team leader',
-      'Simon Macau, Environmental specialist',
-      'Martin Macedonia, Team leader',
-      'Yamal Madagascar, Environmental specialist',
-      'Margot Pecan, Team leader',
-      'Ben Moldova, Operator',
-      'Montserrat de Moneo, Team leader',
-      'Naomi Pitcairn, Specialist',
-      'Naomi Caledonia, Environmental specialist',
-      'Pitcairn St Vincent, Customer adviser',
-      'Sao Tome Principe, Duty FIDO'
-    ]
-    </script>
-
-    <script type="text/javascript">
-      element = document.querySelector('#tt-region')
-      id = 'autocomplete-region'
-      accessibleAutocomplete({
-        element: element,
-        id: id,
-        placeholder: 'Start typing a region',
-        source: regions,
-      })
-    </script>
-
-<script type="text/javascript">
-  element = document.querySelector('#tt-officer')
-  id = 'autocomplete-officer'
-  name = 'autocomplete-officer'
-  accessibleAutocomplete({
-    element: element,
-    id: id,
-    name: name,
-    placeholder: 'Start typing a name',
-    source: officers,
-  })
-</script>
 {% endblock %}
