@@ -6,23 +6,12 @@
 
 {% set pageName = "What would you like to do with this report?" %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-    text: "Back",
-    href: "javascript:window.history.back()"
-  }) }}
-{% endblock %}
-
 {% block stylesheets %}
   {{ super() }}
   <link rel="stylesheet" href="/public/css/accessible-autocomplete.min.css" />
 {% endblock %}
 
 {% block content %}
-
-
-
-{{ data | log }}
 
 <div class="govuk-grid-row">
 <div class="govuk-grid-column-full">
@@ -34,6 +23,7 @@
         id: "area",
         name: "area",
         allowEmpty: false,
+        showNoOptionsFound: true,
         minLength: 2,
         defaultValue: data['area'],
         label: {
@@ -53,9 +43,9 @@
         {{ xGovukAutocomplete({
         id: "officer-assignee",
         name: "officer-assignee",
-        allowEmpty: false,
+        showNoOptionsFound: true,
         minLength: 3,
-        value: data['officer-assignee'],
+        value: data.officer-assignee,
         label: {
           text: "Assignee in NIRS",
           classes: "govuk-!-padding-bottom-0"
@@ -104,7 +94,6 @@
     {% endset %}
 
 
-
     {% set passingNotesHtml %}
       {{ govukTextarea({
         name: "passingNotes",
@@ -118,16 +107,16 @@
     {% endset %}
 
     {{ govukRadios({
-      name: "passing",
-      ID: "passing",
+      name: "passingchoice",
+      ID: "passingchoice",
       fieldset: {
         legend: {
-          text:  pageName,
+          text: pageName,
           isPageHeading: true,
           classes: "govuk-fieldset__legend--l"
         }
       },
-      value: data['passing'],
+      value: data.passingchoice,
       items: [
         {
           value: "Close",
@@ -155,6 +144,7 @@
         }
       ]
     }) }}
+
 
   <div class="govuk-button-group">
     {{ govukButton({
