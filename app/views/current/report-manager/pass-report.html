@@ -107,8 +107,9 @@
 
     {% set passingNotesHtml %}
       {{ govukTextarea({
-        name: "reason",
-        id: "reason",
+        name: "passingNotes",
+        id: "passingNotes",
+        value: data['passingNotes'],
         label: {
           text: "Passing notes (optional)",
           classes: "govuk-label--m"
@@ -126,7 +127,7 @@
           classes: "govuk-fieldset__legend--l"
         }
       },
-      value: data.passing,
+      value: data['passing'],
       items: [
         {
           value: "Close",

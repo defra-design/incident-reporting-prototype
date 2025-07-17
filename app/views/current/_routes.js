@@ -17,7 +17,6 @@ require("./routes/car")(router);
 router.post('/incident-type-answer', function (req, res) {
 
   var incidenttype = req.session.data['incident-type']
-
   if (incidenttype == "other"){
     res.redirect('other/incident-type')
   }
@@ -36,9 +35,7 @@ router.post('/incident-type-answer', function (req, res) {
 })
 
 router.post('/other-incident-type-answer', function (req, res) {
-
   var incidenttype = req.session.data['other-incident-type']
-
   if (incidenttype == "other"){
     res.redirect('outcomes/something-else')
   }
@@ -57,9 +54,7 @@ router.post('/other-incident-type-answer', function (req, res) {
 })
 
 router.post('/vermin-amenity-answer', function (req, res) {
-
   var source = req.session.data['vermin-amenity']
-
   if (source == 'dunno'){
     res.redirect('outcomes/something-else')
   }
@@ -68,10 +63,10 @@ router.post('/vermin-amenity-answer', function (req, res) {
   }
 })
 
+// BEFORE YOU START a concept service to determine who to report to
+
 router.post('/bys-smell-amenity-answer', function (req, res) {
-
   var amenity = req.session.data['smell-amenity']
-
   if (amenity == 'wastesite'){
     // Send user to next page
     res.redirect('outcomes/report-to-ea-smell')
@@ -90,9 +85,7 @@ router.post('/bys-smell-amenity-answer', function (req, res) {
 })
 
 router.post('/bys-smell-source-answer', function (req, res) {
-
   var source = req.session.data['smell-source']
-
   if (source == 'yes'){
     res.redirect('before-you-start/smell-amenity')
   }
@@ -102,9 +95,7 @@ router.post('/bys-smell-source-answer', function (req, res) {
 })
 
 router.post('/reporter-answer', function (req, res) {
-
   var source = req.session.data['reporter']
-
   if (source == 'yes'){
     res.redirect('before-you-start/smell-source')
   }
@@ -114,9 +105,7 @@ router.post('/reporter-answer', function (req, res) {
 })
 
 router.post('/vermin-source-answer', function (req, res) {
-
   var source = req.session.data['vermin-source']
-
   if (source == 'no'){
     res.redirect('outcomes/la_vermin_unknownsource')
   }
@@ -230,7 +219,7 @@ router.post('/smell-regulated-answer', function (req, res) {
   }
 })
 
-// Location - if at home
+// SHARED FEATURE Location - if at home
 
 router.post('/location-home-or-away', function (req, res) {
 
@@ -263,14 +252,10 @@ router.post('/location-home-or-away', function (req, res) {
   }
 })
 
-//SHARED FEATURE location
-
 router.post('/location-option-answer', function (req, res) {
 
   var incidenttype = req.session.data['incidentType']
   var check = req.session.data['location-method']
-
-
     if (check == "map"){
       res.redirect(incidenttype+'/location-map')
     }
@@ -286,11 +271,8 @@ router.post('/location-option-answer', function (req, res) {
 })
 
 router.post('/location-exit', function (req, res) {
-
   var incidenttype = req.session.data['incidentType']
   var check = req.session.data['location-method']
-
-
     if (req.session.data['incidentType']){
       res.redirect('date-and-time/when')
     }

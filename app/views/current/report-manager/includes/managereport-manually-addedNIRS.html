@@ -1,0 +1,38 @@
+{% set nirsRef %}
+{{ govukInput({
+  id: "nirs-reference",
+  name: "nirs-reference",
+  spellcheck: false,
+  classes: "govuk-!-width-one-third",
+  label: {
+    text: "NIRS reference number"
+  }
+}) }}
+{% endset -%}
+
+
+{{ govukRadios ({
+  name: "nirsEntry",
+  fieldset: {
+    legend: {
+      text: "Added to NIRS?",
+      classes: "govuk-fieldset__legend--l"
+    }
+  },
+  items: [
+    {
+      value: "yes",
+      text: "Yes",
+      conditional: {
+        html: nirsRef
+      }
+    },
+    {
+      value: "no",
+      text: "No",
+      conditional: {
+        html: noEntry
+      }
+    }
+  ]
+}) }}
