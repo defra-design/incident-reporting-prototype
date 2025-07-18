@@ -221,43 +221,10 @@
           {% endset -%}
 
           {% set watercomp %}
-          {{ xGovukAutocomplete({
-          id: "create-reporter-watercompanyname",
-          name: "create-reporter-watercompanyname",
-          allowEmpty: false,
-          minLength: 2,
-          value: data['create-reporter-watercompanyname'],
-          hint: {
-            text: "Start typing a water company name",
-            classes: "govuk-!-padding-bottom-0"
-          },
-          items: [
-            { text: "Affinity Water Limited" },
-            { text: "Albion Water Ltd" },
-            { text: "Anglian Water Services Limited" },
-            { text: "Bristol Water plc" },
-            { text: "Cambridge Water Company plc" },
-            { text: "Dee Valley Water" },
-            { text: "Dwr Cymru (Welsh Water)" },
-            { text: "Essex & Suffolk Water plc" },
-            { text: "Hartlepool Water plc" },
-            { text: "Northumbrian Water plc" },
-            { text: "Portsmouth Water plc" },
-            { text: "Sembcorp Bournemouth Water" },
-            { text: "Severn Trent Water Ltd" },
-            { text: "South East Water Ltd" },
-            { text: "South Staffordshire Water plc" },
-            { text: "South West Water Ltd" },
-            { text: "Southern Water Services Ltd" },
-            { text: "Sutton and East Surrey Water plc" },
-            { text: "Thames Water Utilities Ltd" },
-            { text: "United Utilities Water Ltd" },
-            { text: "Veolia Water Central Ltd" },
-            { text: "Veolia Water South East" },
-            { text: "Wessex Water Service Ltd" },
-            { text: "Yorkshire Water Services Ltd" }
-          ]
-          }) }}
+
+          <form novalidate method="post">
+          <div id="water-company"></div>
+          </form>
           {% endset -%}
 
           {{ govukRadios({
@@ -309,5 +276,51 @@
 {% endblock %}
 
 {% block pageScripts %}
+<script src="/public/javascripts/autocomplete.min.js"></script>
+
+<script type="text/javascript">
+  var watercompanies = [
+    'Affinity Water Limited',
+    'Albion Water Ltd',
+    'Anglian Water Services Limited',
+    'Bristol Water plc',
+    'Cambridge Water Company plc',
+    'Dee Valley Water',
+    'Dwr Cymru (Welsh Water)',
+    'Essex & Suffolk Water plc',
+    'Hartlepool Water plc',
+    'Northumbrian Water plc',
+    'Portsmouth Water plc',
+    'Sembcorp Bournemouth Water',
+    'Severn Trent Water Ltd',
+    'South East Water Ltd',
+    'South Staffordshire Water plc',
+    'South West Water Ltd',
+    'Southern Water Services Ltd',
+    'Sutton and East Surrey Water plc',
+    'Thames Water Utilities Ltd',
+    'United Utilities Water Ltd',
+    'Veolia Water Central Ltd',
+    'Veolia Water East Ltd',
+    'Veolia Water South East',
+    'Wessex Water Service Ltd',
+    'Yorkshire Water Services Ltd'
+  ]
+</script>
+
+<script type="text/javascript">
+  element = document.querySelector('#water-company')
+  id = 'create-reporter-watercompanyname'
+  name = 'create-reporter-watercompanyname'
+  value = "data['create-reporter-watercompanyname']"
+  accessibleAutocomplete({
+    element: element,
+    id: id,
+    name: name,
+    value: value,
+    placeholder: 'Start typing a water company',
+    source: watercompanies,
+  })
+</script>
 
 {% endblock %}
