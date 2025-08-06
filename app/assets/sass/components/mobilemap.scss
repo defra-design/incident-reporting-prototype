@@ -25,7 +25,7 @@ display: none;
 .mobile-map-container {
 	display: flex;
 	flex-direction: column;
-	height: 100vh;
+	height: 101vh;
 }
 
 .exit-link > .govuk-back-link {
@@ -69,11 +69,10 @@ display: none;
 	background: rgb(255, 255, 255);
 	padding-right: .6rem;
 	padding-left: .6rem;
-	padding-top: .75rem;
-	padding-bottom: .75rem;
+	padding-top: .85rem;
+	padding-bottom: 1rem;
+
 }
-
-
 
 .sticky-button-container a {
 	display: none;
