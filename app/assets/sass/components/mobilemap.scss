@@ -26,7 +26,6 @@ display: none;
 .mobile-map-container {
 	display: flex;
 	flex-direction: column;
-	// height: 100vh;
 	height: 101vh;
 }
 
@@ -46,7 +45,6 @@ display: none;
 	height: 100%;
 	position: relative;
 	width: 100%;
-	// margin-bottom: 2em;
 	margin-bottom: -1.45em;
 	&:focus {
 	  outline: 0 !important;
@@ -80,23 +78,11 @@ display: none;
 .sticky-button-container {
 	width: 100%;
 	background-color: white;
-	// padding-top: .75rem;
-	// padding-bottom: .75rem;
 	position: fixed;
 	bottom: 0;
 	right: 0;
 	text-align: center;
 }
-
-// .sticky-button-container {
-// 	flex-grow: 0;
-// 	background: rgb(255, 255, 255);
-// 	padding-right: .6rem;
-// 	padding-left: .6rem;
-// 	padding-top: .85rem;
-// 	padding-bottom: 1rem;
-
-// }
 
 .sticky-button-container .tap-to-mark-info.hide-button {
 	display: none;
@@ -109,8 +95,8 @@ display: none;
 
 .sticky-button-container a.show-button {
 	display: block;
-	// margin-top: 1.25rem;	
-	// margin-bottom: 1.25rem;
+	margin-top: .5rem;	
+	margin-bottom: 1.75rem;
 }
 
 .sticky-button {
