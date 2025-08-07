@@ -46,8 +46,8 @@ display: none;
 	height: 100%;
 	position: relative;
 	width: 100%;
-	margin-bottom: 2em;
-	// margin-bottom: -1.45em;
+	// margin-bottom: 2em;
+	margin-bottom: -1.45em;
 	&:focus {
 	  outline: 0 !important;
 	}
@@ -106,14 +106,11 @@ display: none;
 	display: none;
 }
 
-// .sticky-button-container a.show-button {
-// 	display: block;
-// }
 
 .sticky-button-container a.show-button {
 	display: block;
-	margin-top: 1.25rem;	
-	margin-bottom: 1.25rem;
+	// margin-top: 1.25rem;	
+	// margin-bottom: 1.25rem;
 }
 
 .sticky-button {
