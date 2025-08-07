@@ -77,26 +77,26 @@ display: none;
 	margin: 0 auto;
 }
 
-// .sticky-button-container {
-// 	width: 100%;
-// 	background-color: white;
-// 	padding-top: .75rem;
-// 	padding-bottom: .75rem;
-// 	position: fixed;
-// 	bottom: 0;
-// 	right: 0;
-// 	text-align: center;
-// }
-
 .sticky-button-container {
-	flex-grow: 0;
-	background: rgb(255, 255, 255);
-	padding-right: .6rem;
-	padding-left: .6rem;
-	padding-top: .85rem;
-	padding-bottom: 1rem;
-
+	width: 100%;
+	background-color: white;
+	padding-top: .75rem;
+	padding-bottom: .75rem;
+	position: fixed;
+	bottom: 0;
+	right: 0;
+	text-align: center;
 }
+
+// .sticky-button-container {
+// 	flex-grow: 0;
+// 	background: rgb(255, 255, 255);
+// 	padding-right: .6rem;
+// 	padding-left: .6rem;
+// 	padding-top: .85rem;
+// 	padding-bottom: 1rem;
+
+// }
 
 .sticky-button-container .tap-to-mark-info.hide-button {
 	display: none;
