@@ -1,0 +1,232 @@
+{%- from "govuk/components/table/macro.njk" import govukTable -%}
+
+{{ govukTable({
+  attributes: {
+    'data-module': 'moj-sortable-table'
+  },
+  head: [
+    {
+      text: "Date reported",
+      attributes: {
+        "aria-sort": "none"
+      }
+    },
+    {
+      text: "Incident type",
+      attributes: {
+        "aria-sort": "none"
+      }
+    },
+    {
+      text: "Reference",
+      attributes: {
+        "aria-sort": "none"
+      }
+    },
+    {
+      text: "Cat",
+      attributes: {
+        "aria-sort": "none"
+      }
+    },
+    {
+      text: "ICS agent",
+      attributes: {
+        "aria-sort": "none"
+      }
+    },
+    {
+      text: "Action",
+      attributes: {
+        "aria-sort": "none"
+      }
+    }
+  ],
+  rows: [
+    [
+      {
+        text: "20 October 2023"
+      },
+      {
+        text: "Water pollution"
+      },
+      {
+        html: "<a href='reports/waterquality'>EA8973780</a>",
+        attributes: {
+          "data-sort-value": "80"
+        }
+      },
+      {
+        html: "<a href='case'><span class='govuk-tag govuk-tag--red govuk-body-s'>Cat 1</span></a>",
+        attributes: {
+          "data-sort-value": "1"
+        }
+      },
+      {
+        text: "Unassigned",
+        attributes: {
+                  "data-sort-value": "1"
+                }
+      },
+      {
+        html: "<a href='case.html'>Assign to you</a>"
+      }
+    ],
+    [
+      {
+        text: "19 October 2023"
+      },
+      {
+        text: "Water pollution"
+      },
+      {
+        html: "EA8973778",
+        attributes: {
+          "data-sort-value": "78"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Cat 3</span>",
+        attributes: {
+          "data-sort-value": "3"
+        }
+      },
+      {
+        html: "Christine Blake"
+      },
+      {
+        html: "<a href='case.html'>Assign to you</a>"
+      }
+    ],
+    [
+      {
+        text: "19 October 2023"
+      },
+      {
+        text: "Odour"
+      },
+      {
+        html: "EA8973779",
+        attributes: {
+          "data-sort-value": "79"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Cat 2</span>",
+        attributes: {
+          "data-sort-value": "2"
+        }
+      },
+      {
+        html: "Fred Digence"
+      },
+      {
+        html: "<a href='case.html'>Assign to you</a>"
+      }
+    ],
+    [
+      {
+        text: "18 October 2023"
+      },
+      {
+        text: "Odour"
+      },
+      {
+        html: "EA8973777",
+        attributes: {
+          "data-sort-value": "77"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag--yellow govuk-body-s'>Cat 2</span>",
+        attributes: {
+          "data-sort-value": "2"
+        }
+      },
+      {
+        html: "Fred Digence"
+      },
+      {
+        html: "<a href='case.html'>Change or view</a>"
+      }
+    ],
+    [
+      {
+        text: "17 October 2023"
+      },
+      {
+        text: "Blockage to water"
+      },
+      {
+        html: "EA8973776",
+        attributes: {
+          "data-sort-value": "76"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag--blue govuk-body-s'>Cat 4</span>",
+        attributes: {
+          "data-sort-value": "4"
+        }
+      },
+      {
+        html: "Stephen Rae"
+      },
+      {
+        html: "<a href='case.html'>Change or view</a>"
+      }
+    ],
+    [
+      {
+        text: "21 October 2023"
+      },
+      {
+        text: "Odour"
+      },
+      {
+        html: "EA8973781",
+        attributes: {
+          "data-sort-value": "81"
+        }
+      },
+      {
+        html: "Not categorised",
+        attributes: {
+          "data-sort-value": "4"
+        }
+      },
+      {
+        html: "Fred Digence"
+      },
+      {
+        html: "<a href='case.html'>Change or view</a>"
+      }
+    ],
+    [
+      {
+        text: "21 October 2023"
+      },
+      {
+        text: "Blockage to water"
+      },
+      {
+        html: "EA8973782",
+        attributes: {
+          "data-sort-value": "82"
+        }
+      },
+      {
+        html: "<span class='govuk-tag govuk-tag--green govuk-body-s'>Cat 3</span>",
+        attributes: {
+          "data-sort-value": "3"
+        }
+      },
+      {
+        html: "Kevin De Bruyne"
+      },
+      {
+        html: "<a href='case.html'>Change or view</a>"
+      }
+    ]
+  ]
+}) }}
