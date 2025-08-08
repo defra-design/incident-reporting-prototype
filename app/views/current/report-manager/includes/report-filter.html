@@ -1,0 +1,130 @@
+<form method="post">
+  {{ govukSelect({
+  id: "sort",
+  name: "sort",
+  label: {
+    text: "Incident type"
+  },
+  items: [
+    {
+      value: "pollution",
+      text: "Water pollution"
+    },
+    {
+      value: "smell",
+      text: "Smell - amenities",
+      selected: true
+    },
+    {
+      value: "fishing",
+      text: "Illegal fishing"
+    },
+    {
+      value: "noise",
+      text: "Noise - amenities"
+    }
+  ]
+}) }}
+{{ govukSelect({
+id: "sort",
+name: "sort",
+label: {
+  text: "Time in queue"
+},
+items: [
+  {
+    value: "hour",
+    text: "1 hour"
+  },
+  {
+    value: "6",
+    text: "6 hours",
+    selected: true
+  },
+  {
+    value: "12",
+    text: "12 hours"
+  },
+  {
+    value: "thisweek",
+    text: "This week"
+  },
+  {
+    value: "all",
+    text: "All time"
+  }
+]
+}) }}
+{{ govukSelect({
+id: "sort",
+name: "sort",
+label: {
+  text: "Area"
+},
+items: [
+  {
+    value: "sw",
+    text: "South west"
+  },
+  {
+    value: "n",
+    text: "Cumbria and Lancashire",
+    selected: true
+  },
+  {
+    value: "london",
+    text: "London"
+  },
+  {
+    value: "southeast",
+    text: "South east"
+  },
+  {
+    value: "mid",
+    text: "Midlands"
+  },
+  {
+    value: "yorks",
+    text: "Yorkshire and the humber"
+  },
+  {
+    value: "ne",
+    text: "North east"
+  }
+]
+}) }}
+  {{ govukCheckboxes({
+    classes: "govuk-checkboxes--small",
+    name: "category",
+    items: [
+      {
+        value: "1",
+        html: "<span class='govuk-tag govuk-tag--red govuk-body--small'>Cat&nbsp;1</span>"
+      },
+      {
+        value: "2",
+        html: "<span class='govuk-tag govuk-tag--yellow govuk-body--small'>Cat&nbsp;2</span>"
+      },
+      {
+        value: "3",
+        html: "<span class='govuk-tag govuk-tag--green govuk-body-small'>Cat&nbsp;3</span>"
+      },
+      {
+        value: "4",
+        html: "<span class='govuk-tag govuk-tag--blue govuk-body-small'>Cat&nbsp;4</span>"
+      },
+      {
+        value: "5",
+        html: "<span class='govuk-tag govuk-body-small'>No&nbsp;category</span>"
+      },
+      {
+        value: "5",
+        html: "<span class='govuk-tag govuk-tag--grey govuk-body-small'>To&nbsp;be&nbsp;categorised</span>"
+      }
+    ]
+  }) }}
+
+
+  {{ govukButton({
+    text: "Apply filter"
+  }) }}
