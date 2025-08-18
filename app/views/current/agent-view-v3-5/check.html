@@ -113,7 +113,38 @@
           text: "Member of public"
         }
       } if (data["create-reporter-type"] == "citizen"),
-
+      {
+        key: {
+          text: "Reporter type"
+        },
+        value: {
+          text: "Water company"
+        }
+      } if (data["create-reporter-type"] == "watercomp"),
+      {
+        key: {
+          text: "Reporter type"
+        },
+        value: {
+          text: "Company or organisation"
+        }
+      } if (data["create-reporter-type"] == "otherorg"),
+      {
+        key: {
+          text: "Water company name"
+        },
+        value: {
+          text: data["create-reporter-watercompanyname"]
+        }
+      } if (data["create-reporter-type"] == "watercomp"),
+      {
+        key: {
+          text: "Organisation name"
+        },
+        value: {
+          text: data["create-reporter-org-name"]
+        }
+      } if ((data["create-reporter-type"] == "otherorg") and (data["create-reporter-org-name"])),
       {
         key: {
           text: "First name"
@@ -149,16 +180,6 @@
           text: data["create-reporter-phone"]
         }
       } if data["create-reporter-phone"],
-
-      {
-        key: {
-          text: "Public organisation name"
-        },
-        value: {
-          text: data["create-reporter-org-name"]
-        }
-      } if (data["create-reporter-type"] == "publicorg"),
-
       {
         key: {
           text: "Reporter role or job title"
@@ -166,7 +187,7 @@
         value: {
           text: data["create-reporter-role"]
         }
-      } if ((data["create-reporter-type"] == "publicorg") and (data["create-reporter-role"])),
+      } if ((data["create-reporter-type"] == "otherorg") and (data["create-reporter-role"])),
 
       {
         key: {
@@ -177,14 +198,6 @@
         }
       } if (data["create-reporter-reference"]),
 
-      {
-        key: {
-          text: "Water company"
-        },
-        value: {
-          text: data["create-reporter-watercompanyname"]
-        }
-      } if (data["create-reporter-type"] == "watercomp"),
 
       {
         key: {
