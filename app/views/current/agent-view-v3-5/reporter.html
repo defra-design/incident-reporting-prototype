@@ -192,7 +192,7 @@
           }
         }) %}
 
-          {% set publicorg %}
+          {% set otherorg %}
           {{ govukInput({
             name: "create-reporter-org-name",
             id: "create-reporter-org-name",
@@ -277,14 +277,14 @@
                   }
                 },
                 {
-                  value: "publicorg",
+                  value: "otherorg",
                   text: "Other company or organisation",
                   hint: {
                     text: "For example the Environment Agency (internal reports), fire service or a local authority.",
                     classes: "govuk-!-padding-bottom-2"
                   },
                   conditional: {
-                    html: publicorg
+                    html: otherorg
                   }
                 }
               ]
