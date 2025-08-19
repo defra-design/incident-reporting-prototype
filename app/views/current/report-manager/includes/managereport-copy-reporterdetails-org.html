@@ -1,0 +1,73 @@
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Reporter"
+    }
+  },
+  rows: [
+      {
+        key: {
+          text: "Type of reporter"
+        },
+        value: {
+          html: "Company or organisation"
+        }
+      },
+      {
+        key: {
+          text: "Organisation name"
+        },
+        value: {
+          html: "Lancashire police"
+        }
+      },
+      {
+        key: {
+          text: "Reporter role"
+        },
+        value: {
+          html: "Community Liaison Officer"
+        }
+      },
+      {
+      key: {
+        text: "Name"
+      },
+      value: {
+        html: "Sam Gangees"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy reporter name"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Phone number"
+      },
+      value: {
+        html: "Not given"
+      }
+    },
+    {
+      key: {
+        text: "Email"
+      },
+      value: {
+        html: "community@lancashire-police.org"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy reporter email"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
