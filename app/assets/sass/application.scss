@@ -8,6 +8,7 @@
 @import "components/subnav-checklist.scss";
 @import "components/create.scss";
 @import "components/mobilemap.scss";
+@import "components/report-manager.scss";
 
 // based on https://design.homeoffice.gov.uk/components?name=Highlight
 .highlight {
@@ -373,7 +374,6 @@
 .govuk-tag {
   max-width: 200px;
 }
-
 
 //////////////////////////////////////////////////
 // OS MAP STYLES START ///////////////////////////

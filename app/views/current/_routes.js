@@ -11,6 +11,7 @@ require("./routes/date-and-time")(router);
 require("./routes/media-upload")(router);
 require("./routes/location")(router);
 require("./routes/car")(router);
+require("./routes/report-manager")(router);
 
 // ALL INCIDENTS - one service for all incidents
 
