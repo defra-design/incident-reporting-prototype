@@ -1,38 +1,10 @@
 [
   {
-    "type": "Illegal fishing",
-    "time": "5 mins",
-    "area": "North east",
-    "cat": "2",
-    "action": "Pass"
-  },
-  {
     "type": "Water pollution",
-    "time": "16 mins",
-    "area": "Cumbria and Lancashire",
+    "time": "5 mins",
+    "area": "",
     "cat": "no-cat",
-    "action": "Categorise"
-  },
-  {
-    "type": "Odour",
-    "time": "30 mins",
-    "area": "London",
-    "cat": "1",
-    "action": "Pass",
-    "odourduplicate": true
-  },
-  {
-    "type": "Odour",
-    "time": "45 mins",
-    "area": "Cumbria and Lancashire",
-    "cat": "2",
-    "action": "Confirm category"
-  },
-  {
-  "type": "Odour",
-  "time": "58 mins",
-  "area": "Yorkshire and the humber",
-  "cat":  "to-be-cat",
-  "action": "Incomplete"
-}
+    "action": "Complete report",
+    "link": "WP-1.html"
+  }
 ]

@@ -45,7 +45,7 @@
 <div class="clickable-card">
 
   <p class="govuk-body govuk-!-margin-bottom-0">
-    <b>{{ report.type }} {% if report.odourduplicate == true %}<span class="duplicate">duplicate</span>{% endif %}</b> – {{ report.area }}
+    <b>{{ report.type }} {% if report.odourduplicate == true %}<span class="duplicate">duplicate</span>{% endif %}</b> {% if report.area %}– {{ report.area }}{% endif %}
     <br>
     {{ govukTag({
     classes: "tag-hide",
@@ -58,7 +58,7 @@
       {{ report.time }} in queue
     </p>
     <p class="govuk-body govuk-!-margin-bottom-0">
-    <a href="#" class="govuk-link govuk-link--no-visited-state">{{ report.action }}</a>
+    <a href="reports/{{ report.link }}" class="govuk-link govuk-link--no-visited-state">{{ report.action }}</a>
     </p>
   </div>
 
