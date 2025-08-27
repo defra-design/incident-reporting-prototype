@@ -16,52 +16,52 @@
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-three-quarters">
 
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
-        Complete report
-      </h1>
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
+          Complete report
+        </h1>
 
-      <p class="govuk-body">Complete this report by entering a grid reference.</p>
+        <p class="govuk-body">Complete this report by entering a grid reference.</p>
 
-      {% set NGRinput %}
-      {{ govukInput({
-          id: "ngr",
-          name: "ngr",
-          value: data.ngr,
-          spellcheck: false,
-          classes: "govuk-input govuk-input--width-10"
-      }) }}
-      {% endset -%}
+        {% set NGRinput %}
+        {{ govukInput({
+            id: "ngr",
+            name: "ngr",
+            value: data.ngr,
+            spellcheck: false,
+            classes: "govuk-input govuk-input--width-10"
+        }) }}
+        {% endset -%}
 
-      {{ govukSummaryList({
-      rows: [
-          {
-          key: {
-              text: "Location description"
-          },
-          value: {
-              text: "River Mersey west of Stockport town centre between Woolpack house and the bridge to the M60. It goes along the river to Brinksway caves on the Brinksway side"
-          }
-          },
+        {{ govukSummaryList({
+        rows: [
+            {
+            key: {
+                text: "Location description"
+            },
+            value: {
+                text: "River Mersey west of Stockport town centre between Woolpack house and the bridge to the M60. It goes along the river to Brinksway caves on the Brinksway side"
+            }
+            },
 
-          {
-          key: {
-              text: "Grid reference"
-          },
-          value: {
-              html: NGRinput
-          }
-          }
-      ]
-      }) }}
+            {
+            key: {
+                text: "Grid reference"
+            },
+            value: {
+                html: NGRinput
+            }
+            }
+        ]
+        }) }}
 
-      <form method="post" action="/current/report-manager-v1/index">
-          <div class="govuk-button-group">
-          {{ govukButton({
-              text: "Complete"
-          }) }}
-          <a class="govuk-link govuk-link--no-visited-state" href="WP-1-reject">Reject report</a>
-          </div>
-      </form>
+        <form method="post" action="/current/report-manager-v1/index">
+            <div class="govuk-button-group">
+            {{ govukButton({
+                text: "Complete"
+            }) }}
+            <a class="govuk-link govuk-link--no-visited-state" href="reject">Reject report</a>
+            </div>
+        </form>
 
       </div>
     </div>
@@ -70,159 +70,159 @@
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-full">
 
-      <h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
+        <h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
 
-      {{ govukSummaryList({
-        rows: [
-          {
-            key: {
-              text: "Incident type"
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "Incident type"
+              },
+              value: {
+                html: "Water pollution"
+              }
             },
-            value: {
-              html: "Water pollution"
-            }
-          },
-          {
-            key: {
-              text: "Date observed"
+            {
+              key: {
+                text: "Date observed"
+              },
+              value: {
+                html: "3 August 2025, 4:30pm"
+              }
             },
-            value: {
-              html: "3 August 2025, 4:30pm"
-            }
-          },
-          {
-            key: {
-              text: "Date reported"
+            {
+              key: {
+                text: "Date reported"
+              },
+              value: {
+                text: "3 August 2025, 6:29pm"
+              }
             },
-            value: {
-              text: "3 August 2025, 6:29pm"
-            }
-          },
-          {
-            key: {
-              text: "Type of water"
+            {
+              key: {
+                text: "Type of water"
+              },
+              value: {
+                html: "River"
+              }
             },
-            value: {
-              html: "River"
-            }
-          },
-          {
-            key: {
-              text: "Substance"
+            {
+              key: {
+                text: "Substance"
+              },
+              value: {
+                html: "Oil"
+              }
             },
-            value: {
-              html: "Oil"
-            }
-          },
-          {
-            key: {
-              text: "Appearance"
+            {
+              key: {
+                text: "Appearance"
+              },
+              value: {
+                html: "A 'rainbow' film<br/>
+                      A foam or scum<br/>
+                      &quot;brown foam&quot;"
+              }
             },
-            value: {
-              html: "A 'rainbow' film<br/>
-                    A foam or scum<br/>
-                    &quot;brown foam&quot;"
-            }
-          },
-          {
-            key: {
-              text: "Suspected source"
+            {
+              key: {
+                text: "Suspected source"
+              },
+              value: {
+                html: "It looks like it might be coming from one of the businesses by Brinksway Banks"
+              }
             },
-            value: {
-              html: "It looks like it might be coming from one of the businesses by Brinksway Banks"
-            }
-          },
-          {
-            key: {
-              text: "Size of pollution"
+            {
+              key: {
+                text: "Size of pollution"
+              },
+              value: {
+                html: "10m to 100m"
+              }
             },
-            value: {
-              html: "10m to 100m"
-            }
-          },
-          {
-            key: {
-              text: "Fish or other wildlife affected"
+            {
+              key: {
+                text: "Fish or other wildlife affected"
+              },
+              value: {
+                html: "No"
+              }
             },
-            value: {
-              html: "No"
-            }
-          },
-          {
-            key: {
-              text: "Photos available"
+            {
+              key: {
+                text: "Photos available"
+              },
+              value: {
+                html: "Yes"
+              }
             },
-            value: {
-              html: "Yes"
+            {
+              key: {
+                text: "Other information"
+              },
+              value: {
+                html: "I've seen this before a few times but never this much of it. I've reported it several times but nothing seems to be done about it."
+              }
             }
-          },
-          {
-            key: {
-              text: "Other information"
-            },
-            value: {
-              html: "I've seen this before a few times but never this much of it. I've reported it several times but nothing seems to be done about it."
-            }
-          }
-        ]
-      }) }}
+          ]
+        }) }}
 
-      <h2 class="govuk-heading-l govuk-!-margin-top-9">Reporter contact details</h2>
+        <h3 class="govuk-heading-m govuk-!-margin-top-9">Reporter contact details</h3>
 
-      {{ govukSummaryList({
-        rows: [
-          {
-            key: {
-              text: "Type of reporter"
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "Type of reporter"
+              },
+              value: {
+                html: "Member of public"
+              }
             },
-            value: {
-              html: "Member of public"
+            {
+              key: {
+                text: "Name"
+              },
+              value: {
+                html: "Sam Gangees"
+              }
+            },
+            {
+              key: {
+                text: "Phone number"
+              },
+              value: {
+                html: "07123 456789"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy phone number",
+                    classes: "govuk-link--no-visited-state"
+                  }
+                ]
+              }
+            },
+            {
+              key: {
+                text: "Email"
+              },
+              value: {
+                html: "faithful.hobbit@email.com"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy email",
+                    classes: "govuk-link--no-visited-state"
+                  }
+                ]
+              }
             }
-          },
-          {
-            key: {
-              text: "Name"
-            },
-            value: {
-              html: "Sam Gangees"
-            }
-          },
-          {
-            key: {
-              text: "Phone number"
-            },
-            value: {
-              html: "07123 456789"
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Copy phone number",
-                  classes: "govuk-link--no-visited-state"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "Email"
-            },
-            value: {
-              html: "faithful.hobbit@email.com"
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Copy email",
-                  classes: "govuk-link--no-visited-state"
-                }
-              ]
-            }
-          }
-        ]
-      }) }}
+          ]
+        }) }}
 
       </div>
     </div>
