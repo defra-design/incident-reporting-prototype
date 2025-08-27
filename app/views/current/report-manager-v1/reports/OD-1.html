@@ -17,7 +17,7 @@
 
       <h1 class="govuk-heading-xl">
         <span class="govuk-caption-l">Reported incident</span>       
-        Odour
+        Odour – West midlands
       </h1>
         
       <h2 class="govuk-heading-l">Incident details</h2>
@@ -46,6 +46,22 @@
           },
           value: {
             html: "ST4 6AN"
+          }
+        },
+        {
+          key: {
+            text: "Date observed"
+          },
+          value: {
+            html: "3 August 2025, 2:00pm"
+          }
+        },
+        {
+          key: {
+            text: "Date reported"
+          },
+          value: {
+            text: "3 August 2025, 6:05pm"
           }
         },
         {
@@ -134,18 +150,10 @@
           },
           {
             key: {
-              text: "Date observed"
+              text: "Photos or videos available"
             },
             value: {
-              html: "3 August 2025, 2:00pm"
-            }
-          },
-          {
-            key: {
-              text: "Date reported"
-            },
-            value: {
-              text: "3 August 2025, 6:00pm"
+              html: "No"
             }
           },
           {
@@ -216,7 +224,40 @@
         ]
       }) }}
 
-      {% include "../includes/cat.html" %}
+      <h2 class="govuk-heading-l govuk-!-margin-top-9">Confirm category</h2>
+
+      <p class="govuk-body">Confirm or change the suggested category.</p>
+
+      {{ govukSummaryList({
+      rows: [
+          {
+          key: {
+              text: "Category"
+          },
+          value: {
+              html: "1"
+          }
+          },
+          {
+          key: {
+              text: "Category reason"
+          },
+          value: {
+              html: "More than 30 reports in the last 24 hours"
+          }
+          }
+      ]
+      }) }}
+
+      <form method="post">
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Confirm"
+          }) }}
+          <a class="govuk-link govuk-link--no-visited-state" href="#">Change category</a>
+          <a class="govuk-link govuk-link--no-visited-state" href="#">Reject report</a>
+        </div>
+      </form>
 
       </div>
     </div>

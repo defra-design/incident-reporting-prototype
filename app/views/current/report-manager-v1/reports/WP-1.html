@@ -12,62 +12,92 @@
 <div class="govuk-width-container">
   <main class="govuk-main-wrapper">
 
+    {# Actions #}
     <div class="govuk-grid-row">
-      <div class="govuk-grid-column-full">
+      <div class="govuk-grid-column-three-quarters">
 
-      <h1 class="govuk-heading-xl">
-        <span class="govuk-caption-l">Reported incident</span>       
-        Water pollution
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
+        Complete report
       </h1>
 
+      <p class="govuk-body">Complete this report by entering a grid reference.</p>
+
       {% set NGRinput %}
-        {{ govukInput({
+      {{ govukInput({
           id: "ngr",
           name: "ngr",
           value: data.ngr,
           spellcheck: false,
           classes: "govuk-input govuk-input--width-10"
-        }) }}
+      }) }}
       {% endset -%}
 
-      <p class="govuk-body">Complete this report by entering a grid reference.</p>
-
       {{ govukSummaryList({
-        rows: [
+      rows: [
           {
-            key: {
+          key: {
               text: "Location description"
-            },
-            value: {
+          },
+          value: {
               text: "River Mersey west of Stockport town centre between Woolpack house and the bridge to the M60. It goes along the river to Brinksway caves on the Brinksway side"
-            }
+          }
           },
 
           {
-            key: {
+          key: {
               text: "Grid reference"
-            },
-            value: {
+          },
+          value: {
               html: NGRinput
-            }
           }
-
-        ]
+          }
+      ]
       }) }}
 
-      <form method="post">
-      <div class="govuk-button-group">
-        {{ govukButton({
-          text: "Send for auto-categorisation"
-        }) }}
-        <a class="govuk-link govuk-link--no-visited-state" href="#">Reject report</a>
-      </div>
+      <form method="post" action="/current/report-manager-v1/index">
+          <div class="govuk-button-group">
+          {{ govukButton({
+              text: "Complete"
+          }) }}
+          <a class="govuk-link govuk-link--no-visited-state" href="WP-1-reject">Reject report</a>
+          </div>
       </form>
-        
+
+      </div>
+    </div>
+
+    {# Report #}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+
       <h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
 
       {{ govukSummaryList({
         rows: [
+          {
+            key: {
+              text: "Incident type"
+            },
+            value: {
+              html: "Water pollution"
+            }
+          },
+          {
+            key: {
+              text: "Date observed"
+            },
+            value: {
+              html: "3 August 2025, 4:30pm"
+            }
+          },
+          {
+            key: {
+              text: "Date reported"
+            },
+            value: {
+              text: "3 August 2025, 6:29pm"
+            }
+          },
           {
             key: {
               text: "Type of water"
@@ -124,22 +154,6 @@
             },
             value: {
               html: "Yes"
-            }
-          },
-          {
-            key: {
-              text: "Date observed"
-            },
-            value: {
-              html: "3 August 2025, 4:30pm"
-            }
-          },
-          {
-            key: {
-              text: "Date reported"
-            },
-            value: {
-              text: "3 August 2025, 6:29pm"
             }
           },
           {

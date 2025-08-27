@@ -17,7 +17,7 @@
 
       <h1 class="govuk-heading-xl">
         <span class="govuk-caption-l">Reported incident</span>       
-        Illegal fishing
+        Illegal fishing – North west
       </h1>
 
       <h2 class="govuk-heading-l">Incident details</h2>
@@ -26,18 +26,26 @@
         rows: [
           {
             key: {
-              text: "Incident type"
-            },
-            value: {
-              html: "Illegal fishing"
-            }
-          },
-          {
-            key: {
               text: "Grid reference"
             },
             value: {
               html: "SD15677896"
+            }
+          },
+          {
+            key: {
+              text: "Date observed"
+            },
+            value: {
+              html: "5 August 2025, 10:00am"
+            }
+          },
+          {
+            key: {
+              text: "Time reported"
+            },
+            value: {
+              html: "5 August 2025, 6:29pm"
             }
           },
           {
@@ -143,23 +151,7 @@
               text: "Photos or videos available"
             },
             value: {
-              html: "Yes"
-            }
-          },
-          {
-            key: {
-              text: "Date observed"
-            },
-            value: {
-              html: "5 August 2025, 10:00am"
-            }
-          },
-          {
-            key: {
-              text: "Time reported"
-            },
-            value: {
-              html: "5 August 2025, 6:29pm"
+              html: "No"
             }
           },
           {
@@ -230,7 +222,40 @@
         ]
       }) }}
 
-      {% include "../includes/cat.html" %}
+      <h2 class="govuk-heading-l govuk-!-margin-top-9">Confirm category</h2>
+
+      <p class="govuk-body">Confirm or change the suggested category.</p>
+
+      {{ govukSummaryList({
+      rows: [
+          {
+          key: {
+              text: "Category"
+          },
+          value: {
+              html: "None"
+          }
+          },
+          {
+          key: {
+              text: "Category reason"
+          },
+          value: {
+              html: "Does not require category"
+          }
+          }
+      ]
+      }) }}
+
+      <form method="post">
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Confirm"
+          }) }}
+          <a class="govuk-link govuk-link--no-visited-state" href="#">Change category</a>
+          <a class="govuk-link govuk-link--no-visited-state" href="#">Reject report</a>
+        </div>
+      </form>
 
       </div>
     </div>
