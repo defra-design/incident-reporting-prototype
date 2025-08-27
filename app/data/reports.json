@@ -3,8 +3,24 @@
     "type": "Water pollution",
     "time": "5 mins",
     "area": "",
-    "cat": "no-cat",
+    "cat": "to-be-cat",
     "action": "Complete report",
     "link": "WP-1.html"
+  },
+  {
+    "type": "Illegal fishing",
+    "time": "16 mins",
+    "area": "North west",
+    "cat": "no-cat",
+    "action": "Confirm category",
+    "link": "IF-1.html"
+  },
+  {
+    "type": "Odour",
+    "time": "30 mins",
+    "area": "North west",
+    "cat": "2",
+    "action": "Confirm category",
+    "link": "OD-1.html"
   }
 ]

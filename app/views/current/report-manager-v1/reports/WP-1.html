@@ -1,11 +1,4 @@
-{% extends "../../layouts/view-main.html" %}
-{% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: "Report an environmental problem: view report",
-    serviceUrl: "/current/report-viewer/"
-  }) }}
-{% endblock %}
+{% extends "../../layouts/report-manager.html" %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -37,7 +30,7 @@
         }) }}
       {% endset -%}
 
-      <p class="govuk-body">Complete this report by entering a national grid reference.</p>
+      <p class="govuk-body">Complete this report by entering a grid reference.</p>
 
       {{ govukSummaryList({
         rows: [
@@ -52,7 +45,7 @@
 
           {
             key: {
-              text: "National grid reference"
+              text: "Grid reference"
             },
             value: {
               html: NGRinput
@@ -127,10 +120,18 @@
           },
           {
             key: {
+              text: "Photos available"
+            },
+            value: {
+              html: "Yes"
+            }
+          },
+          {
+            key: {
               text: "Date observed"
             },
             value: {
-              html: "3 June 2025, 1:30pm"
+              html: "3 August 2025, 4:30pm"
             }
           },
           {
@@ -138,15 +139,7 @@
               text: "Date reported"
             },
             value: {
-              text: "3 June 2025, 6:29pm"
-            }
-          },
-          {
-            key: {
-              text: "Photos available"
-            },
-            value: {
-              html: "Yes"
+              text: "3 August 2025, 6:29pm"
             }
           },
           {
