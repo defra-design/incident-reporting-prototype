@@ -10,7 +10,7 @@
   {
     "type": "Illegal fishing",
     "time": "16 mins",
-    "area": "North west",
+    "area": "Greater Manchester, Merseyside and Cheshire",
     "cat": "no-cat",
     "action": "Confirm category",
     "link": "IF-1.html"
@@ -26,7 +26,7 @@
   {
     "type": "Water pollution",
     "time": "39 mins",
-    "area": "Yorkshire and the humber",
+    "area": "Yorkshire",
     "cat": "1",
     "action": "Assign report",
     "link": "WP-2.html"
@@ -34,7 +34,7 @@
   {
     "type": "Water pollution",
     "time": "40 mins",
-    "area": "South east",
+    "area": "Kent, South London and East Sussex",
     "cat": "2",
     "action": "Assign report",
     "link": "WP-3.html"
