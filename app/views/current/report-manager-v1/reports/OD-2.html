@@ -170,7 +170,14 @@
             value: {
               text: "3 August 2025, 6:05pm"
             }
-          },
+          }
+          ]
+        }) }}
+
+        {# <h2 class="govuk-heading-m govuk-!-margin-top-9">Incident details</h2> #}
+
+        {{ govukSummaryList({
+          rows: [
           {
             key: {
               text: "Source of smell"
@@ -179,7 +186,16 @@
               html: "Walleys Quarry landfill<br />
                     Newcastle-under-lyme<br />
                     ST5 6SB"
-            }
+            },
+            actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy incident details",
+                    classes: "govuk-link--no-visited-state"
+                  }
+                ]
+              }
           },
           {
             key: {
