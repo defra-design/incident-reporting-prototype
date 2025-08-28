@@ -43,7 +43,7 @@
         rows: [
           {
           key: {
-              text: "Reason unable to add to NIRS"
+              text: "Reason"
           },
           value: {
               html: "Robot unavailable"
@@ -110,7 +110,16 @@
             },
             value: {
               html: "SJ 12345 678901"
-            }
+            },
+            actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy grid reference",
+                    classes: "govuk-link--no-visited-state"
+                  }
+                ]
+              }
           },
           {
             key: {
@@ -118,7 +127,16 @@
             },
             value: {
               html: "10 Acacia Avenue"
-            }
+            },
+            actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy address",
+                    classes: "govuk-link--no-visited-state"
+                  }
+                ]
+              }
           },
           {
             key: {
@@ -126,7 +144,16 @@
             },
             value: {
               html: "ST4 6AN"
-            }
+            },
+            actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy postcode",
+                    classes: "govuk-link--no-visited-state"
+                  }
+                ]
+              }
           },
           {
             key: {
@@ -265,6 +292,15 @@
               },
               value: {
                 html: "Sam Gangees"
+              },
+            actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy reporter name",
+                    classes: "govuk-link--no-visited-state"
+                  }
+                ]
               }
             },
             {
