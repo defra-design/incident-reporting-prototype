@@ -14,7 +14,7 @@
 
     {# Actions #}
     <div class="govuk-grid-row">
-      <div class="govuk-grid-column-three-quarters">
+      <div class="govuk-grid-column-one-half">
 
         {% set cattag %}
           {{ govukTag({
@@ -27,139 +27,92 @@
           Assign report
         </h1>
 
+        <p class="govuk-body">Log incident and assign in NIRS.</p>
+                  
         <form method="post" action="/current/report-manager-v1/index">
             
-          {% set assigneeHtml %}
-              {{ xGovukAutocomplete({
-              id: "area",
-              name: "area",
-              allowEmpty: false,
-              showNoOptionsFound: true,
-              minLength: 2,
-              defaultValue: data['area'],
-              label: {
-                text: "Name of area",
-                classes: "govuk-!-padding-bottom-0"
-              },
-              items: [
-                { text: "South west" },
-                { text: "South east" },
-                { text: "East midlands" },
-                { text: "West midlands" },
-                { text: "North west" },
-                { text: "North east" },
-                { text: "London" }
-                ]
-              }) }}
-              {{ xGovukAutocomplete({
-              id: "officer-assignee",
-              name: "officer-assignee",
-              showNoOptionsFound: true,
-              minLength: 3,
-              value: data.officer-assignee,
-              label: {
-                text: "Assignee in NIRS",
-                classes: "govuk-!-padding-bottom-0"
-              },
-              items: [
-                { text: "James P Goodyear, Team leader" },
-                { text: "James Goodyear, Deputy director" },
-                { text: "James Goodyear, Machine operator" },
-                { text: "James Goodyear, Flood defence officer" },
-                { text: "Sandra Tooli, Water monitor" },
-                { text: "Fred F Dibner, Duty FIDO" },
-                { text: "Ben Whethers, Team leader" },
-                { text: "Sally Fortescue, Managing director" },
-                { text: "Jenny Johns, Water liasion" },
-                { text: "Bassas Yacht, Waste specialist" },
-                { text: "Forbes MacAllister, Spcialist" },
-                { text: "Jessie Johns, Managing director" },
-                { text: "Tommy Sundance, Customer adviser" },
-                { text: "Violet Buragard, Investigating officer" },
-                { text: "Christmas Island, Customer adviser" },
-                { text: "Johnny Vatican, Duty FIDO" },
-                { text: "Fred Honduras, Watchman" },
-                { text: "Sarah Ireland, Environmental specialist" },
-                { text: "Billy Ireland, Environmental specialist" },
-                { text: "Rory Fairisle, Environmental specialist" },
-                { text: "Juan de Nova, Environmental specialist" },
-                { text: "Riordan Kenya, Environmental specialist" },
-                { text: "Steve Kiribati, Team leader" },
-                { text: "Matthew Korea, Environmental specialist" },
-                { text: "Emma Korea, Team leader" },
-                { text: "Robyn Lesotho, Duty FIDO" },
-                { text: "John Liechtenstein, Team leader" },
-                { text: "Simon Macau, Environmental specialist" },
-                { text: "Martina Macedon, Team leader" },
-                { text: "Yamal Madagascar, Environmental specialist'" },
-                { text: "Margot Pecan, Team leader" },
-                { text: "Ben Moldova, Operator" },
-                { text: "Montserrat de Moneo, Team leader" },
-                { text: "Naomi Pitcairn, Specialist" },
-                { text: "Fletcher Christian, Mutineer" },
-                { text: "Naomi Caledonia, Environmental specialist" },
-                { text: "Pitt St Vincent, Customer adviser" },
-                { text: "Sao Tome Principe, Duty FIDO" }
-              ]
-            }) }}
-          {% endset %}
-
-          {% set passingNotesHtml %}
-            {{ govukTextarea({
-              name: "passingNotes",
-              id: "passingNotes",
-              value: data['passingNotes'],
-              label: {
-                text: "Passing notes (optional)"
-              }
-            }) }}
-          {% endset %}
-
-          {{ govukRadios({
-            name: "passingchoice",
-            ID: "passingchoice",
-            fieldset: {
-              legend: {
-                text: pageName,
-                isPageHeading: true,
-                classes: "govuk-fieldset__legend--l"
-              }
-            },
-            value: data.passingchoice,
-            items: [
-              {
-                value: "Close",
-                text: "Log incident and close"
-              },
-              {
-                value: "Assign",
-                text: "Log incident and assign in NIRS",
-                hint: {
-                  text: "For example, if 'silent passing' or you've already called through and know who to assign it to"
-                },
-                conditional: {
-                  html: assigneeHtml
-                }
-              },
-              {
-                value: "ICSICS",
-                text: "Send to queue for passing by a colleague",
-                hint: {
-                  text: "For example, if this report needs to be called through or you are not trained to pass"
-                },
-                conditional: {
-                  html: passingNotesHtml
-                }
-              }
+          {{ xGovukAutocomplete({
+          id: "area",
+          name: "area",
+          allowEmpty: false,
+          showNoOptionsFound: true,
+          minLength: 2,
+          defaultValue: data['area'],
+          label: {
+            text: "Name of area",
+            classes: "govuk-!-padding-bottom-0"
+          },
+          items: [
+            { text: "South west" },
+            { text: "South east" },
+            { text: "East midlands" },
+            { text: "West midlands" },
+            { text: "North west" },
+            { text: "North east" },
+            { text: "London" }
             ]
           }) }}
+          {{ xGovukAutocomplete({
+          id: "officer-assignee",
+          name: "officer-assignee",
+          showNoOptionsFound: true,
+          minLength: 3,
+          value: data.officer-assignee,
+          label: {
+            text: "Assignee in NIRS",
+            classes: "govuk-!-padding-bottom-0"
+          },
+          items: [
+            { text: "James P Goodyear, Team leader" },
+            { text: "James Goodyear, Deputy director" },
+            { text: "James Goodyear, Machine operator" },
+            { text: "James Goodyear, Flood defence officer" },
+            { text: "Sandra Tooli, Water monitor" },
+            { text: "Fred F Dibner, Duty FIDO" },
+            { text: "Ben Whethers, Team leader" },
+            { text: "Sally Fortescue, Managing director" },
+            { text: "Jenny Johns, Water liasion" },
+            { text: "Bassas Yacht, Waste specialist" },
+            { text: "Forbes MacAllister, Spcialist" },
+            { text: "Jessie Johns, Managing director" },
+            { text: "Tommy Sundance, Customer adviser" },
+            { text: "Violet Buragard, Investigating officer" },
+            { text: "Christmas Island, Customer adviser" },
+            { text: "Johnny Vatican, Duty FIDO" },
+            { text: "Fred Honduras, Watchman" },
+            { text: "Sarah Ireland, Environmental specialist" },
+            { text: "Billy Ireland, Environmental specialist" },
+            { text: "Rory Fairisle, Environmental specialist" },
+            { text: "Juan de Nova, Environmental specialist" },
+            { text: "Riordan Kenya, Environmental specialist" },
+            { text: "Steve Kiribati, Team leader" },
+            { text: "Matthew Korea, Environmental specialist" },
+            { text: "Emma Korea, Team leader" },
+            { text: "Robyn Lesotho, Duty FIDO" },
+            { text: "John Liechtenstein, Team leader" },
+            { text: "Simon Macau, Environmental specialist" },
+            { text: "Martina Macedon, Team leader" },
+            { text: "Yamal Madagascar, Environmental specialist'" },
+            { text: "Margot Pecan, Team leader" },
+            { text: "Ben Moldova, Operator" },
+            { text: "Montserrat de Moneo, Team leader" },
+            { text: "Naomi Pitcairn, Specialist" },
+            { text: "Fletcher Christian, Mutineer" },
+            { text: "Naomi Caledonia, Environmental specialist" },
+            { text: "Pitt St Vincent, Customer adviser" },
+            { text: "Sao Tome Principe, Duty FIDO" }
+          ]
+        }) }}
 
           <div class="govuk-button-group">
           {{ govukButton({
               text: "Assign"
           }) }}
-          <a class="govuk-link govuk-link--no-visited-state" href="reject">Reject report</a>
+          <a class="govuk-link govuk-link--no-visited-state" href="#">Log incident and close</a>
+          <a class="govuk-link govuk-link--no-visited-state" href="#">Send to queue</a>
+
           </div>
+
         </form>
 
       </div>
