@@ -1,0 +1,36 @@
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Location of incident"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Address"
+      },
+      value: {
+        html: "1 Pall Mall<br />
+              London <br />
+              SW1Y 5AU"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "",
+            visuallyHiddenText: "grid reference"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Grid reference"
+      },
+      value: {
+        html: "TQ 29822 80445"
+      }
+    }
+  ]
+}) }}
