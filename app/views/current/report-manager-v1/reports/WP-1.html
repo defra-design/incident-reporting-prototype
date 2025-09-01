@@ -17,10 +17,10 @@
       <div class="govuk-grid-column-three-quarters">
 
         <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
-          Complete report
+          Add details
         </h1>
 
-        <p class="govuk-body">Complete this report by entering a grid reference.</p>
+        <p class="govuk-body">Add any missing details to this report so it can be categorised.</p>
 
         {% set NGRinput %}
         {{ govukInput({
@@ -56,7 +56,7 @@
         <form method="post" action="/current/report-manager-v1/index">
             <div class="govuk-button-group">
             {{ govukButton({
-                text: "Complete"
+                text: "Add details"
             }) }}
             <a class="govuk-link govuk-link--no-visited-state" href="reject">Reject report</a>
             </div>

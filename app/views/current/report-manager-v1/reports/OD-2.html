@@ -24,10 +24,10 @@
         {% endset %}
 
         <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
-          Add to NIRS
+          Copy to NIRS
         </h1>
 
-        <p class="govuk-body">Manually add this report to NIRS.</p>
+        <p class="govuk-body">Manually add this report to NIRS and enter the NIRS reference.</p>
 
         {% set NGRinput %}
         {{ govukInput({
@@ -43,7 +43,7 @@
         rows: [
           {
           key: {
-              text: "Reason"
+              text: "Reason (why wasn't added)"
           },
           value: {
               html: "Robot unavailable"
@@ -63,7 +63,7 @@
         <form method="post" action="/current/report-manager-v1/index">
           <div class="govuk-button-group">
             {{ govukButton({
-              text: "Added to NIRS"
+              text: "Copy to NIRS"
             }) }}
             <a class="govuk-link govuk-link--no-visited-state" href="reject">Reject report</a>
           </div>

@@ -6,7 +6,9 @@
 </p>
 
 {# sort(arr, reverse, caseSens, attr) #}
-{% for report in data.reports | sort(attribute='time') %}
+{% for report in data.reports %}
+
+{# {% for report in data.reports | sort(attribute='time') %} #}
 {# {% for report in data.reports | sort(attribute='time') | reverse %} #}
 {# {% for report in data.reports | sort(attribute='cat') %} #}
 

@@ -24,10 +24,10 @@
         {% endset %}
 
         <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
-          Assign report
+          Send to NIRS
         </h1>
 
-        <p class="govuk-body">Log incident and assign in NIRS.</p>
+        <p class="govuk-body">Choose who to assign the report to and send the report to NIRS.</p>
                   
         <form method="post" action="/current/report-manager-v1/index">
             
@@ -106,10 +106,9 @@
 
           <div class="govuk-button-group">
           {{ govukButton({
-              text: "Assign"
+              text: "Send to NIRS"
           }) }}
-          <a class="govuk-link govuk-link--no-visited-state" href="/current/report-manager-v1/index">Log incident and close</a>
-          <a class="govuk-link govuk-link--no-visited-state" href="WP-2-queue">Send to queue</a>
+          <a class="govuk-link govuk-link--no-visited-state" href="WP-2-queue">Send for passing</a>
           </div>
 
         </form>

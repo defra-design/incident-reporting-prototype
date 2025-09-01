@@ -27,7 +27,7 @@
           Confirm category
         </h1>
 
-        <p class="govuk-body">Confirm or change the suggested category.</p>
+        <p class="govuk-body">Confirm or change the suggested category of incident.</p>
 
         {{ govukSummaryList({
         rows: [
@@ -53,7 +53,7 @@
         <form method="post" action="/current/report-manager-v1/index">
           <div class="govuk-button-group">
             {{ govukButton({
-              text: "Confirm"
+              text: "Confirm category"
             }) }}
             <a class="govuk-link govuk-link--no-visited-state" href="change-cat">Change category</a>
             <a class="govuk-link govuk-link--no-visited-state" href="reject">Reject report</a>

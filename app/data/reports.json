@@ -4,7 +4,7 @@
     "time": "15",
     "area": "",
     "cat": "to-be-cat",
-    "action": "Complete report",
+    "action": "Add details",
     "link": "WP-1.html"
   },
   {
@@ -28,7 +28,7 @@
     "time": "39",
     "area": "Yorkshire",
     "cat": "1",
-    "action": "Assign report",
+    "action": "Send to NIRS",
     "link": "WP-2.html"
   },
   {
@@ -36,7 +36,7 @@
     "time": "13",
     "area": "Kent, South London and East Sussex",
     "cat": "2",
-    "action": "Assign report",
+    "action": "Send to NIRS",
     "link": "WP-3.html"
   },
   {
@@ -44,7 +44,7 @@
     "time": "25",
     "area": "North east",
     "cat": "3",
-    "action": "Add to NIRS",
+    "action": "Copy to NIRS",
     "link": "OD-2.html"
   }
 ]
