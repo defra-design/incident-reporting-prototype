@@ -1,7 +1,7 @@
 [
   {
     "type": "Water pollution",
-    "time": "5 mins",
+    "time": "15",
     "area": "",
     "cat": "to-be-cat",
     "action": "Complete report",
@@ -9,7 +9,7 @@
   },
   {
     "type": "Illegal fishing",
-    "time": "16 mins",
+    "time": "49",
     "area": "Greater Manchester, Merseyside and Cheshire",
     "cat": "no-cat",
     "action": "Confirm category",
@@ -17,7 +17,7 @@
   },
   {
     "type": "Odour",
-    "time": "30 mins",
+    "time": "17",
     "area": "West midlands",
     "cat": "1",
     "action": "Confirm category",
@@ -25,7 +25,7 @@
   },
   {
     "type": "Water pollution",
-    "time": "39 mins",
+    "time": "39",
     "area": "Yorkshire",
     "cat": "1",
     "action": "Assign report",
@@ -33,7 +33,7 @@
   },
   {
     "type": "Water pollution",
-    "time": "40 mins",
+    "time": "13",
     "area": "Kent, South London and East Sussex",
     "cat": "2",
     "action": "Assign report",
@@ -41,7 +41,7 @@
   },
   {
     "type": "Odour",
-    "time": "42 mins",
+    "time": "25",
     "area": "North east",
     "cat": "3",
     "action": "Add to NIRS",
