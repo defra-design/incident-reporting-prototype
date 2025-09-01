@@ -1,0 +1,235 @@
+{% extends "../../layouts/report-manager.html" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "/current/report-manager-v1/index"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+
+    {# Actions #}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-three-quarters">
+
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
+          Complete report
+        </h1>
+
+        <p class="govuk-body">Complete this report by entering a grid reference.</p>
+
+        {% set NGRinput %}
+        {{ govukInput({
+            id: "ngr",
+            name: "ngr",
+            value: data.ngr,
+            spellcheck: false,
+            classes: "govuk-input govuk-input--width-10"
+        }) }}
+        {% endset -%}
+
+        {{ govukSummaryList({
+        rows: [
+          {
+          key: {
+              text: "Location description"
+          },
+          value: {
+              text: "River Mersey west of Stockport town centre between Woolpack house and the bridge to the M60. It goes along the river to Brinksway caves on the Brinksway side"
+          }
+          },
+          {
+          key: {
+              text: "Grid reference"
+          },
+          value: {
+              html: NGRinput
+          }
+          }
+        ]
+        }) }}
+
+        <form method="post" action="/current/report-manager-v1/index">
+            <div class="govuk-button-group">
+            {{ govukButton({
+                text: "Complete"
+            }) }}
+            <a class="govuk-link govuk-link--no-visited-state" href="reject">Reject report</a>
+            </div>
+        </form>
+
+      </div>
+    </div>
+
+    {# Report #}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+
+        <h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "Incident type"
+              },
+              value: {
+                html: "Water pollution"
+              }
+            },
+            {
+              key: {
+                text: "Date observed"
+              },
+              value: {
+                html: "3 August 2025, 4:30pm"
+              }
+            },
+            {
+              key: {
+                text: "Date reported"
+              },
+              value: {
+                text: "3 August 2025, 6:29pm"
+              }
+            },
+            {
+              key: {
+                text: "Type of water"
+              },
+              value: {
+                html: "River"
+              }
+            },
+            {
+              key: {
+                text: "Substance"
+              },
+              value: {
+                html: "Oil"
+              }
+            },
+            {
+              key: {
+                text: "Appearance"
+              },
+              value: {
+                html: "A 'rainbow' film<br/>
+                      A foam or scum<br/>
+                      &quot;brown foam&quot;"
+              }
+            },
+            {
+              key: {
+                text: "Suspected source"
+              },
+              value: {
+                html: "It looks like it might be coming from one of the businesses by Brinksway Banks"
+              }
+            },
+            {
+              key: {
+                text: "Size of pollution"
+              },
+              value: {
+                html: "10m to 100m"
+              }
+            },
+            {
+              key: {
+                text: "Fish or other wildlife affected"
+              },
+              value: {
+                html: "No"
+              }
+            },
+            {
+              key: {
+                text: "Photos available"
+              },
+              value: {
+                html: "Yes"
+              }
+            },
+            {
+              key: {
+                text: "Other information"
+              },
+              value: {
+                html: "I've seen this before a few times but never this much of it. I've reported it several times but nothing seems to be done about it."
+              }
+            }
+          ]
+        }) }}
+
+        <h3 class="govuk-heading-m govuk-!-margin-top-9">Reporter contact details</h2>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "Type of reporter"
+              },
+              value: {
+                html: "Member of public"
+              }
+            },
+            {
+              key: {
+                text: "Name"
+              },
+              value: {
+                html: "Sam Gangees"
+              }
+            },
+            {
+              key: {
+                text: "Phone number"
+              },
+              value: {
+                html: "07123 456789"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy phone number",
+                    classes: "govuk-link--no-visited-state"
+                  }
+                ]
+              }
+            },
+            {
+              key: {
+                text: "Email"
+              },
+              value: {
+                html: "faithful.hobbit@email.com"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy email",
+                    classes: "govuk-link--no-visited-state"
+                  }
+                ]
+              }
+            }
+          ]
+        }) }}
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+
+{% endblock %}
+
+

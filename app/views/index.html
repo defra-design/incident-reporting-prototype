@@ -52,12 +52,12 @@
 
         <tr class="govuk-table__row">
           <td class="govuk-table__cell">
-            <a href="/current/index-fishing-test" class="govuk-link govuk-link--no-visited-state">Report illegal fishing</a>
+            <a href="/current/index-fishing-test" class="govuk-link govuk-link--no-visited-state">Report illegal fishing – ver 1</a>
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Ready for dev",
-            classes: "govuk-tag--green"
+            text: "Partical production",
+            classes: "govuk-tag--blue"
             }) }}
           </td>
         </tr>
@@ -68,8 +68,8 @@
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Work in progress",
-            classes: "govuk-tag--yellow"
+            text: "Ready for UR",
+            classes: "govuk-tag--pink"
             }) }}
           </td>
         </tr>
@@ -108,8 +108,8 @@
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Ready to test",
-            classes: "govuk-tag--pink"
+            text: "Ready for dev",
+            classes: "govuk-tag--green"
             }) }}
           </td>
         </tr>
@@ -126,9 +126,21 @@
           </td>
         </tr>
 
-        <tr class="govuk-table__row">
+        {# <tr class="govuk-table__row">
           <td class="govuk-table__cell">
             <a href="/current/contact" class="govuk-link govuk-link--no-visited-state">Give contact details</a>
+          </td>
+          <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "In production",
+            classes: "govuk-tag--blue"
+            }) }}
+          </td>
+        </tr> #}
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <a href="/current/contact-details_v2" class="govuk-link govuk-link--no-visited-state">Give contact details</a>
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
@@ -140,24 +152,12 @@
 
         <tr class="govuk-table__row">
           <td class="govuk-table__cell">
-            <a href="/current/contact-details_v2" class="govuk-link govuk-link--no-visited-state">Give contact details - v2</a>
-          </td>
-          <td class="govuk-table__cell">
-            {{ govukTag({
-            text: "Ready for dev",
-            classes: "govuk-tag--green"
-            }) }}
-          </td>
-        </tr>
-
-        <tr class="govuk-table__row">
-          <td class="govuk-table__cell">
             <a href="/current/location/location-option" class="govuk-link govuk-link--no-visited-state">Location (mobile friendly map)</a>
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Work in progress",
-            classes: "govuk-tag--yellow"
+            text: "Ready for UR",
+            classes: "govuk-tag--pink"
             }) }}
           </td>
         </tr>
@@ -175,8 +175,8 @@
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Work in progress",
-            classes: "govuk-tag--yellow"
+            text: "In production",
+            classes: "govuk-tag--blue"
             }) }}
           </td>
         </tr>
@@ -187,10 +187,19 @@
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Work in progress",
-            classes: "govuk-tag--yellow"
+            text: "On hold",
+            classes: "govuk-tag--grey"
             }) }}
           </td>
+        </tr>
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a href="/current/report-manager-v1/index" class="govuk-link govuk-link--no-visited-state">Report manager</a></td>
+          <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "Work in progress",
+            classes: "govuk-tag--yellow"
+            }) }}</td>
         </tr>
 
         <tr class="govuk-table__row">

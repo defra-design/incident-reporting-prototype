@@ -1,5 +1,5 @@
+const reports = require("./reports.json");
+
 module.exports = {
-
-  // Insert values here
-
-}
+  reports,
+};

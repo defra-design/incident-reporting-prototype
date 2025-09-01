@@ -1,0 +1,66 @@
+    <p class="govuk-body">
+      Sort by: 
+      <b>Newest</b>&nbsp;
+      <a href="#" class="govuk-link govuk-link--no-visited-state">Oldest</a>&nbsp;
+      <a href="#" class="govuk-link govuk-link--no-visited-state">Category</a>
+    </p>
+
+{% for report in data.reports %}
+
+{% set cattag %}
+  {% if report.cat == "1" %}
+    {{ govukTag({
+      text: "Cat 1",
+      classes: "govuk-tag--red"
+    }) }}
+  {% elif report.cat == "2" %}
+    {{ govukTag({
+      text: "Cat 2",
+      classes: "govuk-tag--yellow"
+    }) }}
+  {% elif report.cat == "3" %}
+    {{ govukTag({
+      text: "Cat 3",
+      classes: "govuk-tag--green"
+    }) }}
+  {% elif report.cat == "4" %}
+    {{ govukTag({
+      text: "Cat 4",
+      classes: "govuk-tag--blue"
+    }) }}
+  {% elif report.cat == "no-cat" %}
+    {{ govukTag({
+      text: "No category",
+      classes: "govuk-tag--grey no-cat-tag"
+    }) }}
+  {% elif report.cat == "to-be-cat" %}
+    {{ govukTag({
+      text: "To be categorised",
+      classes: "govuk-tag--grey"
+    }) }}
+  {% endif %}
+{% endset %}
+
+<div class="clickable-card">
+
+  <p class="govuk-body govuk-!-margin-bottom-0">
+    <b>{{ report.type }} {% if report.odourduplicate == true %}<span class="duplicate">duplicate</span>{% endif %}</b> {% if report.area %}– {{ report.area }}{% endif %}
+    <br>
+    {{ govukTag({
+    classes: "tag-hide",
+    html: cattag
+  }) }}
+  </p>
+    
+  <div class="space-between">
+    <p class="govuk-body govuk-!-margin-bottom-0">
+      {{ report.time }} in queue
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-0">
+    <a href="reports/{{ report.link }}" class="govuk-link govuk-link--no-visited-state">{{ report.action }}</a>
+    </p>
+  </div>
+
+</div>
+
+{% endfor %}
