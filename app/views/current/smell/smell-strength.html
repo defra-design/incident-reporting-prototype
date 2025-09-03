@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        {% if (data['current']=='yes') %}
+        {% if (data['current']=='now') %}
         How strong is the smell{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
         {% else %}
         How strong was the smell{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
@@ -23,21 +23,29 @@
             classes: "govuk-Radios",
             name: "intensity",
             items: [
+            {
+              value: "Very faint",
+              text: "Very faint"
+            },
               {
                 value: "Faint",
-                text: "Faint - a smell you only notice when you breathe deeply or face in a certain direction"
+                text: "Faint"
               },
               {
                 value: "Distinct",
-                text: "Distinct - a smell you can notice when breathing normally"
+                text: "Distinct - you can notice the smell when breathing normally"
               },
               {
                 value: "Strong",
-                text: "Strong - a smell that you notice all the time and cannot ignore"
+                text: "Strong - the smell may make your hair and clothes smell"
               },
               {
                 value: "Very strong",
-                text: "Very strong - an unbearable smell you need to get away from"
+                text: "Very strong - a smell you want to get away from"
+              },
+              {
+                value: "Extremely strong",
+                text: "Extremely strong - an unbearable smell that may cause nausea, force you to hold your breath and make you leave the area"
               }
             ]
           }) }}

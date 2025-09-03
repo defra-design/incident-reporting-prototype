@@ -1,9 +1,7 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "When did you most recently notice the smell here?" %}
-
 {% block pageTitle %}
-  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+  When did the smell start – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -11,7 +9,11 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        {{ pageName }}
+        {% if (data['recurring']=='yes') %}
+        When did the smell start, on this occasion?
+        {% else %}
+        When did the smell start?
+        {% endif %}
       </h1>
       <form class="form" action="current" method="post">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
