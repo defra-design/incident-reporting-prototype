@@ -1,7 +1,7 @@
 <p class="govuk-body">
   Sort by: 
-  <b>Newest</b>&nbsp;
-  <a href="#" class="govuk-link govuk-link--no-visited-state">Oldest</a>&nbsp;
+  <b>Oldest</b>&nbsp;
+  <a href="#" class="govuk-link govuk-link--no-visited-state">Newest</a>&nbsp;
   <a href="#" class="govuk-link govuk-link--no-visited-state">Category</a>
 </p>
 
@@ -50,8 +50,11 @@
 <div class="clickable-card">
 
   <p class="govuk-body govuk-!-margin-bottom-0">
-    <b>{{ report.type }} {% if report.odourduplicate == true %}<span class="duplicate">duplicate</span>{% endif %}</b> {% if report.area %}– {{ report.area }}{% endif %}
+    <b>{{ report.type }} {% if report.area %}– {{ report.area }} {% endif %}</b>
     <br>
+
+    {% if report.areadetail %} {{ report.areadetail }} <br>{% endif %}
+    
     {{ govukTag({
     classes: "tag-hide",
     html: cattag
