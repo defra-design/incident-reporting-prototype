@@ -4,7 +4,7 @@
     "time": "15",
     "area": "",
     "cat": "to-be-cat",
-    "action": "Add details",
+    "action": "Send for categorisation",
     "link": "WP-1.html"
   },
   {
@@ -44,7 +44,7 @@
     "time": "25",
     "area": "North east",
     "cat": "3",
-    "action": "Copy to NIRS",
+    "action": "Manually add to NIRS",
     "link": "OD-2.html"
   }
 ]
