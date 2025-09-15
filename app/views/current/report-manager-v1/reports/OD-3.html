@@ -12,67 +12,18 @@
 <div class="govuk-width-container">
   <main class="govuk-main-wrapper">
 
-    {# Actions #}
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-three-quarters">
-
-        {% set cattag %}
-          {{ govukTag({
-            text: "Cat 3",
-            classes: "govuk-tag--green"
-          }) }}
-        {% endset %}
-
-        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
-          Manually add to NIRS
-        </h1>
-
-        <p class="govuk-body">Manually add this report to NIRS and enter the NIRS reference.</p>
-
-        {% set NGRinput %}
-        {{ govukInput({
-            id: "NIRSref",
-            name: "NIRSref",
-            value: data.NIRSref,
-            spellcheck: false,
-            classes: "govuk-input govuk-input--width-10"
+      {% set cattag %}
+        {{ govukTag({
+          text: "Cat 3",
+          classes: "govuk-tag--green"
         }) }}
-        {% endset -%}
-
-        {{ govukSummaryList({
-        rows: [
-          {
-          key: {
-              text: "Reason (why wasn't added)"
-          },
-          value: {
-              html: "Robot unavailable"
-          }
-          },
-          {
-          key: {
-              text: "NIRS reference"
-          },
-          value: {
-              html: NGRinput
-          }
-          }
-        ]
-        }) }}
-
-        <form method="post" action="/current/report-manager-v1/index">
-          <div class="govuk-button-group">
-            {{ govukButton({
-              text: "Confirm copied to NIRS"
-            }) }}
-            <a class="govuk-link govuk-link--no-visited-state" href="reject">Reject report</a>
-          </div>
-        </form>
-
+      {% endset %}
+      {% include "../actions/manadd.html" %}
       </div>
     </div>
 
-    {# Report #}
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-full">
 

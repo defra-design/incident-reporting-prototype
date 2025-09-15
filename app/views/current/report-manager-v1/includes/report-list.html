@@ -1,17 +1,16 @@
-<p class="govuk-body">
+{# <p class="govuk-body">
   Sort by: 
   <b>Oldest</b>&nbsp;
   <a href="#" class="govuk-link govuk-link--no-visited-state">Newest</a>&nbsp;
   <a href="#" class="govuk-link govuk-link--no-visited-state">Category</a>
-</p>
+</p> #}
 
 {# sort(arr, reverse, caseSens, attr) #}
-{% for report in data.reports %}
-
 {# {% for report in data.reports | sort(attribute='time') %} #}
 {# {% for report in data.reports | sort(attribute='time') | reverse %} #}
 {# {% for report in data.reports | sort(attribute='cat') %} #}
 
+{% for report in data.reports %}
 
 {% set cattag %}
   {% if report.cat == "1" %}
@@ -52,8 +51,6 @@
   <p class="govuk-body govuk-!-margin-bottom-0">
     <b>{{ report.type }} {% if report.area %}– {{ report.area }} {% endif %}</b>
     <br>
-
-    {% if report.areadetail %} {{ report.areadetail }} <br>{% endif %}
     
     {{ govukTag({
     classes: "tag-hide",

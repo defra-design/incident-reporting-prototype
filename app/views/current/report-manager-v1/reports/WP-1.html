@@ -12,60 +12,18 @@
 <div class="govuk-width-container">
   <main class="govuk-main-wrapper">
 
-    {# Actions #}
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-three-quarters">
-
-        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
-          Send for categorisation
-        </h1>
-
-        <p class="govuk-body">Add any missing details to this report so it can be categorised.</p>
-
-        {% set NGRinput %}
-        {{ govukInput({
-            id: "ngr",
-            name: "ngr",
-            value: data.ngr,
-            spellcheck: false,
-            classes: "govuk-input govuk-input--width-10"
+      {% set cattag %}
+        {{ govukTag({
+          text: "Cat 1",
+          classes: "govuk-tag--red"
         }) }}
-        {% endset -%}
-
-        {{ govukSummaryList({
-        rows: [
-          {
-          key: {
-              text: "Location description"
-          },
-          value: {
-              text: "River Mersey west of Stockport town centre between Woolpack house and the bridge to the M60. It goes along the river to Brinksway caves on the Brinksway side"
-          }
-          },
-          {
-          key: {
-              text: "Grid reference"
-          },
-          value: {
-              html: NGRinput
-          }
-          }
-        ]
-        }) }}
-
-        <form method="post" action="/current/report-manager-v1/index">
-            <div class="govuk-button-group">
-            {{ govukButton({
-                text: "Add details"
-            }) }}
-            <a class="govuk-link govuk-link--no-visited-state" href="reject">Reject report</a>
-            </div>
-        </form>
-
+      {% endset %}
+      {% include "../actions/send.html" %}
       </div>
     </div>
 
-    {# Report #}
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-full">
 
@@ -82,11 +40,35 @@
               }
             },
             {
+            key: {
+                text: "Category"
+            },
+            value: {
+                html: cattag
+            }
+            },
+            {
+            key: {
+                text: "Area"
+            },
+            value: {
+                html: "Yorkshire and humber"
+            }
+            },
+            {
+            key: {
+                text: "Grid reference"
+            },
+            value: {
+                html: "TA 20653 48323"
+            }
+            },
+            {
               key: {
                 text: "Date observed"
               },
               value: {
-                html: "3 August 2025, 4:30pm"
+                html: "3 August 2025, 3:12pm"
               }
             },
             {
@@ -94,7 +76,7 @@
                 text: "Date reported"
               },
               value: {
-                text: "3 August 2025, 6:29pm"
+                text: "3 August 2025, 5:59pm"
               }
             },
             {
@@ -102,7 +84,7 @@
                 text: "Type of water"
               },
               value: {
-                html: "River"
+                html: "Sea"
               }
             },
             {
@@ -110,7 +92,7 @@
                 text: "Substance"
               },
               value: {
-                html: "Oil"
+                html: "Sewage"
               }
             },
             {
@@ -118,9 +100,7 @@
                 text: "Appearance"
               },
               value: {
-                html: "A 'rainbow' film<br/>
-                      A foam or scum<br/>
-                      Something else: brown foam"
+                html: "Something else: Sewage with sanitary products and other items"
               }
             },
             {
@@ -128,7 +108,7 @@
                 text: "Suspected source"
               },
               value: {
-                html: "It looks like it might be coming from one of the businesses by Brinksway Banks"
+                html: "Nearby pipe about half mile north of beach"
               }
             },
             {
@@ -136,7 +116,7 @@
                 text: "Size of pollution"
               },
               value: {
-                html: "10m to 100m"
+                html: "Over 1 kilometre"
               }
             },
             {
@@ -144,7 +124,7 @@
                 text: "Fish or other wildlife affected"
               },
               value: {
-                html: "No"
+                html: "Yes"
               }
             },
             {
@@ -160,13 +140,13 @@
                 text: "Other information"
               },
               value: {
-                html: "I've seen this before a few times but never this much of it. I've reported it several times but nothing seems to be done about it."
+                html: "This looks very serious and worryingly we saw people swimming nearby"
               }
             }
           ]
         }) }}
 
-        <h3 class="govuk-heading-m govuk-!-margin-top-9">Reporter contact details</h2>
+        <h3 class="govuk-heading-m govuk-!-margin-top-9">Reporter contact details</h3>
 
         {{ govukSummaryList({
           rows: [
@@ -230,4 +210,8 @@
 </div>
 
 
+{% endblock %}
+
+{% block pageScripts %}
+  <script src="/public/javascripts/autocomplete.min.js"></script>
 {% endblock %}

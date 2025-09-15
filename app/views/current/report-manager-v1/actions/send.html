@@ -1,0 +1,25 @@
+<h1 class="govuk-heading-xl govuk-!-margin-bottom-5">
+Send to NIRS
+</h1>
+
+<p class="govuk-body">This will create the report in NIRS, ready for passing by a colleague.</p>
+
+<form method="post" action="/current/report-manager-v1/index">
+
+{{ govukTextarea({
+  name: "passingNotes",
+  id: "passingNotes",
+  value: data['passingNotes'],
+  label: {
+    text: "Passing notes (optional)"
+  }
+}) }}
+
+<div class="govuk-button-group">
+{{ govukButton({
+    text: "Send to NIRS"
+}) }}
+<a class="govuk-link govuk-link--no-visited-state" href="../actions/reject">Reject report</a>
+</div>
+
+</form>
