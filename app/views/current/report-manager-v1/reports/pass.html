@@ -23,12 +23,12 @@
           }) }}
         {% endset %}
 
-        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">
           Send for passing
         </h1>
 
         <p class="govuk-body">Send to queue for passing by a colleague.</p>
-                  
+
         <form method="post" action="/current/report-manager-v1/index">
 
           {{ xGovukAutocomplete({
@@ -180,7 +180,7 @@
                 text: "Appearance"
               },
               value: {
-                html: "&quot;sewage with sanitary products and other items &quot;"
+                html: "Something else: Sewage with sanitary products and other items"
               }
             },
             {
@@ -295,4 +295,3 @@
 {% block pageScripts %}
   <script src="/public/javascripts/autocomplete.min.js"></script>
 {% endblock %}
-

@@ -18,19 +18,20 @@
 
         {% set cattag %}
           {{ govukTag({
-            text: "Cat 2",
-            classes: "govuk-tag--yellow"
+            text: "Cat 3",
+            classes: "govuk-tag--green"
           }) }}
         {% endset %}
 
-        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">
           Send to NIRS
         </h1>
 
-        <p class="govuk-body">Choose who to assign the report to and send the report to NIRS.</p>
-                  
+        <p class="govuk-body">This will create the report in NIRS, ready for passing by a colleague.</p>
+
         <form method="post" action="/current/report-manager-v1/index">
-            
+
+          <!--
           {{ xGovukAutocomplete({
             id: "area",
             name: "area",
@@ -52,6 +53,7 @@
               { text: "London" }
               ]
             }) }}
+            -->
             {{ xGovukAutocomplete({
             id: "officer-assignee",
             name: "officer-assignee",
@@ -103,12 +105,18 @@
               { text: "Sao Tome Principe, Duty FIDO" }
             ]
           }) }}
-
+          {{ govukTextarea({
+            name: "passingNotes",
+            id: "passingNotes",
+            value: data['passingNotes'],
+            label: {
+              text: "Passing notes (optional)"
+            }
+          }) }}
           <div class="govuk-button-group">
           {{ govukButton({
               text: "Send to NIRS"
           }) }}
-          <a class="govuk-link govuk-link--no-visited-state" href="pass">Send for passing</a>
           </div>
 
         </form>
@@ -262,4 +270,3 @@
 {% block pageScripts %}
   <script src="/public/javascripts/autocomplete.min.js"></script>
 {% endblock %}
-
