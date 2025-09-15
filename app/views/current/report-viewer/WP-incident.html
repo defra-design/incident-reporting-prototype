@@ -13,7 +13,7 @@
   <main class="govuk-main-wrapper">
 
     {# Share report button #}
-    <div class="button-container"> 
+    <div class="button-container">
       <form method="post">
       <button type="submit" class="govuk-button" data-module="govuk-button" formaction="share">
         Share report
@@ -25,7 +25,7 @@
       <div class="govuk-grid-column-full">
 
       <h1 class="govuk-heading-xl">
-        <span class="govuk-caption-l">NIRS Incident – 29463750</span>       
+        <span class="govuk-caption-l">NIRS Incident – 29463750</span>
         Water pollution
       </h1>
 
@@ -91,7 +91,7 @@
               text: "3 June 2025, 6:29pm"
             }
           },
-          
+
 
           {
           key: {
@@ -112,7 +112,7 @@
 
         ]
       }) }}
-        
+
       <h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
 
       {{ govukSummaryList({
@@ -141,6 +141,14 @@
               html: "A 'rainbow' film<br/>
                     A foam or scum<br/>
                     &quot;brown foam&quot;"
+            }
+          },
+          {
+            key: {
+              text: "Smell"
+            },
+            value: {
+              html: "Yes - cheesy"
             }
           },
           {
@@ -234,5 +242,3 @@
 
 
 {% endblock %}
-
-

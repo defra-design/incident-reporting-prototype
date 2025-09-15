@@ -23,14 +23,14 @@
           }) }}
         {% endset %}
 
-        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">
           Send to NIRS
         </h1>
 
         <p class="govuk-body">Choose who to assign the report to and send the report to NIRS.</p>
-                  
+
         <form method="post" action="/current/report-manager-v1/index">
-            
+
           {{ xGovukAutocomplete({
             id: "area",
             name: "area",
@@ -193,7 +193,7 @@
                 text: "Appearance"
               },
               value: {
-                html: "&quot;sewage with sanitary products and other items &quot;"
+                html: "Something else: Sewage with sanitary products and other items"
               }
             },
             {
@@ -308,4 +308,3 @@
 {% block pageScripts %}
   <script src="/public/javascripts/autocomplete.min.js"></script>
 {% endblock %}
-

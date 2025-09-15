@@ -1,0 +1,297 @@
+{% extends "../../layouts/report-manager.html" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+
+    {# Actions #}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-half">
+
+        {% set cattag %}
+          {{ govukTag({
+            text: "Cat 1",
+            classes: "govuk-tag--red"
+          }) }}
+        {% endset %}
+
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">
+          Send to queue
+        </h1>
+
+        <p class="govuk-body">Send to queue for passing by a colleague.</p>
+
+        <form method="post" action="/current/report-manager-v1/index">
+
+          {{ xGovukAutocomplete({
+            id: "officer-assignee",
+            name: "officer-assignee",
+            showNoOptionsFound: true,
+            minLength: 3,
+            value: data.officer-assignee,
+            label: {
+              text: "Assignee in NIRS",
+              classes: "govuk-!-padding-bottom-0"
+            },
+            items: [
+              { text: "James P Goodyear, Team leader" },
+              { text: "James Goodyear, Deputy director" },
+              { text: "James Goodyear, Machine operator" },
+              { text: "James Goodyear, Flood defence officer" },
+              { text: "Sandra Tooli, Water monitor" },
+              { text: "Fred F Dibner, Duty FIDO" },
+              { text: "Ben Whethers, Team leader" },
+              { text: "Sally Fortescue, Managing director" },
+              { text: "Jenny Johns, Water liasion" },
+              { text: "Bassas Yacht, Waste specialist" },
+              { text: "Forbes MacAllister, Spcialist" },
+              { text: "Jessie Johns, Managing director" },
+              { text: "Tommy Sundance, Customer adviser" },
+              { text: "Violet Buragard, Investigating officer" },
+              { text: "Christmas Island, Customer adviser" },
+              { text: "Johnny Vatican, Duty FIDO" },
+              { text: "Fred Honduras, Watchman" },
+              { text: "Sarah Ireland, Environmental specialist" },
+              { text: "Billy Ireland, Environmental specialist" },
+              { text: "Rory Fairisle, Environmental specialist" },
+              { text: "Juan de Nova, Environmental specialist" },
+              { text: "Riordan Kenya, Environmental specialist" },
+              { text: "Steve Kiribati, Team leader" },
+              { text: "Matthew Korea, Environmental specialist" },
+              { text: "Emma Korea, Team leader" },
+              { text: "Robyn Lesotho, Duty FIDO" },
+              { text: "John Liechtenstein, Team leader" },
+              { text: "Simon Macau, Environmental specialist" },
+              { text: "Martina Macedon, Team leader" },
+              { text: "Yamal Madagascar, Environmental specialist'" },
+              { text: "Margot Pecan, Team leader" },
+              { text: "Ben Moldova, Operator" },
+              { text: "Montserrat de Moneo, Team leader" },
+              { text: "Naomi Pitcairn, Specialist" },
+              { text: "Fletcher Christian, Mutineer" },
+              { text: "Naomi Caledonia, Environmental specialist" },
+              { text: "Pitt St Vincent, Customer adviser" },
+              { text: "Sao Tome Principe, Duty FIDO" }
+            ]
+          }) }}
+
+          {{ govukTextarea({
+            name: "passingNotes",
+            id: "passingNotes",
+            value: data['passingNotes'],
+            label: {
+              text: "Passing notes (optional)"
+            }
+          }) }}
+
+          <div class="govuk-button-group">
+          {{ govukButton({
+              text: "Send to queue"
+          }) }}
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+    {# Report #}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+
+        <h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "Incident type"
+              },
+              value: {
+                html: "Water pollution"
+              }
+            },
+            {
+            key: {
+                text: "Category"
+            },
+            value: {
+                html: cattag
+            }
+            },
+            {
+            key: {
+                text: "Area"
+            },
+            value: {
+                html: "Yorkshire and humber"
+            }
+            },
+            {
+            key: {
+                text: "Grid reference"
+            },
+            value: {
+                html: "TA 20653 48323"
+            }
+            },
+            {
+              key: {
+                text: "Date observed"
+              },
+              value: {
+                html: "3 August 2025, 3:12pm"
+              }
+            },
+            {
+              key: {
+                text: "Date reported"
+              },
+              value: {
+                text: "3 August 2025, 5:59pm"
+              }
+            },
+            {
+              key: {
+                text: "Type of water"
+              },
+              value: {
+                html: "Sea"
+              }
+            },
+            {
+              key: {
+                text: "Substance"
+              },
+              value: {
+                html: "Sewage"
+              }
+            },
+            {
+              key: {
+                text: "Appearance"
+              },
+              value: {
+                html: "Something else: Sewage with sanitary products and other items"
+              }
+            },
+            {
+              key: {
+                text: "Suspected source"
+              },
+              value: {
+                html: "Nearby pipe about half mile north of beach"
+              }
+            },
+            {
+              key: {
+                text: "Size of pollution"
+              },
+              value: {
+                html: "Over 1 kilometre"
+              }
+            },
+            {
+              key: {
+                text: "Fish or other wildlife affected"
+              },
+              value: {
+                html: "Yes"
+              }
+            },
+            {
+              key: {
+                text: "Photos available"
+              },
+              value: {
+                html: "Yes"
+              }
+            },
+            {
+              key: {
+                text: "Other information"
+              },
+              value: {
+                html: "This looks very serious and worryingly we saw people swimming nearby"
+              }
+            }
+          ]
+        }) }}
+
+        <h3 class="govuk-heading-m govuk-!-margin-top-9">Reporter contact details</h3>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "Type of reporter"
+              },
+              value: {
+                html: "Member of public"
+              }
+            },
+            {
+              key: {
+                text: "Name"
+              },
+              value: {
+                html: "Sam Gangees"
+              }
+            },
+            {
+              key: {
+                text: "Phone number"
+              },
+              value: {
+                html: "07123 456789"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy phone number",
+                    classes: "govuk-link--no-visited-state"
+                  }
+                ]
+              }
+            },
+            {
+              key: {
+                text: "Email"
+              },
+              value: {
+                html: "faithful.hobbit@email.com"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "#",
+                    text: "Copy email",
+                    classes: "govuk-link--no-visited-state"
+                  }
+                ]
+              }
+            }
+          ]
+        }) }}
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+
+{% endblock %}
+
+{% block pageScripts %}
+  <script src="/public/javascripts/autocomplete.min.js"></script>
+{% endblock %}

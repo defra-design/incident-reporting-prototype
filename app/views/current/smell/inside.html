@@ -9,10 +9,10 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        {% if (data['current']=='yes') %}
+        {% if (data['current']=='now') %}
         Is the smell noticeable indoors?
         {% else %}
-        Was the smell noticeable indoors{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
+        Was the smell noticeable indoors?
         {% endif %}
       </h1>
       <form class="form" action="clothing" method="post">

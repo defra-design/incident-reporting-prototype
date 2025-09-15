@@ -15,13 +15,13 @@
         {% if data['contact-by-email'] %}
 
           {% set contactHtml %}
-            <p>We will send a message to <strong>{{ data['contact-by-email']}}</strong> with instructions on how to add photos, after you send your report.</p>
+            <p>We will send a message to <strong>{{ data['contact-by-email']}}</strong> if we need the photos.</p>
           {% endset -%}
 
         {% else %}
 
           {% set contactHtml %}
-            <p>We need your email to send you instructions on how to add photos, after you send your report.</p>
+            <p>We need your email so we can contact you for the photos, if we need to see them.</p>
             {{ govukInput({
               id: "contact-by-email",
               name: "contact-by-email",
@@ -49,7 +49,7 @@
             }
           },
           hint: {
-            text: "For example, pictures of the site or activity causing the smell - you must be able to send these by email"
+            text: "For example, pictures of the site or activity causing the smell."
           },
           items: [
             {
@@ -78,9 +78,6 @@
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
-          },
-          hint: {
-            text: "You must be able to send these by email."
           },
           items: [
             {

@@ -74,24 +74,6 @@
             }
           } if data['contact-by-phone'],
 
-                {
-            key: {
-              text: "Can be contacted for more information"
-            },
-            value: {
-              text: data['anonymous']
-            },
-            actions: {
-              items: [
-                {
-                  href: "/current/contact",
-                  text: "Change",
-                  visuallyHiddenText: "Can we contact you for more information if needed"
-                }
-              ]
-            }
-          },
-
           {
             key: {
               text: "Images or videos available"
@@ -241,7 +223,7 @@
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "Size of the pollution"
+                  visuallyHiddenText: "Size (estimated)"
                 }
               ]
             }
@@ -275,11 +257,10 @@
 
         {
           key: {
-            text: "Date and time when pollution seen"
+            text: "When did you see the pollution?"
           },
           value: {
             text: data['when']+ " at " +data['time']
-
           },
           actions: {
             items: [
@@ -294,7 +275,7 @@
 
         {
           key: {
-            text: "Date and time when pollution seen"
+            text: "When did you see the pollution?"
           },
           value: {
             text: data['incident-time-hour'] + ":" + data['incident-time-min'] + data['incident-time-ampm']
@@ -317,10 +298,26 @@
       <!-- What -->
       {{ govukSummaryList({
         rows: [
-
+        {
+          key: {
+            text: "What do you think the pollution is?"
+          },
+          value: {
+            text: data['waterquality-substance']
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "What do you think the pollution is"
+              }
+            ]
+          }
+        },
           {
             key: {
-              text: "Appearance"
+              text: "What does the pollution look like?"
             },
             value: {
               text: data['waterquality-appearance']
@@ -335,31 +332,12 @@
               ]
             }
           },
-
           {
             key: {
-              text: "Suspected substance"
+              text: "Is there a smell?"
             },
             value: {
-              text: data['waterquality-substance']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "What do you think is in the water"
-                }
-              ]
-            }
-          },
-
-          {
-            key: {
-              text: "Smell"
-            },
-            value: {
-              text: data['waterquality-source']
+              text: data['waterquality-smell'] + " - " + data['smell-details']
             },
             actions: {
               items: [
@@ -370,31 +348,13 @@
                 }
               ]
             }
-          },
-
-          {
-            key: {
-              text: "Smell description"
-            },
-            value: {
-              text: data['smell-details']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Description of smell"
-                }
-              ]
-            }
           } if data['smell-details'],
           {
             key: {
-              text: "Source of pollution"
+              text: "Do you know where the pollution is coming from?"
             },
             value: {
-              text: data['waterquality-source-detail']
+              text: data['waterquality-source-detail'] + " - " + data['source-details']
             },
             actions: {
               items: [
@@ -405,101 +365,27 @@
                 }
               ]
             }
-          },
-
-          {
-            key: {
-              text: ""
-            },
-            value: {
-              text: data['source-details']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Description of source"
-                }
-              ]
-            }
           } if data['source-details'],
-
           {
             key: {
-              text: "Dead or distressed fish or animals nearby"
+              text: "Has the pollution affected any fish or wildlife, that you can see?"
             },
             value: {
-              text: data['deadfish']
+              text: data['deadfish'] + " - " + data['aquaticlife_details']
             },
             actions: {
               items: [
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "Have you seen any dead or distressed fish or animals nearby?"
-                }
-              ]
-            }
-          },
-
-          {
-            key: {
-              text: ""
-            },
-            value: {
-              text: data['aquaticlife_details']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Have you seen any dead or distressed fish or animals nearby?"
+                  visuallyHiddenText: "Has the pollution affected any fish or wildlife, that you can see?"
                 }
               ]
             }
           } if data['aquaticlife_details'],
-
           {
             key: {
-              text: "Previously reported"
-            },
-            value: {
-              text: data['reported']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Have you reported water pollution here before"
-                }
-              ]
-            }
-          },
-
-          {
-            key: {
-              text: "Previously seen at this location"
-            },
-            value: {
-              text: data['recurring']
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "Have you seen pollution here before now?"
-                }
-              ]
-            }
-          } if data['recurring'],
-
-          {
-            key: {
-              text: "Other information"
+              text: "Is there anything else you'd like to add?"
             },
             value: {
               text: data['otherInfo']
