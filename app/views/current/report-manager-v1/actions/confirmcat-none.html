@@ -12,49 +12,55 @@
 <div class="govuk-width-container">
   <main class="govuk-main-wrapper">
 
-{% set cattag %}
-  {{ govukTag({
-    text: "No category",
-    classes: "govuk-tag--grey no-cat-tag"
-  }) }}
-{% endset %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-three-quarters">
 
-<h1 class="govuk-heading-xl govuk-!-margin-bottom-5">
-  Confirm category
-</h1>
+        {% set cattag %}
+          {{ govukTag({
+            text: "No category",
+            classes: "govuk-tag--grey no-cat-tag"
+          }) }}
+        {% endset %}
 
-  <p class="govuk-body">Confirm or change the suggested category of incident.</p>
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">
+          Confirm category
+        </h1>
 
-{{ govukSummaryList({
-rows: [
-    {
-    key: {
-        text: "Category"
-    },
-    value: {
-        html: cattag
-    }
-    },
-    {
-    key: {
-        text: "Category reason"
-    },
-    value: {
-        html: "Incident type does not need categorisation"
-    }
-    }
-]
-}) }}
+        <p class="govuk-body">Confirm or change the suggested category of incident.</p>
 
-<form method="post" action="#">
-  <div class="govuk-button-group">
-    {{ govukButton({
-      text: "Confirm category"
-    }) }}
-    <a class="govuk-link govuk-link--no-visited-state" href="../actions/changecat">Change category</a>
-    <a class="govuk-link govuk-link--no-visited-state" href="../actions/reject">Reject report</a>
-  </div>
-</form>
+        {{ govukSummaryList({
+        rows: [
+            {
+            key: {
+                text: "Category"
+            },
+            value: {
+                html: cattag
+            }
+            },
+            {
+            key: {
+                text: "Category reason"
+            },
+            value: {
+                html: "Incident type does not need categorisation"
+            }
+            }
+        ]
+        }) }}
+
+        <form method="post" action="#">
+          <div class="govuk-button-group">
+            {{ govukButton({
+              text: "Confirm category"
+            }) }}
+            <a class="govuk-link govuk-link--no-visited-state" href="../actions/changecat">Change category</a>
+            <a class="govuk-link govuk-link--no-visited-state" href="../actions/reject">Reject report</a>
+          </div>
+        </form>
+
+      </div>
+    </div>
 
     {% include "../reports/IF-0.html" %}
 

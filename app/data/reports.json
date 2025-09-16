@@ -41,7 +41,7 @@
     "area": "Yorkshire",
     "cat": "1",
     "action": "Send to NIRS",
-    "link": "send.html",
+    "link": "send-cat1.html",
     "reportlink": ""
   },
   {
@@ -50,7 +50,7 @@
     "area": "Kent, South London and East Sussex",
     "cat": "2",
     "action": "Send to NIRS",
-    "link": "send.html",
+    "link": "send-cat2.html",
     "reportlink": ""
   }
 ]

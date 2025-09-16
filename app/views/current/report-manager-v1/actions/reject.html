@@ -15,51 +15,53 @@
     {# Actions #}
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-three-quarters">
-
-      {{ govukCheckboxes({
-        name: "reject-reason",
-        fieldset: {
-          legend: {
-            text: "Reject report",
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--xl govuk-!-margin-bottom-5"
-          }
-        },
-        values: data.rejectreason,
-        items: [
-          {
-            value: "Not enough information",
-            text: "Not enough information"
-          },
-          {
-            value: "Not in EA's remit",
-            text: "Not in EA's remit"
-          },
-          {
-            value: "Identified source not a regulated activity",
-            text: "Identified source not a regulated activity"
-          },
-          {
-            value: "Local council responsibility",
-            text: "Local council responsibility"
-          }
-        ]
-      }) }}
-
+        
         <form method="post" action="/current/report-manager-v1/index">
-        {{ govukTextarea({
-          id: "reject-reason",
-          name: "reject-reason",
-          label: {
-            text: "Reason for rejection"
-          },
-          rows: 3,
-          value: data.rejectreason
-        }) }}
 
-        {{ govukButton({
-          text: "Reject"
-        }) }}
+          {{ govukCheckboxes({
+            name: "reject-reason",
+            fieldset: {
+              legend: {
+                text: "Reject report",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--xl govuk-!-margin-bottom-5"
+              }
+            },
+            values: data.rejectreason,
+            items: [
+              {
+                value: "Not enough information",
+                text: "Not enough information"
+              },
+              {
+                value: "Not in EA's remit",
+                text: "Not in EA's remit"
+              },
+              {
+                value: "Identified source not a regulated activity",
+                text: "Identified source not a regulated activity"
+              },
+              {
+                value: "Local council responsibility",
+                text: "Local council responsibility"
+              }
+            ]
+          }) }}
+
+          {{ govukTextarea({
+            id: "reject-reason",
+            name: "reject-reason",
+            label: {
+              text: "Reason for rejection"
+            },
+            rows: 3,
+            value: data.rejectreason
+          }) }}
+
+          {{ govukButton({
+            text: "Reject"
+          }) }}
+          
         </form>
 
       </div>
