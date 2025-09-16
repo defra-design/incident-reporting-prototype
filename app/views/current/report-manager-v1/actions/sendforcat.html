@@ -1,45 +1,72 @@
-<h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
+{% extends "../../layouts/report-manager.html" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "/current/report-manager-v1/index"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+
+   <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">     
     Send for categorisation
-</h1>
+    </h1>
 
-<p class="govuk-body">Add any missing details to this report so it can be categorised.</p>
+    <p class="govuk-body">Add any missing details to this report so it can be categorised.</p>
 
-{% set NGRinput %}
-{{ govukInput({
-    id: "ngr",
-    name: "ngr",
-    value: data.ngr,
-    spellcheck: false,
-    classes: "govuk-input govuk-input--width-10"
-}) }}
-{% endset -%}
-
-{{ govukSummaryList({
-rows: [
-    {
-    key: {
-        text: "Location description"
-    },
-    value: {
-        text: "River Mersey west of Stockport town centre between Woolpack house and the bridge to the M60. It goes along the river to Brinksway caves on the Brinksway side"
-    }
-    },
-    {
-    key: {
-        text: "Grid reference"
-    },
-    value: {
-        html: NGRinput
-    }
-    }
-]
-}) }}
-
-<form method="post" action="/current/report-manager-v1/index">
-    <div class="govuk-button-group">
-    {{ govukButton({
-        text: "Add details"
+    {% set NGRinput %}
+    {{ govukInput({
+        id: "ngr",
+        name: "ngr",
+        value: data.ngr,
+        spellcheck: false,
+        classes: "govuk-input govuk-input--width-10"
     }) }}
-    <a class="govuk-link govuk-link--no-visited-state" href="../actions/reject">Reject report</a>
-    </div>
-</form>
+    {% endset -%}
+
+    {{ govukSummaryList({
+        rows: [
+            {
+            key: {
+                text: "Location description"
+            },
+            value: {
+                text: "River Mersey west of Stockport town centre between Woolpack house and the bridge to the M60. It goes along the river to Brinksway caves on the Brinksway side"
+            }
+            },
+            {
+            key: {
+                text: "Grid reference"
+            },
+            value: {
+                html: NGRinput
+            }
+            }
+            ]
+        }) 
+    }}
+
+    <form method="post" action="/current/report-manager-v1/index">
+        <div class="govuk-button-group">
+        {{ govukButton({
+            text: "Add details"
+        }) }}
+        <a class="govuk-link govuk-link--no-visited-state" href="../actions/reject">Reject report</a>
+        </div>
+    </form>
+
+    {% include "../reports/WP-0.html" %}
+
+    {# Pass reportlink to this page #}
+    {# {% include "../reports/{{ report.reportlink }}" %} #}
+
+
+  </main>
+</div>
+
+{% endblock %}
+

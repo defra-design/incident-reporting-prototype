@@ -1,248 +1,222 @@
-{% extends "../../layouts/report-manager.html" %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "/current/report-manager-v1/index"
-}) }}
-{% endblock %}
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "Incident type"
+          },
+          value: {
+            html: "Illegal fishing"
+          }
+        },
+        {
+          key: {
+            text: "Area"
+          },
+          value: {
+            html: "Greater Manchester, Merseyside and Cheshire"
+          }
+        },
+        {
+          key: {
+            text: "Grid reference"
+          },
+          value: {
+            html: "SJ 87685 89891"
+          }
+        },
+        {
+          key: {
+            text: "Date observed"
+          },
+          value: {
+            html: "5 August 2025, 10:00am"
+          }
+        },
+        {
+          key: {
+            text: "Time reported"
+          },
+          value: {
+            html: "5 August 2025, 6:29pm"
+          }
+        },
+        {
+          key: {
+            text: "Type of water"
+          },
+          value: {
+            html: "Pond, lake or reservoir: River Mersey"
+          }
+        },
+        {
+          key: {
+            text: "Reason for reporting"
+          },
+          value: {
+            html: "Fishing is not allowed at this location<br />Fishing without a licence<br />Type of equipment being used<br />Another reason: Noisy"
+          }
+        },
+        {
+          key: {
+            text: "Reason for suspecting unlicensed"
+          },
+          value: {
+            html: "Could not show licence when asked"
+          }
+        },
+        {
+          key: {
+            text: "Type of equipment being used"
+          },
+          value: {
+            html: "Nets<br />
+                  Traps or fixed lines<br />
+                  Poison or chemicals"
+          }
+        },
+        {
+          key: {
+            text: "Type of fish"
+          },
+          value: {
+            html: "Salmon<br />Crayfish<br />Other fish: Bullhead"
+          }
+        },
+        {
+          key: {
+            text: "Fish seen taken"
+          },
+          value: {
+            html: "Yes / No / Not sure"
+          }
+        },
+        {
+          key: {
+            text: "Number of fish taken"
+          },
+          value: {
+            html: "Less than 5 / 5 or more / Unknown"
+          }
+        },
+        {
+          key: {
+            text: "People present at time of reporting"
+          },
+          value: {
+            html: "Yes"
+          }
+        },
+        {
+          key: {
+            text: "Number of people"
+          },
+          value: {
+            html: "2"
+          }
+        },
+        {
+          key: {
+            text: "Can describe people involved"
+          },
+          value: {
+          html: "Yes / No / Prefer not to"
+          }
+        },
+        {
+          key: {
+            text: "Description of people involved"
+          },
+          value: {
+            html: "Red jumpers, beards. Driving Audi A5."
+          }
+        },
+        {
+          key: {
+            text: "Vehicle registraton"
+          },
+          value: {
+            html: "P11HMD"
+          }
+        },
+        {
+          key: {
+            text: "Photos or videos available"
+          },
+          value: {
+            html: "No"
+          }
+        },
+        {
+          key: {
+            text: "Other information"
+          },
+          value: {
+            html: "This happens often with various people fishing here."
+          }
+        }
+      ]
+    }) }}
 
-{% block content %}
+    <h3 class="govuk-heading-m govuk-!-margin-top-9">Reporter contact details</h3>
 
-<div class="govuk-width-container">
-  <main class="govuk-main-wrapper">
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "Type of reporter"
+          },
+          value: {
+            html: "Member of public"
+          }
+        },
+        {
+          key: {
+            text: "Name"
+          },
+          value: {
+            html: "Sam Gangees"
+          }
+        },
+        {
+          key: {
+            text: "Phone number"
+          },
+          value: {
+            html: "07123 456789"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Copy phone number",
+                classes: "govuk-link--no-visited-state"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Email"
+          },
+          value: {
+            html: "faithful.hobbit@email.com"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Copy email",
+                classes: "govuk-link--no-visited-state"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
 
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-three-quarters">
-      {% include "../actions/confirmcat-none.html" %}
-      </div>
-    </div>
-
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-full">
-        <h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
-
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "Incident type"
-              },
-              value: {
-                html: "Illegal fishing"
-              }
-            },
-            {
-              key: {
-                text: "Area"
-              },
-              value: {
-                html: "Greater Manchester, Merseyside and Cheshire"
-              }
-            },
-            {
-              key: {
-                text: "Grid reference"
-              },
-              value: {
-                html: "SJ 87685 89891"
-              }
-            },
-            {
-              key: {
-                text: "Date observed"
-              },
-              value: {
-                html: "5 August 2025, 10:00am"
-              }
-            },
-            {
-              key: {
-                text: "Time reported"
-              },
-              value: {
-                html: "5 August 2025, 6:29pm"
-              }
-            },
-            {
-              key: {
-                text: "Type of water"
-              },
-              value: {
-                html: "Pond, lake or reservoir: River Mersey"
-              }
-            },
-            {
-              key: {
-                text: "Reason for reporting"
-              },
-              value: {
-                html: "Fishing is not allowed at this location<br />Fishing without a licence<br />Type of equipment being used<br />Another reason: Noisy"
-              }
-            },
-            {
-              key: {
-                text: "Reason for suspecting unlicensed"
-              },
-              value: {
-                html: "Could not show licence when asked"
-              }
-            },
-            {
-              key: {
-                text: "Type of equipment being used"
-              },
-              value: {
-                html: "Nets<br />
-                      Traps or fixed lines<br />
-                      Poison or chemicals"
-              }
-            },
-            {
-              key: {
-                text: "Type of fish"
-              },
-              value: {
-                html: "Salmon<br />Crayfish<br />Other fish: Bullhead"
-              }
-            },
-            {
-              key: {
-                text: "Fish seen taken"
-              },
-              value: {
-                html: "Yes / No / Not sure"
-              }
-            },
-            {
-              key: {
-                text: "Number of fish taken"
-              },
-              value: {
-                html: "Less than 5 / 5 or more / Unknown"
-              }
-            },
-            {
-              key: {
-                text: "People present at time of reporting"
-              },
-              value: {
-                html: "Yes"
-              }
-            },
-            {
-              key: {
-                text: "Number of people"
-              },
-              value: {
-                html: "2"
-              }
-            },
-            {
-              key: {
-                text: "Can describe people involved"
-              },
-              value: {
-              html: "Yes / No / Prefer not to"
-              }
-            },
-            {
-              key: {
-                text: "Description of people involved"
-              },
-              value: {
-                html: "Red jumpers, beards. Driving Audi A5."
-              }
-            },
-            {
-              key: {
-                text: "Vehicle registraton"
-              },
-              value: {
-                html: "P11HMD"
-              }
-            },
-            {
-              key: {
-                text: "Photos or videos available"
-              },
-              value: {
-                html: "No"
-              }
-            },
-            {
-              key: {
-                text: "Other information"
-              },
-              value: {
-                html: "This happens often with various people fishing here."
-              }
-            }
-          ]
-        }) }}
-
-        <h3 class="govuk-heading-m govuk-!-margin-top-9">Reporter contact details</h3>
-
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "Type of reporter"
-              },
-              value: {
-                html: "Member of public"
-              }
-            },
-            {
-              key: {
-                text: "Name"
-              },
-              value: {
-                html: "Sam Gangees"
-              }
-            },
-            {
-              key: {
-                text: "Phone number"
-              },
-              value: {
-                html: "07123 456789"
-              },
-              actions: {
-                items: [
-                  {
-                    href: "#",
-                    text: "Copy phone number",
-                    classes: "govuk-link--no-visited-state"
-                  }
-                ]
-              }
-            },
-            {
-              key: {
-                text: "Email"
-              },
-              value: {
-                html: "faithful.hobbit@email.com"
-              },
-              actions: {
-                items: [
-                  {
-                    href: "#",
-                    text: "Copy email",
-                    classes: "govuk-link--no-visited-state"
-                  }
-                ]
-              }
-            }
-          ]
-        }) }}
-
-      </div>
-    </div>
-
-  </main>
+  </div>
 </div>
-
-
-{% endblock %}

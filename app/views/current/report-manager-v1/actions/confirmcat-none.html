@@ -1,3 +1,16 @@
+{% extends "../../layouts/report-manager.html" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "/current/report-manager-v1/index"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
 
 {% set cattag %}
   {{ govukTag({
@@ -42,3 +55,10 @@ rows: [
     <a class="govuk-link govuk-link--no-visited-state" href="../actions/reject">Reject report</a>
   </div>
 </form>
+
+    {% include "../reports/IF-0.html" %}
+
+  </main>
+</div>
+
+{% endblock %}
