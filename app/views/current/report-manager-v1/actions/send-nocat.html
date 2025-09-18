@@ -36,8 +36,15 @@
           {{ govukButton({
               text: "Send to NIRS"
           }) }}
-
-          <a class="govuk-link govuk-link--no-visited-state" href="../actions/reject">Send to NIRS and close</a>
+          {{ govukButton({
+            text: "Send to NIRS and close",
+            classes: "govuk-button--secondary"
+          }) }}
+          {{ govukButton({
+            text: "Reject report",
+            href: "../actions/reject",
+            classes: "govuk-button--secondary"
+          }) }}
           </div>
 
         </form>

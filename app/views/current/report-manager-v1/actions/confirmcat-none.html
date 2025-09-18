@@ -54,8 +54,16 @@
             {{ govukButton({
               text: "Confirm category"
             }) }}
-            <a class="govuk-link govuk-link--no-visited-state" href="../actions/changecat">Change category</a>
-            <a class="govuk-link govuk-link--no-visited-state" href="../actions/reject">Reject report</a>
+            {{ govukButton({
+              text: "Change category",
+              href: "../actions/changecat",
+              classes: "govuk-button--secondary"
+            }) }}
+            {{ govukButton({
+              text: "Reject report",
+              href: "../actions/reject",
+              classes: "govuk-button--secondary"
+            }) }}
           </div>
         </form>
 
