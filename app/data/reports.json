@@ -5,8 +5,7 @@
     "area": "",
     "cat": "to-be-cat",
     "action": "Send for categorisation",
-    "link": "sendforcat.html",
-    "reportlink": ""
+    "link": "sendforcat.html"
   },
    {
     "type": "Odour",
@@ -14,8 +13,7 @@
     "area": "North east",
     "cat": "3",
     "action": "Manually add to NIRS",
-    "link": "manadd.html",
-    "reportlink": ""
+    "link": "manadd.html"
   },
   {
     "type": "Illegal fishing",
@@ -23,8 +21,7 @@
     "area": "Greater Manchester, Merseyside and Cheshire",
     "cat": "no-cat",
     "action": "Confirm category",
-    "link": "confirmcat-none.html",
-    "reportlink": ""
+    "link": "confirmcat-none.html"
   },
   {
     "type": "Odour",
@@ -32,8 +29,15 @@
     "area": "West midlands",
     "cat": "1",
     "action": "Confirm category",
-    "link": "confirmcat-cat1.html",
-    "reportlink": ""
+    "link": "confirmcat-cat1.html"
+  },
+    {
+    "type": "Water pollution",
+    "time": "7",
+    "area": "West midlands",
+    "cat": "3",
+    "action": "Confirm category",
+    "link": "confirmcat-cat3.html"
   },
   {
     "type": "Water pollution",
@@ -41,8 +45,7 @@
     "area": "Yorkshire",
     "cat": "1",
     "action": "Send to NIRS",
-    "link": "send-cat1.html",
-    "reportlink": ""
+    "link": "send-cat1.html"
   },
   {
     "type": "Water pollution",
@@ -50,7 +53,6 @@
     "area": "Kent, South London and East Sussex",
     "cat": "2",
     "action": "Send to NIRS",
-    "link": "send-cat2.html",
-    "reportlink": ""
+    "link": "send-cat2.html"
   }
 ]
