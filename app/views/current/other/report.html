@@ -1,0 +1,64 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem",
+    serviceUrl: "/current/index-allincidents"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Your report</h1>
+
+      <p>Enter as detailed a description of the problem as you can.</p>
+      <p>You could include:</p>
+
+      {% if data.myIncident == "invasive" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>the species or name of the invasive plant or animal<</li>
+        <li>a description of the invasive plant or animal</li>
+        <li>how it's affecting any local plants or wildlife</li>
+      </ul>
+    {% endif %}
+      {% if data.myIncident == "damage" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>the nature of the environmental damage, for example illegal tree felling</li>
+        <li>any wildlife affected</li>
+        <li>what you think will happen if the damage is not repaired, for example any flood danger</li>
+      </ul>
+          {% endif %}
+      {% if data.myIncident == "reservoir" %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>the name of the reservoir</li>
+        </ul>
+      {% endif %}
+
+
+      <form class="form" action="../location-mapping-option" method="post">
+
+        {{ govukTextarea({
+          name: "location-description",
+          id: "location-description",
+          rows: "10"
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}

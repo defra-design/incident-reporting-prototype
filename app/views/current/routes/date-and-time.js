@@ -34,6 +34,10 @@ router.post('/date-and-time-next', function (req, res) {
           {
           res.redirect("water-pollution/substance")
         }
+        else if (incidentype == "other")
+          {
+          res.redirect("other/report")
+        }
         else {
           res.redirect("date-and-time/next-question")
         }
@@ -63,6 +67,10 @@ router.post('/time-next', function (req, res) {
         else if (incidentype == "water-pollution")
           {
           res.redirect("water-pollution/substance")
+        }
+        else if (incidentype == "other")
+          {
+          res.redirect("other/report")
         }
         else
           {

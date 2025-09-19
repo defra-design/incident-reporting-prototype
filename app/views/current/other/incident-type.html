@@ -11,7 +11,8 @@
 
       <form class="form" action="../other-incident-type-answer" method="post">
         {{ govukRadios({
-          name: "other-incident-type",
+          name: "myIncident",
+          ID: "myIncident",
           fieldset: {
             legend: {
               text: "Are you reporting any of these environmental problems?",
@@ -20,10 +21,6 @@
             }
           },
           items: [
-          {
-            value: "vermin",
-            text: "Vermin problem, for example rats or flies"
-          },
           {
             value: "damage",
             text: "Deliberate damage to nature"
@@ -61,7 +58,7 @@
           },
             {
               value: "other",
-              text: "No, it's something else"
+              text: "Something else"
             }
           ]
         }) }}

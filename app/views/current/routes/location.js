@@ -50,4 +50,66 @@ router.post('/location-end', function (req, res) {
       }
 })
 
+// SHARED FEATURE if at home
+
+router.post('/location-home-or-away', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var risk = req.session.data['flood-or-risk']
+  var check = req.session.data['at-home']
+  if (incidenttype == "flooding"){
+    if (check == "no"){
+      res.redirect(incidenttype+'/'+risk+'/location-option')
+    }
+    else {
+      res.redirect(incidenttype+'/'+risk+'/location-address')
+    }
+  }
+  else if (incidenttype == "smell"){
+    if (check == "no"){
+      res.redirect(incidenttype+'/location-option')
+    }
+    else {
+      res.redirect('address-lookup/address-search')
+    }
+  }
+  else {
+    if (check == "no"){
+      res.redirect('location/location-option')
+    }
+    else {
+      res.redirect('location/address-search')
+    }
+  }
+})
+
+router.post('/location-option-answer', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var check = req.session.data['location-method']
+    if (check == "map"){
+      res.redirect(incidenttype+'/location-map')
+    }
+    else if (check == "GPS"){
+      res.redirect(incidenttype+'/location-current')
+    }
+    else if (check == "address"){
+      res.redirect(incidenttype+'/location-address')
+    }
+    else {
+      res.redirect(incidenttype+'/location-description')
+    }
+})
+
+router.post('/location-exit', function (req, res) {
+  var incidenttype = req.session.data['incidentType']
+  var check = req.session.data['location-method']
+    if (req.session.data['incidentType']){
+      res.redirect('date-and-time/when')
+    }
+    else {
+      res.redirect('location/next-question')
+    }
+})
+
 };
