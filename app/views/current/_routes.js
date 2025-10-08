@@ -11,15 +11,6 @@ require("./routes/date-and-time")(router);
 require("./routes/media-upload")(router);
 require("./routes/location")(router);
 require("./routes/car")(router);
-// report manager routes
-require("./routes/report--reports")(router);
-require("./routes/report--addcat")(router);
-require("./routes/report--addinfo")(router);
-require("./routes/report--checkcat")(router);
-require("./routes/report--manualadd")(router);
-require("./routes/report--reject")(router);
-require("./routes/report--sendtoNIRS")(router);
-
 
 
 // ALL INCIDENTS - one service for all incidents

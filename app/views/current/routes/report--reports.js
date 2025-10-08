@@ -108,10 +108,10 @@ module.exports = router => {
 
   // Show individual report
   // MATCH THIS
-  router.get('/reports/:reportId', (req, res) => {
+  router.get('/current/report-manager-v2/reports/:reportId', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
-    res.render('reports/show', {
+    res.render('/current/report-manager-v2/reports/show', {
       report
     })
   })

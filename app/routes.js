@@ -36,6 +36,15 @@ router.use('/mvp-design', require('./views/mvp-design/_routes'));
 
 router.use('/current', require('./views/current/_routes'));
 
+// Report manager v2 routes
+require("./views/current/routes/report--reports")(router);
+require("./views/current/routes/report--addcat")(router);
+require("./views/current/routes/report--addinfo")(router);
+require("./views/current/routes/report--checkcat")(router);
+require("./views/current/routes/report--manualadd")(router);
+require("./views/current/routes/report--reject")(router);
+require("./views/current/routes/report--sendtoNIRS")(router);
+
 
 
 // Start folder specific routes
