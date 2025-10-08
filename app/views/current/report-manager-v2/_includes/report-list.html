@@ -1,4 +1,4 @@
-{% if reports.length %}
+{% if data.reports.length %}
 
   {% for report in data.reports %}
 
@@ -31,6 +31,7 @@
       {% endif %}
       </p>
 
+      {# MATCH THIS #}
       <p class="govuk-body govuk-!-margin-bottom-0">
         <a href="/reports/{{report.id}}" class="govuk-link--no-visited-state">
           {{report.action}}

@@ -97,16 +97,17 @@ module.exports = router => {
 
 
   // Clear search
-  router.get('/reports/clear-search-NIRSref', (req, res) => {
+  router.get('reports/clear-search-NIRSref', (req, res) => {
     _.set(req, 'session.data.search.NIRSref', '')
     res.redirect('/reports')
   })
-  router.get('/reports/clear-search-ICSagent', (req, res) => {
+  router.get('reports/clear-search-ICSagent', (req, res) => {
     _.set(req, 'session.data.search.ICSagent', '')
     res.redirect('/reports')
   })
 
   // Show individual report
+  // MATCH THIS
   router.get('/reports/:reportId', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 

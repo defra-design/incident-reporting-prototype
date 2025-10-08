@@ -12,7 +12,7 @@ require("./routes/media-upload")(router);
 require("./routes/location")(router);
 require("./routes/car")(router);
 // report manager routes
-require("./routes/reports")(router);
+require("./routes/report--reports")(router);
 require("./routes/report--addcat")(router);
 require("./routes/report--addinfo")(router);
 require("./routes/report--checkcat")(router);
@@ -1240,16 +1240,16 @@ router.post("/agent-view-v4/details-showall", (req, res) => {
 
 
 // shows all requests in console
-// router.use((req, res, next) => {
-//   const log = {
-//     method: req.method,
-//     url: req.originalUrl,
-//     data: req.session.data
-//   }
-//   console.log(JSON.stringify(log, null, 2))
+router.use((req, res, next) => {
+  const log = {
+    method: req.method,
+    url: req.originalUrl,
+    // data: req.session.data
+  }
+  console.log(JSON.stringify(log, null, 2))
 
-// next()
-// })
+next()
+})
 
 
 module.exports = router
