@@ -97,11 +97,11 @@ module.exports = router => {
 
 
   // Clear search
-  // router.get('reports/clear-search-NIRSref', (req, res) => {
-  //   _.set(req, 'session.data.search.NIRSref', '')
-  //   res.redirect('/current/report-manager-v2/reports')
-  // })
-  // router.get('reports/clear-search-ICSagent', (req, res) => {
+  router.get('/current/report-manager-v2/reports/clear-search-NIRSref', (req, res) => {
+    _.set(req, 'session.data.search.NIRSref', '')
+    res.redirect('/current/report-manager-v2/reports')
+  })
+  // router.get('/current/report-manager-v2/reports/clear-search-ICSagent', (req, res) => {
   //   _.set(req, 'session.data.search.ICSagent', '')
   //   res.redirect('/current/report-manager-v2/reports')
   // })
