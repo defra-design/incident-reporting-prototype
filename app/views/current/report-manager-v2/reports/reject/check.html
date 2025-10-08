@@ -2,7 +2,7 @@
 
 {% set pageName = "Confirm you want to reject this report" %}
 
-{% set reportUrl = "/reports/" + report.id %}
+{% set reportUrl = "/current/report-manager-v2/reports/" + report.id %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -36,7 +36,7 @@
               actions: {
                 items: [
                   {
-                    href: "/reports/" + report.id + '/reject',
+                    href: "/current/report-manager-v2/reports/" + report.id + '/reject',
                     text: "Change",
                     visuallyHiddenText: "category"
                   }
@@ -53,7 +53,7 @@
               actions: {
                 items: [
                   {
-                    href: "/reports/" + report.id + '/reject',
+                    href: "/current/report-manager-v2/reports/" + report.id + '/reject',
                     text: "Change",
                     visuallyHiddenText: "category"
                   }

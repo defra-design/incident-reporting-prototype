@@ -2,7 +2,7 @@
 
 {% set pageName = "Confirm category" %}
 
-{% set reportUrl = "/reports/" + report.id %}
+{% set reportUrl = "/current/report-manager-v2/reports/" + report.id %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -36,7 +36,7 @@
                 actions: {
                   items: [
                     {
-                      href: "/reports/" + report.id,
+                      href: "/current/report-manager-v2/reports/" + report.id,
                       text: "Change",
                       visuallyHiddenText: "category"
                     }
@@ -53,7 +53,7 @@
                 actions: {
                   items: [
                     {
-                      href: "/reports/" + report.id,
+                      href: "/current/report-manager-v2/reports/" + report.id,
                       text: "Change",
                       visuallyHiddenText: "category reason"
                     }
@@ -63,7 +63,7 @@
             ]
           }) }}
 
-        <form method="post" action="/reports/{{report.id}}/confirmaddcat">
+        <form method="post" action="/current/report-manager-v2/reports/{{report.id}}/confirmaddcat">
           {{ govukButton({
             text: "Confirm category"
           }) }}

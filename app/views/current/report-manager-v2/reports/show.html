@@ -5,7 +5,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
   text: "Back",
-  href: "/reports"
+  href: "/current/report-manager-v2/reports"
 }) }}
 {% endblock %}
 
@@ -68,12 +68,12 @@
           }) }}
           {{ govukButton({
             text: "Send to NIRS and close",
-            href: "/reports/" + report.id + "/sendtoNIRS/close",
+            href: "/current/report-manager-v2/reports/" + report.id + "/sendtoNIRS/close",
             classes: "govuk-button--secondary"
           }) }}
           {{ govukButton({
             text: "Reject report",
-            href: "/reports/" + report.id + "/reject",
+            href: "/current/report-manager-v2/reports/" + report.id + "/reject",
             classes: "govuk-button--secondary"
           }) }}
         </div>
@@ -117,16 +117,16 @@
         <div class="govuk-button-group">
           {{ govukButton({
             text: "Confirm category",
-            href: "/reports/" + report.id + "/confirmcat"
+            href: "/current/report-manager-v2/reports/" + report.id + "/confirmcat"
           }) }}
           {{ govukButton({
             text: "Change category",
-            href: "/reports/" + report.id + "/edit-category",
+            href: "/current/report-manager-v2/reports/" + report.id + "/edit-category",
             classes: "govuk-button--secondary"
           }) }}
           {{ govukButton({
             text: "Reject report",
-            href: "/reports/" + report.id + "/reject",
+            href: "/current/report-manager-v2/reports/" + report.id + "/reject",
             classes: "govuk-button--secondary"
           }) }}
         </div>
@@ -136,7 +136,7 @@
     {% elif report.action == "Add category" %}
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        <form method="post" action="/reports/{{report.id}}/addcat">
+        <form method="post" action="/current/report-manager-v2/reports/{{report.id}}/addcat">
         
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
@@ -187,7 +187,7 @@
           }) }}
           {{ govukButton({
             text: "Reject report",
-            href: "/reports/" + report.id + "/reject",
+            href: "/current/report-manager-v2/reports/" + report.id + "/reject",
             classes: "govuk-button--secondary"
           }) }}
         </div>
@@ -198,7 +198,7 @@
     {% elif report.action == "Add information" %}
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        <form method="post" action="/reports/{{report.id}}/addinfo">
+        <form method="post" action="/current/report-manager-v2/reports/{{report.id}}/addinfo">
         
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
@@ -246,7 +246,7 @@
           }) }}
           {{ govukButton({
             text: "Reject report",
-            href: "/reports/" + report.id + "/reject",
+            href: "/current/report-manager-v2/reports/" + report.id + "/reject",
             classes: "govuk-button--secondary"
           }) }}
         </div>
@@ -257,7 +257,7 @@
     {% elif report.action == "Manually add to NIRS" %}
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        <form method="post" action="/reports/{{report.id}}/manualadd">
+        <form method="post" action="/current/report-manager-v2/reports/{{report.id}}/manualadd">
         
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
@@ -303,7 +303,7 @@
           }) }}
           {{ govukButton({
             text: "Reject report",
-            href: "/reports/" + report.id + "/reject",
+            href: "/current/report-manager-v2/reports/" + report.id + "/reject",
             classes: "govuk-button--secondary"
           }) }}
         </div>
