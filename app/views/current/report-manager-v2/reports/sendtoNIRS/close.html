@@ -1,0 +1,42 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Confirm that you want to send this report to NIRS and close it" %}
+
+{% set reportUrl = "/reports/" + report.id %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: reportUrl
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        <form method="post">
+          {{ govukButton({
+            text: "Send to NIRS and close"
+          }) }}
+        </form>
+
+        <p><a href="{{reportUrl}}">Cancel</a></p>
+
+      </fieldset>
+
+    </div>
+  </div>
+
+  {% include "../../_includes/incident-details.html" %}
+
+{% endblock %}

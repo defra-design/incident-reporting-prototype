@@ -1,0 +1,325 @@
+{% extends "../../layouts/report-manager.html" %}
+
+{% set pageName = report.action %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "/reports"
+}) }}
+{% endblock %}
+
+{% block content %}
+{{ govukNotificationBanner({
+  type: "success",
+  html: '<h2 class="govuk-heading-m">' + flash + '</h2>'
+}) if flash.length }}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+
+    {% if report.action == "Send to NIRS" %}
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        <form method="post">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        <p class="govuk-body">This will create the report in NIRS, ready for passing by a colleague.</p>
+
+        
+        {{ govukInput({
+          id: "passPerson",
+          name: "passPerson",
+          label: {
+            text: "Name of person to pass to"
+          },
+          classes: "govuk-input govuk-input--width-20",
+          value: data.passPerson
+        }) }}
+
+        {{ govukInput({
+          id: "passPersonPhone",
+          name: "passPersonPhone",
+          label: {
+            text: "Phone number"
+          },
+          classes: "govuk-input govuk-input--width-20",
+          value: data.passPersonPhone
+        }) }}
+
+        {{ govukTextarea({
+          name: "passingNotes",
+          id: "passingNotes",
+          value: data.passingNotes,
+          rows: "3",
+          label: {
+            text: "Passing notes"
+          }
+        }) }}
+        
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Send to NIRS"
+          }) }}
+          {{ govukButton({
+            text: "Send to NIRS and close",
+            href: "/reports/" + report.id + "/sendtoNIRS/close",
+            classes: "govuk-button--secondary"
+          }) }}
+          {{ govukButton({
+            text: "Reject report",
+            href: "/reports/" + report.id + "/reject",
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+       </form>
+      </fieldset>
+      
+    {% elif report.action == "Check category" %}
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        <p class="govuk-body">Confirm or change the suggested category of incident.</p>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "Category"
+              },
+              value: {
+                html: report.cat | tagStyle
+              }
+            },
+            {
+              key: {
+                text: "Category reason"
+              },
+              value: {
+                html: report.categoryReason
+              }
+            } if report.categoryReason
+          ]
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Confirm category",
+            href: "/reports/" + report.id + "/confirmcat"
+          }) }}
+          {{ govukButton({
+            text: "Change category",
+            href: "/reports/" + report.id + "/edit-category",
+            classes: "govuk-button--secondary"
+          }) }}
+          {{ govukButton({
+            text: "Reject report",
+            href: "/reports/" + report.id + "/reject",
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+      </fieldset>
+
+    {% elif report.action == "Add category" %}
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        <form method="post" action="/reports/{{report.id}}/addcat">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+    
+        {{ govukRadios({
+          name: "addCat[newCat]",
+          value: data.addCat.newCat,
+          items: [
+            {
+              value: "Cat 1",
+              html: "<span class='govuk-tag govuk-tag--red'>Cat&nbsp;1</span>"
+            },
+            {
+              value: "Cat 2",
+              html: "<span class='govuk-tag govuk-tag--yellow'>Cat&nbsp;2</span>"
+            },
+            {
+              value: "Cat 3",
+              html: "<span class='govuk-tag govuk-tag--green'>Cat&nbsp;3</span>"
+            },
+            {
+              value: "Cat 4",
+              html: "<span class='govuk-tag govuk-tag--blue'>Cat&nbsp;4</span>"
+            },
+            {
+              value: "No cat",
+              html: "<strong class='govuk-tag no-cat-tag'>No category</strong>"
+            }
+          ]
+        }) }}
+
+        {{ govukTextarea({
+          id: "addCat[newCatReason]",
+          name: "addCat[newCatReason]",
+          value: data.addCat.newCatReason,
+          rows: "3",
+          label: {
+            text: "Reason for category"
+          }
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Add category"
+          }) }}
+          {{ govukButton({
+            text: "Reject report",
+            href: "/reports/" + report.id + "/reject",
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+        </form>
+      </fieldset>
+
+    {% elif report.action == "Add information" %}
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        <form method="post" action="/reports/{{report.id}}/addinfo">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        <p class="govuk-body">Add any missing details to this report so it can be categorised.</p>
+
+        {% set NGRinput %}
+        {{ govukInput({
+            id: "addinfoNGR",
+            name: "addinfoNGR",
+            value: data.addinfoNGR,
+            spellcheck: false,
+            classes: "govuk-input govuk-input--width-10"
+        }) }}
+        {% endset -%}
+
+        {{ govukSummaryList({
+            rows: [
+              {
+              key: {
+                  text: "Location description"
+              },
+              value: {
+                  html: report.locationDescription
+              }
+              },
+              {
+              key: {
+                  text: "Grid reference"
+              },
+              value: {
+                  html: NGRinput
+              }
+              }
+              ]
+            }) 
+        }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Add details"
+          }) }}
+          {{ govukButton({
+            text: "Reject report",
+            href: "/reports/" + report.id + "/reject",
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+        </form>
+      </fieldset>
+
+    {% elif report.action == "Manually add to NIRS" %}
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        <form method="post" action="/reports/{{report.id}}/manualadd">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        <p class="govuk-body">Manually add this report to NIRS and enter the NIRS reference.</p>
+
+        {% set NGRinput %}
+        {{ govukInput({
+            id: "manAddNIRSref",
+            name: "manAddNIRSref",
+            value: data.manAddNIRSref,
+            spellcheck: false,
+            classes: "govuk-input govuk-input--width-10"
+        }) }}
+        {% endset -%}
+        {{ govukSummaryList({
+          rows: [
+            {
+            key: {
+                text: "Reason"
+            },
+            value: {
+                html: "Robot unavailable"
+            }
+            },
+            {
+            key: {
+                text: "NIRS reference"
+            },
+            value: {
+                html: NGRinput
+            }
+            }
+          ]
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Confirm copied to NIRS"
+          }) }}
+          {{ govukButton({
+            text: "Reject report",
+            href: "/reports/" + report.id + "/reject",
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+        </form>
+      </fieldset>
+
+    {% elif report.action == "View report" %}
+
+      <h1 class="govuk-heading-xl">View report</h1>
+
+    {% endif %}
+
+  </div>
+</div>
+
+{% include "../_includes/incident-details.html" %}
+
+{% endblock %}

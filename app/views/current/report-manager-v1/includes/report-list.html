@@ -10,7 +10,7 @@
 {# {% for report in data.reports | sort(attribute='time') | reverse %} #}
 {# {% for report in data.reports | sort(attribute='cat') %} #}
 
-{% for report in data.reports %}
+{% for report in data.reportsv1 %}
 
 {% set cattag %}
   {% if report.cat == "1" %}

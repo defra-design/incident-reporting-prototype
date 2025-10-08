@@ -1,0 +1,77 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Reject report" %}
+
+{% set reportUrl = "/reports/" + report.id %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: reportUrl
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        <form method="post">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        {{ govukCheckboxes({
+          id: "rejectcheckboxes",
+          name: "rejectcheckboxes",
+          values: data.rejectcheckboxes,
+          items: [
+            {
+              value: "Not enough information",
+              text: "Not enough information"
+            },
+            {
+              value: "Not in EA's remit",
+              text: "Not in EA's remit"
+            },
+            {
+              value: "Identified source not a regulated activity",
+              text: "Identified source not a regulated activity"
+            },
+            {
+              value: "Local council responsibility",
+              text: "Local council responsibility"
+            }
+          ]
+        }) }}
+
+        {{ govukTextarea({
+          id: "rejecttextarea",
+          name: "rejecttextarea",
+          label: {
+            text: "Reason for rejection"
+          },
+          rows: 3,
+          value: data.rejecttextarea
+        }) }}
+
+        {{ govukButton({
+          text: "Reject report",
+          classes: "govuk-button--warning"
+        }) }}
+
+        <p><a href="{{reportUrl}}">Cancel</a></p>
+
+        </form>
+      </fieldset>
+
+    </div>
+  </div>
+
+  {% include "../../_includes/incident-details.html" %}
+
+{% endblock %}

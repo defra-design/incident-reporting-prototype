@@ -11,7 +11,16 @@ require("./routes/date-and-time")(router);
 require("./routes/media-upload")(router);
 require("./routes/location")(router);
 require("./routes/car")(router);
-require("./routes/report-manager")(router);
+// report manager routes
+require("./routes/reports")(router);
+require("./routes/report--addcat")(router);
+require("./routes/report--addinfo")(router);
+require("./routes/report--checkcat")(router);
+require("./routes/report--manualadd")(router);
+require("./routes/report--reject")(router);
+require("./routes/report--sendtoNIRS")(router);
+
+
 
 // ALL INCIDENTS - one service for all incidents
 
@@ -1231,16 +1240,16 @@ router.post("/agent-view-v4/details-showall", (req, res) => {
 
 
 // shows all requests in console
-router.use((req, res, next) => {
-  const log = {
-    method: req.method,
-    url: req.originalUrl,
-    data: req.session.data
-  }
-  console.log(JSON.stringify(log, null, 2))
+// router.use((req, res, next) => {
+//   const log = {
+//     method: req.method,
+//     url: req.originalUrl,
+//     data: req.session.data
+//   }
+//   console.log(JSON.stringify(log, null, 2))
 
-next()
-})
+// next()
+// })
 
 
 module.exports = router

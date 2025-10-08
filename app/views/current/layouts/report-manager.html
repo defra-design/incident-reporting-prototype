@@ -4,15 +4,25 @@
 
 <header class="govuk-header " role="banner" data-module="govuk-header">
   <div class="govuk-header__container govuk-width-container">
-      <div class="header-container">
-      <a href="/current/report-manager-v1/index" class="govuk-header__link govuk-header__service-name">
+      <div class="space-between">
+      <a href="/reports" class="govuk-header__link govuk-header__service-name">
         Report an environmental problem: report manager
       </a>
       <div class="signin-text">
-        <p class="govuk-body">Your Name &nbsp;<a class="govuk-link govuk-link--inverse">Sign out</a></p>
+        <p class="govuk-body">Peter Parker &nbsp;<a class="govuk-link govuk-link--inverse">Sign out</a></p>
       </div>
     </div>
   </div>
 </header>
 
+{% endblock %}
+
+{% block scripts %}
+
+  {{ super() }}
+  <script>
+    var AppFrontend = {}
+  </script>
+  <script src="/public/javascripts/components/filter-toggle-button.js"></script>
+  
 {% endblock %}

@@ -1,0 +1,30 @@
+.autocomplete__input {
+  background-color: govuk-colour('white');
+}
+
+.app-search-form {
+  background-color: govuk-colour('light-grey');
+  padding: govuk-spacing(3);
+  margin-bottom: govuk-spacing(3);
+
+  form {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .govuk-form-group {
+    flex: 1;
+    margin-bottom: govuk-spacing(2);
+    margin-bottom: 0;
+  }
+
+  .app-search-form__button {
+    margin-bottom: 0;
+    margin-left: govuk-spacing(2);
+    position: relative;
+    top: -2px;
+  }
+
+}
+
+

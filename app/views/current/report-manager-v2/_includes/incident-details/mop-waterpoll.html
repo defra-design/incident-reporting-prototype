@@ -1,0 +1,95 @@
+<h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
+
+{{ govukSummaryList({
+  rows: [
+    {
+    key: {
+        text: "Type of water"
+    },
+    value: {
+        html: report.typeOfWater
+    },
+      actions: {
+        items: [
+          {
+            href: "/reports/" + report.id + "/edit-category",
+            text: "Copy incident details"
+          }
+        ]
+      } if report.action == "Manually add to NIRS"
+    },
+
+    {
+      key: {
+        text: "Name of watercourse"
+      },
+      value: {
+        html: report.nameOfWatercourse
+      }
+    },
+
+    {
+      key: {
+        text: "Substance"
+      },
+      value: {
+        html: report.substance
+      }
+    },
+
+    {
+      key: {
+        text: "Appearance"
+      },
+      value: {
+        html: report.appearance
+      }
+    },
+
+    {
+      key: {
+        text: "Smell"
+      },
+      value: {
+        html: report.smell
+      }
+    },
+
+    {
+      key: {
+        text: "Suspected source"
+      },
+      value: {
+        html: report.suspectedSource
+      }
+    },
+
+    {
+      key: {
+        text: "Size of pollution"
+      },
+      value: {
+        html: report.sizeOfPollution
+      }
+    },
+
+    {
+      key: {
+        text: "Fish or other wildlife affected"
+      },
+      value: {
+        html: report.fishOrWildlife
+      }
+    },
+
+    {
+      key: {
+        text: "Other information"
+      },
+      value: {
+        html: report.otherInfo
+      }
+    } if report.otherInfo
+
+  ]
+}) }}

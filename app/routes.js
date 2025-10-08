@@ -6,6 +6,14 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
+const flash = require('connect-flash')
+router.use(flash())
+
+router.all('*', (req, res, next) => {
+  res.locals.flash = req.flash('success')
+  next()
+})
+
 // Start folder specific routes
 router.use('/iteration-01', require('./views/iteration-01/_routes'));
 router.use('/iteration-02', require('./views/iteration-02/_routes'));
