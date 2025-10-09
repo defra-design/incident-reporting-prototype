@@ -16,10 +16,17 @@
       <h1 class="govuk-heading-l">{{ pageName }}</h1>
       <p>Add any other information you think might help us find the location.</p>
       <p>For example:</p>
+      {% if data.incidentType == "blockage" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>river features such as bridges or weirs</li>
+        <li>local access, such as nearby roads or paths</li>
+      </ul>
+      {% else %}
       <ul class="govuk-list govuk-list--bullet">
         <li>local landmarks</li>
         <li>nearby road names or paths</li>
       </ul>
+      {% endif %}
       <form class="form" action="../location-exit" method="post">
 
         {{ govukTextarea({

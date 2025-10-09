@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/main.html" %}
 
 {% set pageName = "What is at risk from any flooding?" %}
 
@@ -12,7 +12,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="../contact-details" method="post">
+      <form class="form" action="source" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}

@@ -16,7 +16,9 @@
     <ul class="govuk-list govuk-list--bullet">
       <li>nearest town</li>
       <li>local landmarks, such as bridges</li>
+      {% if data.incidentType == "fishing-test" %}
       <li>what side of the river or lake the fishing is taking place on</li>
+      {% endif %}
       <li>local access, such as nearby roads or paths</li>
       <li>what3words or map references, if you have them</li>
     </ul>
