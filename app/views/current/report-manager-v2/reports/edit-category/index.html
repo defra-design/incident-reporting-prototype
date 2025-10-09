@@ -1,0 +1,80 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Change category" %}
+
+{% set reportUrl = "/current/report-manager-v2//reports/" + report.id %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: reportUrl
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        <form method="post">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        {{ govukRadios({
+          name: "editCat[newCat]",
+          value: report.cat or data.editCat.newCat,
+          items: [
+            {
+              value: "Cat 1",
+              html: "<span class='govuk-tag govuk-tag--red'>Cat&nbsp;1</span>"
+            },
+            {
+              value: "Cat 2",
+              html: "<span class='govuk-tag govuk-tag--yellow'>Cat&nbsp;2</span>"
+            },
+            {
+              value: "Cat 3",
+              html: "<span class='govuk-tag govuk-tag--green'>Cat&nbsp;3</span>"
+            },
+            {
+              value: "Cat 4",
+              html: "<span class='govuk-tag govuk-tag--blue'>Cat&nbsp;4</span>"
+            },
+            {
+              value: "No cat",
+              html: "<strong class='govuk-tag no-cat-tag'>No category</strong>"
+            }
+          ]
+        }) }}
+
+        {{ govukTextarea({
+          id: "editCat[newCatReason]",
+          name: "editCat[newCatReason]",
+          value: data.editCat.newCatReason,
+          rows: "3",
+          label: {
+            text: "Reason for category"
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Change category"
+        }) }}
+  
+        <p><a href="{{reportUrl}}">Cancel</a></p>
+
+        </form>
+      </fieldset>
+
+
+    </div>
+  </div>
+
+  {% include "../../_includes/incident-details.html" %}
+
+{% endblock %}

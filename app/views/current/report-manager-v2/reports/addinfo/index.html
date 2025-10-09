@@ -1,0 +1,77 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Confirm details are correct" %}
+
+{% set reportUrl = "/current/report-manager-v2/reports/" + report.id %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: reportUrl
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        {{ govukSummaryList({
+          classes: "govuk-!-margin-bottom-0",
+          rows: [
+            {
+              key: {
+                  text: "Location description"
+              },
+              value: {
+                  html: report.locationDescription
+              }
+            }
+          ]
+        }) }}
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "Grid reference"
+              },
+              value: {
+                html: data.addinfoNGR
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-v2/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            }
+          ]
+        }) }}
+
+        <form method="post" action="/current/report-manager-v2/reports/{{report.id}}/confirmaddinfo">
+          {{ govukButton({
+            text: "Confirm and add details"
+          }) }}
+          <p><a href="{{reportUrl}}">Cancel</a></p>
+        </form>
+      </fieldset>
+
+
+    </div>
+  </div>
+
+  {% include "../../_includes/incident-details.html" %}
+
+{% endblock %}

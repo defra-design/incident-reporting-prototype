@@ -1,0 +1,37 @@
+.rm-filter {
+  border: 1px solid $govuk-border-colour;
+  padding: govuk-spacing(3);
+}
+
+.clickable-card {
+  border: 1px solid $govuk-border-colour;
+  padding: govuk-spacing(3);
+  margin-bottom: govuk-spacing(5);
+  position: relative;
+}
+
+.card-bottom {
+  display: flex;
+	justify-content: space-between;
+}
+
+.clickable-card:active,
+.clickable-card:hover {
+  border: 1px solid govuk-colour("dark-grey")
+}
+
+.clickable-card a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.tag-hide {
+  background-color: white;
+  padding-left: 0;
+  margin-top: .4rem;
+  margin-bottom: .4rem;
+}

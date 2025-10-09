@@ -9,6 +9,8 @@
 @import "components/create.scss";
 @import "components/mobilemap.scss";
 @import "components/report-manager.scss";
+@import "components/search-form.scss";
+@import "components/card.scss";
 
 // based on https://design.homeoffice.gov.uk/components?name=Highlight
 .highlight {
@@ -475,6 +477,8 @@
 // AGENT VIEW STYLES START ///////////////////////////
 //////////////////////////////////////////////////
 
+
+
 .copyable-group {
   border: 2px solid #b1b4b6;
   padding: 8px;
@@ -520,3 +524,31 @@ figure {
 //////////////////////////////////////////////////
 // AGENT VIEW STYLES END /////////////////////////////
 //////////////////////////////////////////////////
+
+
+// Report manager v2 styles
+
+.space-between {
+  display: flex;
+	justify-content: space-between;
+}
+
+.signin-text {
+	padding-top: 1.2rem;
+	display: flex;
+	align-items: center;	
+	p {
+	color: white; 
+	cursor: pointer;
+	}
+}
+
+.no-cat-tag {
+  border: 1px solid $govuk-border-colour;
+  background-color: white;
+}
+
+.tobe-cat {
+	white-space: nowrap;
+	max-width: fit-content;
+}

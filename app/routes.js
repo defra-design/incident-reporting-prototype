@@ -6,6 +6,14 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
+const flash = require('connect-flash')
+router.use(flash())
+
+router.all('*', (req, res, next) => {
+  res.locals.flash = req.flash('success')
+  next()
+})
+
 // Start folder specific routes
 router.use('/iteration-01', require('./views/iteration-01/_routes'));
 router.use('/iteration-02', require('./views/iteration-02/_routes'));
@@ -27,6 +35,15 @@ router.use('/mvp-design', require('./views/mvp-design/_routes'));
 // current sprint, remember to add older sprint when adding a new folder!
 
 router.use('/current', require('./views/current/_routes'));
+
+// Report manager v2 routes
+require("./views/current/routes/report--reports")(router);
+require("./views/current/routes/report--addcat")(router);
+require("./views/current/routes/report--addinfo")(router);
+require("./views/current/routes/report--checkcat")(router);
+require("./views/current/routes/report--manualadd")(router);
+require("./views/current/routes/report--reject")(router);
+require("./views/current/routes/report--sendtoNIRS")(router);
 
 
 
