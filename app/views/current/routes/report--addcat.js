@@ -15,9 +15,10 @@ module.exports = router => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
     report.cat = req.session.data.addCat.newCat
+    report.categoryReason = req.session.data.addCat.newCatReason
 
     report.action = "Send to NIRS"
-    
+
     req.flash('success', 'Category added')
 
     delete req.session.data.addCat.newCat
