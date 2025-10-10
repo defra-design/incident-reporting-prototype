@@ -32,28 +32,29 @@
 
     {
     key: {
+        text: "Category reason"
+    },
+    value: {
+        html: report.categoryReason
+    }
+    } if report.categoryReason and report.action != "Check category" and report.action != "Add category",
+
+    {
+    key: {
         text: "Area"
     },
     value: {
         html: report.area
     }
     } if report.area,
-    
+
     {
     key: {
         text: "Grid reference"
     },
     value: {
         html: report.gridRef
-    },
-    actions: {
-        items: [
-          {
-            href: "#",
-            text: "Copy grid reference"
-          }
-        ]
-      } if report.action == "Manually add to NIRS" 
+    }
     } if report.gridRef,
 
     {
@@ -70,7 +71,7 @@
             text: "Copy address"
           }
         ]
-      } if report.address and report.action == "Manually add to NIRS" 
+      } if report.address and report.action == "Manually add to NIRS"
     } if report.address,
 
     {
@@ -87,7 +88,7 @@
             text: "Copy post code"
           }
         ]
-      } if report.postcode and report.action == "Manually add to NIRS" 
+      } if report.postcode and report.action == "Manually add to NIRS"
     } if report.postcode,
 
     {
@@ -119,7 +120,7 @@
 
     {
       key: {
-        text: "ICS Agent"
+        text: "Report logged by (ICS)"
       },
       value: {
         html: report.ICSagent
