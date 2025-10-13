@@ -29,7 +29,7 @@ module.exports = router => {
     res.redirect(`/current/report-manager-v2/reports/${req.params.reportId}/edit-category/check`)
   })
 
-  // "Change category" button on edit-category
+  // "Change category" button on edit-category/check
   router.get('/current/report-manager-v2/reports/:reportId/edit-category/check', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
@@ -41,6 +41,7 @@ module.exports = router => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
     report.cat = req.session.data.editCat.newCat
+    report.categoryReason = req.session.data.editCat.newCatReason
 
     delete req.session.data.editCat
 
