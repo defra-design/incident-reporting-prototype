@@ -1,13 +1,13 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Confirm details are correct" %}
+{% set pageName = "Check category and update report" %}
 
-{% set reportUrl = "/current/report-manager-v2/reports/" + report.id %}
+{% set reportUrl = "/current/report-manager-v3/reports/" + report.id %}
 
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: reportUrl
+    href: reportUrl + '/edit-category'
   }) }}
 {% endblock %}
 
@@ -25,34 +25,37 @@
         </legend>
 
         {{ govukSummaryList({
-          classes: "govuk-!-margin-bottom-0",
           rows: [
             {
               key: {
-                  text: "Location description"
+                text: "New category"
               },
               value: {
-                  html: report.locationDescription
-              }
-            }
-          ]
-        }) }}
-
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "Grid reference"
-              },
-              value: {
-                html: data.addinfoNGR
+                html: data.editCat.newCat | tagStyle
               },
               actions: {
                 items: [
                   {
-                    href: "/current/report-manager-v2/reports/" + report.id,
+                    href: "/current/report-manager-v3/reports/" + report.id + '/edit-category',
                     text: "Change",
                     visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            },
+            {
+              key: {
+                text: "Reason for category"
+              },
+              value: {
+                html: data.editCat.newCatReason
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-v3/reports/" + report.id + '/edit-category',
+                    text: "Change",
+                    visuallyHiddenText: "category reason"
                   }
                 ]
               }
@@ -60,12 +63,14 @@
           ]
         }) }}
 
-        <form method="post" action="/current/report-manager-v2/reports/{{report.id}}/confirmaddinfo">
+        <form method="post">
           {{ govukButton({
-            text: "Confirm and add details"
+            text: "Change category"
           }) }}
-          <p><a href="{{reportUrl}}">Cancel</a></p>
         </form>
+
+        <p><a href="{{reportUrl}}">Cancel</a></p>
+
       </fieldset>
 
 

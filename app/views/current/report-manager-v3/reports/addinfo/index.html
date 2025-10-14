@@ -1,8 +1,8 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Confirm NIRS reference is correct" %}
+{% set pageName = "Confirm details are correct" %}
 
-{% set reportUrl = "/current/report-manager-v2/reports/" + report.id %}
+{% set reportUrl = "/current/report-manager-v3/reports/" + report.id %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -25,20 +25,34 @@
         </legend>
 
         {{ govukSummaryList({
+          classes: "govuk-!-margin-bottom-0",
           rows: [
             {
               key: {
-                text: "NIRS reference"
+                  text: "Location description"
               },
               value: {
-                html: data.manAddNIRSref
+                  html: report.locationDescription
+              }
+            }
+          ]
+        }) }}
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "Grid reference"
+              },
+              value: {
+                html: data.addinfoNGR
               },
               actions: {
                 items: [
                   {
-                    href: "/current/report-manager-v2/reports/" + report.id,
+                    href: "/current/report-manager-v3/reports/" + report.id,
                     text: "Change",
-                    visuallyHiddenText: "NIRS reference"
+                    visuallyHiddenText: "category"
                   }
                 ]
               }
@@ -46,15 +60,14 @@
           ]
         }) }}
 
-        <form method="post" action="/current/report-manager-v2/reports/{{report.id}}/confirmmanualadd">
+        <form method="post" action="/current/report-manager-v3/reports/{{report.id}}/confirmaddinfo">
           {{ govukButton({
-            text: "Confirm NIRS reference"
+            text: "Confirm and add details"
           }) }}
+          <p><a href="{{reportUrl}}">Cancel</a></p>
         </form>
-
-        <p><a href="{{reportUrl}}">Cancel</a></p>
-
       </fieldset>
+
 
     </div>
   </div>

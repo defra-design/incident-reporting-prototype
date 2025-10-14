@@ -1,8 +1,8 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Check category and update report" %}
+{% set pageName = "Confirm you want to reject this report" %}
 
-{% set reportUrl = "/current/report-manager-v2/reports/" + report.id %}
+{% set reportUrl = "/current/report-manager-v3/reports/" + report.id %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -28,15 +28,15 @@
           rows: [
             {
               key: {
-                text: "New category"
+                text: "Reject reasons"
               },
               value: {
-                html: data.editCat.newCat | tagStyle
+                html: data.rejectcheckboxes
               },
               actions: {
                 items: [
                   {
-                    href: "/current/report-manager-v2/reports/" + report.id + '/edit-category',
+                    href: "/current/report-manager-v3/reports/" + report.id + '/reject',
                     text: "Change",
                     visuallyHiddenText: "category"
                   }
@@ -45,17 +45,17 @@
             },
             {
               key: {
-                text: "Reason for category"
+                text: "Reason for rejection"
               },
               value: {
-                html: data.editCat.newCatReason
+                html: data.rejecttextarea
               },
               actions: {
                 items: [
                   {
-                    href: "/current/report-manager-v2/reports/" + report.id + '/edit-category',
+                    href: "/current/report-manager-v3/reports/" + report.id + '/reject',
                     text: "Change",
-                    visuallyHiddenText: "category reason"
+                    visuallyHiddenText: "category"
                   }
                 ]
               }
@@ -65,14 +65,14 @@
 
         <form method="post">
           {{ govukButton({
-            text: "Change category"
+            text: "Reject report",
+            classes: "govuk-button--warning"
           }) }}
         </form>
 
         <p><a href="{{reportUrl}}">Cancel</a></p>
 
       </fieldset>
-
 
     </div>
   </div>

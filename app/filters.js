@@ -26,6 +26,6 @@ addFilter("tagStyle", (cat) => {
       return '<strong class="govuk-tag no-cat-tag">No category</strong>';
 
     default:
-      return "govuk-tag--grey";
+      return '<strong class="govuk-tag no-cat-tag">No category</strong>';
   }
 });

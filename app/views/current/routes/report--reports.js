@@ -4,7 +4,7 @@ const Pagination = require('../../../helpers/pagination')
 module.exports = router => {
 
   // Get all reports (index)
-  router.get('/current/report-manager-v2/reports', (req, res) => {
+  router.get('/current/report-manager-v3/reports', (req, res) => {
     let reports = req.session.data.reports
 
     // Search for NIRS ref
@@ -83,7 +83,7 @@ module.exports = router => {
     // Sort reports by queueTime
     reports = reports.sort((a, b) => b.queueTime-a.queueTime)
 
-    res.render('/current/report-manager-v2/reports/index', {
+    res.render('/current/report-manager-v3/reports/index', {
       reports,
       pagination,
       filteredReportCount,
@@ -97,20 +97,20 @@ module.exports = router => {
 
 
   // Clear search
-  router.get('/current/report-manager-v2/reports/clear-search-NIRSref', (req, res) => {
+  router.get('/current/report-manager-v3/reports/clear-search-NIRSref', (req, res) => {
     _.set(req, 'session.data.search.NIRSref', '')
-    res.redirect('/current/report-manager-v2/reports')
+    res.redirect('/current/report-manager-v3/reports')
   })
-  // router.get('/current/report-manager-v2/reports/clear-search-ICSagent', (req, res) => {
+  // router.get('/current/report-manager-v3/reports/clear-search-ICSagent', (req, res) => {
   //   _.set(req, 'session.data.search.ICSagent', '')
-  //   res.redirect('/current/report-manager-v2/reports')
+  //   res.redirect('/current/report-manager-v3/reports')
   // })
 
   // Show individual report
-  router.get('/current/report-manager-v2/reports/:reportId', (req, res) => {
+  router.get('/current/report-manager-v3/reports/:reportId', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
-    res.render('/current/report-manager-v2/reports/show', {
+    res.render('/current/report-manager-v3/reports/show', {
       report
     })
   })
