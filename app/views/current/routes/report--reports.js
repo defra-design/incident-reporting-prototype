@@ -74,7 +74,7 @@ module.exports = router => {
     })
     
     // Pagination
-    let pageSize = 25
+    let pageSize = 10
     let pagination = new Pagination(reports, req.query.page, pageSize)
     reports = pagination.getData()
 
