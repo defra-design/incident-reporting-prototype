@@ -106,6 +106,20 @@ module.exports = router => {
   //   res.redirect('/current/report-manager-v3/reports')
   // })
 
+  // Clear filters
+    // Filter
+    // let selectedReportStatusFilters = _.get(req.session.data.filters, 'reportStatus') 
+    // let selectedIncidentTypeFilters = _.get(req.session.data.filters, 'incidentType') 
+    // let selectedAreaFilters = _.get(req.session.data.filters, 'area') 
+    // let selectedCategoryFilters = _.get(req.session.data.filters, 'categories')
+  router.get('/reports/clear-filters', (req, res) => {
+    _.set(req, 'session.data.filters.reportStatus', null)
+    _.set(req, 'session.data.filters.incidentType', null)
+    _.set(req, 'session.data.filters.area', null)
+    _.set(req, 'session.data.filters.categories', null)
+    res.redirect('/current/report-manager-v3/reports')
+  })
+
   // Show individual report
   router.get('/current/report-manager-v3/reports/:reportId', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
