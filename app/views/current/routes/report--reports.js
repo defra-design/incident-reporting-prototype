@@ -27,6 +27,12 @@ module.exports = router => {
     let selectedIncidentTypeFilters = _.get(req.session.data.filters, 'incidentType') 
     let selectedAreaFilters = _.get(req.session.data.filters, 'area') 
     let selectedCategoryFilters = _.get(req.session.data.filters, 'categories')
+    
+    // create filtersSelected variable 
+    let filtersSelected = false
+    if(selectedReportStatusFilters || selectedIncidentTypeFilters || selectedAreaFilters || selectedCategoryFilters) {
+      filtersSelected = true
+    }
 
     // makes "All categories" default on first page load/no filter use
     let noCatSelected = false;
@@ -79,6 +85,8 @@ module.exports = router => {
     reports = pagination.getData()
 
     let filteredReportCount = reports.length
+    console.log(reports.length)
+
 
     // Sort reports by queueTime
     reports = reports.sort((a, b) => b.queueTime-a.queueTime)
@@ -88,7 +96,8 @@ module.exports = router => {
       pagination,
       filteredReportCount,
       noCatSelected,
-      addedToNIRSSelected
+      addedToNIRSSelected,
+      filtersSelected
     })
   })
 
@@ -107,11 +116,6 @@ module.exports = router => {
   // })
 
   // Clear filters
-    // Filter
-    // let selectedReportStatusFilters = _.get(req.session.data.filters, 'reportStatus') 
-    // let selectedIncidentTypeFilters = _.get(req.session.data.filters, 'incidentType') 
-    // let selectedAreaFilters = _.get(req.session.data.filters, 'area') 
-    // let selectedCategoryFilters = _.get(req.session.data.filters, 'categories')
   router.get('/reports/clear-filters', (req, res) => {
     _.set(req, 'session.data.filters.reportStatus', null)
     _.set(req, 'session.data.filters.incidentType', null)
