@@ -1,13 +1,13 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Confirm you want to reject this report" %}
+{% set pageName = "Confirm that you want to send this report to NIRS" %}
 
-{% set reportUrl = "/current/report-manager-v2/reports/" + report.id %}
+{% set reportUrl = "/current/report-manager-v3/reports/" + report.id %}
 
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: reportUrl + '/edit-category'
+    href: reportUrl
   }) }}
 {% endblock %}
 
@@ -28,15 +28,15 @@
           rows: [
             {
               key: {
-                text: "Reject reasons"
+                text: "Name of person to pass to"
               },
               value: {
-                html: data.rejectcheckboxes
+                html: data.passPerson
               },
               actions: {
                 items: [
                   {
-                    href: "/current/report-manager-v2/reports/" + report.id + '/reject',
+                    href: "/current/report-manager-v3/reports/" + report.id,
                     text: "Change",
                     visuallyHiddenText: "category"
                   }
@@ -45,15 +45,32 @@
             },
             {
               key: {
-                text: "Reason for rejection"
+                text: "Phone number"
               },
               value: {
-                html: data.rejecttextarea
+                html: data.passPersonPhone
               },
               actions: {
                 items: [
                   {
-                    href: "/current/report-manager-v2/reports/" + report.id + '/reject',
+                    href: "/current/report-manager-v3/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            },
+            {
+              key: {
+                text: "Passing notes"
+              },
+              value: {
+                html: data.passingNotes
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-v3/reports/" + report.id,
                     text: "Change",
                     visuallyHiddenText: "category"
                   }
@@ -65,8 +82,7 @@
 
         <form method="post">
           {{ govukButton({
-            text: "Reject report",
-            classes: "govuk-button--warning"
+            text: "Send to NIRS"
           }) }}
         </form>
 

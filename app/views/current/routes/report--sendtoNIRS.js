@@ -1,19 +1,19 @@
 module.exports = router => {
 
   // "Send to NIRS" button
-  router.get('/current/report-manager-v2/reports/:reportId/sendtoNIRS', (req, res) => {
+  router.get('/current/report-manager-v3/reports/:reportId/sendtoNIRS', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
-    res.render('/current/report-manager-v2/reports/sendtoNIRS/index', {
+    res.render('/current/report-manager-v3/reports/sendtoNIRS/index', {
       report
     })
   })
-  router.post('/current/report-manager-v2/reports/:reportId', (req, res) => {
-    res.redirect(`/current/report-manager-v2/reports/${req.params.reportId}/sendtoNIRS`)
+  router.post('/current/report-manager-v3/reports/:reportId', (req, res) => {
+    res.redirect(`/current/report-manager-v3/reports/${req.params.reportId}/sendtoNIRS`)
   })
 
   // "Send to NIRS" button confirm 
-  router.post('/current/report-manager-v2/reports/:reportId/sendtoNIRS', (req, res) => {
+  router.post('/current/report-manager-v3/reports/:reportId/sendtoNIRS', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
     report.action = 'View report'
@@ -25,19 +25,19 @@ module.exports = router => {
     delete req.session.data.passPerson
     delete req.session.data.passPersonPhone
 
-    res.redirect(`/current/report-manager-v2/reports/${report.id}`)
+    res.redirect(`/current/report-manager-v3/reports/${report.id}`)
   })
 
   // "Send to NIRS and close" button 
-  router.get('/current/report-manager-v2/reports/:reportId/sendtoNIRS/close', (req, res) => {
+  router.get('/current/report-manager-v3/reports/:reportId/sendtoNIRS/close', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
-    res.render('/current/report-manager-v2/reports/sendtoNIRS/close', {
+    res.render('/current/report-manager-v3/reports/sendtoNIRS/close', {
       report
     })
 
   })
-  router.post('/current/report-manager-v2/reports/:reportId/sendtoNIRS/close', (req, res) => {
+  router.post('/current/report-manager-v3/reports/:reportId/sendtoNIRS/close', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
     report.action = 'View report'
@@ -45,7 +45,7 @@ module.exports = router => {
 
     req.flash('success', 'Report sent to NIRS and closed')
 
-    res.redirect(`/current/report-manager-v2/reports/${report.id}`)
+    res.redirect(`/current/report-manager-v3/reports/${report.id}`)
   })
 
 }

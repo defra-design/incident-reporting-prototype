@@ -1,17 +1,17 @@
 module.exports = router => {
 
   // "Confirm copied to NIRS" button
-  router.post('/current/report-manager-v2/reports/:reportId/manualadd', (req, res) => {
+  router.post('/current/report-manager-v3/reports/:reportId/manualadd', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
-    res.render('/current/report-manager-v2/reports/manualadd/index', {
+    res.render('/current/report-manager-v3/reports/manualadd/index', {
       report
     })
 
   })
 
   // "Confirm NIRS reference" button
-  router.post('/current/report-manager-v2/reports/:reportId/confirmmanualadd', (req, res) => {
+  router.post('/current/report-manager-v3/reports/:reportId/confirmmanualadd', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
     report.action = 'View report'
@@ -21,7 +21,7 @@ module.exports = router => {
 
     delete req.session.data.manAddNIRSref
 
-    res.redirect(`/current/report-manager-v2/reports/${report.id}`)
+    res.redirect(`/current/report-manager-v3/reports/${report.id}`)
   })
 
 }

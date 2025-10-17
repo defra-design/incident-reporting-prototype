@@ -36,7 +36,7 @@ router.use('/mvp-design', require('./views/mvp-design/_routes'));
 
 router.use('/current', require('./views/current/_routes'));
 
-// Report manager v2 routes
+// Report manager v3 routes
 require("./views/current/routes/report--reports")(router);
 require("./views/current/routes/report--addcat")(router);
 require("./views/current/routes/report--addinfo")(router);

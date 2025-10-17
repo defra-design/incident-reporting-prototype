@@ -1,27 +1,27 @@
 module.exports = router => {
 
   // "Reject report" button
-  router.get('/current/report-manager-v2/reports/:reportId/reject', (req, res) => {
+  router.get('/current/report-manager-v3/reports/:reportId/reject', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
-    res.render('/current/report-manager-v2/reports/reject/index', {
+    res.render('/current/report-manager-v3/reports/reject/index', {
       report
     })
   })
-  router.post('/current/report-manager-v2/reports/:reportId/reject', (req, res) => {
-    res.redirect(`/current/report-manager-v2/reports/${req.params.reportId}/reject/check`)
+  router.post('/current/report-manager-v3/reports/:reportId/reject', (req, res) => {
+    res.redirect(`/current/report-manager-v3/reports/${req.params.reportId}/reject/check`)
   })
 
 
   // "Reject report" button confirm
-  router.get('/current/report-manager-v2/reports/:reportId/reject/check', (req, res) => {
+  router.get('/current/report-manager-v3/reports/:reportId/reject/check', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
-    res.render('/current/report-manager-v2/reports/reject/check', {
+    res.render('/current/report-manager-v3/reports/reject/check', {
       report
     })
   })
-  router.post('/current/report-manager-v2/reports/:reportId/reject/check', (req, res) => {
+  router.post('/current/report-manager-v3/reports/:reportId/reject/check', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
     report.action = 'View report'
@@ -32,7 +32,7 @@ module.exports = router => {
 
     req.flash('success', 'Report rejected')
 
-    res.redirect(`/current/report-manager-v2/reports/${req.params.reportId}`)
+    res.redirect(`/current/report-manager-v3/reports/${req.params.reportId}`)
 
   })
 

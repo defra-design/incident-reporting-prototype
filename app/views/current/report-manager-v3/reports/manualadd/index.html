@@ -1,0 +1,64 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Confirm NIRS reference is correct" %}
+
+{% set reportUrl = "/current/report-manager-v3/reports/" + report.id %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: reportUrl
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "NIRS reference"
+              },
+              value: {
+                html: data.manAddNIRSref
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-v3/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "NIRS reference"
+                  }
+                ]
+              }
+            }
+          ]
+        }) }}
+
+        <form method="post" action="/current/report-manager-v3/reports/{{report.id}}/confirmmanualadd">
+          {{ govukButton({
+            text: "Confirm NIRS reference"
+          }) }}
+        </form>
+
+        <p><a href="{{reportUrl}}">Cancel</a></p>
+
+      </fieldset>
+
+    </div>
+  </div>
+
+  {% include "../../_includes/incident-details.html" %}
+
+{% endblock %}
