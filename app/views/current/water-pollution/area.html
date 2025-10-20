@@ -19,7 +19,7 @@
     <div class="govuk-grid-column-two-thirds">
       <div class="govuk-form-group">
         <h1 class="govuk-label-wrapper">
-          <label class="govuk-label govuk-label--l" for="location">
+          <label class="govuk-label govuk-label--l" for="pollution-area">
             How large an area does the pollution cover?
           </label>
         </h1>
@@ -27,7 +27,7 @@
           Estimate as best you can - we will check the exact size if needed
         </div>
       </div>
-      <form class="form" action="when" method="post">
+      <form class="form" action="substance" method="post">
         {{ govukRadios({
         name: "pollution-area",
         items: [

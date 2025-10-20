@@ -1,0 +1,70 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  Does the pollution spread more than 10 metres along the river – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report water pollution",
+    serviceUrl: "/current/index-waterquality"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../large-or-small-response" method="post">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="location">
+          {% if data.watertype == "sea" or data.watertype == "lake" %}
+            Is there more than 100 square metres of pollution?
+          {% else %}
+            Is there more than 10 metres of pollution?
+          {% endif %}
+          </label>
+        </h1>
+        <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-6" data-module="govuk-details">
+          <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">
+              Help with estimating size
+            </span>
+          </summary>
+          <div class="govuk-details__text">
+            <p class="govuk-body govuk-caption-m">10 metres is about the length of a double-decker bus.</p>
+            <img src="/public/images/bus.svg" class="govuk-!-margin-top-2 govuk-!-margin-bottom-4" alt="A double-decker bus" width="40%">
+            <p class="govuk-body govuk-caption-m">Base your answer only on the pollution you've actually seen.</p>
+            <p class="govuk-body govuk-caption-m">If the pollution is in a single patch, estimate from where it starts to where it ends.</p>
+            <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the distance between the 2 farthest apart patches.</p>
+          </div>
+        </details>
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+        {{ govukRadios({
+          name: "pollution-size",
+          items: [
+          {
+            value: "Yes",
+            text: "Yes"
+          },
+          {
+            value: "No",
+            text: "No, it's smaller than that"
+          }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

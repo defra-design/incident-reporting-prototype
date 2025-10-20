@@ -23,10 +23,10 @@
           </label>
         </h1>
         <div id="size-hint" class="govuk-hint">
-          Estimate as best you can - we will check the exact length if needed
+          Estimate as best you can based on what you've seen - we'll check the whole length if needed
         </div>
       </div>
-      <form class="form" action="when" method="post">
+      <form class="form" action="substance" method="post">
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -35,28 +35,17 @@
           name: "pollution-length",
           items: [
           {
-            value: "less-than-100",
-            text: "10 to 100 metres"
-          },
-          {
             value: "100m",
-            text: "100 to 500 metres"
-          },
-          {
-            value: "500m",
-            text: "500 metres to a kilometre"
+            text: "Up to 100 metres"
           },
           {
             value: "1km",
-            text: "Over a kilometre"
+            text: "Up to a kilometre"
           },
-            {
-              divider: "or"
-            },
-            {
-              value: "dunno",
-              text: "You do not know"
-            }
+          {
+            value: "Over-1km",
+            text: "More than a kilometre"
+          },
           ]
         }) }}
           {{ govukButton({
