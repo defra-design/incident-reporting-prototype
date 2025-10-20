@@ -32,7 +32,7 @@ router.post('/date-and-time-next', function (req, res) {
         }
         else if (incidentype == "water-pollution")
           {
-          res.redirect("water-pollution/substance")
+          res.redirect("water-pollution/large-or-small")
         }
         else if (incidentype == "blockage")
           {
