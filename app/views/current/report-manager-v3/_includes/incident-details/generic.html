@@ -28,7 +28,7 @@
           }
         ]
       } if report.categoryReason and report.reportStatus == "queued"
-    } if report.action == "Add information" or report.action == "Manually add to NIRS" or report.action == "Send to NIRS" or report.action == "View report",
+    } if report.categoryReason != "Incident type does not need categorisation",
 
     {
     key: {
