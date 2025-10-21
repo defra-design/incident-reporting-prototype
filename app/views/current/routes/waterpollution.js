@@ -2,7 +2,7 @@ module.exports = (router) => {
 
     router.post('/large-or-small-response', function (req, res) {
         var size = req.session.data['pollution-size']
-        var water = req.session.data['pollution-watertype']
+        var water = req.session.data['watertype']
 
         if ((water.includes("sea") || water.includes("lake")) && size == 'Yes'){
             res.redirect('water-pollution/area')
