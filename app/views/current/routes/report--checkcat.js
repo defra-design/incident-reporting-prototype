@@ -8,7 +8,7 @@ module.exports = router => {
 
     report.action = 'Send to NIRS'
 
-    req.flash('success', 'Category confirmed')
+    req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Category confirmed</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/report-manager-v3/reports" class="govuk-link--no-visited-state">Back to list of reports</a></p>')
 
     res.redirect(`/current/report-manager-v3/reports/${report.id}`)
 
@@ -47,7 +47,7 @@ module.exports = router => {
 
     report.action = 'Send to NIRS'
 
-    req.flash('success', 'Category changed')
+    req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Category changed</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/report-manager-v3/reports" class="govuk-link--no-visited-state">Back to list of reports</a></p>')
 
     res.redirect(`/current/report-manager-v3/reports/${req.params.reportId}`)
 
