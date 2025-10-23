@@ -19,7 +19,7 @@ module.exports = router => {
 
     report.action = "Send to NIRS"
 
-    req.flash('success', 'Category added')
+    req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Category added</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/report-manager-v3/reports" class="govuk-link--no-visited-state">Back to list of reports</a></p>')
 
     delete req.session.data.addCat.newCat
     delete req.session.data.addCat.newCatReason

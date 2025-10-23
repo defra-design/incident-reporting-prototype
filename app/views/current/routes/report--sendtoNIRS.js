@@ -19,7 +19,7 @@ module.exports = router => {
     report.action = 'View report'
     report.reportStatus = 'added'
 
-    req.flash('success', 'Report sent to NIRS')
+    req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent to NIRS</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/report-manager-v3/reports" class="govuk-link--no-visited-state">Back to list of reports</a></p>')
 
     delete req.session.data.passingNotes
     delete req.session.data.passPerson
@@ -43,7 +43,7 @@ module.exports = router => {
     report.action = 'View report'
     report.reportStatus = 'added'
 
-    req.flash('success', 'Report sent to NIRS and closed')
+    req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent to NIRS and closed</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/report-manager-v3/reports" class="govuk-link--no-visited-state">Back to list of reports</a></p>')
 
     res.redirect(`/current/report-manager-v3/reports/${report.id}`)
   })

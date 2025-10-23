@@ -30,7 +30,7 @@ module.exports = router => {
     delete req.session.data.rejecttextarea
     delete req.session.data.rejectcheckboxes
 
-    req.flash('success', 'Report rejected')
+    req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report rejected</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/report-manager-v3/reports" class="govuk-link--no-visited-state">Back to list of reports</a></p>')
 
     res.redirect(`/current/report-manager-v3/reports/${req.params.reportId}`)
 
