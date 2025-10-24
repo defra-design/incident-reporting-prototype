@@ -93,6 +93,42 @@
 
     {
       key: {
+        text: "SSSI"
+      },
+      value: {
+        html: report.SSSI
+      }
+    } if report.SSSI,
+
+    {
+      key: {
+        text: "COMAH"
+      },
+      value: {
+        html: report.COMAH
+      }
+    } if report.COMAH,
+
+    {
+      key: {
+        text: "SPZ"
+      },
+      value: {
+        html: report.SPZ
+      }
+    } if report.SPZ,
+
+    {
+      key: {
+        text: "Bathing water"
+      },
+      value: {
+        html: report.Bathing
+      }
+    } if report.Bathing,
+
+    {
+      key: {
         text: "Date observed"
       },
       value: {
@@ -108,6 +144,15 @@
         text: report.dateReported or "3 October 2025, 5:59pm"
       }
     },
+
+    {
+      key: {
+        text: "Similar reports (within 2km, last 24 hours)"
+      },
+      value: {
+        html: report.Similar
+      }
+    } if report.Similar,
 
     {
       key: {
