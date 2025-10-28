@@ -22,7 +22,7 @@
           {% if data.watertype == "sea" or data.watertype == "lake" %}
             Have you seen more than 100 square metres of pollution?
           {% else %}
-            How much pollution have you seen?
+            Have you seen the pollution over more than 10 metres of the {{data.watertype}}?
           {% endif %}
           </label>
         </h1>
@@ -49,11 +49,11 @@
           items: [
           {
             value: "Yes",
-            text: "More than 10 metres"
+            text: "Yes"
           },
           {
             value: "No",
-            text: "10 metres or less"
+            text: "No, it's smaller than that"
           }
           ]
         }) }}

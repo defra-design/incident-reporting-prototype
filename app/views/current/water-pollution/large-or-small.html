@@ -22,7 +22,7 @@
           {% if data.watertype == "sea" or data.watertype == "lake" %}
             Have you seen more than 100 square metres of pollution?
           {% else %}
-            Have you seen the pollution over more than 10 metres of the {{data.watertype}}?
+            How much pollution have you seen?
           {% endif %}
           </label>
         </h1>
@@ -33,31 +33,52 @@
             </span>
           </summary>
           <div class="govuk-details__text">
-            <p class="govuk-body govuk-caption-m">10 metres is about the length of a double-decker bus.</p>
-            <img src="/public/images/bus.svg" class="govuk-!-margin-top-2 govuk-!-margin-bottom-4" alt="A double-decker bus" width="40%">
-            <p class="govuk-body govuk-caption-m">Base your answer only on the pollution you've actually seen.</p>
-            <p class="govuk-body govuk-caption-m">If the pollution is in a single patch, estimate from where it starts to where it ends.</p>
-            <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the distance between the 2 farthest apart patches.</p>
+            {% if data.watertype == "sea" or data.watertype == "lake" %}
+              <p class="govuk-body govuk-caption-m">100 square metres is about the same area taken up by 3 double-decker buses parked side by side.</p>
+              <img src="/public/images/3-buses.svg" alt="3 double-decker buses" width="55%" class="govuk-!-margin-bottom-4">
+              <p class="govuk-body govuk-caption-m">Base your answer only on the pollution you've actually seen.</p>
+              <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the area of water that would include all the pollution you've seen, including gaps between patches.</p>
+            {% else %}
+              <p class="govuk-body govuk-caption-m">10 metres is about the length of a double-decker bus.</p>
+              <img src="/public/images/bus.svg" class="govuk-!-margin-top-2 govuk-!-margin-bottom-4" alt="A double-decker bus" width="40%">
+              <p class="govuk-body govuk-caption-m">Base your answer only on the pollution you've actually seen.</p>
+              <p class="govuk-body govuk-caption-m">If the pollution is in a single patch, estimate from where it starts to where it ends.</p>
+              <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the distance between the 2 farthest apart patches.</p>
+            {% endif %}
           </div>
         </details>
 
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
-
-        {{ govukRadios({
-          name: "pollution-size",
-          items: [
-          {
-            value: "Yes",
-            text: "Yes"
-          },
-          {
-            value: "No",
-            text: "No, it's smaller than that"
-          }
-          ]
-        }) }}
-
+            {% if data.watertype == "sea" or data.watertype == "lake" %}
+            {{ govukRadios({
+              name: "pollution-size",
+              items: [
+              {
+                value: "Yes",
+                text: "More than 100 square metres"
+              },
+              {
+                value: "No",
+                text: "Less than 100 square metres"
+              }
+              ]
+            }) }}
+            {% else %}
+            {{ govukRadios({
+              name: "pollution-size",
+              items: [
+              {
+                value: "Yes",
+                text: "More than 10 metres"
+              },
+              {
+                value: "No",
+                text: "Less than 10 metres"
+              }
+              ]
+            }) }}
+            {% endif %}
           {{ govukButton({
             text: "Continue"
           }) }}
