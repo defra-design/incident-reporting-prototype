@@ -20,9 +20,9 @@
         <h1 class="govuk-label-wrapper">
           <label class="govuk-label govuk-label--l" for="location">
           {% if data.watertype == "sea" or data.watertype == "lake" %}
-            Is there more than 100 square metres of pollution?
+            Have you seen more than 100 square metres of pollution?
           {% else %}
-            Is there more than 10 metres of the pollution?
+            Have you seen the pollution over more than 10 metres of the {{data.watertype}}?
           {% endif %}
           </label>
         </h1>
