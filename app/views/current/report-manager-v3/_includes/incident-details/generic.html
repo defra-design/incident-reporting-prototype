@@ -10,7 +10,7 @@
       value: {
         text: report.NIRSref
       }
-    } if report.reportStatus == "added",
+    } if report.reportStatus == "added" or report.action == "Complete report in NIRS",
 
     {
       key: {
@@ -28,7 +28,7 @@
           }
         ]
       } if report.categoryReason and report.reportStatus == "queued" and report.action != "Check category" and report.action != "Add category"
-    } if report.categoryReason != "Incident type does not need categorisation" and report.action != "Check category" and report.action != "Add category",
+    } if report.categoryReason != "Incident type does not need categorisation" and report.action != "Check category" and report.action != "Add category" and report.action != "Complete report in NIRS",
 
     {
     key: {
