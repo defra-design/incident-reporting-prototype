@@ -44,6 +44,7 @@ require("./views/current/routes/report--checkcat")(router);
 require("./views/current/routes/report--manualadd")(router);
 require("./views/current/routes/report--reject")(router);
 require("./views/current/routes/report--sendtoNIRS")(router);
+require("./views/current/routes/report--completeInNIRS")(router);
 
 
 

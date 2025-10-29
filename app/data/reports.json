@@ -217,7 +217,7 @@
   {
     "id": "9",
     "incidentType": "Blockage in a watercourse",
-    "action": "Send to NIRS",
+    "action": "Complete report in NIRS",
     "reportStatus": "queued",
     "area": "Greater Manchester, Merseyside and Cheshire",
     "gridRef": "SJ 89012 90276",

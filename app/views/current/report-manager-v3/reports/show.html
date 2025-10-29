@@ -311,6 +311,28 @@
         </form>
       </fieldset>
 
+    {% elif report.action == "Complete report in NIRS" %}
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        <form method="post" action="/current/report-manager-v3/reports/{{report.id}}/completeInNIRS">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        <p class="govuk-body">[Tom to add content]</p>
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Confirm completed"
+          }) }}
+        </div>
+
+        </form>
+      </fieldset>
+
     {% elif report.action == "View report" %}
 
       <h1 class="govuk-heading-xl">View report</h1>
