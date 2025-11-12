@@ -1,0 +1,274 @@
+{% extends "../../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Check and submit report" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{{ data | log }}
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+
+<h1 class="govuk-heading-l govuk-!-padding-top-4">{{pageName}}</h1>
+
+  {% set incidenttypeHtml %}
+  <div>
+    <span class="govuk-caption-m">Incident type</span>
+    <h1 class="govuk-heading-m govuk-!-margin-bottom-0">Water pollution, including sewage</h1>
+  </div>
+  {% endset %}
+
+  {% set changeLinkHtml %}
+   
+     <p class="govuk-body govuk-!-margin-bottom-0"><a href="#" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+
+  {% endset %}
+
+  {# -------------------- INCIDENT DESCRIPTION -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-3",
+      title: {
+        html: incidenttypeHtml
+      },
+      actions: {
+        items: [
+          {
+            html: changeLinkHtml,
+            visuallyHiddenText: "reporter details"
+          }
+        ]
+      }
+    },
+    rows: [
+      {
+        key: {
+          text: "Incident description"
+        },
+        value: {
+          html: "Southern Water reporting an issue at Aylesford WTW. There is a discharge where flow is 9.5 - 10 when the flow should be 11. Someone is on site trying to increase the flow.
+          It is currently ongoing.
+          Caller thinks site would be spilling anyway and the flow is only 1m per second over the limit.
+          The attendance from EA staff is not required
+          Further advice is not required." | nl2br
+        }
+      },
+      {
+        key: {
+          text: "Date and time of email report"
+        },
+        value: {
+          html: 'Today at ' + data['create-notified-today-time']
+        }
+      } if (data['create-method-notified'] == "Email today"),
+      {
+        key: {
+          text: "Date and time of email report"
+        },
+        value: {
+          html: (data['create-notified-date-day'] + " " + (data['create-notified-date-month'] | monthName) + " " + data['create-notified-date-year'] + " at " + data['create-notified-before-today-time'])
+        }
+      } if (data['create-method-notified'] == "Email before today")
+
+    ]
+  }) }}
+
+  {# -------------------- REPORTER -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-3",
+      title: {
+        text: "Reporter"
+      },
+      actions: {
+        items: [
+          {
+            href: "reporter",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="reporter" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            visuallyHiddenText: "reporter details"
+          }
+        ]
+      }
+    },
+    rows: [
+
+      {
+        key: {
+          text: "Type of reporter"
+        },
+        value: {
+          text: "Water company"
+        }
+      },
+
+      {
+        key: {
+          text: "Water company name"
+        },
+        value: {
+          text: "Southern Water Services Ltd"
+        }
+      },
+
+      {
+        key: {
+          text: "First name"
+        },
+        value: {
+          text: "Sam"
+        }
+      },
+
+      {
+        key: {
+          text: "Last name"
+        },
+        value: {
+          text: "Gamgee"
+        }
+      },
+
+      {
+        key: {
+          text: "Phone number"
+        },
+        value: {
+          text: "0728766326"
+        }
+      },
+     
+      {
+        key: {
+          text: "Email"
+        },
+        value: {
+          text: "faithful.hobbit@email.com"
+        }
+      },
+
+      {
+        key: {
+          text: "Photos"
+        },
+        value: {
+          text: "No"
+        }
+      }
+    ]
+  }) }}
+
+    {# -------------------- LOCATION -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-3",
+      title: {
+        text: "Location of incident"
+      },
+      actions: {
+        items: [
+          {
+            href: "location",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            visuallyHiddenText: "reporter details"
+          }
+        ]
+      }
+    },
+    rows: [
+      {
+        key: {
+          text: "National grid reference"
+        },
+        value: {
+          text: "TQ 71656 59333"
+        }
+      } if data["create-location-choice"] == "gridref",
+
+      {
+        key: {
+          text: "Location description"
+        },
+        value: {
+          text: data["create-location-description"]
+        }
+      } if ((data["create-location-choice"] == "gridref") and (data["create-location-description"])),
+
+      {
+        key: {
+          text: "Address"
+        },
+        value: {
+           html: '<p class="govuk-body">52, Ash Street<br>Stockport<br>SK3 9ES</p>'
+        }
+      } if data["create-location-choice"] == "address"
+
+    ]
+  }) }}
+
+  {# -------------------- DATE OBSERVED -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-6",
+      title: {
+        text: "Date of incident"
+      },
+      actions: {
+        items: [
+          {
+            href: "date",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="date" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            visuallyHiddenText: "date observed"
+          }
+        ]
+      }
+    },
+    rows: [
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        text: "Today"
+      }
+    },
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: "15:12"
+      }
+    }
+
+    ]
+  }) }}
+
+  <div class="govuk-button-group">
+    {{ govukButton({
+      text: "Send report",
+      href: "spinner"
+    }) }}
+    {{ govukButton({
+      text: "Cancel report",
+      href: "cancelreport",
+      classes: "govuk-button--secondary govuk-!-margin-right-5"
+    }) }}
+  </div>
+
+</div>
+</div>
+
+{% endblock %}
