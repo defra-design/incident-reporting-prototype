@@ -1,6 +1,19 @@
 {% extends "../layouts/main.html" %}
 
-{% set pageName="How do you want to tell us where the problem is?" %}
+{% if (data['incidentType']=='regulated') %}
+  {% set pageName = "How do you want to tell us where you're experiencing the problem?" %}
+{% elseif (data['incidentType']=='smell') %}
+  {% set pageName = "How do you want to tell us where you're experiencing the smell?" %}
+{% elseif (data['incidentType']=='water-pollution') %}
+  {% set pageName = "How do you want to tell us where the pollution is?" %}
+{% elseif (data['incidentType']=='blockage') %}
+    {% set pageName = "How do you want to tell us where the blockage is?" %}
+{% else %}
+  {% set pageName="How do you want to tell us where the problem is?" %}
+{% endif %}
+
+
+
 
 {% block pageTitle %}
   {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
