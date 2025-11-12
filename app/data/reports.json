@@ -44,7 +44,7 @@
     "ICSagent": "",
     "source": "Jameson Road Landfill",
     "smellDescription": "Rubbish or refuse",
-    "smellStrength": "Distinct - can smell when breathing normally",
+    "smellStrength": "Distinct",
     "noticeInsideBuilding": "Yes",
     "noticeOnClothing": "Yes",
     "effectOnReporter": "Closed windows and doors<br>Could not use parts of home or garden",
@@ -52,7 +52,8 @@
     "medicalHelp": "Yes",
     "intensityScore": "5",
     "otherInfo": "Yesterday and today the smell has been so bad that we can all smell it inside the building, too. It is unbearable and it makes you not want to be outside and having to run between buildings when going to eat.",
-    "recurrence": "Occasional"
+    "recurrence": "Occasional",
+    "ongoing": "No"
   },
   {
     "id": "3",
@@ -104,7 +105,7 @@
     "ICSagent": "",
     "source": "Walleys Quarry landfill<br>Newcastle-under-lyme<br>ST5 6SB",
     "smellDescription": "Rubbish or refuse",
-    "smellStrength": "Distinct - can smell when breathing normally",
+    "smellStrength": "Distinct",
     "noticeInsideBuilding": "Yes",
     "noticeOnClothing": "No",
     "effectOnReporter": "Closed windows and doors<br>Could not use parts of home or garden<br>Cancelled event or activity: Could not attend son's football game",
@@ -282,7 +283,7 @@
     "ICSagent": "",
     "source": "Jameson Road Landfill",
     "smellDescription": "Rubbish or refuse",
-    "smellStrength": "Distinct - can smell when breathing normally",
+    "smellStrength": "Very strong",
     "noticeInsideBuilding": "Yes",
     "noticeOnClothing": "Yes",
     "effectOnReporter": "Closed windows and doors<br>Could not use parts of home or garden",
@@ -342,14 +343,15 @@
     "ICSagent": "",
     "source": "Walleys Quarry landfill<br>Newcastle-under-lyme<br>ST5 6SB",
     "smellDescription": "Rubbish or refuse",
-    "smellStrength": "Distinct - can smell when breathing normally",
+    "smellStrength": "Strong",
     "noticeInsideBuilding": "Yes",
     "noticeOnClothing": "No",
     "effectOnReporter": "Closed windows and doors<br>Could not use parts of home or garden<br>Cancelled event or activity: Could not attend son's football game",
     "effectOnHealth": "Nausea",
     "medicalHelp": "No",
     "intensityScore": "4",
-    "recurrence": "Occasional"
+    "recurrence": "Often",
+    "ongoing": "Yes"
   },
   {
     "id": "14",

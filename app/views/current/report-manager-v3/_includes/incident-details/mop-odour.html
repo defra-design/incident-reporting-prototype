@@ -30,12 +30,30 @@
 
     {
       key: {
+        text: "Frequency of smell"
+      },
+      value: {
+        html: report.recurrence
+      }
+    } if report.recurrence,
+
+    {
+      key: {
         text: "Smell strength"
       },
       value: {
         html: report.smellStrength
       }
     } if report.smellStrength,
+
+    {
+      key: {
+        text: "Intensity score (1 to 6)"
+      },
+      value: {
+        html: report.intensityScore
+      }
+    } if report.intensityScore,
 
     {
       key: {
@@ -84,21 +102,12 @@
 
     {
       key: {
-        text: "Intensity score (1 to 6)"
+        text: "Smell present at time of reporting"
       },
       value: {
-        html: report.intensityScore
+        html: report.ongoing
       }
-    } if report.intensityScore,
-
-    {
-      key: {
-        text: "Recurrence"
-      },
-      value: {
-        html: report.recurrence
-      }
-    } if report.recurrence,
+    } if report.ongoing,
 
     {
       key: {
