@@ -94,8 +94,8 @@
       actions: {
         items: [
           {
-            href: "reporter",
-            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="reporter" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            href: "#",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="#" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
             visuallyHiddenText: "reporter details"
           }
         ]
@@ -178,8 +178,8 @@
       actions: {
         items: [
           {
-            href: "location",
-            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            href: "#",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="#" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
             visuallyHiddenText: "reporter details"
           }
         ]
@@ -193,25 +193,7 @@
         value: {
           text: "TQ 71656 59333"
         }
-      } if data["create-location-choice"] == "gridref",
-
-      {
-        key: {
-          text: "Location description"
-        },
-        value: {
-          text: data["create-location-description"]
-        }
-      } if ((data["create-location-choice"] == "gridref") and (data["create-location-description"])),
-
-      {
-        key: {
-          text: "Address"
-        },
-        value: {
-           html: '<p class="govuk-body">52, Ash Street<br>Stockport<br>SK3 9ES</p>'
-        }
-      } if data["create-location-choice"] == "address"
+      }
 
     ]
   }) }}
@@ -226,8 +208,8 @@
       actions: {
         items: [
           {
-            href: "date",
-            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="date" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            href: "#",
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="#" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
             visuallyHiddenText: "date observed"
           }
         ]
@@ -263,7 +245,7 @@
     }) }}
     {{ govukButton({
       text: "Cancel report",
-      href: "cancelreport",
+      href: "#",
       classes: "govuk-button--secondary govuk-!-margin-right-5"
     }) }}
   </div>
@@ -272,3 +254,7 @@
 </div>
 
 {% endblock %}
+
+
+
+
