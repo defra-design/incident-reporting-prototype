@@ -5,12 +5,15 @@
 
     {% if report.reportSource == "mop" and report.incidentType == "Water pollution" %}
     {% include "../_includes/incident-details/mop-waterpoll.html" %}
-    
+
     {% elif report.reportSource == "mop" and report.incidentType == "Odour" %}
     {% include "../_includes/incident-details/mop-odour.html" %}
 
     {% elif report.reportSource == "mop" and report.incidentType == "Illegal fishing" %}
     {% include "../_includes/incident-details/mop-illfish.html" %}
+
+    {% elif report.reportSource == "mop" and report.incidentType == "Blockage in a watercourse" %}
+    {% include "../_includes/incident-details/mop-blockage.html" %}
 
     {% elif report.reportSource == "car" %}
     {% include "../_includes/incident-details/car.html" %}
