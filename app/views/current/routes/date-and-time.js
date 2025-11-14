@@ -36,7 +36,7 @@ router.post('/date-and-time-next', function (req, res) {
         }
         else if (incidentype == "blockage")
           {
-          res.redirect("blockage/past")
+          res.redirect("blockage/history")
         }
         else if (incidentype == "other")
           {
@@ -74,7 +74,7 @@ router.post('/time-next', function (req, res) {
         }
         else if (incidentype == "blockage")
           {
-          res.redirect("blockage/past")
+          res.redirect("blockage/history")
         }
         else if (incidentype == "other")
           {
