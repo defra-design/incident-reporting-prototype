@@ -32,7 +32,7 @@ module.exports = (router) => {
 
   router.post('/regulated-source-details-answer', function (req, res) {
 
-    var response = req.session.data['source-details']
+    var response = req.session.data['regulated-source-details']
 
     if (response == 'no'){
       res.redirect('outcomes/call-us')
