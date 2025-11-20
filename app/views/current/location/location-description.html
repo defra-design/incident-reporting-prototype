@@ -11,16 +11,16 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <h1 class="govuk-heading-l">{{ pageName }}</h1>
-    <p>Include any information that will help us find the location.</p>
-    <p>For example:</p>
+    <p>Include as detailed a description of the location as you can.</p>
+    <p>You could include:</p>
     <ul class="govuk-list govuk-list--bullet">
-      <li>nearest town</li>
-      <li>local landmarks, such as bridges</li>
+      <li>the nearest town or village</li>
+      <li>landmarks, such as bridges</li>
       {% if data.incidentType == "fishing-test" %}
       <li>what side of the river or lake the fishing is taking place on</li>
       {% endif %}
-      <li>local access, such as nearby roads or paths</li>
-      <li>what3words or map references, if you have them</li>
+      <li>a postcode or address</li>
+      <li><a href="https://https://what3words.com/"">what3words</a> or map references, if you have them</li>
     </ul>
     <form class="form" action="../location-exit" method="post">
 
