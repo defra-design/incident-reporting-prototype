@@ -26,7 +26,7 @@ router.post('/blockage-cause-answer', function (req, res) {
     res.redirect('blockage/location-option')
   }
   else {
-    res.redirect('blockage/source')
+    res.redirect('blockage/owner')
   }
 })
 
@@ -91,7 +91,7 @@ router.post('/flood-possibility-answer', function (req, res) {
     res.redirect('blockage/flood-risk-danger')
   }
   else {
-    res.redirect('contact-details')
+    res.redirect('blockage/owner')
   }
 })
 
