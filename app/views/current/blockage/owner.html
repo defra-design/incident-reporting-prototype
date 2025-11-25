@@ -1,7 +1,13 @@
 {% extends "../../layouts/main.html" %}
-
-{% set pageName = "Do you know who's responsible?" %}
-
+{% if data.blockcause == "vehicle" %}
+  {% set pageName = "Do you know who owns the vehicle?" %}
+{% elif data.blockcause == "material" %}
+    {% set pageName = "Do you know who owns or is responsible for the material blocking the river?" %}
+{% elif data.blockcause == "tree" %}
+        {% set pageName = "Do you know who owns the tree or vegetation?" %}
+{% else %}
+  {% set pageName = "Do you know who owns or is responsible for the blockage?" %}
+{% endif %}
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
@@ -10,9 +16,6 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">
-        Do you know who owns or is responsible for the blockage?
-      </h1>
       <form class="form" action="../contact-details" method="post">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
@@ -23,13 +26,20 @@
           name: "source-details",
           classes: "govuk-!-width-two-third",
           label: {
-            text: "Give details of the person or company responsible"
+            text: "Give details of the person or company"
           }
         }) }}
         {% endset -%}
 
         {{ govukRadios ({
           name: "blockage-source",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
           items: [
             {
               value: "Yes",
