@@ -93,10 +93,25 @@
             {% set address %}
 
             <div class="govuk-!-padding-bottom-3"></div>
-            <p class="govuk-body">52, Ash Street<br>Stockport<br>SK3 9ES</p>
+            <p class="govuk-body">{{data['create-location-building']}}, Ash Street<br>Stockport<br> {{data['create-location-postcode']}}</p>
             <div class="govuk-!-padding-bottom-3"></div>
             <a href="location" class="govuk-link govuk-link--no-visited-state">Find a different address</a>
-
+            <div class="govuk-!-padding-bottom-3"></div>
+            {{ govukCheckboxes({
+              classes: "govuk-checkboxes--small",
+              name: "home-address",
+              fieldset: {
+                legend: {
+                  text: ""
+                }
+              },
+              items: [
+                {
+                  value: "yes",
+                  text: "This is the reporter's home address"
+                }
+              ]
+            }) }}
             {% endset -%}
 
             {{ govukRadios({
@@ -130,21 +145,7 @@
                 }
               ]
             }) }}
-            {{ govukCheckboxes({
-              classes: "govuk-checkboxes--small",
-              name: "home-address",
-              fieldset: {
-                legend: {
-                  text: ""
-                }
-              },
-              items: [
-                {
-                  value: "yes",
-                  text: "This is the reporter's home address"
-                }
-              ]
-            }) }}
+
 
 
         </div>
