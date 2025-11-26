@@ -3,6 +3,7 @@
     "id": "1",
     "incidentType": "Water pollution",
     "action": "Add information",
+    "area": "area to be confirmed",
     "reportStatus": "queued",
     "NIRSref": "02750001",
     "queueTime": "15",

@@ -22,11 +22,6 @@
         text: "Queued",
         selected: true
       },
-
-      {
-        value: "added",
-        text: "Added to NIRS"
-      },
       {
         value: "rejected",
         text: "Rejected"
@@ -74,10 +69,14 @@
       text: "Area",
       classes: "govuk-label--s"
     },
-    items: [  
+    items: [
       {
         value: "All",
         text: "All areas"
+      },
+      {
+        value: "area to be confirmed",
+        text: "Area to be confirmed"
       },
       {
         value: "North East",
@@ -90,51 +89,51 @@
       {
         value: "Yorkshire",
         text: "Yorkshire"
-      },    
+      },
       {
         value: "Greater Manchester, Merseyside and Cheshire",
         text: "Greater Manchester, Merseyside and Cheshire"
-      },       
+      },
       {
         value: "Lincolnshire and Northamptonshire",
         text: "Lincolnshire and Northamptonshire"
-      },    
+      },
       {
         value: "East Midlands",
         text: "East Midlands"
-      },    
+      },
       {
         value: "West Midlands",
         text: "West Midlands"
-      },     
+      },
       {
         value: "Wessex",
         text: "Wessex"
-      },    
+      },
       {
         value: "Devon, Cornwall and the Isles of Scilly ",
         text: "Devon, Cornwall and the Isles of Scilly "
-      },    
+      },
       {
         value: "Solent and South Downs",
         text: "Solent and South Downs"
-      },       
+      },
       {
         value: "London ",
         text: "London "
-      },    
+      },
       {
         value: "East Anglia",
         text: "East Anglia"
-      },    
+      },
       {
         value: "Thames",
         text: "Thames"
-      },    
+      },
       {
         value: "Kent, South London and East Sussex",
         text: "Kent, South London and East Sussex"
-      },    
+      },
       {
         value: "Hertfordshire and North London",
         text: "Hertfordshire and North London"
@@ -142,7 +141,7 @@
     ],
     value: data.filters.area
   }) }}
-  
+
   {% if noCatSelected %}
 
   {{ govukCheckboxes({
@@ -177,6 +176,14 @@
       {
         value: "Cat 4",
         html: "<span class='govuk-tag govuk-tag--blue'>Cat&nbsp;4</span>"
+      },
+      {
+        value: "No cat",
+        html: "<span class='govuk-tag no-cat-tag'>No category</span>"
+      },
+      {
+        value: "To be cat",
+        html: "<span class='govuk-tag govuk-tag--grey'>To be categorised</span>"
       }
     ],
     values: data.filters.categories
@@ -215,6 +222,14 @@
       {
         value: "Cat 4",
         html: "<span class='govuk-tag govuk-tag--blue'>Cat&nbsp;4</span>"
+      },
+      {
+        value: "No cat",
+        html: "<span class='govuk-tag no-cat-tag'>No category</span>"
+      },
+      {
+        value: "To be cat",
+        html: "<span class='govuk-tag govuk-tag--grey'>To be categorised</span>"
       }
     ],
     values: data.filters.categories

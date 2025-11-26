@@ -6,15 +6,15 @@
 
     <p class="govuk-body govuk-!-margin-bottom-0">
 
-      <b>{{ report.incidentType }} {% if report.action != "Add information" %}– {{ report.area }} {% endif %}</b>
-      <br>  
+      <b>{{ report.incidentType }} – {{ report.area }}</b>
+      <br>
       {{ govukTag({
         classes: "tag-hide",
         html: report.cat | tagStyle
       }) }}
 
     </p>
-      
+
     <div class="card-bottom">
 
       <p class="govuk-body govuk-!-margin-bottom-0">
