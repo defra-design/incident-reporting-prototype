@@ -72,7 +72,7 @@
 
             <h1 class="govuk-heading-l govuk-!-margin-bottom-6">Choose an address</h1>
 
-            <p class="govuk-body">3 addresses found for <b>5</b> and <b>SK3 9ES</b>.</p>
+            <p class="govuk-body">3 addresses found for <b>{{data['create-location-building']}}</b> and <b>{{data['create-location-postcode']}}</b>.</p>
 
             <p><a href="location" class="govuk-link govuk-link--no-visited-state">Change search</a></p>
 
@@ -83,16 +83,16 @@
               value: data["create-location-address"],
               items: [
                 {
-                  value: "50, Ash Street, Stockport, SK3 9ES",
-                  text: "50, Ash Street, Stockport, SK3 9ES"
+                  value: ", Ash Street, Stockport",
+                  text: data['create-location-building']+", Ash Street, Stockport, "+data['create-location-postcode']
                 },
                 {
-                  value: "52, Ash Street, Stockport, SK3 9ES",
-                  text: "52, Ash Street, Stockport, SK3 9ES"
+                  value: "b, Ash Street, Stockport",
+                  text: data['create-location-building']+"b, Ash Street, Stockport, "+data['create-location-postcode']
                 },
                 {
-                  value: "54, Ash Street, Stockport, SK3 9ES",
-                  text: "54, Ash Street, Stockport, SK3 9ES"
+                  value: "0, Ash Street, Stockport",
+                  text: data['create-location-building']+"0, Ash Street, Stockport, "+data['create-location-postcode']
                 }
               ]
             }) }}
