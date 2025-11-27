@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        How far across the river does the blockage stretch?
+        How much of the river is blocked?
       </h1>
       <form class="form" action="water-level" method="post">
 
@@ -21,16 +21,21 @@
           items: [
           {
             value: "all",
-            text: "All the way across (touching both banks)"
+            text: "The full width (from bank to bank)"
           },
             {
               value: "half",
-              text: "More than halfway across"
+              text: "More than half the width"
             },
             {
               value: "oneside",
-              text: "Less than halfway"
+              text: "Less than half the width"
+            },
+            {
+              value: "unknown",
+              text: "You do not know"
             }
+
           ]
         }) }}
 
