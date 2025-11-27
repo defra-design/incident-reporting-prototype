@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Confirm that you want to send this report to NIRS and close it" %}
+{% set pageName = "Confirm send to NIRS and close" %}
 
 {% set reportUrl = "/current/report-manager-v3/reports/" + report.id %}
 
@@ -17,13 +17,13 @@
     <div class="govuk-grid-column-two-thirds">
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        
+
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
             {{ pageName }}
           </h1>
         </legend>
-
+        <p>This will create the report in NIRS and mark it as closed, rather than send it for passing.</p>
         <form method="post">
           {{ govukButton({
             text: "Send to NIRS and close"
