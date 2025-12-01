@@ -52,7 +52,7 @@
           value: data.passPersonPhone
         }) }}
 
-        {{ govukTextarea({
+        {# {{ govukTextarea({
           name: "passingNotes",
           id: "passingNotes",
           value: data.passingNotes,
@@ -60,7 +60,22 @@
           label: {
             text: "Passing notes"
           }
-        }) }}
+        }) }} #}
+
+        {# {{ govukInput({
+          id: "passingAction",
+          name: "passingAction",
+          label: {
+            text: "Action required"
+          },
+          hint: {
+          text: "Voice pass, silent pass"
+          },
+          classes: "govuk-input",
+          value: data.passingAction
+        }) }} #}
+
+
 
         <div class="govuk-button-group">
           {{ govukButton({
@@ -299,7 +314,7 @@
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Confirm copied to NIRS"
+            text: "Confirm added to NIRS"
           }) }}
           {{ govukButton({
             text: "Reject report",
