@@ -23,20 +23,21 @@
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
         <form method="post">
 
-        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+        {# <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
             {{ pageName }}
           </h1>
         </legend>
 
         <p class="govuk-body">This will create the report in NIRS, ready for passing by a colleague.</p>
+ #}
 
-
+        {% set phoneHtml %}
         {{ govukInput({
           id: "passPerson",
           name: "passPerson",
           label: {
-            text: "Person or team to pass to"
+            text: "Area or team name"
           },
           classes: "govuk-input govuk-input--width-20",
           value: data.passPerson
@@ -51,6 +52,54 @@
           classes: "govuk-input govuk-input--width-20",
           value: data.passPersonPhone
         }) }}
+        {% endset -%}
+
+        {% set emailHtml %}
+        {{ govukInput({
+          id: "passEmail",
+          name: "passEmail",
+          label: {
+            text: "Email"
+          },
+          classes: "govuk-input govuk-input--width-20",
+          value: data.passEmail
+        }) }}
+        {% endset -%}
+
+        {{ govukRadios({
+          name: "contact",
+          fieldset: {
+            legend: {
+              text: "Send to NIRS",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--xl"
+            }
+          },
+          items: [
+            {
+              value: "Voice pass",
+              text: "Voice pass",
+              conditional: {
+                html: phoneHtml
+              }
+            },
+            {
+              value: "Silent pass",
+              text: "Silent pass",
+              conditional: {
+                html: emailHtml
+              }
+            },
+            {
+              value: "Close in NIRS",
+              text: "Close in NIRS",
+              conditional: {
+                html: textHtml
+              }
+            }
+          ]
+        }) }}
+
 
         {# {{ govukTextarea({
           name: "passingNotes",
@@ -81,11 +130,11 @@
           {{ govukButton({
             text: "Send to NIRS"
           }) }}
-          {{ govukButton({
+          {# {{ govukButton({
             text: "Send to NIRS and close",
             href: "/current/report-manager-v3/reports/" + report.id + "/sendtoNIRS/close",
             classes: "govuk-button--secondary"
-          }) }}
+          }) }} #}
           {{ govukButton({
             text: "Reject report",
             href: "/current/report-manager-v3/reports/" + report.id + "/reject",
