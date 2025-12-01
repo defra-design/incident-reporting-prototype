@@ -25,6 +25,8 @@
           </h1>
         </legend>
 
+        <p class="govuk-body">This will not create a report in NIRS.</p>
+
         {{ govukCheckboxes({
           id: "rejectcheckboxes",
           name: "rejectcheckboxes",
@@ -45,6 +47,14 @@
             {
               value: "Local council responsibility",
               text: "Local council responsibility"
+            },
+            {
+              value: "Wrong incident type",
+              text: "Wrong incident type"
+            },
+            {
+              value: "Another reason",
+              text: "Another reason"
             }
           ]
         }) }}
