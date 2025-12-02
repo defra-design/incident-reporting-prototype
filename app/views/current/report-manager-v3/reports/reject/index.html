@@ -19,14 +19,6 @@
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
         <form method="post">
 
-        {#<legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
-          <h1 class="govuk-fieldset__heading">
-            {{ pageName }}
-          </h1>
-        </legend>
-
-        <p>This will not create a report in NIRS.</p>
-        #}
         {{ govukCheckboxes({
           id: "rejectcheckboxes",
           name: "rejectcheckboxes",
@@ -40,8 +32,6 @@
           hint: {
             html: "<span class='govuk-body'>This will not create a report in NIRS.</span>"
           },
-
-
           values: data.rejectcheckboxes,
           items: [
             {

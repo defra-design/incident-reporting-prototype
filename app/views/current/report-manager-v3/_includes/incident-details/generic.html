@@ -1,8 +1,30 @@
-<h2 class="govuk-heading-l govuk-!-margin-top-0">{{report.incidentType}} report</h2>
+{% if report.reportStatus == "rejected" %}
+  <h2 class="govuk-heading-xl govuk-!-margin-top-0">Rejected {{ report.incidentType | lower }} report</h2>
+{% elif report.reportStatus != "rejected" %}
+  <h2 class="govuk-heading-l govuk-!-margin-top-0">{{report.incidentType}} report</h2>
+{% endif %}
 
-{{ govukSummaryList({
-  rows: [
 
+  {{ govukSummaryList({
+    rows: [
+    {
+      key: {
+      text: "Reject reasons"
+      },
+      value: {
+        html: data.rejectcheckboxes
+      }
+    },
+    
+    {
+      key: {
+      text: "Reject details"
+      },
+      value: {
+        html: data.rejecttextarea
+      }
+    } if report.reportStatus == "rejected",
+  
     {
       key: {
         text: "NIRS reference"
