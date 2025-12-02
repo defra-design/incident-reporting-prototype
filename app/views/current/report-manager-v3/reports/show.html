@@ -23,21 +23,20 @@
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
         <form method="post">
 
-        {# <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+        {#<legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
             {{ pageName }}
           </h1>
         </legend>
 
-        <p class="govuk-body">This will create the report in NIRS, ready for passing by a colleague.</p>
- #}
-
+        <p class="govuk-body">This will create a report in NIRS and add any instructions for next steps if needed.</p>
+        #}
         {% set phoneHtml %}
         {{ govukInput({
           id: "passPerson",
           name: "passPerson",
           label: {
-            text: "Area or team name"
+            text: "Officer or area team to pass to"
           },
           classes: "govuk-input govuk-input--width-20",
           value: data.passPerson
@@ -55,6 +54,15 @@
         {% endset -%}
 
         {% set emailHtml %}
+        {{ govukInput({
+          id: "passPerson",
+          name: "passPerson",
+          label: {
+            text: "Officer or area team to pass to"
+          },
+          classes: "govuk-input govuk-input--width-20",
+          value: data.passPerson
+        }) }}
         {{ govukInput({
           id: "passEmail",
           name: "passEmail",
@@ -75,24 +83,27 @@
               classes: "govuk-fieldset__legend--xl"
             }
           },
+          hint: {
+            html: "<p class='govuk-body'>This will create a report in NIRS and add any passing instructions.</p>"
+          },
           items: [
             {
               value: "Voice pass",
-              text: "Voice pass",
+              text: "For verbal passing",
               conditional: {
                 html: phoneHtml
               }
             },
             {
               value: "Silent pass",
-              text: "Silent pass",
+              text: "For silent passing",
               conditional: {
                 html: emailHtml
               }
             },
             {
               value: "Close in NIRS",
-              text: "Close in NIRS",
+              text: "Close in NIRS (does not need to be passed)",
               conditional: {
                 html: textHtml
               }
