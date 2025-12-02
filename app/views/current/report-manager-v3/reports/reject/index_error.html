@@ -32,6 +32,7 @@
             {{ pageName }}
           </h1>
         </legend>
+        <p>This will not create a report in NIRS.</p>
 
         {{ govukCheckboxes({
           id: "rejectcheckboxes",
@@ -51,15 +52,19 @@
             },
             {
               value: "Unregulated",
-              text: "Identified source not a regulated site or activity"
+              text: "Not a regulated site or activity"
             },
             {
               value: "Local council",
               text: "Local council responsibility"
             },
             {
-              value: "Miscellaneous",
-              text: "Something else (give details below)"
+              value: "Wrong incident type",
+              text: "Wrong incident type"
+            },
+            {
+              value: "Another reason",
+              text: "Another reason (add details below)"
             }
           ]
         }) }}

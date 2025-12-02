@@ -18,18 +18,30 @@
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
         <form method="post">
-        
-        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+
+        {#<legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
             {{ pageName }}
           </h1>
         </legend>
 
-        <p class="govuk-body">This will not create a report in NIRS.</p>
-
+        <p>This will not create a report in NIRS.</p>
+        #}
         {{ govukCheckboxes({
           id: "rejectcheckboxes",
           name: "rejectcheckboxes",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--xl"
+            }
+          },
+          hint: {
+            html: "<span class='govuk-body'>This will not create a report in NIRS.</span>"
+          },
+
+
           values: data.rejectcheckboxes,
           items: [
             {
@@ -41,11 +53,11 @@
               text: "Not in EA's remit"
             },
             {
-              value: "Identified source not a regulated activity",
-              text: "Identified source not a regulated activity"
+              value: "Unregulated",
+              text: "Not a regulated site or activity"
             },
             {
-              value: "Local council responsibility",
+              value: "Local council",
               text: "Local council responsibility"
             },
             {
@@ -54,7 +66,7 @@
             },
             {
               value: "Another reason",
-              text: "Another reason"
+              text: "Another reason (add details below)"
             }
           ]
         }) }}
@@ -63,7 +75,7 @@
           id: "rejecttextarea",
           name: "rejecttextarea",
           label: {
-            text: "Reason for rejection"
+            text: "More details (optional)"
           },
           rows: 3,
           value: data.rejecttextarea
