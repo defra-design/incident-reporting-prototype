@@ -339,34 +339,15 @@
 
         <p class="govuk-body">Manually add this report to NIRS and enter the NIRS reference.</p>
 
-        {% set NGRinput %}
         {{ govukInput({
-            id: "manAddNIRSref",
-            name: "manAddNIRSref",
-            value: data.manAddNIRSref,
-            spellcheck: false,
-            classes: "govuk-input govuk-input--width-10"
-        }) }}
-        {% endset -%}
-        {{ govukSummaryList({
-          rows: [
-            {
-            key: {
-                text: "Reason"
-            },
-            value: {
-                html: "Robot unavailable"
-            }
-            },
-            {
-            key: {
-                text: "NIRS reference"
-            },
-            value: {
-                html: NGRinput
-            }
-            }
-          ]
+          id: "manAddNIRSref",
+          name: "manAddNIRSref",
+          label: {
+            text: "NIRS reference"
+          },
+          spellcheck: false,
+          classes: "govuk-input govuk-input--width-10",
+          value: data.manAddNIRSref
         }) }}
 
         <div class="govuk-button-group">
