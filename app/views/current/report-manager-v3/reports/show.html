@@ -267,7 +267,7 @@
         </form>
       </fieldset>
 
-    {% elif report.action == "Add information" %}
+    {% elif report.action == "Add location" %}
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
         <form method="post" action="/current/report-manager-v3/reports/{{report.id}}/addinfo">
@@ -314,7 +314,7 @@
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Add details"
+            text: "Add location"
           }) }}
           {{ govukButton({
             text: "Reject report",

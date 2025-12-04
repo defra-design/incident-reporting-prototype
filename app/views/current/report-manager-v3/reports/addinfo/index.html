@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Confirm details are correct" %}
+{% set pageName = "Confirm location" %}
 
 {% set reportUrl = "/current/report-manager-v3/reports/" + report.id %}
 
@@ -62,7 +62,7 @@
 
         <form method="post" action="/current/report-manager-v3/reports/{{report.id}}/confirmaddinfo">
           {{ govukButton({
-            text: "Confirm and add details"
+            text: "Confirm location"
           }) }}
           <p><a href="{{reportUrl}}">Cancel</a></p>
         </form>
