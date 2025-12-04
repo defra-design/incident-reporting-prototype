@@ -16,7 +16,7 @@
 }) if flash.length }}
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-three-quarters">
+  <div class="govuk-grid-column-two-thirds">
 
     {% if report.action == "Send to NIRS" %}
 
@@ -270,7 +270,7 @@
     {% elif report.action == "Add location" %}
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        <form method="post" action="/current/report-manager-v3/reports/{{report.id}}/addinfo">
+        <form method="post" action="/current/report-manager-v3/reports/{{report.id}}/addlocation">
 
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
@@ -278,13 +278,13 @@
           </h1>
         </legend>
 
-        <p class="govuk-body">Add any missing details to this report so it can be categorised.</p>
+        <p class="govuk-body">Add a grid reference to this report so it can be categorised.</p>
 
         {% set NGRinput %}
         {{ govukInput({
-            id: "addinfoNGR",
-            name: "addinfoNGR",
-            value: data.addinfoNGR,
+            id: "addlocationNGR",
+            name: "addlocationNGR",
+            value: data.addlocationNGR,
             spellcheck: false,
             classes: "govuk-input govuk-input--width-10"
         }) }}

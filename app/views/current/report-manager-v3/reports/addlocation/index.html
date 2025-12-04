@@ -45,7 +45,7 @@
                 text: "Grid reference"
               },
               value: {
-                html: data.addinfoNGR
+                html: data.addlocationNGR
               },
               actions: {
                 items: [
@@ -60,7 +60,7 @@
           ]
         }) }}
 
-        <form method="post" action="/current/report-manager-v3/reports/{{report.id}}/confirmaddinfo">
+        <form method="post" action="/current/report-manager-v3/reports/{{report.id}}/confirmaddlocation">
           {{ govukButton({
             text: "Confirm location"
           }) }}
