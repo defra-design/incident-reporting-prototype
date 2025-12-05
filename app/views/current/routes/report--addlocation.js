@@ -1,0 +1,26 @@
+module.exports = router => {
+
+  // "Add location" button
+  router.post('/current/report-manager-v3/reports/:reportId/addlocation', (req, res) => {
+    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+
+    res.render('/current/report-manager-v3/reports/addlocation/index', {
+      report
+    })
+
+  })
+
+  // "Confirm location" button
+  router.post('/current/report-manager-v3/reports/:reportId/confirmaddlocation', (req, res) => {
+    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+
+    report.action = "Check category"
+    report.area = "Greater Manchester, Merseyside and Cheshire"
+    report.cat = "Cat 3"
+
+    delete req.session.data.addlocationNGR
+
+    res.redirect(`/current/report-manager-v3/reports/addlocation/spinner.html`)
+  })
+
+}

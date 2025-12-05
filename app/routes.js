@@ -39,7 +39,7 @@ router.use('/current', require('./views/current/_routes'));
 // Report manager v3 routes
 require("./views/current/routes/report--reports")(router);
 require("./views/current/routes/report--addcat")(router);
-require("./views/current/routes/report--addinfo")(router);
+require("./views/current/routes/report--addlocation")(router);
 require("./views/current/routes/report--checkcat")(router);
 require("./views/current/routes/report--manualadd")(router);
 require("./views/current/routes/report--reject")(router);
