@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Confirm reject report" %}
+{% set pageName = "Confirm report rejection" %}
 
 {% set reportUrl = "/current/report-manager-v3/reports/" + report.id %}
 
@@ -65,7 +65,7 @@
 
         <form method="post">
           {{ govukButton({
-            text: "Reject report",
+            text: "Confirm rejection",
             classes: "govuk-button--warning"
           }) }}
         </form>
