@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Confirm you want to reject this report" %}
+{% set pageName = "Confirm reject report" %}
 
 {% set reportUrl = "/current/report-manager-v3/reports/" + report.id %}
 
@@ -17,7 +17,7 @@
     <div class="govuk-grid-column-two-thirds">
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        
+
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
             {{ pageName }}
@@ -28,7 +28,7 @@
           rows: [
             {
               key: {
-                text: "Reject reasons"
+                text: "Reason for rejection"
               },
               value: {
                 html: data.rejectcheckboxes
@@ -45,7 +45,7 @@
             },
             {
               key: {
-                text: "Reject details"
+                text: "More details"
               },
               value: {
                 html: data.rejecttextarea
