@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Confirm NIRS reference is correct" %}
+{% set pageName = "Confirm NIRS reference number" %}
 
 {% set reportUrl = "/current/report-manager-v3/reports/" + report.id %}
 
@@ -17,7 +17,7 @@
     <div class="govuk-grid-column-two-thirds">
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        
+
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
             {{ pageName }}
@@ -28,7 +28,7 @@
           rows: [
             {
               key: {
-                text: "NIRS reference"
+                text: "NIRS reference number"
               },
               value: {
                 html: data.manAddNIRSref
