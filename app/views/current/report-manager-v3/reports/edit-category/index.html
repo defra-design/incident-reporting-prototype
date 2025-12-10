@@ -27,7 +27,7 @@
 
         {{ govukRadios({
           name: "editCat[newCat]",
-          value: report.cat or data.editCat.newCat,
+          value: data.editCat.newCat or report.cat,
           items: [
             {
               value: "Cat 1",
