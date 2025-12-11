@@ -1,10 +1,10 @@
 {% extends "../../layouts/main.html" %}
 {% if data.blockcause == "vehicle" %}
-  {% set pageName = "Do you know who owns the vehicle?" %}
+  {% set pageName = "Do you know who is responsible for the vehicle?" %}
 {% elif data.blockcause == "material" %}
-    {% set pageName = "Do you know who owns or is responsible for the material blocking the river?" %}
+    {% set pageName = "Do you know who is responsible for the material blocking the river?" %}
 {% elif data.blockcause == "tree" %}
-        {% set pageName = "Do you know who owns the tree or vegetation?" %}
+        {% set pageName = "Do you know who is responsible for the tree or vegetation?" %}
 {% else %}
   {% set pageName = "Do you know who is responsible for causing the blockage?" %}
 {% endif %}
