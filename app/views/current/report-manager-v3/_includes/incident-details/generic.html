@@ -15,7 +15,7 @@
         html: data.rejectcheckboxes
       }
     } if report.reportStatus == "rejected",
-    
+
     {
       key: {
       text: "Reject details"
@@ -24,7 +24,7 @@
         html: data.rejecttextarea
       }
     } if report.reportStatus == "rejected" and data.rejecttextarea,
-  
+
     {
       key: {
         text: "NIRS reference"
@@ -59,7 +59,7 @@
     value: {
         html: report.categoryReason
     }
-    } if report.categoryReason and report.action != "Check category" and report.action != "Add category",
+    } if report.categoryReason and report.action != "Check category" and report.action != "Add category" and report.action != "Add location",
 
     {
     key: {
