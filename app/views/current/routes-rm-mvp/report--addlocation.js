@@ -2,7 +2,7 @@ module.exports = router => {
 
   // "Add location" button
   router.post('/current/report-manager-MVP/reports/:reportId/addlocation', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     res.render('/current/report-manager-MVP/reports/addlocation/index', {
       report
@@ -12,7 +12,7 @@ module.exports = router => {
 
   // "Confirm location" button
   router.post('/current/report-manager-MVP/reports/:reportId/confirmaddlocation', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     report.action = "Check category"
     report.area = "Greater Manchester, Merseyside and Cheshire"

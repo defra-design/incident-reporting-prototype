@@ -2,12 +2,12 @@
 
 {% set pageName = "Confirm send to NIRS and close" %}
 
-{% set reportUrl = "/current/report-manager-MVP/reports/" + report.id %}
+{% set reportUrl = "/current/report-manager-testing/reports/" + report.id %}
 
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back to list of reports",
-    href: "/current/report-manager-MVP/reports/"
+    href: "/current/report-manager-testing/reports/"
   }) }}
 {% endblock %}
 

@@ -2,7 +2,7 @@ module.exports = router => {
 
   // "Confirm copied to NIRS" button
   router.post('/current/report-manager-MVP/reports/:reportId/manualadd', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     res.render('/current/report-manager-MVP/reports/manualadd/index', {
       report
@@ -12,7 +12,7 @@ module.exports = router => {
 
   // "Confirm NIRS reference" button
   router.post('/current/report-manager-MVP/reports/:reportId/confirmmanualadd', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     report.action = 'View report'
     report.reportStatus = 'added'

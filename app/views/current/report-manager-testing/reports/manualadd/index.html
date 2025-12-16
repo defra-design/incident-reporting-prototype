@@ -2,12 +2,12 @@
 
 {% set pageName = "Confirm NIRS reference number" %}
 
-{% set reportUrl = "/current/report-manager-MVP/reports/" + report.id %}
+{% set reportUrl = "/current/report-manager-testing/reports/" + report.id %}
 
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back to list of reports",
-    href: "/current/report-manager-MVP/reports/"
+    href: "/current/report-manager-testing/reports/"
   }) }}
 {% endblock %}
 
@@ -36,7 +36,7 @@
               actions: {
                 items: [
                   {
-                    href: "/current/report-manager-MVP/reports/" + report.id,
+                    href: "/current/report-manager-testing/reports/" + report.id,
                     text: "Change",
                     visuallyHiddenText: "NIRS reference"
                   }
@@ -46,7 +46,7 @@
           ]
         }) }}
 
-        <form method="post" action="/current/report-manager-MVP/reports/{{report.id}}/confirmmanualadd">
+        <form method="post" action="/current/report-manager-testing/reports/{{report.id}}/confirmmanualadd">
           {{ govukButton({
             text: "Confirm NIRS reference"
           }) }}

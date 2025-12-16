@@ -5,7 +5,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
   text: "Back to list of reports",
-  href: "/current/report-manager-MVP/reports"
+  href: "/current/report-manager-testing/reports"
 }) }}
 {% endblock %}
 
@@ -140,12 +140,12 @@
           }) }}
           {# {{ govukButton({
             text: "Send to NIRS and close",
-            href: "/current/report-manager-MVP/reports/" + report.id + "/sendtoNIRS/close",
+            href: "/current/report-manager-testing/reports/" + report.id + "/sendtoNIRS/close",
             classes: "govuk-button--secondary"
           }) }} #}
           {{ govukButton({
             text: "Reject report",
-            href: "/current/report-manager-MVP/reports/" + report.id + "/reject",
+            href: "/current/report-manager-testing/reports/" + report.id + "/reject",
             classes: "govuk-button--secondary"
           }) }}
         </div>
@@ -189,16 +189,16 @@
         <div class="govuk-button-group">
           {{ govukButton({
             text: "Confirm category",
-            href: "/current/report-manager-MVP/reports/" + report.id + "/confirmcat"
+            href: "/current/report-manager-testing/reports/" + report.id + "/confirmcat"
           }) }}
           {{ govukButton({
             text: "Change category",
-            href: "/current/report-manager-MVP/reports/" + report.id + "/edit-category",
+            href: "/current/report-manager-testing/reports/" + report.id + "/edit-category",
             classes: "govuk-button--secondary"
           }) }}
           {{ govukButton({
             text: "Reject report",
-            href: "/current/report-manager-MVP/reports/" + report.id + "/reject",
+            href: "/current/report-manager-testing/reports/" + report.id + "/reject",
             classes: "govuk-button--secondary"
           }) }}
         </div>
@@ -208,7 +208,7 @@
     {% elif report.action == "Add category" %}
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        <form method="post" action="/current/report-manager-MVP/reports/{{report.id}}/addcat">
+        <form method="post" action="/current/report-manager-testing/reports/{{report.id}}/addcat">
 
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
@@ -259,7 +259,7 @@
           }) }}
           {{ govukButton({
             text: "Reject report",
-            href: "/current/report-manager-MVP/reports/" + report.id + "/reject",
+            href: "/current/report-manager-testing/reports/" + report.id + "/reject",
             classes: "govuk-button--secondary"
           }) }}
         </div>
@@ -270,7 +270,7 @@
     {% elif report.action == "Add location" %}
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        <form method="post" action="/current/report-manager-MVP/reports/{{report.id}}/addlocation">
+        <form method="post" action="/current/report-manager-testing/reports/{{report.id}}/addlocation">
 
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
@@ -318,7 +318,7 @@
           }) }}
           {{ govukButton({
             text: "Reject report",
-            href: "/current/report-manager-MVP/reports/" + report.id + "/reject",
+            href: "/current/report-manager-testing/reports/" + report.id + "/reject",
             classes: "govuk-button--secondary"
           }) }}
         </div>
@@ -329,7 +329,7 @@
     {% elif report.action == "Manually add to NIRS" %}
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        <form method="post" action="/current/report-manager-MVP/reports/{{report.id}}/manualadd">
+        <form method="post" action="/current/report-manager-testing/reports/{{report.id}}/manualadd">
 
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
@@ -356,7 +356,7 @@
           }) }}
           {{ govukButton({
             text: "Reject report",
-            href: "/current/report-manager-MVP/reports/" + report.id + "/reject",
+            href: "/current/report-manager-testing/reports/" + report.id + "/reject",
             classes: "govuk-button--secondary"
           }) }}
         </div>
@@ -367,7 +367,7 @@
     {% elif report.action == "Complete report in NIRS" %}
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        <form method="post" action="/current/report-manager-MVP/reports/{{report.id}}/completeInNIRS">
+        <form method="post" action="/current/report-manager-testing/reports/{{report.id}}/completeInNIRS">
 
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">

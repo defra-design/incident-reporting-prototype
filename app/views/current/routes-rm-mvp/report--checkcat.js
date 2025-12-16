@@ -4,7 +4,7 @@ module.exports = router => {
 
   // "Confirm category" button on show
     router.get('/current/report-manager-MVP/reports/:reportId/confirmcat', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     report.action = 'Send to NIRS'
 
@@ -16,7 +16,7 @@ module.exports = router => {
 
   // "Change category" button on show
   router.get('/current/report-manager-MVP/reports/:reportId/edit-category', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     res.render('/current/report-manager-MVP/reports/edit-category/index', {
       report
@@ -31,14 +31,14 @@ module.exports = router => {
 
   // "Change category" button on edit-category/check
   router.get('/current/report-manager-MVP/reports/:reportId/edit-category/check', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     res.render('/current/report-manager-MVP/reports/edit-category/check', {
       report
     })
   })
   router.post('/current/report-manager-MVP/reports/:reportId/edit-category/check', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     report.cat = req.session.data.editCat.newCat
     report.categoryReason = req.session.data.editCat.newCatReason

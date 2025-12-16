@@ -2,7 +2,7 @@ module.exports = router => {
 
   // "Confirm category" button on show
     router.get('/current/report-manager-MVP/reports/:reportId/completeInNIRS', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     report.action = 'View report'
     report.reportStatus = 'added'

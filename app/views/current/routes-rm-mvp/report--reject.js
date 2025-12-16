@@ -2,7 +2,7 @@ module.exports = router => {
 
   // "Reject report" button
   router.get('/current/report-manager-MVP/reports/:reportId/reject', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     res.render('/current/report-manager-MVP/reports/reject/index', {
       report
@@ -15,14 +15,14 @@ module.exports = router => {
 
   // "Reject report" button confirm
   router.get('/current/report-manager-MVP/reports/:reportId/reject/check', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     res.render('/current/report-manager-MVP/reports/reject/check', {
       report
     })
   })
   router.post('/current/report-manager-MVP/reports/:reportId/reject/check', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     report.action = 'View report'
     report.reportStatus = 'rejected'

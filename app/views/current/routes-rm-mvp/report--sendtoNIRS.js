@@ -2,7 +2,7 @@ module.exports = router => {
 
   // "Send to NIRS" button
   router.get('/current/report-manager-MVP/reports/:reportId/sendtoNIRS', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     res.render('/current/report-manager-MVP/reports/sendtoNIRS/index', {
       report
@@ -14,7 +14,7 @@ module.exports = router => {
 
   // "Send to NIRS" button confirm 
   router.post('/current/report-manager-MVP/reports/:reportId/sendtoNIRS', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     report.action = 'View report'
     report.reportStatus = 'added'
@@ -32,7 +32,7 @@ module.exports = router => {
 
   // "Send to NIRS and close" button 
   router.get('/current/report-manager-MVP/reports/:reportId/sendtoNIRS/close', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     res.render('/current/report-manager-MVP/reports/sendtoNIRS/close', {
       report
@@ -40,7 +40,7 @@ module.exports = router => {
 
   })
   router.post('/current/report-manager-MVP/reports/:reportId/sendtoNIRS/close', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+    let report = req.session.data.mvpreports.find(report => report.id === req.params.reportId)
 
     report.action = 'View report'
     report.reportStatus = 'added'

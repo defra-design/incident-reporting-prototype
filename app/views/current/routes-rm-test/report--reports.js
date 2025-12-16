@@ -4,8 +4,8 @@ const Pagination = require('../../../helpers/pagination')
 module.exports = router => {
 
   // Get all reports (index)
-  router.get('/current/report-manager-MVP/reports', (req, res) => {
-    let reports = req.session.data.reports
+  router.get('/current/report-manager-testing/reports', (req, res) => {
+    let reports = req.session.data.testreports
 
     // Search for NIRS ref
     let NIRSref = _.get(req.session.data.search, 'NIRSref')
@@ -91,7 +91,7 @@ module.exports = router => {
     // Sort reports by queueTime
     reports = reports.sort((a, b) => b.queueTime-a.queueTime)
 
-    res.render('/current/report-manager-MVP/reports/index', {
+    res.render('/current/report-manager-testing/reports/index', {
       reports,
       pagination,
       filteredReportCount,
@@ -106,29 +106,29 @@ module.exports = router => {
 
 
   // Clear search
-  router.get('/current/report-manager-MVP/reports/clear-search-NIRSref', (req, res) => {
+  router.get('/current/report-manager-testing/reports/clear-search-NIRSref', (req, res) => {
     _.set(req, 'session.data.search.NIRSref', '')
-    res.redirect('/current/report-manager-MVP/reports')
+    res.redirect('/current/report-manager-testing/reports')
   })
-  // router.get('/current/report-manager-MVP/reports/clear-search-ICSagent', (req, res) => {
+  // router.get('/current/report-manager-testing/reports/clear-search-ICSagent', (req, res) => {
   //   _.set(req, 'session.data.search.ICSagent', '')
-  //   res.redirect('/current/report-manager-MVP/reports')
+  //   res.redirect('/current/report-manager-testing/reports')
   // })
 
   // Clear filters
-  router.get('/reports/clear-filters', (req, res) => {
+  router.get('/reportstesting/clear-filters', (req, res) => {
     _.set(req, 'session.data.filters.reportStatus', null)
     _.set(req, 'session.data.filters.incidentType', null)
     _.set(req, 'session.data.filters.area', null)
     _.set(req, 'session.data.filters.categories', null)
-    res.redirect('/current/report-manager-MVP/reports')
+    res.redirect('/current/report-manager-testing/reports')
   })
 
   // Show individual report
-  router.get('/current/report-manager-MVP/reports/:reportId', (req, res) => {
-    let report = req.session.data.reports.find(report => report.id === req.params.reportId)
+  router.get('/current/report-manager-testing/reports/:reportId', (req, res) => {
+    let report = req.session.data.testreports.find(report => report.id === req.params.reportId)
 
-    res.render('/current/report-manager-MVP/reports/show', {
+    res.render('/current/report-manager-testing/reports/show', {
       report
     })
   })

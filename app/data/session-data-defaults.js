@@ -1,7 +1,8 @@
-const reportsv1 = require("./reportsv1.json");
-const reports = require("./reports.json");
+
+const mvpreports = require("./reports.json");
+const testreports = require("./testreports.json");
 
 module.exports = {
-  reportsv1,
-  reports
+  mvpreports,
+  testreports
 };
