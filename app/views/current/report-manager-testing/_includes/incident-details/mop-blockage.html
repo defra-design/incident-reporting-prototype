@@ -1,0 +1,95 @@
+<h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
+
+{{ govukSummaryList({
+  rows: [
+    {
+    key: {
+        text: "Type of water"
+    },
+    value: {
+        html: report.typeOfWater
+    },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy incident details"
+          }
+        ]
+      } if report.action == "Manually add to NIRS"
+    },
+
+    {
+      key: {
+        text: "Name of river"
+      },
+      value: {
+        html: report.nameOfWatercourse
+      }
+    },
+
+    {
+      key: {
+        text: "Type of blockage"
+      },
+      value: {
+        html: report.blockagetype
+      }
+    },
+
+    {
+      key: {
+        text: "Extent of blockage"
+      },
+      value: {
+        html: report.extent
+      }
+    },
+
+    {
+      key: {
+        text: "Rising water levels"
+      },
+      value: {
+        html: report.waterlevel
+      }
+    },
+
+    {
+      key: {
+        text: "Flood risk"
+      },
+      value: {
+        html: report.floodrisk
+      }
+    },
+
+    {
+      key: {
+        text: "Property at risk of flooding"
+      },
+      value: {
+        html: report.atrisk
+      }
+    } if report.atrisk,
+
+    {
+      key: {
+        text: "Owner or person responsible"
+      },
+      value: {
+        html: report.suspectedSource
+      }
+    },
+
+    {
+      key: {
+        text: "Other information"
+      },
+      value: {
+        html: report.otherInfo
+      }
+    } if report.otherInfo
+
+  ]
+}) }}

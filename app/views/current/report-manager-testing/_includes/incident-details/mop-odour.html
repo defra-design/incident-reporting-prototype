@@ -1,0 +1,122 @@
+<h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
+
+{{ govukSummaryList({
+  rows: [
+    {
+    key: {
+        text: "Source of smell"
+    },
+    value: {
+        html: report.source
+    },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy incident details"
+          }
+        ]
+      } if report.action == "Manually add to NIRS"
+    },
+
+    {
+      key: {
+        text: "Smell description"
+      },
+      value: {
+        html: report.smellDescription
+      }
+    } if report.smellDescription,
+
+    {
+      key: {
+        text: "Frequency of smell"
+      },
+      value: {
+        html: report.recurrence
+      }
+    } if report.recurrence,
+
+    {
+      key: {
+        text: "Smell strength"
+      },
+      value: {
+        html: report.smellStrength
+      }
+    } if report.smellStrength,
+
+    {
+      key: {
+        text: "Intensity score (1 to 6)"
+      },
+      value: {
+        html: report.intensityScore
+      }
+    } if report.intensityScore,
+
+    {
+      key: {
+        text: "Noticeable inside buildings"
+      },
+      value: {
+        html: report.noticeInsideBuilding
+      }
+    } if report.noticeInsideBuilding,
+
+    {
+      key: {
+        text: "Noticeable on clothing or hair"
+      },
+      value: {
+        html: report.noticeOnClothing
+      }
+    } if report.noticeOnClothing,
+
+    {
+      key: {
+        text: "Effect on reporter"
+      },
+      value: {
+        html: report.effectOnReporter
+      }
+    } if report.effectOnReporter,
+
+    {
+      key: {
+        text: "Effect on health"
+      },
+      value: {
+        html: report.effectOnHealth
+      }
+    } if report.effectOnHealth,
+
+    {
+      key: {
+        text: "Medical help needed"
+      },
+      value: {
+        html: report.medicalHelp
+      }
+    } if report.medicalHelp,
+
+    {
+      key: {
+        text: "Smell present at time of reporting"
+      },
+      value: {
+        html: report.ongoing
+      }
+    } if report.ongoing,
+
+    {
+      key: {
+        text: "Other information"
+      },
+      value: {
+        html: report.otherInfo
+      }
+    } if report.otherInfo
+
+  ]
+}) }}

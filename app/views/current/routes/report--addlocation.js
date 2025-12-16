@@ -1,17 +1,17 @@
 module.exports = router => {
 
   // "Add location" button
-  router.post('/current/report-manager-v3/reports/:reportId/addlocation', (req, res) => {
+  router.post('/current/report-manager-MVP/reports/:reportId/addlocation', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
-    res.render('/current/report-manager-v3/reports/addlocation/index', {
+    res.render('/current/report-manager-MVP/reports/addlocation/index', {
       report
     })
 
   })
 
   // "Confirm location" button
-  router.post('/current/report-manager-v3/reports/:reportId/confirmaddlocation', (req, res) => {
+  router.post('/current/report-manager-MVP/reports/:reportId/confirmaddlocation', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
     report.action = "Check category"
@@ -20,7 +20,7 @@ module.exports = router => {
 
     delete req.session.data.addlocationNGR
 
-    res.redirect(`/current/report-manager-v3/reports/addlocation/spinner.html`)
+    res.redirect(`/current/report-manager-MVP/reports/addlocation/spinner.html`)
   })
 
 }

@@ -1,0 +1,131 @@
+<h2 class="govuk-heading-l govuk-!-margin-top-9">Incident details</h2>
+
+{{ govukSummaryList({
+  rows: [
+    {
+    key: {
+        text: "Type of water"
+    },
+    value: {
+        html: report.typeOfWater
+    },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Copy incident details"
+          }
+        ]
+      } if report.action == "Manually add to NIRS"
+    },
+
+    {
+      key: {
+        text: "Name of watercourse"
+      },
+      value: {
+        html: report.nameOfWatercourse
+      }
+    },
+
+    {
+      key: {
+        text: "Reason for reporting"
+      },
+      value: {
+        html: report.reasonForReporting
+      }
+    },
+
+    {
+      key: {
+        text: "Reason for suspecting unlicensed"
+      },
+      value: {
+        html: report.reasonSuspectUnlicensed
+      }
+    },
+
+    {
+      key: {
+        text: "Type of equipment being used"
+      },
+      value: {
+        html: report.typeOfEquipment
+      }
+    },
+
+    {
+      key: {
+        text: "Type of fish"
+      },
+      value: {
+        html: report.typeOfFish
+      }
+    },
+
+    {
+      key: {
+        text: "Fish seen taken"
+      },
+      value: {
+        html: report.fishSeenTaken
+      }
+    },
+
+    {
+      key: {
+        text: "Number of fish taken"
+      },
+      value: {
+        html: report.numberFishTaken
+      }
+    },
+
+    {
+      key: {
+        text: "People present at time of reporting"
+      },
+      value: {
+        html: report.peoplePresent
+      }
+    },
+
+    {
+      key: {
+        text: "Number of people"
+      },
+      value: {
+        html: report.numberPeople
+      }
+    },
+
+    {
+      key: {
+        text: "Description of people involved"
+      },
+      value: {
+        html: report.describePeople
+      }
+    },
+
+    {
+      key: {
+        text: "Vehicle registraton"
+      },
+      value: {
+        html: report.vehicleReg
+      }
+    },
+
+    {
+      key: {
+        text: "Other information"
+      },
+      value: {
+        html: report.otherInfo
+      }
+    } if report.otherInfo
+
+  ]
+}) }}

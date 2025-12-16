@@ -1,27 +1,27 @@
 module.exports = router => {
 
   // "Reject report" button
-  router.get('/current/report-manager-v3/reports/:reportId/reject', (req, res) => {
+  router.get('/current/report-manager-MVP/reports/:reportId/reject', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
-    res.render('/current/report-manager-v3/reports/reject/index', {
+    res.render('/current/report-manager-MVP/reports/reject/index', {
       report
     })
   })
-  router.post('/current/report-manager-v3/reports/:reportId/reject', (req, res) => {
-    res.redirect(`/current/report-manager-v3/reports/${req.params.reportId}/reject/check`)
+  router.post('/current/report-manager-MVP/reports/:reportId/reject', (req, res) => {
+    res.redirect(`/current/report-manager-MVP/reports/${req.params.reportId}/reject/check`)
   })
 
 
   // "Reject report" button confirm
-  router.get('/current/report-manager-v3/reports/:reportId/reject/check', (req, res) => {
+  router.get('/current/report-manager-MVP/reports/:reportId/reject/check', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
-    res.render('/current/report-manager-v3/reports/reject/check', {
+    res.render('/current/report-manager-MVP/reports/reject/check', {
       report
     })
   })
-  router.post('/current/report-manager-v3/reports/:reportId/reject/check', (req, res) => {
+  router.post('/current/report-manager-MVP/reports/:reportId/reject/check', (req, res) => {
     let report = req.session.data.reports.find(report => report.id === req.params.reportId)
 
     report.action = 'View report'
@@ -30,9 +30,9 @@ module.exports = router => {
     // delete req.session.data.rejecttextarea
     // delete req.session.data.rejectcheckboxes
 
-    req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report rejected</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/report-manager-v3/reports" class="govuk-link--no-visited-state">Back to list of reports</a></p>')
+    req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report rejected</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/report-manager-MVP/reports" class="govuk-link--no-visited-state">Back to list of reports</a></p>')
 
-    res.redirect(`/current/report-manager-v3/reports/${req.params.reportId}`)
+    res.redirect(`/current/report-manager-MVP/reports/${req.params.reportId}`)
 
   })
 

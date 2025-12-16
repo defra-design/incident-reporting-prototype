@@ -1,0 +1,48 @@
+{% if reports.length %}
+
+  {% for report in reports %}
+
+  <div class="clickable-card">
+
+    <p class="govuk-body govuk-!-margin-bottom-0">
+
+      <b>{{ report.incidentType }} – {{ report.area }}</b>
+      <br>
+      {{ govukTag({
+        classes: "tag-hide",
+        html: report.cat | tagStyle
+      }) }}
+
+    </p>
+
+    <div class="card-bottom">
+
+      <p class="govuk-body govuk-!-margin-bottom-0">
+      {% if report.reportStatus == 'queued' %}
+        {{ report.queueTime }} mins in queue
+      {% endif %}
+
+      {% if report.reportStatus == 'added' %}
+        NIRS reference: {{ report.NIRSref }}
+      {% endif %}
+
+      {% if report.reportStatus == 'rejected' %}
+        Rejected
+      {% endif %}
+      </p>
+
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        <a href="/current/report-manager-MVP/reports/{{report.id}}" class="govuk-link--no-visited-state">
+          {{report.action}}
+        </a>
+      </p>
+
+    </div>
+
+  </div>
+
+  {% endfor %}
+
+{% else %}
+  <p>There are no results for the selected filters.</p>
+{% endif %}
