@@ -36,16 +36,22 @@ router.use('/mvp-design', require('./views/mvp-design/_routes'));
 
 router.use('/current', require('./views/current/_routes'));
 
-// Report manager v3 routes
-require("./views/current/routes/report--reports")(router);
-require("./views/current/routes/report--addcat")(router);
-require("./views/current/routes/report--addlocation")(router);
-require("./views/current/routes/report--checkcat")(router);
-require("./views/current/routes/report--manualadd")(router);
-require("./views/current/routes/report--reject")(router);
-require("./views/current/routes/report--sendtoNIRS")(router);
-require("./views/current/routes/report--completeInNIRS")(router);
+// Report manager MVP
+require("./views/current/routes-rm-mvp/report--reports")(router);
+require("./views/current/routes-rm-mvp/report--addcat")(router);
+require("./views/current/routes-rm-mvp/report--addlocation")(router);
+require("./views/current/routes-rm-mvp/report--checkcat")(router);
+require("./views/current/routes-rm-mvp/report--manualadd")(router);
+require("./views/current/routes-rm-mvp/report--reject")(router);
+require("./views/current/routes-rm-mvp/report--sendtoNIRS")(router);
+require("./views/current/routes-rm-mvp/report--completeInNIRS")(router);
 
-
-
-// Start folder specific routes
+// Report manager testing
+require("./views/current/routes-rm-test/report--reports")(router);
+require("./views/current/routes-rm-test/report--addcat")(router);
+require("./views/current/routes-rm-test/report--addlocation")(router);
+require("./views/current/routes-rm-test/report--checkcat")(router);
+require("./views/current/routes-rm-test/report--manualadd")(router);
+require("./views/current/routes-rm-test/report--reject")(router);
+require("./views/current/routes-rm-test/report--sendtoNIRS")(router);
+require("./views/current/routes-rm-test/report--completeInNIRS")(router);

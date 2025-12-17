@@ -1,0 +1,139 @@
+{% extends "layouts/main.html" %}
+
+{% if data.sendToNIRS != "Close in NIRS" %}
+
+  {% set pageName = "Confirm send to NIRS" %}
+
+{% else %}
+
+  {% set pageName = "Confirm send to NIRS and close" %}
+
+{% endif %}
+
+{% set reportUrl = "/current/report-manager-testing/reports/" + report.id %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to list of reports",
+    href: "/current/report-manager-testing/reports/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "Officer, role or team to verbally pass to"
+              },
+              value: {
+                html: data.verbalPassTeam
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-testing/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            }  if data.sendToNIRS == "Verbal pass" and data.verbalPassTeam,
+
+            {
+              key: {
+                text: "Phone number"
+              },
+              value: {
+                html: data.verbalPassPhone
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-testing/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            } if data.sendToNIRS == "Verbal pass" and data.verbalPassPhone,
+
+            {
+              key: {
+                text: "Officer, role or team to silently pass to"
+              },
+              value: {
+                html: data.silentPassTeam
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-testing/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            } if data.sendToNIRS == "Silent pass" and data.silentPassTeam,
+
+            {
+              key: {
+                text: "Email"
+              },
+              value: {
+                html: data.silentPassEmail
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-testing/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            } if data.sendToNIRS == "Silent pass" and data.silentPassEmail
+
+          ]
+        }) }}
+
+        {% if data.sendToNIRS == "Close in NIRS" %}
+        
+        <p>This will create the report in NIRS and mark it as closed, rather than send it for passing.</p>
+          <form method="post">
+            {{ govukButton({
+              text: "Send to NIRS and close"
+            }) }}
+          </form>
+
+        {% else %}
+          <form method="post">
+            {{ govukButton({
+              text: "Send to NIRS"
+            }) }}
+          </form>
+
+        {% endif %}
+
+        <p><a href="{{reportUrl}}">Cancel</a></p>
+
+      </fieldset>
+
+    </div>
+  </div>
+
+  {% include "../../_includes/incident-details.html" %}
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Reject report" %}
+
+{% set reportUrl = "/current/report-manager-testing/reports/" + report.id %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to list of reports",
+    href: "/current/report-manager-testing/reports/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        <form method="post">
+
+        {{ govukCheckboxes({
+          id: "rejectcheckboxes",
+          name: "rejectcheckboxes",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--xl"
+            }
+          },
+          hint: {
+            html: "<span class='govuk-body'>This will not create a report in NIRS.</span>"
+          },
+          values: data.rejectcheckboxes,
+          items: [
+            {
+              value: "Not enough information",
+              text: "Not enough information"
+            },
+            {
+              value: "Not in EA's remit",
+              text: "Not in EA's remit"
+            },
+            {
+              value: "Unregulated",
+              text: "Not a regulated site or activity"
+            },
+            {
+              value: "Local council",
+              text: "Local council responsibility"
+            },
+            {
+              value: "Wrong incident type",
+              text: "Wrong incident type"
+            },
+            {
+              value: "Another reason",
+              text: "Another reason (add details below)"
+            }
+          ]
+        }) }}
+
+        {{ govukTextarea({
+          id: "rejecttextarea",
+          name: "rejecttextarea",
+          label: {
+            text: "More details (optional)"
+          },
+          rows: 3,
+          value: data.rejecttextarea
+        }) }}
+
+        {{ govukButton({
+          text: "Reject report"
+        }) }}
+
+        <p><a href="{{reportUrl}}">Cancel</a></p>
+
+        </form>
+      </fieldset>
+
+    </div>
+  </div>
+
+  {% include "../../_includes/incident-details.html" %}
+
+{% endblock %}

@@ -1,0 +1,247 @@
+<div class="rm-filter">
+
+<h1 class="govuk-heading-m">Filter</h1>
+
+{% if filtersSelected %}
+<p class="govuk-body govuk-!-margin-bottom-1"><a href="/reportstesting/clear-filters" class="govuk-link govuk-link--no-visited-state">Clear all filters</a></p><br>
+{% endif %}
+
+
+<form method="get" action="/current/report-manager-testing/reports" novalidate>
+
+  {{ govukSelect({
+    idPrefix: "filters[reportStatus]",
+    name: "filters[reportStatus]",
+    label: {
+      text: "Report status",
+      classes: "govuk-label--s"
+    },
+    items: [
+      {
+        value: "queued",
+        text: "Queued",
+        selected: true
+      },
+      {
+        value: "rejected",
+        text: "Rejected"
+      }
+    ],
+    value: data.filters.reportStatus
+  }) }}
+
+  {{ govukSelect({
+    id: "filters[incidentType]",
+    name: "filters[incidentType]",
+    label: {
+      text: "Incident type",
+      classes: "govuk-label--s"
+    },
+    items: [
+        {
+        value: "All",
+        text: "All incidents"
+      },
+      {
+        value: "Water pollution",
+        text: "Water pollution"
+      },
+      {
+        value: "Odour",
+        text: "Odour"
+      },
+      {
+        value: "Illegal fishing",
+        text: "Illegal fishing"
+      },
+      {
+        value: "Blockage in a watercourse",
+        text: "Blockage in a watercourse"
+      }
+    ],
+    value: data.filters.incidentType
+  }) }}
+
+  {{ govukSelect({
+    id: "filters[area]",
+    name: "filters[area]",
+    label: {
+      text: "Area",
+      classes: "govuk-label--s"
+    },
+    items: [
+      {
+        value: "All",
+        text: "All areas"
+      },
+      {
+        value: "area to be confirmed",
+        text: "Area to be confirmed"
+      },
+      {
+        value: "North East",
+        text: "North East"
+      },
+      {
+        value: "Cumbria and Lancashire",
+        text: "Cumbria and Lancashire"
+      },
+      {
+        value: "Yorkshire",
+        text: "Yorkshire"
+      },
+      {
+        value: "Greater Manchester, Merseyside and Cheshire",
+        text: "Greater Manchester, Merseyside and Cheshire"
+      },
+      {
+        value: "Lincolnshire and Northamptonshire",
+        text: "Lincolnshire and Northamptonshire"
+      },
+      {
+        value: "East Midlands",
+        text: "East Midlands"
+      },
+      {
+        value: "West Midlands",
+        text: "West Midlands"
+      },
+      {
+        value: "Wessex",
+        text: "Wessex"
+      },
+      {
+        value: "Devon, Cornwall and the Isles of Scilly ",
+        text: "Devon, Cornwall and the Isles of Scilly "
+      },
+      {
+        value: "Solent and South Downs",
+        text: "Solent and South Downs"
+      },
+      {
+        value: "London ",
+        text: "London "
+      },
+      {
+        value: "East Anglia",
+        text: "East Anglia"
+      },
+      {
+        value: "Thames",
+        text: "Thames"
+      },
+      {
+        value: "Kent, South London and East Sussex",
+        text: "Kent, South London and East Sussex"
+      },
+      {
+        value: "Hertfordshire and North London",
+        text: "Hertfordshire and North London"
+      }
+    ],
+    value: data.filters.area
+  }) }}
+
+  {% if noCatSelected %}
+
+  {{ govukCheckboxes({
+    idPrefix: "filters[categories]",
+    name: "filters[categories]",
+    classes: "govuk-checkboxes--small",
+    fieldset: {
+      legend: {
+        text: "Category",
+        classes: "govuk-fieldset__legend--s"
+      }
+    },
+    items: [
+      {
+        value: "All",
+        text: "All categories",
+        behaviour: "exclusive",
+        checked: true
+      },
+      {
+        value: "Cat 1",
+        html: "<span class='govuk-tag govuk-tag--red'>Cat&nbsp;1</span>"
+      },
+      {
+        value: "Cat 2",
+        html: "<span class='govuk-tag govuk-tag--yellow'>Cat&nbsp;2</span>"
+      },
+      {
+        value: "Cat 3",
+        html: "<span class='govuk-tag govuk-tag--green'>Cat&nbsp;3</span>"
+      },
+      {
+        value: "Cat 4",
+        html: "<span class='govuk-tag govuk-tag--blue'>Cat&nbsp;4</span>"
+      },
+      {
+        value: "No cat",
+        html: "<span class='govuk-tag no-cat-tag'>No category</span>"
+      },
+      {
+        value: "To be cat",
+        html: "<span class='govuk-tag govuk-tag--grey'>To be categorised</span>"
+      }
+    ],
+    values: data.filters.categories
+  }) }}
+
+  {% else %}
+
+  {{ govukCheckboxes({
+    idPrefix: "filters[categories]",
+    name: "filters[categories]",
+    classes: "govuk-checkboxes--small",
+    fieldset: {
+      legend: {
+        text: "Category",
+        classes: "govuk-fieldset__legend--s"
+      }
+    },
+    items: [
+      {
+        value: "All",
+        text: "All categories",
+        behaviour: "exclusive"
+      },
+      {
+        value: "Cat 1",
+        html: "<span class='govuk-tag govuk-tag--red'>Cat&nbsp;1</span>"
+      },
+      {
+        value: "Cat 2",
+        html: "<span class='govuk-tag govuk-tag--yellow'>Cat&nbsp;2</span>"
+      },
+      {
+        value: "Cat 3",
+        html: "<span class='govuk-tag govuk-tag--green'>Cat&nbsp;3</span>"
+      },
+      {
+        value: "Cat 4",
+        html: "<span class='govuk-tag govuk-tag--blue'>Cat&nbsp;4</span>"
+      },
+      {
+        value: "No cat",
+        html: "<span class='govuk-tag no-cat-tag'>No category</span>"
+      },
+      {
+        value: "To be cat",
+        html: "<span class='govuk-tag govuk-tag--grey'>To be categorised</span>"
+      }
+    ],
+    values: data.filters.categories
+  }) }}
+
+  {% endif %}
+
+  <button class="govuk-button" data-module="govuk-button">
+    Apply filters
+  </button>
+
+</form>
+
+
+</div>

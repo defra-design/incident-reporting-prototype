@@ -1,0 +1,82 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Confirm report rejection" %}
+
+{% set reportUrl = "/current/report-manager-testing/reports/" + report.id %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to list of reports",
+    href: "/current/report-manager-testing/reports/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "Reason for rejection"
+              },
+              value: {
+                html: data.rejectcheckboxes
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-testing/reports/" + report.id + '/reject',
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            },
+            {
+              key: {
+                text: "More details"
+              },
+              value: {
+                html: data.rejecttextarea
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-testing/reports/" + report.id + '/reject',
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            }if data.rejecttextarea
+          ]
+        }) }}
+
+        <form method="post">
+          {{ govukButton({
+            text: "Confirm rejection",
+            classes: "govuk-button--warning"
+          }) }}
+        </form>
+
+        <p><a href="{{reportUrl}}">Cancel</a></p>
+
+      </fieldset>
+
+    </div>
+  </div>
+
+  {% include "../../_includes/incident-details.html" %}
+
+{% endblock %}
