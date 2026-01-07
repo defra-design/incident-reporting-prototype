@@ -18,14 +18,13 @@
         iconFallbackText: "Fallback text"
       }) }}
 
-      <p class="govuk-body">
-        <b>Full blur</b> &nbsp;
-        <a href="#" class="govuk-link govuk-link--no-visited-state">Blur level 3</a> &nbsp;
-        <a href="#" class="govuk-link govuk-link--no-visited-state">Blur level 2</a> &nbsp;
-        <a href="#" class="govuk-link govuk-link--no-visited-state">Blur level 1</a> &nbsp;
-        <a href="#" class="govuk-link govuk-link--no-visited-state">No blur</a>
-
-      </p>
+      <div class="slidecontainer"> 
+        <div class="space-between">
+          <p>Full blur</p>
+          <p>No blur</p>
+        </div>        
+        <input type="range" min="1" max="6" value="1" class="slider" id="myRange">
+      </div>
 
       <figure>
         <img src="/public/images/flagged.png" class="flag-image--full-blur" alt="">

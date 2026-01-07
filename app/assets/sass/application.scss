@@ -502,6 +502,10 @@
 }
 
 
+//////////////////////////////////////////////////
+// PHOTO MODERATION STYLES ///////////////////////
+//////////////////////////////////////////////////
+
 .flag-image--no-blur {
   width: 75%;
 }
@@ -516,7 +520,38 @@
   filter: blur(10px)
 }
 
+.slidecontainer {
+  width: 75%;
+}
 
+.slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 20px;  
+  border-radius: 50px;
+  background: #d3d3d3;
+  outline: none;
+  -webkit-transition: .2s;
+  transition: opacity .2s;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 50px;
+  width: 30px;
+  height: 30px;
+  background: #000000;
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  background: #000000;
+  cursor: pointer;
+}
 
 figure {
   margin: 2rem 0 2rem 0;
