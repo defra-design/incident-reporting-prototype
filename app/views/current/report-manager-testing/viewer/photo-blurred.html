@@ -14,7 +14,7 @@
       </h1>
 
       {{ govukWarningText({
-        text: "This photo has been hidden because it may contain harmful or explicit content.",
+        text: "This photo has been blurred because it may contain harmful or explicit content.",
         iconFallbackText: "Fallback text"
       }) }}
 
@@ -31,7 +31,7 @@
         <img src="/public/images/flagged.png" class="flag-image--full-blur" alt="">
       </figure>
 
-        <div class="govuk-button-group govuk-!-margin-top-3">
+        <div class="govuk-button-group govuk-!-margin-top-0">
           {{ govukButton({
             text: "Mark photo as safe"
           }) }}

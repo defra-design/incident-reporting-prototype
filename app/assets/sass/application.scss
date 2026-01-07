@@ -507,17 +507,20 @@
 //////////////////////////////////////////////////
 
 .flag-image--no-blur {
-  width: 75%;
-}
-
-.flag-image--part-blur {
-  width: 75%;
-  filter: blur(5px)
+  width: 80%;
+  clip-path: inset(20px 20px 20px 20px);
+  margin-left: -20px;
+  margin-top: -20px;
+  margin-bottom: -20px;
 }
 
 .flag-image--full-blur {
-  width: 75%;
-  filter: blur(10px)
+  width: 80%;
+  filter: blur(12px);
+  clip-path: inset(20px 20px 20px 20px);
+  margin-left: -20px;
+  margin-top: -30px;
+  margin-bottom: -20px;
 }
 
 .slidecontainer {
