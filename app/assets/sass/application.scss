@@ -502,6 +502,21 @@
 }
 
 
+.flag-image--no-blur {
+  width: 75%;
+}
+
+.flag-image--part-blur {
+  width: 75%;
+  filter: blur(5px)
+}
+
+.flag-image--full-blur {
+  width: 75%;
+  filter: blur(10px)
+}
+
+
 
 figure {
   margin: 2rem 0 2rem 0;

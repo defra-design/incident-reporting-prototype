@@ -1,0 +1,80 @@
+{% extends "../../layouts/report-manager.html" %}
+
+{% set pageName = "Review photo" %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-three-quarters">
+
+      <h1 class="govuk-heading-xl">
+        {{ pageName }}
+      </h1>
+
+      {{ govukWarningText({
+        text: "This photo has been hidden because it may contain harmful or explicit content.",
+        iconFallbackText: "Fallback text"
+      }) }}
+
+      <p class="govuk-body">
+        <b>Full blur</b> &nbsp;
+        <a href="#" class="govuk-link govuk-link--no-visited-state">Blur level 3</a> &nbsp;
+        <a href="#" class="govuk-link govuk-link--no-visited-state">Blur level 2</a> &nbsp;
+        <a href="#" class="govuk-link govuk-link--no-visited-state">Blur level 1</a> &nbsp;
+        <a href="#" class="govuk-link govuk-link--no-visited-state">No blur</a>
+
+      </p>
+
+      <figure>
+        <img src="/public/images/flagged.png" class="flag-image--full-blur" alt="">
+      </figure>
+
+        <div class="govuk-button-group govuk-!-margin-top-3">
+          {{ govukButton({
+            text: "Mark photo as safe"
+          }) }}
+
+          {{ govukButton({
+            text: "Remove photo",
+            classes: "govuk-button--warning"
+          }) }}
+        </div>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: {
+                text: "File name"
+              },
+              value: {
+                text: "ghostbusters1985.png"
+              }
+            },
+            {
+              key: {
+                text: "Date"
+              },
+              value: {
+                text: "3 January 2026, 1:12pm"
+              }
+            },
+            {
+              key: {
+                text: "Geotag"
+              },
+              value: {
+                html: "TQ 21587 77372"
+              }
+            }
+          ]
+        }) }}
+
+      </div>
+    </div>
+  </main>
+</div>
+
+
+{% endblock %}
