@@ -1,0 +1,59 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Review photo" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+
+    <h1 class="govuk-heading-xl">{{ pageName }}</h1>
+
+    {{ govukInsetText({
+      text: "This photo has been blurred because it may contain harmful or explicit content."
+    }) }}
+
+    <div class="govuk-button-group">
+    {{ govukButton({
+      text: "Show photo",
+      classes: "govuk-button--secondary govuk-js-photo-toggle govuk-!-margin-bottom-5",
+      attributes: {
+        "aria-pressed": "false"
+      }
+    }) }}
+    {# {{ govukButton({
+      text: "Explore photo",
+      classes: "govuk-button--secondary govuk-js-photo-toggle govuk-!-margin-bottom-5",
+      attributes: {
+        "aria-pressed": "false"
+      }
+    }) }} #}
+    </div>
+
+    <div class="photo-reveal-container">
+      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred" draggable="false">
+      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-overlay" draggable="false" id="photoRevealOverlay">
+    </div>
+
+    <div class="govuk-button-group govuk-!-margin-top-5">
+      {{ govukButton({
+        text: "Mark photo as safe"
+      }) }}
+
+      {{ govukButton({
+        text: "Remove photo",
+        classes: "govuk-button--warning"
+      }) }}
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

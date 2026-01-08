@@ -20,14 +20,20 @@
       text: "This photo has been blurred because it may contain harmful or explicit content."
     }) }}
 
+    <div class="govuk-button-group">
     {{ govukButton({
       text: "Show photo",
-      type: "button",
       classes: "govuk-button--secondary govuk-js-photo-toggle govuk-!-margin-bottom-5",
       attributes: {
         "aria-pressed": "false"
       }
     }) }}
+    {# {{ govukButton({
+      text: "Explore photo",
+      href: "explore-photo",
+      classes: "govuk-button--secondary govuk-js-photo-toggle govuk-!-margin-bottom-5"
+    }) }} #}
+    </div>
 
     <div class="photo-reveal-container">
       <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred" draggable="false">
