@@ -51,6 +51,4 @@ window.GOVUKPrototypeKit.documentReady(() => {
   }
 })
 
-
-
 })

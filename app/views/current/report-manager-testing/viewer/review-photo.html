@@ -16,8 +16,6 @@
 
     <h1 class="govuk-heading-xl">{{ pageName }}</h1>
 
-    <h2 class="govuk-heading-m">Testing 123</h2>
-
     {{ govukInsetText({
       text: "This photo has been blurred because it may contain harmful or explicit content."
     }) }}
@@ -32,8 +30,8 @@
     }) }}
 
     <div class="photo-reveal-container">
-      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred">
-      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-overlay" id="photoRevealOverlay">
+      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred" draggable="false">
+      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-overlay" draggable="false" id="photoRevealOverlay">
     </div>
 
     <div class="govuk-button-group govuk-!-margin-top-5">
