@@ -1,12 +1,14 @@
 {% extends "../../layouts/report-manager.html" %}
 
 {% set pageName = "Report unavailable" %}
+
 {% block beforeContent %}
   {{ govukBackLink({
   text: "Back to list of reports",
   href: "/current/report-manager-MVP/reports"
 }) }}
 {% endblock %}
+
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
