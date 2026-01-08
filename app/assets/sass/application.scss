@@ -511,7 +511,7 @@
 .photo-reveal-container {
   position: relative;
   width: 100%;
-  cursor: pointer;
+  cursor: crosshair;
   clip-path: inset(20px 20px 20px 20px);
   margin-left: -20px;
   margin-top: -30px;
@@ -532,7 +532,7 @@
   width: 100%;
   height: auto;
   clip-path: circle(65px at 50% 50%);
-  cursor: pointer;
+  cursor: crosshair;
 }
 
 .photo-reveal-container.unblurred .photo-reveal-blurred {
@@ -547,75 +547,6 @@
 .govuk-js-photo-toggle {
   margin-bottom: 1rem;
 }
-
-
-// .flag-image--no-blur {
-//   width: 80%;
-//   clip-path: inset(20px 20px 20px 20px);
-//   margin-left: -20px;
-//   margin-top: -20px;
-//   margin-bottom: -20px;
-// }
-
-// .flag-image--full-blur {
-//   width: 80%;
-//   filter: blur(12px);
-//   clip-path: inset(20px 20px 20px 20px);
-//   margin-left: -20px;
-//   margin-top: -30px;
-//   margin-bottom: -20px;
-// }
-
-// .slidecontainer {
-//   width: 75%;
-// }
-
-// .slider {
-//   -webkit-appearance: none;
-//   width: 100%;
-//   height: 20px;  
-//   border-radius: 50px;
-//   background: #d3d3d3;
-//   outline: none;
-//   -webkit-transition: .2s;
-//   transition: opacity .2s;
-//   cursor: pointer;
-// }
-
-// .slider::-webkit-slider-thumb {
-//   -webkit-appearance: none;
-//   appearance: none;
-//   border-radius: 50px;
-//   width: 30px;
-//   height: 30px;
-//   background: #000000;
-//   cursor: pointer;
-// }
-
-// .slider::-moz-range-thumb {
-//   width: 30px;
-//   height: 30px;
-//   background: #000000;
-//   cursor: pointer;
-// }
-
-// figure {
-//   margin: 2rem 0 2rem 0;
-//   padding-bottom: .5rem;
-//   img {
-//     width: 100%;
-//     @media screen and (max-device-width: 700px) {
-//       width: 100%;
-//     }
-//   }
-// }
-
-// .button-container-space-between {
-// 	display: flex;
-// 	justify-content: space-between;
-//     padding: govuk-spacing(0);
-// }
-
 
 //////////////////////////////////////////////////
 // AGENT VIEW STYLES END /////////////////////////////
