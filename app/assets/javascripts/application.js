@@ -5,7 +5,7 @@
 
 window.GOVUKPrototypeKit.documentReady(() => {
 
-  
+
 
 //
 // For guidance on how to add JavaScript see:
@@ -39,7 +39,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
       e.preventDefault()
       const isUnblurred = photoContainer.classList.toggle('unblurred')
       if (isUnblurred) {
-        photoToggle.textContent = 'Hide photo'
+        photoToggle.textContent = 'Blur photo'
         photoToggle.setAttribute('aria-pressed', 'true')
         // hide overlay
         photoOverlay.style.clipPath = 'circle(0px at 50% 50%)'
