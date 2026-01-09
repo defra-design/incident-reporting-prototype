@@ -17,7 +17,7 @@
     <h1 class="govuk-heading-xl">{{ pageName }}</h1>
 
     {{ govukInsetText({
-      text: "This photo has been blurred because it may contain harmful or explicit content."
+      text: "This photo is blurred because it might contain harmful or explicit content."
     }) }}
 
     <div class="govuk-button-group">
@@ -47,6 +47,7 @@
 
       {{ govukButton({
         text: "Remove photo",
+        href: "confirm-remove",
         classes: "govuk-button--warning"
       }) }}
     </div>
