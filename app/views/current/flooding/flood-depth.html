@@ -1,15 +1,11 @@
 {% extends "layouts/main.html" %}
 
+{% set pageName = "How deep is the flood?" %}
+
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
-{% endblock %}
 
 {% block content %}
 
@@ -23,7 +19,7 @@
         name: "otherInfo",
         id: "otherInfo",
         label: {
-          text: "What is the approximate depth of the flood?",
+          text: pageName,
           classes: "govuk-label--l",
           isPageHeading: true
         }

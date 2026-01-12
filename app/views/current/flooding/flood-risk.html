@@ -1,14 +1,9 @@
 {% extends "layouts/main.html" %}
 
-{% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
+{% set pageName = "What type of flooding do you want to report?" %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block content %}
@@ -16,15 +11,15 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <form class="form" action= "../flood-risk-answer" method="post">
-        <input type="hidden" id="incidentType" name="incidentType" value="flooding">
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
         {{ govukRadios({
           classes: "govuk-radios",
-          name: "flood-or-risk",
+          name: "incidentType",
+          id: "incidentType",
           fieldset: {
             legend: {
-              text: "What do you want to report?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -32,15 +27,15 @@
           items: [
             {
               value: "flood",
-              text: "Flooding happening now"
+              text: "Flooding in progress"
             },
             {
-              value: "risk",
-              text: "Something you think may cause flooding"
+              value: "floodrisk",
+              text: "Something you think is a flood risk"
             },
             {
               value: "past",
-              text: "Previous flooding"
+              text: "Past flooding"
             }
           ]
         }) }}

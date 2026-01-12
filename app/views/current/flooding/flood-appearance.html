@@ -1,14 +1,9 @@
 {% extends "layouts/main.html" %}
 
-{% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
+{% set pageName = "Can you see any of the below items or substances in the water?" %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block content %}
@@ -29,7 +24,7 @@
               spellcheck: false,
               classes: "govuk-!-width-two-third",
               label: {
-                text: "Give details"
+                text: "Give details about what you can see in the water"
               }
             }) }}
             {% endset -%}
@@ -38,7 +33,7 @@
             name: "waterquality-substance",
             fieldset: {
               legend: {
-                text:  "Can you see any of the below items or substances in the water?",
+                text:  pageName,
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--l"
               }

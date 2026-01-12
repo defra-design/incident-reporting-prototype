@@ -7,6 +7,7 @@ require("./routes/fishing")(router);
 require("./routes/waterpollution")(router);
 require("./routes/regulated-activity")(router);
 require("./routes/blockage")(router);
+require("./routes/flood")(router);
 require("./routes/date-and-time")(router);
 require("./routes/media-upload")(router);
 require("./routes/location")(router);
