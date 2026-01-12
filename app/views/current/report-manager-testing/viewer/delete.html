@@ -1,0 +1,58 @@
+{% extends "layouts/main.html" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: view report",
+    serviceUrl: "/current/report-viewer/"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    href: "javascript:window.history.back()",
+    text: "Back to photos"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-three-quarters">
+
+      <h1 class="govuk-heading-xl">
+        Remove photo
+      </h1>
+
+      <p>Confirm you want to remove <b>riverpic1.png</b> from this report.</p>
+
+      <p class="govuk-body">Removing will:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>mean the photo is no longer available to anyone viewing this report</li>
+        <li>archive the photo, it will not be deleted permanently</li>
+      </ul>
+
+        <a href="/public/images/oil-river-1.png" class="govuk-link">
+          <img src="/public/images/oil-river-1.png" class="report-figimage" alt="">
+        </a>
+
+      <form method="post" action="photos-deleted">
+
+      <div class="govuk-button-group govuk-!-margin-top-5">
+      {{ govukButton({
+        text: "Confirm removal",
+        classes: "govuk-button--warning"
+      }) }}
+      </form>
+
+      </div>
+    </div>
+
+
+  </main>
+</div>
+
+
+{% endblock %}
