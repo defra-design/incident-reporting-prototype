@@ -86,7 +86,16 @@
   },
   value: {
       html: report.gridRef
-  }
+  },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Copy grid reference",
+          visuallyHiddenText: "photos"
+        }
+      ]
+    } if report.action == "View report"
   } if report.gridRef,
 
   {
@@ -197,7 +206,7 @@
       items: [
         {
           href: "/current/report-manager-testing/viewer/photo-list",
-          text: "View photos",
+          text: "View 3 photos",
           visuallyHiddenText: "photos"
         }
       ]
