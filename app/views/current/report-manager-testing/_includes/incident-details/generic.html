@@ -182,7 +182,16 @@
       },
       value: {
         html: report.photosAvailable or "No"
-      }
+      },
+      actions: {
+        items: [
+          {
+            href: "/current/report-manager-testing/viewer/photo-list",
+            text: "View photos",
+            visuallyHiddenText: "photos"
+          }
+        ]
+      } if report.photosAvailable == "Yes" and report.action == "View report"
     },
 
     {

@@ -58,3 +58,58 @@
  0% { transform: rotate(0deg); }
  100% { transform: rotate(360deg); }
 }
+
+.report-figimage {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.photo-container {
+  position: relative;
+  width: 100%;
+  clip-path: inset(20px 20px 20px 20px);
+  margin-left: -20px;
+  margin-top: -30px;
+  margin-bottom: -20px;
+}
+
+.photo-reveal-container {
+  position: relative;
+  width: 100%;
+  cursor: crosshair;
+  clip-path: inset(20px 20px 20px 20px);
+  margin-left: -20px;
+  margin-top: -30px;
+  margin-bottom: -20px;
+}
+
+.photo-reveal-blurred {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: blur(10px);
+}
+
+.photo-reveal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  clip-path: circle(0px at 50% 50%);
+  cursor: crosshair;
+}
+
+.photo-reveal-container.unblurred .photo-reveal-blurred {
+  filter: none;
+}
+
+.photo-reveal-container.unblurred .photo-reveal-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.govuk-js-photo-toggle {
+  margin-bottom: 1rem;
+}
