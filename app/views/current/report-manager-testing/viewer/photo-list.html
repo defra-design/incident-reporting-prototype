@@ -1,12 +1,4 @@
-{% extends "layouts/main.html" %}
-
-{% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: "Report an environmental problem: view report",
-    serviceUrl: "/current/report-viewer/"
-  }) }}
-{% endblock %}
+{% extends "../../layouts/report-manager.html" %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -15,146 +7,108 @@
   }) }}
 {% endblock %}
 
+{% set pageName = "Photos" %}
+
 {% block content %}
 
-<div class="govuk-width-container">
-  <main class="govuk-main-wrapper">
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-three-quarters">
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
 
-      <h1 class="govuk-heading-xl">
-        <span class="govuk-caption-l">NIRS Incident – 29463750</span>
-        Water pollution
-      </h1>
-      <p class="govuk-body">Only remove photos if they are inappropriate or contain personal data.</p>
+  <h1 class="govuk-heading-xl">{{pageName}}</h1>
+    <form class="form" action="confirm" method="post">
 
-        <a href="/public/images/oil-river-1.png" class="govuk-link">
-          <img src="/public/images/oil-river-1.png" class="report-figimage" alt="">
-        </a>
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "File name"
-              },
-              value: {
-                text: "riverpic1.png"
-              },
-              actions: {
-                items: [
-                  {
-                    href: "delete",
-                    text: "Remove photo"
-                  }
-                ]
-              }
+    {% set image1 %}
+    <a href="/public/images/ghostbusters.png" class="govuk-link">
+      <img src="/public/images/ghostbusters.png" class="report-figimage" alt="">
+    </a>
+    {% endset %}
+
+    {% set image2 %}
+    <a href="/public/images/oil-river-2.png" class="govuk-link">
+      <img src="/public/images/oil-river-2.png" class="report-figimage" alt="">
+    </a>
+    {% endset %}
+
+    {% set image3 %}
+    <a href="/public/images/oil-river-3.png" class="govuk-link">
+      <img src="/public/images/oil-river-3.png" class="report-figimage" alt="">
+    </a>
+    {% endset %}
+
+    {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
+        rows: [
+          {
+            key: {
+              text: "ghostbusters.png",
+              classes: "vertical-align-top"
             },
-            {
-              key: {
-                text: "Date"
-              },
-              value: {
-                text: "3 June 2025, 1:12pm"
-              }
+            value: {
+              html: image1 | safe
             },
-            {
-              key: {
-                text: "Geotag"
-              },
-              value: {
-                html: "TQ 21587 77372"
-              }
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "/public/images/ghostbusters.png",
+                  text: "View",
+                  visuallyHiddenText: "Photo"
+                }
+              ]
             }
+          },
+          {
+            key: {
+              text: "riverpic2.png",
+              classes: "vertical-align-top"
+            },
+            value: {
+              html: image2 | safe
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "/public/images/oil-river-2.png",
+                  text: "View",
+                  visuallyHiddenText: "Photo"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "riverpic3.png",
+              classes: "vertical-align-top"
+            },
+            value: {
+              html: image3 | safe
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "/public/images/oil-river-3.png",
+                  text: "View",
+                  visuallyHiddenText: "Photo"
+                }
+              ]
+            }
+          }
           ]
         }) }}
 
-       <a href="/public/images/oil-river-2.png" class="govuk-link">
-          <img src="/public/images/oil-river-2.png" class="report-figimage" alt="">
-        </a>
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "File name"
-              },
-              value: {
-                text: "riverpic2.png"
-              },
-              actions: {
-                items: [
-                  {
-                    href: "delete",
-                    text: "Remove photo"
-                  }
-                ]
-              }
-            },
-            {
-              key: {
-                text: "Date"
-              },
-              value: {
-                text: "3 June 2025, 1:17pm"
-              }
-            },
-            {
-              key: {
-                text: "Geotag"
-              },
-              value: {
-                html: "TQ 21587 77372"
-              }
-            }
-          ]
-        }) }}
+      <br>
+{# 
+      <p class="govuk-body"><a href="upload" class="govuk-link govuk-link--no-visited-state">Add another photo</a></p><br> #}
 
-       <a href="/public/images/oil-river-3.png" class="govuk-link">
-          <img src="/public/images/oil-river-3.png" class="report-figimage" alt="">
-        </a>
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "File name"
-              },
-              value: {
-                text: "riverpic3.png"
-              },
-              actions: {
-                items: [
-                  {
-                    href: "delete",
-                    text: "Remove photo"
-                  }
-                ]
-              }
-            },
-            {
-              key: {
-                text: "Date"
-              },
-              value: {
-                text: "3 June 2025, 1:19pm"
-              }
-            },
-            {
-              key: {
-                text: "Geotag"
-              },
-              value: {
-                html: "TQ 21587 77372"
-              }
-            }
-          ]
-        }) }}
+      {# {{ govukButton({
+        text: "Continue"
+      }) }} #}
 
+    </form>
 
-      </div>
-    </div>
-
-
-  </main>
+  </div>
 </div>
-
 
 {% endblock %}
