@@ -1,5 +1,36 @@
 [
   {
+    "id": "photo-test-1",
+    "incidentType": "Water pollution",
+    "action": "View report",
+    "reportStatus": "added",
+    "area": "London",
+    "gridRef": "TQ 21756 77912",
+    "cat": "Cat 1",
+    "categoryReason": "Designated area (SPZ1); size of pollution (over 1km)",
+    "SSSI": "No",
+    "COMAH": "No",
+    "SPA": "No",
+    "SAC": "No",
+    "SPZ": "SPZ1",
+    "Bathing": "No",
+    "Similar": "2",
+    "NIRSref": "02750001",
+    "queueTime": "9",
+    "reportSource": "mop",
+    "ICSagent": "",
+    "typeOfWater": "River",
+    "nameOfWatercourse": "River Thames",
+    "substance": "Oil or petrol",
+    "appearance": "Rainbow film",
+    "smell": "No",
+    "suspectedSource": "Possible leak from Fuller's Brewery nearby",
+    "sizeOfPollution": "More than a kilometre",
+    "fishOrWildlife": "Yes",
+    "photosAvailable": "Yes",
+    "otherInfo": "The EA may already be aware as oil booms at the scene"
+  },
+{
     "id": "test1",
     "incidentType": "Water pollution",
     "action": "Add location",
@@ -83,7 +114,6 @@
     "numberPeople": "2",
     "describePeople": "Red jumpers, beards. Driving Audi A5",
     "vehicleReg": "P11HMD",
-    "photosAvailable": "Yes",
     "otherInfo": "This happens often its always the same group"
   },
   {
@@ -170,13 +200,13 @@
     "nameOfWatercourse": "River Calder",
     "blockagetype": "Tree or vegetation",
     "extent": "Full width",
-    "history": "Been like this for a week or more",
+    "history": "Yes: Been like this for at least a month",
     "waterlevel": "Yes",
     "floodrisk": "Yes",
     "atrisk": "Infrastructure",
     "suspectedSource": "Owned by the railway I think",
     "photosAvailable": "No",
-    "otherInfo": "Been like this for a week or more.<br />There's a weir here.<br />Wooded area trees are rotten."
+    "otherInfo": "There's a weir here.<br />Wooded area trees are rotten."
   },
   {
     "id": "test7",

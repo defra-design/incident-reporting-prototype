@@ -28,11 +28,6 @@
         "aria-pressed": "false"
       }
     }) }}
-    {# {{ govukButton({
-      text: "Explore photo",
-      href: "explore-photo",
-      classes: "govuk-button--secondary govuk-js-photo-toggle govuk-!-margin-bottom-5"
-    }) }} #}
     </div>
 
     <div class="photo-reveal-container">
@@ -42,12 +37,13 @@
 
     <div class="govuk-button-group govuk-!-margin-top-5">
       {{ govukButton({
-        text: "Mark photo as safe"
+        text: "Mark photo as safe",
+        href: "photo-list-safe"
       }) }}
 
       {{ govukButton({
         text: "Remove photo",
-        href: "confirm-remove",
+        href: "confirm-remove-flagged",
         classes: "govuk-button--warning"
       }) }}
     </div>
