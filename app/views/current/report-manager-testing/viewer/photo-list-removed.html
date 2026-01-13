@@ -1,19 +1,13 @@
-{% extends "layouts/main.html" %}
-
-{% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: "Report an environmental problem: view report",
-    serviceUrl: "/current/report-viewer/"
-  }) }}
-{% endblock %}
+{% extends "../../layouts/report-manager.html" %}
 
 {% block beforeContent %}
   {{ govukBackLink({
-    href: "WP-incident",
+    href: "/current/report-manager-testing/reports/photo-test-1",
     text: "Back to report"
   }) }}
 {% endblock %}
+
+{% set pageName = "Water pollution report photos" %}
 
 {% block content %}
 
@@ -22,16 +16,12 @@
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-three-quarters">
 
-      <h1 class="govuk-heading-xl">
-        <span class="govuk-caption-l">NIRS Incident – 29463750</span>
-        Water pollution
-      </h1>
-    
-    {# <p class="govuk-body">1 photo has been hidden from this report.</p> #}
+      <h1 class="govuk-heading-l">{{ pageName }}</h1>
+      <p class="govuk-body">Only remove photos if they are inappropriate or contain personal data.</p>
 
-      <figure>
+      {# Safe photo #}
        <a href="/public/images/oil-river-2.png" class="govuk-link">
-          <img src="/public/images/oil-river-2.png" class="figimage" alt="">
+          <img src="/public/images/oil-river-2.png" class="report-figimage" alt="">
         </a>
         {{ govukSummaryList({
           rows: [
@@ -40,12 +30,12 @@
                 text: "File name"
               },
               value: {
-                text: "riverpic2.png"
+                text: "riverpic.png"
               },
               actions: {
                 items: [
                   {
-                    href: "delete",
+                    href: "confirm-remove",
                     text: "Remove photo"
                   }
                 ]
@@ -56,7 +46,7 @@
                 text: "Date"
               },
               value: {
-                text: "3 June 2025, 1:17pm"
+                text: "11 January 2026, 1:17pm"
               }
             },
             {
@@ -69,11 +59,13 @@
             }
           ]
         }) }}
-      </figure>
 
-      <figure>
+        <br>
+        <br>
+
+      {# Safe photo #}
        <a href="/public/images/oil-river-3.png" class="govuk-link">
-          <img src="/public/images/oil-river-3.png" class="figimage" alt="">
+          <img src="/public/images/oil-river-3.png" class="report-figimage" alt="">
         </a>
         {{ govukSummaryList({
           rows: [
@@ -82,12 +74,12 @@
                 text: "File name"
               },
               value: {
-                text: "riverpic3.png"
+                text: "riverpic.png"
               },
               actions: {
                 items: [
                   {
-                    href: "delete",
+                    href: "confirm-remove",
                     text: "Remove photo"
                   }
                 ]
@@ -98,7 +90,7 @@
                 text: "Date"
               },
               value: {
-                text: "3 June 2025, 1:19pm"
+                text: "11 January 2026, 1:19pm"
               }
             },
             {
@@ -111,11 +103,6 @@
             }
           ]
         }) }}
-      </figure>
-
-      </div>
-    </div>
-
 
   </main>
 </div>
