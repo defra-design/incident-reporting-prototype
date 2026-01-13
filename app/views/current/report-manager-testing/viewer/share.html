@@ -1,0 +1,62 @@
+{% extends "../../layouts/main.html" %}
+
+{% set pageName="Share water pollution report" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back to report",
+  href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        {{ pageName }}
+      </h1>
+
+    <p class="govuk-body govuk-!-margin-bottom-7">This will send a copy of this report to any email address you enter. If you are not sure someone has permission to view this report, do not add them.</p>
+
+    <form method="post" action="share-success">
+
+
+    <div class="govuk-form-group govuk-!-margin-bottom-2">
+      <label class="govuk-label" for="event-name">
+        Email address
+      </label>
+      <input class="govuk-input" id="share-report-email-1" name="share-report-email-1" value='{{data["share-report-email-1"]}}'>
+    </div>
+
+    <button type="submit" class="govuk-body pretendlink govuk-!-margin-right-3" formaction="share-multi">
+      Add more email addresses
+    </button>
+
+    <div class="govuk-!-margin-bottom-3"></div>
+
+    {{ govukTextarea({
+      id: "share-report-message",
+      name: "share-report-message",
+      label: {
+        text: "Message (optional)"
+      },
+      rows: 4,
+      value: data['share-report-message']
+    }) }}
+
+    {{ govukButton({
+      text: "Share report"
+    }) }}
+
+    </form>
+
+    </div>
+  </div>
+</main>
+</div>
+{% endblock %}

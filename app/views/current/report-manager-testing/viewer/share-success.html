@@ -1,0 +1,34 @@
+{% extends "../../layouts/main.html" %}
+
+{% set pageName="Water pollution report shared" %}
+
+{% block beforeContent %}
+  {# {{ govukBackLink({
+  text: "Back to report",
+  href: "javascript:window.history.back()"
+  }) }} #}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">      
+        {{ pageName }}
+      </h1>
+
+      <p class="govuk-body govuk-!-margin-bottom-7">The report has been shared with <b>{{ data['share-report-email-1']}}</b>.</p>
+      
+      <p><a href="/current/report-manager-testing/reports/photo-test-1" class="govuk-link govuk-link--no-visited-state">View report</a></p>
+
+    </div>
+  </div>
+</main>
+</div>
+{% endblock %}
+
+

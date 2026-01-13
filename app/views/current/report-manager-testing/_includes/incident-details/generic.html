@@ -6,13 +6,13 @@
 
 {% if report.action == "View report" %}
 {# Share report button #}
+<form action="/current/report-manager-testing/viewer/share.html" method="get">
 <div class="button-container">
-  <form method="post">
-  <button type="submit" class="govuk-button" data-module="govuk-button" formaction="share">
+  <button type="submit" class="govuk-button" data-module="govuk-button">
     Share report
   </button>
-  </form>
 </div>
+</form>
 {% endif %}
 
 {{ govukSummaryList({
