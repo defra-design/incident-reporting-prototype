@@ -1,0 +1,118 @@
+{% extends "../../layouts/report-manager.html" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    href: "javascript:window.history.back()",
+    text: "Back to report"
+  }) }}
+{% endblock %}
+
+{% set pageName = "Photos" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+  <h1 class="govuk-heading-xl">{{pageName}}</h1>
+    <form class="form" action="confirm" method="post">
+
+    {% set image1 %}
+    <p class="govuk-body"><b>This image has been flagged</b></p>
+    <a href="/public/images/ghostbusters.png" class="govuk-link">
+    <div class="photo-reveal-container">
+      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred" draggable="false">
+      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-overlay" draggable="false" id="photoRevealOverlay">
+    </div>
+    </a>
+    {% endset %}
+
+    {% set image2 %}
+    <a href="/public/images/oil-river-2.png" class="govuk-link">
+      <img src="/public/images/oil-river-2.png" class="report-figimage" alt="">
+    </a>
+    {% endset %}
+
+    {% set image3 %}
+    <a href="/public/images/oil-river-3.png" class="govuk-link">
+      <img src="/public/images/oil-river-3.png" class="report-figimage" alt="">
+    </a>
+    {% endset %}
+
+    {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
+        rows: [
+          {
+            key: {
+              text: "ghostbusters.png",
+              classes: "vertical-align-top"
+            },
+            value: {
+              html: image1 | safe
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "/public/images/ghostbusters.png",
+                  text: "Review",
+                  visuallyHiddenText: "Photo"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "riverpic2.png",
+              classes: "vertical-align-top"
+            },
+            value: {
+              html: image2 | safe
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "/public/images/oil-river-2.png",
+                  text: "View",
+                  visuallyHiddenText: "Photo"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "riverpic3.png",
+              classes: "vertical-align-top"
+            },
+            value: {
+              html: image3 | safe
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "/public/images/oil-river-3.png",
+                  text: "View",
+                  visuallyHiddenText: "Photo"
+                }
+              ]
+            }
+          }
+          ]
+        }) }}
+
+      <br>
+{# 
+      <p class="govuk-body"><a href="upload" class="govuk-link govuk-link--no-visited-state">Add another photo</a></p><br> #}
+
+      {# {{ govukButton({
+        text: "Continue"
+      }) }} #}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
