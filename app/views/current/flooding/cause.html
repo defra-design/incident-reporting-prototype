@@ -1,15 +1,13 @@
 {% extends "layouts/main.html" %}
-
+{% if (data['incidentType']=='floodrisk') %}
+  {% set pageName = "Why do you think there's a risk of flooding here?" %}
+{% else %}
+ {% set pageName = "What has caused the flood?" %}
+{% endif %}
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
-{% endblock %}
 
 {% block content %}
 
@@ -17,7 +15,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="when" method="post">
+      <form class="form" action="../location/location-option" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -62,16 +60,12 @@
           name: "flood-cause",
           fieldset: {
             legend: {
-              text: "Why do you think there's a risk of flooding here?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
-          {
-            value: "recurring",
-            text: "It's flooded here before"
-          },
           {
             value: "blockage",
             text: "There's something blocking the normal flow of water, for example a fallen tree",

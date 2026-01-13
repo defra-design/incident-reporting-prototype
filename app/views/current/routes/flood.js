@@ -15,7 +15,20 @@ router.post('/flood-risk-answer', function (req, res) {
     res.redirect('outcomes/historic-flooding')
   }
   else {
-  res.redirect("flooding/"+risk+"/source")
+  res.redirect("flooding/source")
+  }
+})
+
+// Flooding
+
+router.post('/flood-risk-answer', function (req, res) {
+
+  var risk = req.session.data['incidentType']
+  if (risk == "past"){
+    res.redirect('outcomes/historic-flooding')
+  }
+  else {
+  res.redirect("flooding/source")
   }
 })
 
@@ -44,7 +57,21 @@ router.post('/flood-source-answer', function (req, res) {
     }
     else
     {
-    res.redirect("location/location-option")
+    res.redirect("flooding/cause")
     }
   })
+
+router.post('/flood-danger-answer', function (req, res) {
+
+  var property = req.session.data['flood-danger']
+  var type = req.session.data['incidentType']
+
+  if (property.includes("home") || property.includes("garden")){
+      res.redirect('location/address-search')
+  }
+  else
+  {
+  res.redirect("flooding/flood-appearance")
+  }
+})
 };

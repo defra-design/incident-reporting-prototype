@@ -68,15 +68,28 @@
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Ready for UR",
-            classes: "govuk-tag--pink"
+            text: "Ready for dev",
+            classes: "govuk-tag--green"
+            }) }}
+          </td>
+        </tr>
+
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <a href="/current/index-regulated" class="govuk-link govuk-link--no-visited-state">Report a problem with a regulated site</a>
+          </td>
+          <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "Work in progress",
+            classes: "govuk-tag--yellow"
             }) }}
           </td>
         </tr>
 
         <tr class="govuk-table__row">
           <td class="govuk-table__cell">
-            <a href="/current/index-regulated" class="govuk-link govuk-link--no-visited-state">Report a problem with a regulated site</a>
+            <a href="/current/index-flood" class="govuk-link govuk-link--no-visited-state">Report a flood or possible cause of flooding</a>
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({

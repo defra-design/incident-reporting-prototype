@@ -2,7 +2,7 @@
 {% if (data['incidentType']=='regulated') %}
   {% set pageName = "When did you most recently notice the problem here?" %}
 {% elseif (data['incidentType']=='smell') %}
-  {% set pageName = "When did you notice the smell, on this occasion?" %}
+  {% set pageName = "When did you most recently notice the smell?" %}
 {% elseif (data['incidentType']=='water-pollution') %}
   {% set pageName = "When did you see the pollution?" %}
 {% else %}

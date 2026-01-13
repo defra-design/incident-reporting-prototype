@@ -1,10 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% if (data['incidentType']=='smell') %}
 {% set pageName = "What time?" %}
-{% else %}
-{% set pageName = "What time?" %}
-{% endif %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit

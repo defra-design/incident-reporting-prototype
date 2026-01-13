@@ -35,6 +35,14 @@
         <form class="form" action="regulated-sites/CYA" method="post">
       {% endif %}
 
+      {% if data.incidentType == "flood" %}
+        <form class="form" action="outcomes/success" method="post">
+      {% endif %}
+
+      {% if data.incidentType == "floodrisk" %}
+        <form class="form" action="outcomes/success" method="post">
+      {% endif %}
+
       {{ govukTextarea({
         name: "otherInfo",
         id: "otherInfo",

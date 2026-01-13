@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Can you see any of the below items or substances in the water?" %}
+{% set pageName = "What property is at risk from flooding?" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
@@ -13,7 +13,7 @@
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="flood-appearance" method="post">
+      <form class="form" action="../flood-danger-answer" method="post">
 
         {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
         {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -46,7 +46,7 @@
           name: "flood-danger",
           fieldset: {
             legend: {
-              text: "What's already flooded or you think could be flooded?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

@@ -38,6 +38,14 @@ router.post('/date-and-time-next', function (req, res) {
           {
           res.redirect("blockage/history")
         }
+        else if (incidentype == "floodrisk")
+          {
+          res.redirect("flooding/flood-possibility")
+        }
+        else if (incidentype == "flood")
+          {
+          res.redirect("flooding/flood-depth")
+        }
         else if (incidentype == "other")
           {
           res.redirect("other/report")

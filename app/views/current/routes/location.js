@@ -103,9 +103,14 @@ router.post('/location-option-answer', function (req, res) {
 
 router.post('/location-exit', function (req, res) {
   var incidenttype = req.session.data['incidentType']
-  var check = req.session.data['location-method']
+
     if (req.session.data['incidentType']){
+      if (req.session.data['flood-danger']){
+        res.redirect('contact-details')
+      }
+      else {
       res.redirect('date-and-time/when')
+      }
     }
     else {
       res.redirect('location/next-question')
