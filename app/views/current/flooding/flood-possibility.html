@@ -1,103 +1,35 @@
 {% extends "layouts/main.html" %}
 
+{% set pageName = "Is there a risk of flooding if this is not dealt with?" %}
+
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK
 {% endblock %}
-
-{% block beforeContent %}
-  {{ govukBackLink({
-  text: "Back",
-  href: "javascript:window.history.back()"
-}) }}
-{% endblock %}
-
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
 
-      <form class="form" action="flood-recurrence" method="post">
-
-        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-        {% from "govuk/components/input/macro.njk" import govukInput %}
-
-          {% set otherHtml %}
-          {{ govukInput({
-            id: "other-imminence",
-            name: "other-imminence",
-            spellcheck: false,
-            classes: "govuk-!-width-two-third",
-            label: {
-              text: "Give details"
-            }
-          }) }}
-          {% endset -%}
-
-          {% set imminenceHtml %}
-        {{ govukCheckboxes({
-          name: "flood-cause",
-          fieldset: {
-            legend: {
-              text: "How soon do you think a flood could happen?",
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--m"
-            }
-          },
-          items: [
-            {
-              value: "imminence-4hours",
-              text: "Within the next 6 hours"
-            },
-            {
-              value: "imminence-day",
-              text: "Within the next day"
-            },
-            {
-              value: "imminence-week",
-              text: "Within the week"
-            },
-            {
-              value: "imminence-event",
-              text: "At a certain time, for example if there's a high tide or heavy rainfall forecast",
-              conditional: {
-                  html: otherHtml
-                  }
-            },
-            {
-              divider: "or"
-            },
-            {
-              value: "do-not-know",
-              text: "You do not know"
-            }
-          ]
-        }) }}
-        {% endset -%}
+      <form class="form" action="../flooding-possibility-answer" method="post">
 
         {{ govukRadios ({
           name: "flood-possibility",
           fieldset: {
             legend: {
-              text: "Do you think there is a risk of flooding if this is not dealt with?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
             {
-              value: "yes",
-              text: "Yes",
-              conditional: {
-                html: imminenceHtml
-              }
+              value: "Yes",
+              text: "Yes"
             },
             {
-              value: "no",
+              value: "No",
               text: "No"
-            },
-            {
-              divider: "or"
             },
             {
               value: "dunno",

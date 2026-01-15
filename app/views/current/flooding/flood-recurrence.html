@@ -12,9 +12,6 @@
 
       <form class="form" action="flood-danger" method="post">
 
-        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-        {% from "govuk/components/input/macro.njk" import govukInput %}
-
           {% set otherHtml %}
           {{ govukInput({
             id: "recurrence-details",
@@ -22,7 +19,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-third",
             label: {
-              text: "Give details of previous flooding"
+              text: "Give details about any previous flooding"
             }
           }) }}
           {% endset -%}
@@ -39,10 +36,10 @@
           },
           items: [
             {
-              value: "yes",
+              value: "Yes",
               text: "Yes",
               conditional: {
-                html: recurrence-details
+                html: otherHtml
               }
             },
             {

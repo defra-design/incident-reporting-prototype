@@ -5,20 +5,6 @@ module.exports = (router) => {
 // - - - - - - - -
 
 
-
-// Flooding
-
-router.post('/flood-risk-answer', function (req, res) {
-
-  var risk = req.session.data['incidentType']
-  if (risk == "past"){
-    res.redirect('outcomes/historic-flooding')
-  }
-  else {
-  res.redirect("flooding/source")
-  }
-})
-
 // Flooding
 
 router.post('/flood-risk-answer', function (req, res) {
@@ -61,6 +47,18 @@ router.post('/flood-source-answer', function (req, res) {
     }
   })
 
+  router.post('/flooding-possibility-answer', function (req, res) {
+
+      var possibility = req.session.data['flood-possibility']
+
+      if (possibility == "Yes"){
+        res.redirect('flooding/flood-imminence')
+      }
+      else {
+        res.redirect('flooding/flood-recurrence')
+      }
+    })
+
 router.post('/flood-danger-answer', function (req, res) {
 
   var property = req.session.data['flood-danger']
@@ -71,7 +69,7 @@ router.post('/flood-danger-answer', function (req, res) {
   }
   else
   {
-  res.redirect("flooding/flood-appearance")
+  res.redirect("contact-details")
   }
 })
 };
