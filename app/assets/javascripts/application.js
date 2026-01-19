@@ -4,15 +4,6 @@
 //
 
 window.GOVUKPrototypeKit.documentReady(() => {
-
-
-
-//
-// For guidance on how to add JavaScript see:
-// https://prototype-kit.service.gov.uk/docs/adding-css-javascript-and-images
-//
-
-window.GOVUKPrototypeKit.documentReady(() => {
   // Photo reveal on hover
   const photoOverlay = document.getElementById('photoRevealOverlay')
   const photoContainer = document.querySelector('.photo-reveal-container')
@@ -51,4 +42,3 @@ window.GOVUKPrototypeKit.documentReady(() => {
   }
 })
 
-})
