@@ -43,7 +43,7 @@
         text: "Phone number"
       },
       value: {
-        text: data["contact-by-phone"]
+        text: data["phone"]
       },
       actions: {
         items: [
@@ -54,7 +54,7 @@
           }
         ]
       }
-    } if (data['contact-by-phone']),
+    } if (data['phone']),
 
     {
       key: {
@@ -72,14 +72,14 @@
           }
         ]
       }
-    } if not(data['contact-by-phone']),
+    } if not(data['phone']),
 
     {
       key: {
         text: "Email address"
       },
       value: {
-        text: data["contact-by-email"]
+        text: data["email"]
       },
       actions: {
         items: [
@@ -90,7 +90,7 @@
           }
         ]
       }
-    } if (data['contact-by-email']),
+    } if (data['email']),
 
     {
       key: {
@@ -108,25 +108,7 @@
           }
         ]
       }
-    } if not(data['contact-by-email']),
-
-    {
-      key: {
-        text: "Can be contacted"
-      },
-      value: {
-        text: data["contact"]
-      },
-      actions: {
-        items: [
-          {
-            href: "../contact-permission",
-            text: "Change",
-            visuallyHiddenText: "Can we contact you"
-          }
-        ]
-      }
-    },
+    } if not(data['email']),
 
     {
       key: {

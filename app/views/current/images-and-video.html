@@ -12,10 +12,10 @@
     <div class="govuk-grid-column-two-thirds">
       <form class="form" action="other-information" method="post">
 
-        {% if data['contact-by-email'] %}
+        {% if data['email'] %}
 
           {% set contactHtml %}
-            <p>We will send a message to <strong>{{ data['contact-by-email']}}</strong> if we need the photos.</p>
+            <p>We will send a message to <strong>{{ data['email']}}</strong> if we need the photos.</p>
           {% endset -%}
 
         {% else %}
@@ -23,8 +23,8 @@
           {% set contactHtml %}
             <p>We need your email so we can contact you for the photos, if we need to see them.</p>
             {{ govukInput({
-              id: "contact-by-email",
-              name: "contact-by-email",
+              id: "email",
+              name: "email",
               type: "email",
               autocomplete: "email",
               spellcheck: false,
