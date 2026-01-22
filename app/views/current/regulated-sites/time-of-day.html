@@ -1,6 +1,9 @@
 {% extends "../layouts/main.html" %}
-
-{% set pageName = "Are there particular times of day when you notice the problem is worse?" %}
+{% if (data['regulated-incident-type']=='noise') %}
+{% set pageName = "Are there particular times of day when you notice the noise?" %}
+{% else %}
+{% set pageName = "Are there particular times of day when you notice the problem?" %}
+{% endif %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
@@ -13,7 +16,7 @@
       <form class="form" action="effect-on-daily-life" method="post">
         {{ govukCheckboxes({
           classes: "govuk-radios",
-          name: "recurring-time-of-day",
+          name: "recurringTimeOfDay",
           fieldset: {
             legend: {
               text: pageName,
@@ -21,7 +24,7 @@
               classes: "govuk-fieldset__legend--l"
             }
           },
-          value: data["recurring-time-of-day"],
+          value: data["recurringTimeOfDay"],
           items: [
             {
               value: "Morning",
@@ -44,7 +47,7 @@
             },
             {
               value: "No",
-              text: "Any time of day",
+              text: "Any time of day or you have not noticed",
               behaviour: "exclusive"
             }
             ]

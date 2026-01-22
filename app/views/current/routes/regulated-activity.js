@@ -69,7 +69,7 @@ module.exports = (router) => {
       res.redirect('regulated-sites/effect-on-daily-life')
     }
     else {
-      res.redirect('regulated-sites/time-of-day')
+      res.redirect('regulated-sites/days-of-week')
     }
   })
 
