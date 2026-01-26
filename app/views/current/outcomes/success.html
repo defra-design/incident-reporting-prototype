@@ -19,7 +19,7 @@
 
       {% if data.media %}
       <p>You can now <a href='/current/media-upload/start'>upload any photos</a> you have that might help us investigate the problem.</p>
-        {% if data.email %}<p>We will also send you this link by email, if you would like to do this later.</p>{% endif %}
+        {% if data.email %}<p>We've also sent this link to <b>{{data["email"]}}</b>, if you would like to do this later.</p>{% endif %}
       {% endif %}
 
       <h2 class="govuk-heading-m">
