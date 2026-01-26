@@ -17,9 +17,16 @@
         html: panelHtml
       }) }}
 
+      {% if data.email %}
+      <p>We have sent confirmation of your report and a reference number to <b>{{data["email"]}}</b>.
+      </p>
+      {% endif %}
       {% if data.media %}
+      <h2 class="govuk-heading-m">
+        Upload images
+      </h2>
       <p>You can now <a href='/current/media-upload/start'>upload any photos</a> you have that might help us investigate the problem.</p>
-        {% if data.email %}<p>We've also sent this link to <b>{{data["email"]}}</b>, if you would like to do this later.</p>{% endif %}
+        {% if data.email %}<p>We've also included this link in your confirmation email, if you want to do this later.</p>{% endif %}
       {% endif %}
 
       <h2 class="govuk-heading-m">
@@ -39,11 +46,8 @@
         <li>pass details of the problem to local teams or other organisations</li>
       </ul>
       <!-- conditional if the user has given some contact details - no longer needs to include images, taken care of above -->
-      {% if data.email %}
-      <p>Check your email for confirmation of your report and a reference number.
-      </p>
-      {% endif %}
-      <p>Otherwise, we will only contact you if we need more information about the problem - you do not need to call us.</p>
+
+      <p>We will only contact you again if we need more information about the problem - you do not need to call us.</p>
 
       {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
             {{ govukInsetText({
