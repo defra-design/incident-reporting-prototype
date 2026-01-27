@@ -1,81 +1,44 @@
-<div class=""><div class="aHl"></div><div id=":sz" tabindex="-1"></div><div id=":u8" class="ii gt" jslog="20277; u014N:xr6bB; 1:WyIjdGhyZWFkLWY6MTc0NDY1MjM3MzY5Mjk4OTIzNiIsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsW11d; 4:WyIjbXNnLWY6MTc0NDY1MjM3MzY5Mjk4OTIzNiIsbnVsbCxbXV0."><div id=":sy" class="a3s aiL "><div class="adM">
+{% extends "layouts/main.html" %}
 
+{% block beforeContent %}
+{% endblock %}
 
-
-
-
-
-
-
-
-
-    </div><div style="background-color:#dee0e2;margin:0;padding:0"><div class="adM">
-        </div><div id="m_-7292099357273516606background" style="background-color:white;margin:0;overflow:hidden"><div class="adM">
-            </div><table id="m_-7292099357273516606body" cellspacing="0" cellpadding="0" style="margin:30px auto;width:100%">
-                <tbody><tr id="m_-7292099357273516606header">
-                    <td style="font-family:Helvetica,Arial,sans-serif;background-color:black;color:black">
-                        <table width="100%" cellspacing="0" cellpadding="0" style="background:#000000;max-width:580px" align="center">
-                            <tbody><tr>
-                                <td width="30" style="font-family:Helvetica,Arial,sans-serif;padding:4px 0">
-                                <a href="https://www.gov.uk/" title="Go to the GOV.UK homepage" style="font-size:30px;font-weight:bold;text-decoration:none;color:#ffffff" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://www.gov.uk/&amp;source=gmail&amp;ust=1690039193596000&amp;usg=AOvVaw0HI6QWiAVrZ0Nw7Vle96YN">
-                                    <img style="margin:6px 6px 0 20px;text-decoration-color:rgb(255,255,255)" src="https://ci4.googleusercontent.com/proxy/HaOmMbe07X45XYwdYPYtsHaDeiO60hiA-1hL0h7jsXpDOh_1IX3TWMJxfoTbHKxR2Sxf0gz8UmwnSeABUUOcM-jryWK7UjuIO0atP_-_Qcyq_wscthyklOVMyg=s0-d-e1-ft#https://www.access.service.gov.uk/assets/images/govuk-logotype-crown.png" width="30" alt="" class="CToWUd" data-bit="iit">
-                                </a>
-                                </td>
-                                <td style="font-family:Helvetica,Arial,sans-serif;padding:4px 0">
-                                <a href="https://www.gov.uk/" title="Go to the GOV.UK homepage" style="font-size:30px;font-weight:bold;text-decoration:none;color:#ffffff" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://www.gov.uk/&amp;source=gmail&amp;ust=1690039193597000&amp;usg=AOvVaw0nv5t-54UEOGmUrKa7ctb5">GOV.UK</a>
-                                </td>
-                            </tr>
-                        </tbody></table>
-                    </td>
-                </tr>
-                <tr><td><table cellspacing="0" cellpadding="0" align="center" width="100%" style="max-width:580px">
-                    <tbody><tr style="max-width:580px;width:100%">
-                        <td style="width:10px"></td>
-                        <td><table cellspacing="0" cellpadding="0" align="center" width="100%" style="max-width:580px">
-                            <tbody><tr><td style="max-width:580px;width:100%;border-bottom:solid 10px #005ea5"></td>
-                        </tr></tbody></table>
-                        </td><td style="width:10px"></td>
-                    </tr>
-                </tbody></table>
-                </td></tr><tr id="m_-7292099357273516606contents">
-                    <td style="font-family:Helvetica,Arial,sans-serif">
-                        <table width="100%" align="center" cellspacing="0" cellpadding="0" style="background:#ffffff;max-width:580px">
-                            <tbody><tr>
-                                <td style="font-family:Helvetica,Arial,sans-serif;padding:25px 10px 10px;color:black;font-weight:500;font-size:16px">
-
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
     <p>Dear {Full name},</p>
-    <p>Your report about {incident type} has been received.
-    <p>Your report reference is:</p>
-    <p style="font-size:24px"><b>EAJ2123F</b></p>
+    <p>Thank you for your report of {incident type} at 3pm on 1 January 2026.</p>
+
+    <p>We have logged your report as a possible environmental incident.</p>
+    <div class="govuk-inset-text">
+    <p>Your reference number is:</p>
+    <p><b>EAJ2123F</b></p>
+    </div>
     <p><b>Keep this email</b> or make a note of your reference. </p>
-    <p>If you did not make this report, contact the Environment Agency.</p>
-    <p style="font-size:24px"><b>What happens next</b></p>
-    <p>The Environment Agency will now:</p>
-    <ul class="govuk-list govuk-list--bullet">
-      <li>look into the incident</li>
-      <li>check for any similar reports in the area</li>
-      <li>decide how best to deal with the incident</li>
-      <li>pass your report to local organisations, if needed</li>
-      <li>contact you only if we need more information</li>
-    </ul>
-    <p>This is an automated email - do not reply.</p><font color="#888888">
+    {% if data.media %}
+    <p>If you have not already done so, you can <a href='/current/media-upload/start'>upload any photos</a> you have.</p>
+    {% endif %}
+    <h2 class="govuk-heading-m">
+      What happens next
+    </h2>
+    <p>The Environment Agency will look into the incident and take appropriate action. This may mean passing your report on to other agencies.</p>
+
+    <p>Do not reply to this message. Someone will contact you separately if we need more information to help us deal with the problem.</p>
+
+
+    <p>Kind regards</p>
     <p>The Environment Agency</p>
-
-                                </font>
-                              <p>&nbsp;</p>
-                              <p>&nbsp;</p>
-                              <p>&nbsp;</p>
-                              <div style="background: lightgray; line-height: 24px; padding: 10px;">
-                              <p><span color="black;">Follow up emails:<br></span><a href="GOVemail-action.html" style="color: black">action taken</a><br>
-                                <a href="GOVemail-noaction.html"  style="color: black">no further action</a></p></td>
-                            </div>
-                            </tr>
-                        </tbody></table>
-                    </td>
-                </tr>
-            </tbody></table><div class="yj6qo"></div><div class="adL">
-        </div></div><div class="adL">
-    </div></div><div class="adL">
-
-
-</div></div></div><div id=":1d2" class="ii gt" style="display:none"><div id=":1d3" class="a3s aiL "></div></div><div class="hi"></div></div>
+    <p>&nbsp;</p>
+    <hr />
+    <p>&nbsp;</p>
+    <p>Find out how to <a href='#'>report an environmental problem on GOV.​UK</a>.​
+      <p>You are receiving this because someone reported an environmental problem to the Environment Agency and gave this email address.</p>
+      <p>If this was not you, call 03708 506 506.</p>
+      <p>This is an automated email – do not reply.</p>
+      <div style="background: lightgray; line-height: 24px; padding: 10px;">
+          <p><span color="black;">Follow up emails:<br></span><a href="GOVemail-action.html" style="color: black">action taken</a><br>
+          <a href="GOVemail-noaction.html"  style="color: black">no further action</a></p></td>
+      </div>
+      </div>
+      </div>
+{% endblock %}
