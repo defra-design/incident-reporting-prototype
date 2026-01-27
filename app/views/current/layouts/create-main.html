@@ -16,3 +16,33 @@
 </header>
 
 {% endblock %}
+
+{% block footer %}
+ {{ govukFooter({
+   meta: {
+     visuallyHiddenTitle: "Footer links",
+     items: [
+       {
+         href: "/notices/createReport/privacy",
+         text: "Privacy"
+       },
+       {
+         href: "/notices/createReport/cookies",
+         text: "Cookies"
+       },
+       {
+         href: "/notices/createReport/accessibility",
+         text: "Accessibility statement"
+       },
+       {
+         href: "/manage-prototype",
+         text: "Manage your prototype"
+       },
+       {
+         href: "/manage-prototype/clear-data",
+         text: "Clears data"
+       }
+     ]
+   }
+ }) }}
+{% endblock %}
