@@ -5,18 +5,27 @@
 {% endblock %}
 
 {% set pageName = "Upload photos" %}
-
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: 'This is a new service – <a class="govuk-link" href="/notices/feedback">give feedback</a> to help us improve it.'
+  }) }}
+{% endblock %}
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-xl">Upload photos</h1>
-    <p class="govuk-body">You can now add up to five photos to your report of water pollution at <b>Long Dean, SN14 7EX</b>.</p>
-    <p class="govuk-body">You made this report to the Environment Agency at <b>2.48pm on Wednesday 30 April 2025</b>.</p>
-    <div class="govuk-inset-text">
-      <p class="govuk-body">You must upload all your photos together. If you do not have all the photos you want to add available on this device, come back later.</p>
-    </div>
+    <p class="govuk-body">Add photos to your report of <b>water pollution</b>, made at <b>2:48pm on Wednesday, 30 April 2025</b>.</p>
+    <p>You must:</p>
+    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
+      <li>select up to five photos</li>
+      <li>upload all your photos together</li>
+    </ul>
+      <p class="govuk-body">If you do not have all your photos available on this device, come back later.</p>
     <br>
     {{ govukButton({
       text: "Continue",
