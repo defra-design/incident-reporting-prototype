@@ -51,8 +51,11 @@
     <ul class="govuk-list govuk-list--bullet">
         <li>if you do not have JavaScript enabled in your browser, you may not be able to use some features of the service</li>
     </ul>
-    <p>Additionally, we know some parts of this service are not fully accessible.</p>
-
+    <p>Additionally, we know some parts of this service are not fully accessible. For example:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>there is no 'dark' or 'light' theme</li>
+      <li>using the enter key in some circumstances submits the entire form, which results in unexpected behaviour</li>
+    </li>
     <h2 class="govuk-heading-l">
         What to do if you have difficulty using this service
     </h2>
@@ -69,13 +72,6 @@
     <p class="govuk-body">If you're not happy with how we respond to a complaint, contact the <a href="https://www.equalityadvisoryservice.com/" rel="noopener noreferrer" target="_blank" class="govuk-link" aria-describedby="new-window-0">Equality Advisory and Support Service (EASS)</a>.</p>
 
 
-  <p class="govuk-body">
-      We provide a text relay service for people who are deaf, hearing impaired or have a speech impediment.
-  </p>
-  <p class="govuk-body">
-      Our offices have audio induction loops, or if you contact us before your visit we can arrange a British Sign Language (BSL) interpreter to help you complete the service in person.
-  </p>
-
     <h2 class="govuk-heading-l">
         Technical information about this service’s accessibility
     </h2>
@@ -90,17 +86,23 @@
     </h2>
     <p>The following content does not meet accessibility requirements:</p>
     <ul class="govuk-list govuk-list--bullet">
-        <li>labels for time and date inputs contain unnecessary and confusing content and symbols, which does not meet requirement for WCAG 4.1.2 Name, Role, Value</li>
+        <li>some elements do not have semantically linked labels, which does not meet requirement for WCAG 3.3.2 Plain English</li>
+        <li>the site's stylesheet does not respect the CSS value 'prefers-color-scheme'
       </ul>
+    <p>We plan to fix these problems in the following ways:</p>
+    <ul class="govuk-list govuk-list--bullet">
+        <li>adding missing labels and semantically link them to relevant inputs</li>
+        <li>creating a 'dark' and 'light' theme for the site</li>
+    </ul>
     <h2 class="govuk-heading-l">
         How we tested this service
     </h2>
     <p class="govuk-body">
 
-        The service was last tested on 23 April 2025. It was checked for compliance with WCAG 2.2 AA using both automated and manual testing. The tests were carried out by the Environment Agency's digital accessibility team.
+        The service was last tested on 3 December 2025. It was checked for compliance with WCAG 2.2 AA using both automated and manual testing. The tests were carried out by the Defra Accessibility Team.
     </p>
     <p class="govuk-body">
-        This statement was last updated on 29 April 2025.
+        This statement was last updated on 30 January 2026.
     </p>
   </div>
 </div>
