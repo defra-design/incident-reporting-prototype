@@ -1,0 +1,23 @@
+{% extends "../../layouts/report-manager.html" %}
+
+{% set pageName = "Your session has been closed" %}
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back to list of reports",
+  href: "/current/report-manager-MVP/reports"
+}) }}
+{% endblock %}
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">{{ pageName }}</h1>
+      <p>Your session has been closed because you were inactive for 15 minutes.</p>
+      <p>Your report has been sent to the list of reports to be completed.</p>
+      <p>You can either:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a href="/current/agent-view-v3-5/description">create a new report</a></li>
+        <li><a href="/current/report-manager-MVP/reports">view the list of reports</a></li>
+      </ul>
+      </div>
+  </div>
+{% endblock %}
