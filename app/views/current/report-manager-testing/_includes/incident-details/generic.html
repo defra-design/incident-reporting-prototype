@@ -15,6 +15,13 @@
 </form>
 {% endif %}
 
+{% set mapImage %}
+  <div class="govuk-!-margin-bottom-6">
+    <img class="map-image" src="/public/images/map-TQ2154377726.png" alt="Map showing location of incident">
+  </div>
+{% endset %}
+
+
 {{ govukSummaryList({
   rows: [
   {
@@ -80,6 +87,11 @@
   }
   } if report.area,
 
+
+
+
+
+
   {
   key: {
       text: "Grid reference"
@@ -97,6 +109,29 @@
       ]
     } if report.action == "View report"
   } if report.gridRef,
+
+    {
+  key: {
+      text: " "
+  },
+  value: {
+      html: mapImage
+  },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "Open Google maps",
+          visuallyHiddenText: "Open Google maps"
+        }
+      ]
+    } if report.action == "View report"
+  } if report.gridRef,
+
+
+
+
+
 
   {
   key: {
