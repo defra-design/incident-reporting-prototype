@@ -15,12 +15,24 @@
 </form>
 {% endif %}
 
-{% set mapImage %}
+{% set gridRefDetails %}
   <div class="govuk-!-margin-bottom-6">
-    <img class="map-image" src="/public/images/map-TQ2154377726.png" alt="Map showing location of incident">
+   <p class="govuk-body">{{report.gridRef}}</p> 
+    <img class="map-image" draggable="false" src="/public/images/map-TQ2154377726.png" alt="Map showing location of incident">
   </div>
 {% endset %}
 
+{% set gridRefLinks %}
+  <div class="vertical-space">
+    <p class="govuk-body">
+      <a href="#" class="govuk-link">Copy grid reference</a><br><br><br><br><br><br><br><br><br>
+    </p>
+    <p class="govuk-body">
+      <a href="##" class="govuk-link">Open in EasiMap</a><br><br>
+      <a href="###" class="govuk-link">Open in Google maps</a>
+    </p> 
+  </div>
+{% endset %}
 
 {{ govukSummaryList({
   rows: [
@@ -86,52 +98,23 @@
       html: report.area
   }
   } if report.area,
-
-
-
-
-
-
+  
   {
-  key: {
+    key: {
       text: "Grid reference"
-  },
-  value: {
-      html: report.gridRef
-  },
-    actions: {
+    },
+    value: {
+      html: gridRefDetails
+    },
+  actions: {
       items: [
         {
           href: "#",
-          text: "Copy grid reference",
-          visuallyHiddenText: "photos"
+          html: gridRefLinks
         }
       ]
     } if report.action == "View report"
   } if report.gridRef,
-
-    {
-  key: {
-      text: " "
-  },
-  value: {
-      html: mapImage
-  },
-    actions: {
-      items: [
-        {
-          href: "#",
-          text: "Open Google maps",
-          visuallyHiddenText: "Open Google maps"
-        }
-      ]
-    } if report.action == "View report"
-  } if report.gridRef,
-
-
-
-
-
 
   {
   key: {
