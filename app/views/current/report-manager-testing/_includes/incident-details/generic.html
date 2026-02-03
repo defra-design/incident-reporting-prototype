@@ -23,15 +23,18 @@
 {% endset %}
 
 {% set gridRefLinks %}
-  <div class="vertical-space">
+  {# <div class="vertical-space"> #}
     <p class="govuk-body">
-      <a href="#" class="govuk-link">Copy grid reference</a><br><br><br><br><br><br><br><br><br>
+      <a href="#" class="govuk-link">Copy grid reference</a>
+      <div class="govuk-!-margin-bottom-9"></div><br>
+      <div class="govuk-!-margin-bottom-9"></div><br>
+      <div class="govuk-!-margin-bottom-9"></div>
     </p>
     <p class="govuk-body">
       <a href="##" class="govuk-link">Open in EasiMap</a><br><br>
       <a href="###" class="govuk-link">Open in Google maps</a>
     </p> 
-  </div>
+  {# </div> #}
 {% endset %}
 
 {{ govukSummaryList({
