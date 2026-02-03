@@ -1,8 +1,10 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  Does the pollution spread more than 10 metres along the river – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
+
+{% set pageName = "How much pollution have you seen?" %}
 
 {% block header %}
   {{ govukHeader({
@@ -19,9 +21,14 @@
       <form class="form" action="../large-or-small-response" method="post">
         <h1 class="govuk-label-wrapper">
           <label class="govuk-label govuk-label--l" for="location">
-            How much pollution have you seen?
+            {{pageName}}
           </label>
         </h1>
+        {% if data.watertype == "sea" or data.watertype == "lake" %}
+        <div id="size-hint" class="govuk-hint">
+          Estimate as best you can. We'll check the exact size if needed.
+        </div>
+        {% endif %}
         <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-6" data-module="govuk-details">
           <summary class="govuk-details__summary">
             <span class="govuk-details__summary-text">
@@ -51,12 +58,16 @@
               name: "pollution-size",
               items: [
               {
-                value: "Yes",
-                text: "More than 100 square metres"
+                value: "More than 500 sq m",
+                text: "More than 500 square metres (sq m)"
               },
               {
-                value: "No",
-                text: "Less than 100 square metres"
+                value: "Between 100 and 500 sq m",
+                text: "Between 100 and 500 sq m"
+              },
+              {
+                value: "Less than 100 sq m",
+                text: "Less than 100 sq m"
               }
               ]
             }) }}

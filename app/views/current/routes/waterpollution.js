@@ -4,8 +4,8 @@ module.exports = (router) => {
         var size = req.session.data['pollution-size']
         var water = req.session.data['watertype']
 
-        if ((water.includes("sea") || water.includes("lake")) && size == 'Yes'){
-            res.redirect('water-pollution/area')
+        if ((water.includes("sea") || water.includes("lake"))){
+            res.redirect('water-pollution/substance')
         }
         else if (size == 'Yes'){
               res.redirect('water-pollution/length')
