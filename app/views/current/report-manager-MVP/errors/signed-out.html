@@ -1,6 +1,6 @@
 {% extends "../../layouts/report-manager.html" %}
 
-{% set pageName = "Your session has been closed" %}
+{% set pageName = "Your session has closed" %}
 {% block beforeContent %}
   {{ govukBackLink({
   text: "Back to list of reports",
@@ -11,8 +11,8 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">{{ pageName }}</h1>
-      <p>Your session has been closed because you were inactive for 15 minutes.</p>
-      <p>Your report has been sent to the list of reports to be completed.</p>
+      <p>Your session has closed because you were inactive for 15 minutes.</p>
+      <p>The report you were working on has been sent to the list of reports to be completed.</p>
       <p>You can either:</p>
       <ul class="govuk-list govuk-list--bullet">
         <li><a href="/current/agent-view-v3-5/description">create a new report</a></li>
