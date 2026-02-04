@@ -17,7 +17,7 @@
       <div class="govuk-grid-column-three-quarters">
 
       <h1 class="govuk-heading-xl">{{ pageName }}</h1>
-      <p class="govuk-body">Only remove photos if they are inappropriate or contain personal data.</p>
+      <p class="govuk-body govuk-!-margin-bottom-7">Only delete photos if they are inappropriate or contain personal data.</p>
 
       {# Safe photo #}
        <a href="/public/images/oil-river-2.png" class="govuk-link">
@@ -60,8 +60,7 @@
           ]
         }) }}
 
-        <br>
-        <br>
+      <div class="govuk-!-margin-bottom-9"></div>
 
       {# Safe photo #}
        <a href="/public/images/oil-river-3.png" class="govuk-link">
@@ -104,16 +103,22 @@
           ]
         }) }}
 
-        <br>
-        <br>
+      <div class="govuk-!-margin-bottom-9"></div>
 
       {# Flagged photo #}
-      <a href="review-photo" class="">
+      <a href="review-photo">
       <div class="photo-container">
         <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred" draggable="false">
       </div>
       </a>
-      <p class="govuk-body"><b>This photo is blurred because it might contain harmful or explicit content.</b></p>
+      {# <p class="govuk-body"><b>This photo is blurred because it might contain harmful or explicit content.</b></p> #}
+      <div class="govuk-warning-text govuk-!-margin-top-2 govuk-!-margin-bottom-2">
+        <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+        <strong class="govuk-warning-text__text">
+          <span class="govuk-visually-hidden">Warning</span>
+          This photo is blurred because it might contain harmful or explicit content.
+        </strong>
+      </div>
 
         {{ govukSummaryList({
           rows: [

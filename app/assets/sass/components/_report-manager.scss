@@ -63,12 +63,15 @@
   display: block;
   max-width: 100%;
   height: auto;
+  margin-bottom: govuk-spacing(2);
 }
 
 .photo-container {
+  border: 1px solid red;
   clip-path: inset(20px 20px 20px 20px);
   margin-left: -20px;
   margin-right: -20px;
+  margin-bottom: govuk-spacing(2);
 }
 
 .photo-reveal-container {
@@ -84,7 +87,7 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: blur(10px);
+  filter: blur(12px);
 }
 
 .photo-reveal-overlay {
