@@ -1,8 +1,10 @@
 {% extends "../layouts/main.html" %}
 
 {% block pageTitle %}
-  How large an area does the pollution cover – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName }} – {{ serviceName }} – GOV.UK
 {% endblock %}
+
+{% set pageName = "How much pollution have you seen?" %}
 
 {% block header %}
   {{ govukHeader({
@@ -19,27 +21,44 @@
     <div class="govuk-grid-column-two-thirds">
       <div class="govuk-form-group">
         <h1 class="govuk-label-wrapper">
-          <label class="govuk-label govuk-label--l" for="pollution-area">
-            Over how wide an area have you seen the pollution?
+          <label class="govuk-label govuk-label--l" for="location">
+            {{pageName}}
           </label>
         </h1>
         <div id="size-hint" class="govuk-hint">
           Estimate as best you can. We'll check the exact size if needed.
         </div>
+        <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-6" data-module="govuk-details">
+          <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">
+              Help with estimating size
+            </span>
+          </summary>
+          <div class="govuk-details__text">
+            <p class="govuk-body govuk-caption-m">100 square metres is about the same area taken up by 3 double-decker buses parked side by side.</p>
+            <img src="/public/images/3-buses.svg" alt="3 double-decker buses" width="55%" class="govuk-!-margin-bottom-4">
+            <p class="govuk-body govuk-caption-m">Base your answer only on the pollution you've actually seen.</p>
+            <p class="govuk-body govuk-caption-m">If the pollution is in patches, estimate the whole area of water that would include all the pollution you have seen.</p>
+          </div>
+        </details>
       </div>
       <form class="form" action="substance" method="post">
         {{ govukRadios({
-        name: "pollution-area",
-        items: [
-        {
-          value: "under500",
-          text: "100 to 500 square metres (sq m)"
-        },
-        {
-          value: "500m",
-          text: "More than 500 sq m"
-        }
-        ]
+          name: "pollution-size",
+          items: [
+          {
+            value: "More than 500 sq m",
+            text: "More than 500 square metres (sq m)"
+          },
+          {
+            value: "Between 100 and 500 sq m",
+            text: "Between 100 and 500 sq m"
+          },
+          {
+            value: "Less than 100 sq m",
+            text: "Less than 100 sq m"
+          }
+          ]
         }) }}
 
         {{ govukButton({

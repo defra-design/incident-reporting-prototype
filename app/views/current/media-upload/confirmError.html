@@ -1,0 +1,44 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Send photos" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: [
+            {
+              text: "The files could not be uploaded - try again",
+              href: "#"
+            }
+          ],
+      classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+    }) }}
+    <form class="form" action="success" method="post">
+
+    <h1 class="govuk-heading-l">{{pageName}}</h1>
+
+    <p class="govuk-body">You have added {{data.numUploaded}} photos out of a maximum of 5.</p>
+    <p>If you've included all the photos you want to, you can send your photos now.</p>
+
+    <div class="govuk-inset-text">
+      <p>You will not be able to add any more photos after this point, and the link in your email will no longer work. </p>
+    </div>
+    <p class="govuk-body"><a href="check" class="govuk-link govuk-link--no-visited-state">Add or remove photos</a></p>
+
+    {{ govukButton({
+      text: "Send photos"
+    }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
