@@ -1,0 +1,109 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Do you want to send us any photos of the problem?" %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="other-information" method="post">
+
+        {% if data['email'] %}
+
+          {% set contactHtml %}
+            <p>You can upload your photos after you complete your report.</p>
+          {% endset -%}
+
+        {% else %}
+
+          {% set contactHtml %}
+            <p>We need your email so we can contact you for the photos, if we need to see them.</p>
+            {{ govukInput({
+              id: "email",
+              name: "email",
+              type: "email",
+              autocomplete: "email",
+              spellcheck: false,
+              classes: "govuk-!-width-two-thirds",
+              label: {
+                text: "Email address"
+              }
+            }) }}
+          {% endset -%}
+
+        {% endif %}
+
+        {% if data['incidentType']=='smell' %}
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "media",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "For example, pictures of the site or activity causing the smell."
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                html: contactHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
+        {% else %}
+
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "media",
+          value: data["media"],
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                html: contactHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
+        {% endif %}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
