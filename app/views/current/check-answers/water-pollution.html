@@ -43,7 +43,7 @@
               text: "Email address"
             },
             value: {
-              text: data['contact-by-email']
+              text: data['email']
             },
             actions: {
               items: [
@@ -54,14 +54,14 @@
                 }
               ]
             }
-          } if data['contact-by-email'],
+          } if data['email'],
 
           {
             key: {
               text: "Phone number"
             },
             value: {
-              text: data['contact-by-phone']
+              text: data['phone']
             },
             actions: {
               items: [
@@ -72,7 +72,7 @@
                 }
               ]
             }
-          } if data['contact-by-phone'],
+          } if data['phone'],
 
           {
             key: {
@@ -84,7 +84,7 @@
             actions: {
               items: [
                 {
-                  href: "/current/volunteer-media-contact",
+                  href: "/current/images-and-video",
                   text: "Change",
                   visuallyHiddenText: "Do you want to send us any photos or videos of the problem"
                 }
