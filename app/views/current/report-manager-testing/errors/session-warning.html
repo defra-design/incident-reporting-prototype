@@ -8,12 +8,14 @@
 }) }}
 {% endblock %}
 {% block content %}
-<div class="govuk-grid-column-two-thirds">
-  <h1 class="govuk-heading-l">{{ pageName }}</h1>
-  <p>You have not done anything on this page for a while. Your session will close unless you confirm you're still working.</p>
-  <p>Any unsaved work will be lost.</p>
-  {{ govukButton({
-    text: "Still working"
-  }) }}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">{{ pageName }}</h1>
+      <p>You have not done anything on this page for a while. Your session will close unless you confirm you're still working.</p>
+      <p>Any unsaved work will be lost.</p>
+      {{ govukButton({
+        text: "Still working"
+      }) }}
+    </div>
   </div>
 {% endblock %}

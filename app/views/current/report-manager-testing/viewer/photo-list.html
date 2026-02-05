@@ -16,6 +16,7 @@
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-three-quarters">
 
+      <span class="govuk-caption-xl">NIRS reference 02750001</span>
       <h1 class="govuk-heading-xl">{{ pageName }}</h1>
       <p class="govuk-body govuk-!-margin-bottom-7">Only delete photos if they:</p>
       <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
@@ -25,86 +26,86 @@
       {# Safe photo #}
        <a href="/public/images/oil-river-2.png" class="govuk-link">
           <img src="/public/images/oil-river-2.png" class="report-figimage" alt="">
-        </a>
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "File name"
-              },
-              value: {
-                text: "riverpic.png"
-              },
-              actions: {
-                items: [
-                  {
-                    href: "confirm-remove",
-                    text: "Remove photo"
-                  }
-                ]
-              }
+      </a>
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "File name"
             },
-            {
-              key: {
-                text: "Date"
-              },
-              value: {
-                text: "11 January 2026, 1:17pm"
-              }
+            value: {
+              text: "riverpic.png"
             },
-            {
-              key: {
-                text: "Geotag"
-              },
-              value: {
-                html: "TQ 21587 77372"
-              }
+            actions: {
+              items: [
+                {
+                  href: "confirm-remove",
+                  text: "Remove photo"
+                }
+              ]
             }
-          ]
-        }) }}
+          },
+          {
+            key: {
+              text: "Date"
+            },
+            value: {
+              text: "11 January 2026, 1:17pm"
+            }
+          },
+          {
+            key: {
+              text: "Geotag"
+            },
+            value: {
+              html: "TQ 21587 77372"
+            }
+          }
+        ]
+      }) }}
 
       <div class="govuk-!-margin-bottom-9"></div>
 
       {# Safe photo #}
        <a href="/public/images/oil-river-3.png" class="govuk-link">
           <img src="/public/images/oil-river-3.png" class="report-figimage" alt="">
-        </a>
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "File name"
-              },
-              value: {
-                text: "riverpic.png"
-              },
-              actions: {
-                items: [
-                  {
-                    href: "confirm-remove",
-                    text: "Remove photo"
-                  }
-                ]
-              }
+      </a>
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "File name"
             },
-            {
-              key: {
-                text: "Date"
-              },
-              value: {
-                text: "11 January 2026, 1:19pm"
-              }
+            value: {
+              text: "riverpic.png"
             },
-            {
-              key: {
-                text: "Geotag"
-              },
-              value: {
-                html: "TQ 21587 77372"
-              }
+            actions: {
+              items: [
+                {
+                  href: "confirm-remove",
+                  text: "Remove photo"
+                }
+              ]
             }
-          ]
-        }) }}
+          },
+          {
+            key: {
+              text: "Date"
+            },
+            value: {
+              text: "11 January 2026, 1:19pm"
+            }
+          },
+          {
+            key: {
+              text: "Geotag"
+            },
+            value: {
+              html: "TQ 21587 77372"
+            }
+          }
+        ]
+      }) }}
 
       <div class="govuk-!-margin-bottom-9"></div>
 
@@ -114,8 +115,10 @@
         <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred" draggable="false">
       </div>
       </a>
+
       {# <p class="govuk-body"><b>This photo is blurred because it might contain harmful or explicit content.</b></p> #}
-      <div class="govuk-warning-text govuk-!-margin-top-2 govuk-!-margin-bottom-2">
+
+      <div class="govuk-warning-text govuk-!-margin-top-2 govuk-!-margin-bottom-0">
         <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
         <strong class="govuk-warning-text__text">
           <span class="govuk-visually-hidden">Warning</span>
@@ -123,42 +126,42 @@
         </strong>
       </div>
 
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "File name"
-              },
-              value: {
-                text: "ghostbusters.png"
-              },
-              actions: {
-                items: [
-                  {
-                    href: "review-photo",
-                    text: "Review photo"
-                  }
-                ]
-              }
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "File name"
             },
-            {
-              key: {
-                text: "Date"
-              },
-              value: {
-                text: "11 January 2026, 1:12pm"
-              }
+            value: {
+              text: "ghostbusters.png"
             },
-            {
-              key: {
-                text: "Geotag"
-              },
-              value: {
-                html: "TQ 21587 77372"
-              }
+            actions: {
+              items: [
+                {
+                  href: "review-photo",
+                  text: "Review photo"
+                }
+              ]
             }
-          ]
-        }) }}
+          },
+          {
+            key: {
+              text: "Date"
+            },
+            value: {
+              text: "11 January 2026, 1:12pm"
+            }
+          },
+          {
+            key: {
+              text: "Geotag"
+            },
+            value: {
+              html: "TQ 21587 77372"
+            }
+          }
+        ]
+      }) }}
 
       </div>
     </div>
