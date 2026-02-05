@@ -17,8 +17,11 @@
       <div class="govuk-grid-column-three-quarters">
 
       <h1 class="govuk-heading-xl">{{ pageName }}</h1>
-      <p class="govuk-body govuk-!-margin-bottom-7">Only delete photos if they are inappropriate or contain personal data.</p>
-
+      <p class="govuk-body govuk-!-margin-bottom-7">Only delete photos if they:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
+        <li>are not relevant to a report</li>
+        <li>do not meet our <a href="/notices/image-terms-of-use">terms for uploaded photos</a>, for example are offensive</li>
+      </ul>
       {# Safe photo #}
        <a href="/public/images/oil-river-2.png" class="govuk-link">
           <img src="/public/images/oil-river-2.png" class="report-figimage" alt="">
