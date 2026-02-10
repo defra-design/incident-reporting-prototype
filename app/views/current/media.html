@@ -4,7 +4,7 @@
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Do you have any photos or video of the problem?" %}
+{% set pageName = "Do you have any photos or video to include?" %}
 
 {% block content %}
 
@@ -94,21 +94,22 @@
           items: [
             {
               value: "Photos",
-              text: "You have photos"
+              text: "Yes, you have photos"
             },
             {
               value: "Video",
-              text: "You have video",
+              text: "Yes, you have video",
               conditional: {
                 html: contactHtml
               }
             },
+
             {
               divider: "or"
             },
             {
               value: "No",
-              text: "You do not want to include photos or video",
+              text: "No",
               behaviour: "exclusive"
             }
           ]
