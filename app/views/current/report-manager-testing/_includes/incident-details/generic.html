@@ -17,7 +17,7 @@
 
 {% set gridRefDetails %}
   <div class="govuk-!-margin-bottom-6">
-   <p class="govuk-body">{{report.gridRef}}</p> 
+   <p class="govuk-body">{{report.gridRef}}</p>
     <img class="map-image" draggable="false" src="/public/images/map-TQ2154377726.png" alt="Map showing location of incident">
   </div>
 {% endset %}
@@ -27,7 +27,7 @@
   <a href="#" class="govuk-link">Copy grid reference</a><div class="govuk-!-margin-bottom-6"></div>
   <a href="##" class="govuk-link">Open in EasiMap</a><div class="govuk-!-margin-bottom-6"></div>
   <a href="https://www.google.com/maps/place/51%C2%B029'07.2%22N+0%C2%B014'59.1%22W/@51.485345,-0.2523188,17z/data=!3m1!4b1!4m4!3m3!8m2!3d51.485345!4d-0.2497439?entry=ttu&g_ep=EgoyMDI2MDIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="govuk-link">Open in Google maps</a>
-</p> 
+</p>
 {% endset %}
 
 {{ govukSummaryList({
@@ -94,7 +94,7 @@
       html: report.area
   }
   } if report.area,
-  
+
   {
     key: {
       text: "Grid reference"
@@ -225,6 +225,15 @@
         }
       ]
     } if report.photosAvailable == "Yes" and report.action == "View report"
+  },
+
+  {
+    key: {
+      text: "Videos available"
+    },
+    value: {
+      html: report.videoAvailable
+    }
   },
 
   {
