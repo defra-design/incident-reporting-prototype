@@ -28,7 +28,7 @@
     <div class="govuk-button-group">
     {{ govukButton({
       text: "Show photo",
-      classes: "govuk-button--secondary govuk-js-photo-toggle govuk-!-margin-bottom-5",
+      classes: "govuk-js-photo-toggle govuk-!-margin-bottom-5",
       attributes: {
         "aria-pressed": "false"
       }
@@ -41,11 +41,6 @@
     </div>
 
     <div class="govuk-button-group govuk-!-margin-top-5">
-      {{ govukButton({
-        text: "Mark photo as safe",
-        href: "photo-list-safe"
-      }) }}
-
       {{ govukButton({
         text: "Remove photo",
         href: "confirm-remove-flagged",
