@@ -165,15 +165,22 @@
             classes: "govuk-checkboxes--small",
             fieldset: {
               legend: {
-                text: "Photos or videos of problem",
+                text: "Photos or videos available",
                 classes: "govuk-fieldset__legend--m"
               }
+            },
+            hint: {
+              text: "Reporter must give their email if they want to send photos or video."
             },
             values: data["create-reporter-photos"],
             items: [
               {
-                value: "Yes",
-                text: "Yes – reporter must give their email"
+                value: "Photos",
+                text: "Photos"
+              },
+              {
+                value: "Video",
+                text: "Video"
               }
             ]
           }) }}

@@ -201,21 +201,39 @@
 
       {
         key: {
-          text: "Photos or videos"
+          text: "Photos"
         },
         value: {
           text: "Yes"
         }
-      } if data["create-reporter-photos"] == "Yes",
+      } if data['create-reporter-photos'].includes("Photos"),
 
       {
         key: {
-          text: "Photos or videos"
+          text: "Photos"
         },
         value: {
           text: "No"
         }
-      } if not data["create-reporter-photos"]
+      } if not data['create-reporter-photos'].includes("Photos"),
+
+      {
+        key: {
+          text: "Video"
+        },
+        value: {
+          text: "Yes"
+        }
+      } if data['create-reporter-photos'].includes("Video"),
+
+      {
+        key: {
+          text: "Video"
+        },
+        value: {
+          text: "No"
+        }
+      } if not data['create-reporter-photos'].includes("Video")
 
     ]
   }) }}
