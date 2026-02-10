@@ -21,13 +21,23 @@
       <p>We have sent confirmation of your report and a reference number to <b>{{data["email"]}}</b>.
       </p>
       {% endif %}
-      {% if data.media == 'yes' %}
+      {% if data.media.includes("No") %}
+      {% else %}
       <h2 class="govuk-heading-m">
-        Upload photos
+        Sharing photos or video
       </h2>
-      <p>You can now <a href='/current/media-upload/start'>upload any photos</a> you have that might help us investigate the problem.</p>
-        {% if data.email %}<p>We have included this link in your confirmation email, if you want to do this later.</p>{% endif %}
+      {% if data.media.includes("Photos") %}
+        <p>You can now <a href='/current/media-upload/start'>upload any photos</a> you want to include in your report.</p>
+        <p>We have also sent you this link by email, if you want to do this later.</p>
       {% endif %}
+      {% if data.media.includes("Video") %}
+        <div class="govuk-inset-text">
+        You cannot upload videos right now. Someone will contact you if we think we need to see any videos.
+        </div>
+      {% endif %}
+      {% endif %}
+
+
 
       <h2 class="govuk-heading-m">
         What happens next

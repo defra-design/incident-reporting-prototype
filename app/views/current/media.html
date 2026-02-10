@@ -4,7 +4,7 @@
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Do you want to send us any photos of the problem?" %}
+{% set pageName = "Do you want to include any photos or video of the problem?" %}
 
 {% block content %}
 
@@ -15,13 +15,13 @@
         {% if data['email'] %}
 
           {% set contactHtml %}
-            <p>You can upload your photos after you complete your report.</p>
+            <p>We will let you know how to share any photos or video, after you complete your report.</p>
           {% endset -%}
 
         {% else %}
 
           {% set contactHtml %}
-            <p>We need your email so we can contact you for the photos, if we need to see them.</p>
+            <p>You need to give your email address to share photos or video.</p>
             {{ govukInput({
               id: "email",
               name: "email",
@@ -38,9 +38,10 @@
         {% endif %}
 
         {% if data['incidentType']=='smell' %}
-        {{ govukRadios({
-          classes: "govuk-radios",
+        {{ govukCheckboxes({
           name: "media",
+          id: "media",
+          values: data["media"],
           fieldset: {
             legend: {
               text: pageName,
@@ -49,29 +50,40 @@
             }
           },
           hint: {
-            text: "For example, pictures of the site or activity causing the smell."
+            text: "For example, of the activity causing the smell."
           },
           items: [
             {
-              value: "yes",
-              text: "Yes",
+              value: "Photos",
+              text: "You have photos"
+            },
+            {
+              value: "Video",
+              text: "You have video",
               conditional: {
                 html: contactHtml
               }
             },
+
             {
-              value: "no",
-              text: "No"
+              divider: "or"
+            },
+            {
+              value: "No",
+              text: "You do not want to include photos or video",
+              behaviour: "exclusive"
             }
           ]
         }) }}
 
+
+
         {% else %}
 
-        {{ govukRadios({
-          classes: "govuk-radios",
+        {{ govukCheckboxes({
           name: "media",
-          value: data["media"],
+          id: "media",
+          values: data["media"],
           fieldset: {
             legend: {
               text: pageName,
@@ -81,15 +93,23 @@
           },
           items: [
             {
-              value: "yes",
-              text: "Yes",
+              value: "Photos",
+              text: "You have photos"
+            },
+            {
+              value: "Video",
+              text: "You have video",
               conditional: {
                 html: contactHtml
               }
             },
             {
-              value: "no",
-              text: "No"
+              divider: "or"
+            },
+            {
+              value: "No",
+              text: "You do not want to include photos or video",
+              behaviour: "exclusive"
             }
           ]
         }) }}

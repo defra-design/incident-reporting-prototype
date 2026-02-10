@@ -76,22 +76,38 @@
 
           {
             key: {
-              text: "Images or videos available"
+              text: "Photos available"
             },
             value: {
-              text: data['media']
+              text: 'Yes'
             },
             actions: {
               items: [
                 {
-                  href: "/current/images-and-video",
+                  href: "/current/media",
                   text: "Change",
-                  visuallyHiddenText: "Do you want to send us any photos or videos of the problem"
+                  visuallyHiddenText: "Do you want to include any photos or videos"
                 }
               ]
             }
-          }
-
+          } if data['media'].includes("Photos"),
+          {
+            key: {
+              text: "Video available"
+            },
+            value: {
+              text: 'Yes'
+            },
+            actions: {
+              items: [
+                {
+                  href: "/current/media",
+                  text: "Change",
+                  visuallyHiddenText: "Do you want to include any photos or videos"
+                }
+              ]
+            }
+          } if data['media'].includes("Video")
         ]
       }) }}
 

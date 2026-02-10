@@ -19,14 +19,18 @@
     <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-xl">Upload photos</h1>
-    <p class="govuk-body">Add photos to your report of <b>water pollution</b>, made at <b>2:48pm on Wednesday, 30 April 2025</b>.</p>
+    <p class="govuk-body">Use this service to add photos to your report of <b>water pollution</b>, made at <b>2:48pm on Wednesday, 30 April 2025</b>.</p>
     <p>You must:</p>
     <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
       <li>select up to five photos</li>
       <li>upload all your photos together</li>
     </ul>
       <p class="govuk-body">If you do not have all your photos available on this device, come back later.</p>
-    <br>
+    {% if data.media.includes("Video") %}
+      <div class="govuk-inset-text">
+      You cannot upload videos using this service. Someone will contact you if we think we need to see any videos.
+      </div>
+    {% endif %}
 
     {{ govukButton({
       text: "Continue",
