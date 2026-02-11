@@ -16,93 +16,97 @@
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-three-quarters">
 
+      <span class="govuk-caption-xl">NIRS reference 02750001</span>
       <h1 class="govuk-heading-xl">{{ pageName }}</h1>
-      <p class="govuk-body">Only remove photos if they are inappropriate or contain personal data.</p>
+      <p class="govuk-body">These photos have been uploaded by the reporter.</p>
 
       {# Safe photo #}
        <a href="/public/images/oil-river-2.png" class="govuk-link">
           <img src="/public/images/oil-river-2.png" class="report-figimage" alt="">
-        </a>
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "File name"
-              },
-              value: {
-                text: "riverpic.png"
-              },
-              actions: {
-                items: [
-                  {
-                    href: "confirm-remove",
-                    text: "Remove photo"
-                  }
-                ]
-              }
+      </a>
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "File name"
             },
-            {
-              key: {
-                text: "Date"
-              },
-              value: {
-                text: "11 January 2026, 1:17pm"
-              }
+            value: {
+              text: "riverpic.png"
             },
-            {
-              key: {
-                text: "Geotag"
-              },
-              value: {
-                html: "TQ 21587 77372"
-              }
+            actions: {
+              items: [
+                {
+                  href: "confirm-remove",
+                  text: "Remove photo"
+                }
+              ]
             }
-          ]
-        }) }}
+          },
+          {
+            key: {
+              text: "Date"
+            },
+            value: {
+              text: "11 January 2026, 1:17pm"
+            }
+          },
+          {
+            key: {
+              text: "Geotag"
+            },
+            value: {
+              html: "TQ 21587 77372"
+            }
+          }
+        ]
+      }) }}
 
-        <br>
-        <br>
+      <div class="govuk-!-margin-bottom-9"></div>
 
       {# Safe photo #}
        <a href="/public/images/oil-river-3.png" class="govuk-link">
           <img src="/public/images/oil-river-3.png" class="report-figimage" alt="">
-        </a>
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "File name"
-              },
-              value: {
-                text: "riverpic.png"
-              },
-              actions: {
-                items: [
-                  {
-                    href: "confirm-remove",
-                    text: "Remove photo"
-                  }
-                ]
-              }
+      </a>
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "File name"
             },
-            {
-              key: {
-                text: "Date"
-              },
-              value: {
-                text: "11 January 2026, 1:19pm"
-              }
+            value: {
+              text: "riverpic.png"
             },
-            {
-              key: {
-                text: "Geotag"
-              },
-              value: {
-                html: "TQ 21587 77372"
-              }
+            actions: {
+              items: [
+                {
+                  href: "confirm-remove",
+                  text: "Remove photo"
+                }
+              ]
             }
-          ]
-        }) }}
+          },
+          {
+            key: {
+              text: "Date"
+            },
+            value: {
+              text: "11 January 2026, 1:19pm"
+            }
+          },
+          {
+            key: {
+              text: "Geotag"
+            },
+            value: {
+              html: "TQ 21587 77372"
+            }
+          }
+        ]
+      }) }}
+
+      </div>
+    </div>
+
 
   </main>
 </div>
