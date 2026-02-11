@@ -18,11 +18,8 @@
 
       <span class="govuk-caption-xl">NIRS reference 02750001</span>
       <h1 class="govuk-heading-xl">{{ pageName }}</h1>
-      <p class="govuk-body">These photos have been uploaded by the reporter. Do not remove photos unless they either:</p>
-      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
-        <li>are not relevant to a report</li>
-        <li>do not meet our <a href="/notices/image-terms-of-use">terms for uploaded photos</a></li>
-      </ul>
+      <p class="govuk-body">3 photos have been uploaded by the reporter.</p>
+
       {# Safe photo #}
        <a href="/public/images/oil-river-2.png" class="govuk-link">
           <img src="/public/images/oil-river-2.png" class="report-figimage" alt="">
@@ -110,18 +107,35 @@
       <div class="govuk-!-margin-bottom-9"></div>
 
       {# Flagged photo #}
-      <a href="review-photo">
+      {# <a href="review-photo">
       <div class="photo-container">
         <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred" draggable="false">
       </div>
-      </a>
+      </a> #}
+
+      <div class="photo-reveal-container">
+        <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred" draggable="false">
+        <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-overlay" draggable="false">
+      </div>
+
       <div class="govuk-warning-text govuk-!-margin-top-2 govuk-!-margin-bottom-3">
         <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
         <strong class="govuk-warning-text__text">
           <span class="govuk-visually-hidden">Warning</span>
-          This photo is blurred because it might contain harmful or explicit content.
+          This photo is blurred because it might contain harmful content. View it at your discretion.
         </strong>
       </div>
+
+      <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Show photo",
+        classes: "govuk-js-photo-toggle",
+        attributes: {
+          "aria-pressed": "false"
+        }
+      }) }}
+      </div>
+
       {{ govukSummaryList({
         rows: [
           {
@@ -134,8 +148,8 @@
             actions: {
               items: [
                 {
-                  href: "review-photo",
-                  text: "Review photo"
+                  href: "confirm-remove-flagged",
+                  text: "Remove photo"
                 }
               ]
             }
