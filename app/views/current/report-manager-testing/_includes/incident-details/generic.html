@@ -145,16 +145,14 @@
       ]
     } if report.postcode and report.action == "Manually add to NIRS"
   } if report.postcode,
-
   {
     key: {
-      text: "SSSI"
+      text: "Hostile site"
     },
     value: {
-      html: report.SSSI
+      html: report.hostile
     }
-  } if report.SSSI,
-
+  } if report.hostile,
   {
     key: {
       text: "COMAH"
@@ -163,7 +161,14 @@
       html: report.COMAH
     }
   } if report.COMAH,
-
+  {
+    key: {
+      text: "SSSI"
+    },
+    value: {
+      html: report.SSSI
+    }
+  } if report.SSSI,
   {
     key: {
       text: "SPZ"
