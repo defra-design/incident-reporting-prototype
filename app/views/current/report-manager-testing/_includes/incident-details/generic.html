@@ -97,7 +97,24 @@
 
   {
     key: {
-      text: "Grid reference"
+      text: "Grid reference 1"
+    },
+    value: {
+      html: gridRefDetails
+    },
+  actions: {
+      items: [
+        {
+          href: "#",
+          html: ""
+        }
+      ]
+    } 
+  } if report.gridRef and report.action != "View report",
+
+  {
+    key: {
+      text: "Grid reference 2"
     },
     value: {
       html: gridRefDetails
@@ -109,8 +126,8 @@
           html: gridRefLinks
         }
       ]
-    } if report.action == "View report"
-  } if report.gridRef,
+    } 
+  } if report.gridRef and report.action == "View report",
 
   {
   key: {
