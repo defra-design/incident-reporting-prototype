@@ -1,0 +1,41 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Report illgal fishing as a River Trust volunteer" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      {{pageName}}
+    </h1>
+    <p>Use this service to report illegal fishing to the Environment Agency if you are a volunteer bailiff from the River Trust.</p>
+    <div class="govuk-inset-text">There’s a different way to <a rel="external" href="https://www.gov.uk/report-illegal-fishing-in-england">report illegal fishing in England</a> as a member of the public.</div>
+    {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+    {{ govukWarningText({
+      text: "Dial 999 if people are using explosives, firearms or other dangerous weapons to catch fish.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <p>You'll need to give a current email address if you want to:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>include any photos or video</li>
+      <li>get a reference number</li>
+    </ul>
+
+    {{ govukButton({
+      text: "Start now",
+      href: "fishing/watertype.html",
+      isStartButton: true
+    }) }}
+
+    <h2 class="govuk-heading-m">Report illegal fishing by phone</h2>
+    {% include "./includes/index-other-ways-to-report.html" %}
+    {% include "./includes/index-what-happens.html" %}
+    {% include "./includes/index-other-incidents.html" %}
+
+  </div>
+</div>
+
+{% endblock %}
