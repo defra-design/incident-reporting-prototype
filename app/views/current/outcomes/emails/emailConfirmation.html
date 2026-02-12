@@ -1,0 +1,55 @@
+{% extends "layouts/main.html" %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <p>Dear {Full name},</p>
+    <p>Thank you for your report of {incident type} at 3pm on 1 January 2026.</p>
+
+    <p>We have logged your report as a possible environmental incident.</p>
+    <div class="govuk-inset-text">
+    <p>Your reference number is:</p>
+    <p><b>EAJ2123F</b></p>
+    </div>
+    <p><b>Keep this email</b> or make a note of your reference. </p>
+    {% if data.media %}
+    <h2 class="govuk-heading-m">
+      Sharing photos or video
+    </h2>
+      {% if data.media.includes("Photos") %}
+        <p>You can now <a href='/current/media-upload/start'>upload any photos</a> you want to include.</p>
+        <p>We have sent you this link by email, if you want to do this later.</p>
+      {% endif %}
+      {% if data.media.includes("Video") %}
+        <p>
+        Someone will contact you if we need to see any videos.
+        </p>
+      {% endif %}
+    {% endif %}
+    <h2 class="govuk-heading-m">
+      What happens next
+    </h2>
+    <p>The Environment Agency will look into the incident and take appropriate action. This may mean passing your report on to other agencies.</p>
+
+    <p>Do not reply to this message. Someone will contact you separately if we need more information to help us deal with the problem.</p>
+
+
+    <p>Kind regards</p>
+    <p>The Environment Agency</p>
+    <p>&nbsp;</p>
+    <hr />
+    <p>&nbsp;</p>
+    <p>Find out how to <a href='#'>report an environmental problem on GOV.​UK</a>.​
+      <p>You are receiving this because someone reported an environmental problem to the Environment Agency and gave this email address.</p>
+      <p>If this was not you, call 03708 506 506.</p>
+      <p>This is an automated email – do not reply.</p>
+      <div style="background: lightgray; line-height: 24px; padding: 10px;">
+          <p><span color="black;">Follow up emails:<br></span><a href="GOVemail-action.html" style="color: black">action taken</a><br>
+          <a href="GOVemail-noaction.html"  style="color: black">no further action</a></p></td>
+      </div>
+      </div>
+      </div>
+{% endblock %}
