@@ -24,15 +24,16 @@
       {% if data.media %}
         {% if data.media.includes("No") %}
         {% else %}
-        <h2 class="govuk-heading-m">
-          Sharing photos or video
-        </h2>
-        {% if data.media.includes("Photos") %}
-          <p>If you have not already done so, you can <a href='/current/media-upload/start'>upload any photos</a> you want to include.</p>
-          <p>We have sent you this link by email, if you want to do this later.</p>
-        {% endif %}
-        {% if data.media.includes("Video") %}
-          <p>Someone will contact you if we need to see any videos.</p>
+          <h2 class="govuk-heading-m">
+            Sharing photos or video
+          </h2>
+          {% if data.media.includes("Photos") %}
+            <p>If you have not already done so, you can <a href='/current/media-upload/start'>upload any photos</a> you want to include.</p>
+            <p>We have sent you this link by email, if you want to do this later.</p>
+          {% endif %}
+          {% if data.media.includes("Video") %}
+            <p>Someone will contact you if we need to see any videos.</p>
+          {% endif %}
         {% endif %}
       {% endif %}
 
