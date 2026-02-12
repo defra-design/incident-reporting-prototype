@@ -106,28 +106,11 @@
       items: [
         {
           href: "#",
-          html: ""
-        }
-      ]
-    } 
-  } if report.gridRef and report.action != "View report",
-
-  {
-    key: {
-      text: "Grid reference"
-    },
-    value: {
-      html: gridRefDetails
-    },
-  actions: {
-      items: [
-        {
-          href: "#",
           html: gridRefLinks
         }
       ]
     } 
-  } if report.gridRef and report.action == "View report",
+  } if report.gridRef,
 
   {
   key: {
