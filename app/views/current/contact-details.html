@@ -63,8 +63,25 @@
             text: "Phone (optional)"
           }
         }) }}
-
         {% endcall %}
+
+        {% if data.rivertrust == "yes" %}
+        {{ govukCheckboxes({
+          name: "riverTrust",
+          fieldset: {
+            legend: {
+              text: ""
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "You are a River Trust volunteer"
+            }
+          ]
+        }) }}
+
+        {% endif %}
         {{ govukButton({
           text: "Continue"
         }) }}

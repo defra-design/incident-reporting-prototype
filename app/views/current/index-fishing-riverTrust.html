@@ -24,11 +24,15 @@
       <li>get a reference number</li>
     </ul>
 
-    {{ govukButton({
-      text: "Start now",
-      href: "fishing/watertype.html",
-      isStartButton: true
-    }) }}
+
+    <form class="form" action="fishing-test/watertype.html" method="post">
+      <input type="hidden" id="incidentType" name="incidentType" value="fishing-test">
+      <input type="hidden" id="rivertrust" name="rivertrust" value="yes">
+      {{ govukButton({
+        text: "Start now",
+        isStartButton: true
+      }) }}
+    </form>
 
     {% include "./includes/index-what-happens.html" %}
     {% include "./includes/index-other-incidents.html" %}
