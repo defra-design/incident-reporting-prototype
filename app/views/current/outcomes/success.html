@@ -9,7 +9,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       {% set panelHtml %}
-        <p class="govuk-body-l govuk-!-margin-bottom-0" style="color: white;">We have received your report</p>
+        {% if data.email %}<p class="govuk-body-l govuk-!-margin-bottom-0" style="color: white;">We have sent confirmation of your report and a reference number to <b>{{data["email"]}}</b></p>{% endif %}
       {% endset %}
 
       {{ govukPanel({
@@ -17,10 +17,6 @@
         html: panelHtml
       }) }}
 
-      {% if data.email %}
-      <p>We have sent confirmation of your report and a reference number to <b>{{data["email"]}}</b>.
-      </p>
-      {% endif %}
       {% if data.media %}
         {% if data.media.includes("No") %}
         {% else %}
