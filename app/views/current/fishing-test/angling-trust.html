@@ -4,17 +4,17 @@
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Are you a River Trust volunteer?" %}
+{% set pageName = "Are you an Angling Trust volunteer?" %}
 
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../test-caughtorkilled" method="post">
+      <form class="form" action="../media" method="post">
 
         {{ govukRadios({
-          name: "river-trust-volunteer",
+          name: "angling-trust-volunteer",
           fieldset: {
             legend: {
               text: pageName,
@@ -22,7 +22,7 @@
               classes: "govuk-fieldset__legend--l"
             }
           },
-          value: data["river-trust-volunteer"],
+          value: data["angling-trust-volunteer"],
           items: [
             {
               value: "Yes",

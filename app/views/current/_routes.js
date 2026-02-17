@@ -120,20 +120,14 @@ router.post('/vermin-source-answer', function (req, res) {
 
 router.post('/contact-details-answer', function (req, res) {
 
-  var isdev = req.session.data['contact-dev']
-  var email = req.session.data['contact-by-email']
-  var phone = req.session.data['contact-by-phone']
+  var incidenttype = req.session.data['incidentType']
 
-  if (isdev){
+  if (incidenttype == "fishing-test"){
     // Send user to next page
-    res.redirect('images-and-video')
-  }
-  else if (email || phone){
-    // Send user to next page
-    res.redirect('contact-permission')
+    res.redirect('fishing-test/angling-trust')
   }
   else {
-    res.redirect('images-and-video')
+    res.redirect('media')
   }
 })
 
