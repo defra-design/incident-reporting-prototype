@@ -14,14 +14,12 @@
   <div class="govuk-grid-column-three-quarters">
 
     {% set panelHtml %}
-      <p class="govuk-body-l govuk-!-margin-top-7" style="color: white;">Your report of water pollution has been added to NIRS.<br>Reference: 0240-0302</p>
+      <p class="govuk-body-l govuk-!-margin-top-7" style="color: white;">Your report of {{data["create-type"]}} has been added to NIRS.<br>Reference: 0240-0302</p>
     {% endset %}
 
     {{ govukPanel({
       titleText: "Report submitted",
-      classes: "govuk-heading-s govuk-!-padding-bottom-3",
-      html: "<p class='govuk-body-l govuk-!-margin-top-7' style='color: white;'>Your report of " + data["create-type"] | lower + " has been added to NIRS."
-
+      classes: "govuk-heading-s govuk-!-padding-bottom-6"
     }) }}
 
     <form novalidate method="post">
