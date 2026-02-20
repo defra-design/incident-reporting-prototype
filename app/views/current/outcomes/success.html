@@ -21,7 +21,7 @@
         {% if data.media.includes("No") %}
         {% else %}
           <h2 class="govuk-heading-m">
-            Photos or video
+            Photos and video
           </h2>
           {% if data.media.includes("Photos") %}
             <p>You can now <a href='/current/media-upload/start'>upload any photos</a> you want to include with your report.</p>
@@ -58,8 +58,11 @@
       </ul>
       <!-- conditional if the user has given some contact details - no longer needs to include images, taken care of above -->
 
-      <p>We will only contact you again if we need more information about the problem - you do not need to call us.</p>
-
+      {% if data.email %}
+        <p>We will only contact you if we need more information about the problem - you do not need to call us.</p>
+      {% elif data.phone %}
+        <p>We will only contact you if we need more information about the problem - you do not need to call us.</p>
+      {% endif %}
       {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
             {{ govukInsetText({
               text: "The Environment Agency incident hotline cannot give updates on your report."
