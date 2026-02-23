@@ -206,7 +206,7 @@
         value: {
           text: "Yes"
         }
-      } if data['create-reporter-photos'].includes("Photos"),
+      } if data['create-reporter-photos'] and data['create-reporter-photos'].includes("Photos"),
 
       {
         key: {
@@ -215,7 +215,7 @@
         value: {
           text: "No"
         }
-      } if not data['create-reporter-photos'].includes("Photos"),
+      } if not data['create-reporter-photos'] or not data['create-reporter-photos'].includes("Photos"),
 
       {
         key: {
@@ -224,7 +224,7 @@
         value: {
           text: "Yes"
         }
-      } if data['create-reporter-photos'].includes("Video"),
+      } if data['create-reporter-photos'] and data['create-reporter-photos'].includes("Video"),
 
       {
         key: {
@@ -233,7 +233,7 @@
         value: {
           text: "No"
         }
-      } if not data['create-reporter-photos'].includes("Video")
+      } if not data['create-reporter-photos'] or not data['create-reporter-photos'].includes("Video")
 
     ]
   }) }}
