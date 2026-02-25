@@ -72,7 +72,16 @@
           }
         ]
       }
-    }
+    },
+
+    {
+      key: {
+        text: "Angling Trust volunteer"
+      },
+      value: {
+        text: report.anglingTrust or "No"
+      }
+    } if report.incidentType == "Illegal fishing"
 
   ]
 }) }}

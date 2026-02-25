@@ -122,7 +122,8 @@
     "vehicleReg": "P11HMD",
     "otherInfo": "This happens often its always the same group",
     "photosAvailable": "Yes - waiting for upload",
-    "videoAvailable": "No"
+    "videoAvailable": "No",
+    "anglingTrust": "Yes"
   },
   {
     "id": "test4",
