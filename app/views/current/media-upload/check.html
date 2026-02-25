@@ -12,7 +12,12 @@
   <div class="govuk-grid-column-two-thirds">
 
   <h1 class="govuk-heading-l">{{pageName}}</h1>
-    <p class="govuk-body">You can add {{data.numAvailable}} more photos.</p><br>
+    {% if data.numAvailable == "5" %}
+      <p class="govuk-body">You have no photos added.</p>
+      <p class="govuk-body">You can add up to {{data.numAvailable}} photos.</p>
+    {% else %}
+      <p class="govuk-body">You can add {{data.numAvailable}} more photos.</p>
+    {% endif %}
     <form class="form" action="confirm" method="post">
 
     {% for photo in data.uploadedFiles | reverse %}
@@ -48,9 +53,11 @@
       {% endfor %}
 
       <br>
-
-      <p class="govuk-body"><a href="upload" class="govuk-link govuk-link--no-visited-state">Add another photo</a></p><br>
-
+      {% if data.numAvailable == "5" %}
+        <p class="govuk-body"><a href="upload" class="govuk-link govuk-link--no-visited-state">Add a photo</a></p>
+      {% else %}
+        <p class="govuk-body"><a href="upload" class="govuk-link govuk-link--no-visited-state">Add another photo</a></p>
+      {% endif %}
       {{ govukButton({
         text: "Continue"
       }) }}
