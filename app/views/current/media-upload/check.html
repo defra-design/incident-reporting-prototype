@@ -15,6 +15,8 @@
     {% if data.numAvailable == "5" %}
       <p class="govuk-body">You have no photos added.</p>
       <p class="govuk-body">You can add up to {{data.numAvailable}} photos.</p>
+    {% elseif data.numAvailable == "0" %}
+      <p class="govuk-body">You have added the maximum number of photos allowed.</p>
     {% else %}
       <p class="govuk-body">You can add {{data.numAvailable}} more photos.</p>
     {% endif %}
@@ -55,6 +57,7 @@
       <br>
       {% if data.numAvailable == "5" %}
         <p class="govuk-body"><a href="upload" class="govuk-link govuk-link--no-visited-state">Add a photo</a></p>
+      {% elseif data.numAvailable == "0" %}
       {% else %}
         <p class="govuk-body"><a href="upload" class="govuk-link govuk-link--no-visited-state">Add another photo</a></p>
       {% endif %}
