@@ -14,8 +14,8 @@
         titleText: "There is a problem",
         errorList: [
               {
-                text: "Choose a file",
-                href: "#"
+                text: "Select a file in a different image format, for example a JPG or PNG",
+                href: "#fileUpload"
               }
             ],
         classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
@@ -23,19 +23,8 @@
       <h1 class="govuk-heading-l">{{pageName}}</h1>
 
       <p class="govuk-body">Add your photos one at a time.</p>
-      <p class="govuk-body">The photo must:</p>
-
-      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
-        <li>
-          be in JPG or PNG format
-        </li>
-        <li>
-          be smaller than 10MB
-        </li>
-        <li>
-          meet our <a href="/notices/image-terms-of-use">terms for uploading photos</a>
-        </li>
-      </ul>
+      <p class="govuk-body">The photo must meet our <a href="/notices/image-terms-of-use">terms for uploading photos</a>.
+      </p>
 
       <form method="post" novalidate enctype="multipart/form-data">
 
@@ -46,7 +35,7 @@
           text: "Upload a photo"
         },
         errorMessage: {
-          text: "Choose a file"
+          text: "Select a file in a different image format, for example a JPG or PNG"
         },
         javascript: true
       }) }}
