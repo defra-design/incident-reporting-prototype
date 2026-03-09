@@ -20,19 +20,12 @@
 
     {% if report.action == "Send to NIRS" %}
 
+
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
         <form method="post">
 
-        {# <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
-          <h1 class="govuk-fieldset__heading">
-            {{ pageName }}
-          </h1>
-        </legend>
-
-        <p class="govuk-body">This will create a report in NIRS and add any instructions for next steps if needed.</p> #}
-
         {% set verbalPassing %}
-          {{ govukInput({
+          {# {{ govukInput({
             id: "verbalPassTeam",
             name: "verbalPassTeam",
             label: {
@@ -40,8 +33,7 @@
             },
             classes: "govuk-input govuk-input--width-20",
             value: data.verbalPassTeam
-          }) }}
-
+          }) }} 
           {{ govukInput({
             id: "verbalPassPhone",
             name: "verbalPassPhone",
@@ -50,7 +42,40 @@
             },
             classes: "govuk-input govuk-input--width-20",
             value: data.verbalPassPhone
+          }) }} #}
+
+          {{ xGovukAutocomplete({
+          id: "create-reporter-watercompanyname",
+          name: "create-reporter-watercompanyname",
+          allowEmpty: false,
+          minLength: 2,
+          value: data['create-reporter-watercompanyname'],
+          hint: {
+            text: "Start typing an area",
+            classes: "govuk-!-padding-bottom-0"
+          },
+          items: [
+            { text: "Merseyside" },
+            { text: "London" }
+          ]
           }) }}
+
+          {{ xGovukAutocomplete({
+          id: "create-reporter-watercompanyname",
+          name: "create-reporter-watercompanyname",
+          allowEmpty: false,
+          minLength: 2,
+          value: data['create-reporter-watercompanyname'],
+          hint: {
+            text: "Start typing an officer, role or team to pass to",
+            classes: "govuk-!-padding-bottom-0"
+          },
+          items: [
+            { text: "Affinity Water Limited" },
+            { text: "Albion Water Ltd" }
+          ]
+          }) }}
+
         {% endset -%}
 
         {% set silentPassing %}
@@ -110,39 +135,10 @@
           ]
         }) }}
 
-        {# {{ govukTextarea({
-          name: "passingNotes",
-          id: "passingNotes",
-          value: data.passingNotes,
-          rows: "3",
-          label: {
-            text: "Passing notes"
-          }
-        }) }} #}
-
-        {# {{ govukInput({
-          id: "passingAction",
-          name: "passingAction",
-          label: {
-            text: "Action required"
-          },
-          hint: {
-          text: "Voice pass, silent pass"
-          },
-          classes: "govuk-input",
-          value: data.passingAction
-        }) }} #}
-
-
         <div class="govuk-button-group">
           {{ govukButton({
             text: "Send to NIRS"
           }) }}
-          {# {{ govukButton({
-            text: "Send to NIRS and close",
-            href: "/current/report-manager-testing/reports/" + report.id + "/sendtoNIRS/close",
-            classes: "govuk-button--secondary"
-          }) }} #}
           {{ govukButton({
             text: "Reject report",
             href: "/current/report-manager-testing/reports/" + report.id + "/reject",
