@@ -1,0 +1,31 @@
+{% extends "../../layouts/report-manager.html" %}
+
+{% set pageName = "Resend to NIRS" %}
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back to list of reports",
+  href: "/current/report-manager-testing/reports"
+}) }}
+{% endblock %}
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">{{ pageName }}</h1>
+      <p>Content here explaining that there was a robot problem which has now been resolved and that this report could be resent to NIRS.</p>
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Resend to NIRS"
+          }) }}
+          {{ govukButton({
+            text: "Reject report",
+            href: "/current/report-manager-testing/reports/" + report.id + "/reject",
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+        <p class="govuk-body"><a href="/current/report-manager-testing/reports">Manually add to NIRS</a></p>
+
+    </div>
+  </div>
+{% endblock %}
