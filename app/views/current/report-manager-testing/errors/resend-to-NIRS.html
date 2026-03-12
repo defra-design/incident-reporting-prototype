@@ -1,6 +1,6 @@
 {% extends "../../layouts/report-manager.html" %}
 
-{% set pageName = "Resend to NIRS" %}
+{% set pageName = "Resend report to NIRS" %}
 {% block beforeContent %}
   {{ govukBackLink({
   text: "Back to list of reports",
@@ -11,11 +11,14 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-xl">{{ pageName }}</h1>
-      <p>Content here explaining that there was a robot problem which has now been resolved and that this report could be resent to NIRS.</p>
-
+      <p>This report was queued because of a technical problem, which has now been fixed. You can either:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>resend the report to NIRS</li>
+          <li>manually add it to NIRS</li>
+        </ul>
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Resend to NIRS"
+            text: "Resend report to NIRS"
           }) }}
           {{ govukButton({
             text: "Reject report",
