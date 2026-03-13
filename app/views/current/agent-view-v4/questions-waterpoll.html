@@ -55,7 +55,7 @@
 
 {# INCIDENT TYPE #}
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">  
+  <div class="govuk-grid-column-full">
     <div class="type-container">
 
       <div>
@@ -74,7 +74,7 @@
 
 {# QUESTION LIST #}
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">  
+  <div class="govuk-grid-column-full">
 
     <div class="question-list--top"></div>
 
@@ -86,7 +86,7 @@
             <p class="govuk-label--s">In what kind of water is the pollution?</p>
           </span>
           <span class="answer">
-            <p class="govuk-body"> 
+            <p class="govuk-body">
               {% if (data["create-waterpoll-watertype-other"] and data["create-waterpoll-watertype"] == "Something else") %}
                 {{ data["create-waterpoll-watertype"] }} – {{ data["create-waterpoll-watertype-other"] }}</p>
               {% else %}
@@ -129,7 +129,7 @@
             <p class="govuk-label--s">What do you think the pollution is?</p>
           </span>
           <span class="answer">
-            <p class="govuk-body"> 
+            <p class="govuk-body">
                {% if (data["create-waterpoll-substance-other"] and data["create-waterpoll-substance"] == "Something else") %}
                 {{ data["create-waterpoll-substance"] }} – {{ data["create-waterpoll-substance-other"] }}</p>
               {% else %}
@@ -172,7 +172,7 @@
             <p class="govuk-label--s">What does the pollution look like?</p>
           </span>
           <span class="answer">
-            <p class="govuk-body"> 
+            <p class="govuk-body">
                {{ data["create-waterpoll-appearance"] }}
           </span>
         </div>
@@ -208,10 +208,10 @@
       <section class="question-list--row">
         <div>
           <span class="question">
-            <p class="govuk-label--s">Does the pollution spread less than 10 metres along the watercourse?</p>
+            <p class="govuk-label--s">How much pollution have you seen?</p>
           </span>
           <span class="answer">
-            <p class="govuk-body"> 
+            <p class="govuk-body">
                {{ data["create-waterpoll-size"] }}
           </span>
         </div>
@@ -227,7 +227,7 @@
       <section class="question-list--row">
         <div>
           <span class="question">
-            <p class="govuk-label--s">Does the pollution spread less than 10 metres along the watercourse?</p>
+            <p class="govuk-label--s">How much pollution have you seen?</p>
           </span>
           <span class="answer">
             <p class="govuk-body">
@@ -250,7 +250,7 @@
             <p class="govuk-label--s">Have you seen any dead or distressed fish or animals nearby?</p>
           </span>
           <span class="answer">
-            <p class="govuk-body"> 
+            <p class="govuk-body">
                {{ data["create-waterpoll-animals"] }}
           </span>
         </div>
@@ -289,7 +289,7 @@
             <p class="govuk-label--s">Is there anything else you'd like to add?</p>
           </span>
           <span class="answer">
-            <p class="govuk-body"> 
+            <p class="govuk-body">
                {{ data["create-waterpoll-anythingelse"] }}
           </span>
         </div>
