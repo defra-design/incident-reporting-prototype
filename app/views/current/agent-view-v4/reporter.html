@@ -1,767 +1,370 @@
 {% extends "../layouts/create-main.html" %}
 
 {% block pageTitle %}
-  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% set pageName = "Reporter" %}
 
-{% block stylesheets %}
-  {{ super() }}
-  <link rel="stylesheet" href="/public/css/accessible-autocomplete.min.css" />
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem: create a report",
+    serviceUrl: "/current/agent-view-v3-2/details"
+  }) }}
 {% endblock %}
 
 {% block content %}
 
+{# NAVIGATION #}
 <div class="govuk-grid-row">
-<div class="govuk-grid-column-full">
+  <div class="govuk-grid-column-full">
 
-  <div class="govuk-form-group">
-  <form method="post">
-
-    {# Cancel and check buttons #}
     <div class="button-container">
-      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
-        Cancel report
-      </button>
-
-      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
-        Check report
-      </button>
+      {{ govukButton({
+        text: "Cancel report",
+        href: "cancelreport",
+        classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
+      }) }}
+       {{ govukButton({
+        text: "Check report",
+        href: "check",
+        classes: "govuk-!-margin-bottom-0"
+      }) }}
     </div>
 
-    {# Tabs – links are actually buttons in order to save data easiily #}
-    <div class="govuk-tabs" data-module="govuk-tabs">
-      <h2 class="govuk-tabs__title">
-        Contents
-      </h2>
-      <ul class="govuk-tabs__list">
-        <li class="govuk-tabs__list-item">
-          <button type="submit" class="govuk-body tabpretendlink" formaction="description">
-            Incident description
-          </button>
-        </li>
-        <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
-          <button type="submit" class="govuk-body tabpretendlink-currentpage" formaction="reporter">
-            Reporter
-          </button>
-        </li>
-        <li class="govuk-tabs__list-item">
-          <button type="submit" class="govuk-body tabpretendlink" formaction="location">
-            Location of incident
-          </button>
-        </li>
-        <li class="govuk-tabs__list-item">
-          <button type="submit" class="govuk-body tabpretendlink" formaction="date">
-            Date of incident
-          </button>
-        </li>
-      </ul>
+    {% if not data['create-type'] %}
+    {{ xGovukSecondaryNavigation({
+    visuallyHiddenTitle: "Secondary menu",
+    items: [
+    {
+    text: "Incident details",
+    href: "details"
+    },
 
-      {# Content #}
-      <div class="govuk-tabs__panel">
+    {
+    text: "Reporter",
+    current: true
+    },
 
-        <div class="govuk-grid-row">
-        <div class="govuk-grid-column-full">
+    {
+    text: "Location of incident",
+    href: "location"
+    },
 
-          {% if (data.reporterError > []) %}
+    {
+    text: "Date observed",
+    href: "date"
+    }
+    ]
+    }) }}
 
-          {{ govukErrorSummary({
-            titleText: "There is a problem",
-            errorList: data.reporterError,
-            classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
-          }) }}
-          {% endif %}
+    {% elif data['create-type'] == "Water pollution" %}
+    {{ xGovukSecondaryNavigation({
+    visuallyHiddenTitle: "Secondary menu",
+    items: [
+    {
+    text: "Incident details",
+    href: "questions-waterpoll"
+    },
 
-          <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
+    {
+    text: "Reporter",
+    current: true
+    },
 
-          <div class="govuk-inset-text agent-note">
-          If the reporter wants a reference number they must give an email address. The reference will be emailed to them after the report is sent to NIRS.
-          </div>
-        </div>
-        </div>
+    {
+    text: "Location of incident",
+    href: "location"
+    },
 
-        <div class="govuk-grid-row">
-        {# LEFT COLUMN #}
-        <div class="govuk-grid-column-one-half">
+    {
+    text: "Date observed",
+    href: "date"
+    }
+    ]
+    }) }}
 
-          {% call govukFieldset({
-            legend: {
-              text: "Reporter details",
-              classes: "govuk-fieldset__legend--m govuk-!-padding-top-3",
-              isPageHeading: false
-            }
-          }) %}
+    {% elif data['create-type'] == "Odour" %}
+    {{ xGovukSecondaryNavigation({
+    visuallyHiddenTitle: "Secondary menu",
+    items: [
+    {
+    text: "Incident details",
+    href: "questions-odour"
+    },
 
-          <p class="govuk-body">If the reporter wants to remain anonymous, leave blank.</p>
+    {
+    text: "Reporter",
+    current: true
+    },
 
-          {{ govukInput({
-            id: "create-reporter-first-name",
-            name: "create-reporter-first-name",
-            label: {
-              text: "First name"
-            },
-            classes: "govuk-input--width-10",
-            value: data['create-reporter-first-name'],
-            autocomplete: "off"
-          }) }}
+    {
+    text: "Location of incident",
+    href: "location"
+    },
 
-          {{ govukInput({
-            id: "create-reporter-last-name",
-            name: "create-reporter-last-name",
-            label: {
-              text: "Last name"
-            },
-            classes: "govuk-input--width-20",
-            value: data['create-reporter-last-name'],
-            autocomplete: "off"
-          }) }}
+    {
+    text: "Date observed",
+    href: "date"
+    }
+    ]
+    }) }}
+    {% elif data['create-type'] == "Blockage in a watercourse" %}
+    {{ xGovukSecondaryNavigation({
+    visuallyHiddenTitle: "Secondary menu",
+    items: [
+    {
+    text: "Incident details",
+    href: "questions-blockage"
+    },
 
-          {{ govukInput({
-            id: "create-reporter-email",
-            name: "create-reporter-email",
-            label: {
-              text: "Email"
-            },
-            errorMessage: {
-              text: "Enter an email address"
-              } if (data['create-reporter-photos'] == "Yes") and (not data['create-reporter-email']) and (data.reporterError > []),
-            classes: "govuk-input--width-20",
-            value: data['create-reporter-email'],
-            autocomplete: "off"
-          }) }}
+    {
+    text: "Reporter",
+    current: true
+    },
 
-          {{ govukInput({
-            id: "create-reporter-phone",
-            name: "create-reporter-phone",
-            label: {
-              text: "Phone number"
-            },
-            classes: "govuk-input--width-10",
-            value: data['create-reporter-phone'],
-            autocomplete: "off"
-          }) }}
+    {
+    text: "Location of incident",
+    href: "location"
+    },
 
-          {{ govukInput({
-            id: "create-reporter-reference",
-            name: "create-reporter-reference",
-            label: {
-              text: "Reporter's reference (optional)"
-            },
-            hint: {
-              text: "For example, an internal reference number if a water company report or an incident number if emergency services"
-            },
-            classes: "govuk-input--width-20",
-            value: data['create-reporter-reference'],
-            autocomplete: "off"
-          }) }}
+    {
+    text: "Date observed",
+    href: "date"
+    }
+    ]
+    }) }}
 
-          {% endcall %}
+    {% else %}
+    {{ xGovukSecondaryNavigation({
+    visuallyHiddenTitle: "Secondary menu",
+    items: [
+    {
+    text: "Incident details",
+    href: "questions-generic"
+    },
 
-          <div class="govuk-!-padding-bottom-8"></div>
+    {
+    text: "Reporter",
+    current: true
+    },
 
-          {{ govukCheckboxes({
-            name: "create-reporter-photos",
-            classes: "govuk-checkboxes--small",
-            fieldset: {
-              legend: {
-                text: "Photos or videos available",
-                classes: "govuk-fieldset__legend--m"
-              }
-            },
-            hint: {
-              text: "Reporter must give their email if they want to send photos or video."
-            },
-            values: data["create-reporter-photos"],
-            items: [
-              {
-                value: "Photos",
-                text: "Photos"
-              },
-              {
-                value: "Video",
-                text: "Video"
-              }
-            ]
-          }) }}
+    {
+    text: "Location of incident",
+    href: "location"
+    },
 
+    {
+    text: "Date observed",
+    href: "date"
+    }
+    ]
+    }) }}
+    {% endif %}
 
-        </div>
-        {# /LEFT COLUMN #}
-
-        {# RIGHT COLUMN #}
-        <div class="govuk-grid-column-one-half">
-
-        {% call govukFieldset({
-          legend: {
-            text: "Type of reporter",
-            classes: "govuk-fieldset__legend--m govuk-!-padding-top-3",
-            isPageHeading: false
-          }
-        }) %}
-
-          {% set otherorg %}
-          {{ govukInput({
-            name: "create-reporter-org-name",
-            id: "create-reporter-org-name",
-            value: data['create-reporter-org-name'],
-            label: {
-              text: "Organisation name"
-            },
-            errorMessage: {
-              text: "Enter an organisation name"
-              } if (data['create-reporter-type'] == "publicorg") and (not data['create-reporter-org-name']) and (data.reporterError > []),
-            classes: "govuk-input--width-20",
-            value: data['create-reporter-org-name'],
-            autocomplete: "off"
-          }) }}
-
-          {{ govukInput({
-            id: "create-reporter-role",
-            name: "create-reporter-role",
-            label: {
-              text: "Reporter role or job title (optional)"
-            },
-            classes: "govuk-input--width-10",
-            value: data['create-reporter-role'],
-            autocomplete: "off"
-          }) }}
-          {% endset -%}
-
-          {% set watercomp %}
-          {{ xGovukAutocomplete({
-          id: "create-reporter-watercompanyname",
-          name: "create-reporter-watercompanyname",
-          allowEmpty: false,
-          minLength: 2,
-          value: data['create-reporter-watercompanyname'],
-          hint: {
-            text: "Start typing a water company name",
-            classes: "govuk-!-padding-bottom-0"
-          },
-          items: [
-            { text: "Affinity Water Limited" },
-            { text: "Albion Water Ltd" },
-            { text: "Anglian Water Services Limited" },
-            { text: "Bristol Water plc" },
-            { text: "Cambridge Water Company plc" },
-            { text: "Dee Valley Water" },
-            { text: "Dwr Cymru (Welsh Water)" },
-            { text: "Essex & Suffolk Water plc" },
-            { text: "Hartlepool Water plc" },
-            { text: "Northumbrian Water plc" },
-            { text: "Portsmouth Water plc" },
-            { text: "Sembcorp Bournemouth Water" },
-            { text: "Severn Trent Water Ltd" },
-            { text: "South East Water Ltd" },
-            { text: "South Staffordshire Water plc" },
-            { text: "South West Water Ltd" },
-            { text: "Southern Water Services Ltd" },
-            { text: "Sutton and East Surrey Water plc" },
-            { text: "Thames Water Utilities Ltd" },
-            { text: "United Utilities Water Ltd" },
-            { text: "Veolia Water Central Ltd" },
-            { text: "Veolia Water South East" },
-            { text: "Wessex Water Service Ltd" },
-            { text: "Yorkshire Water Services Ltd" }
-          ]
-          }) }}
-          {% endset -%}
-
-          {% set fireservice %}
-          {{ xGovukAutocomplete({
-          id: "create-reporter-fireservice",
-          name: "create-reporter-fireservice",
-          allowEmpty: false,
-          minLength: 2,
-          value: data['create-reporter-fireservice'],
-          hint: {
-            text: "Start typing the name of the fire or police service",
-            classes: "govuk-!-padding-bottom-0"
-          },
-          items: [
-          { text: "Avon and Somerset  police" },
-          { text: "Bedfordshire police" },
-          { text: "Cambridgeshire  police" },
-          { text: "Cheshire  police" },
-          { text: "Cleveland police" },
-          { text: "Cumbria  police" },
-          { text: "Derbyshire police" },
-          { text: "Devon and Cornwall police" },
-          { text: "Dorset police" },
-          { text: "Durham  police" },
-          { text: "Essex police" },
-          { text: "Gloucestershire  police" },
-          { text: "Greater Manchester police" },
-          { text: "Hampshire & Isle of Wight  police" },
-          { text: "Hertfordshire  police" },
-          { text: "Humberside police" },
-          { text: "Isles of Scilly police" },
-          { text: "Kent police" },
-          { text: "Lancashire  police" },
-          { text: "Leicestershire police" },
-          { text: "Lincolnshire police" },
-          { text: "Metropolitan police service" },
-          { text: "City of London police" },
-          { text: "British Transport police" },
-          { text: "Merseyside police" },
-          { text: "Norfolk  police" },
-          { text: "North Yorkshire police" },
-          { text: "Northamptonshire police" },
-          { text: "Northumbria police" },
-          { text: "Nottinghamshire police" },
-          { text: "South Yorkshire police" },
-          { text: "Staffordshire police" },
-          { text: "Suffolk  police" },
-          { text: "Surrey police" },
-          { text: "Sussex police" },
-          { text: "Thames Valley police" },
-          { text: "Warwickshire police" },
-          { text: "West Mercia police" },
-          { text: "West Midlands police" },
-          { text: "Wiltshire police" },
-          { text: "West Yorkshire police" },
-          { text: "Avon fire and rescue" },
-          { text: "Bedfordshire fire and rescue" },
-          { text: "Royal Berkshire fire and rescue" },
-          { text: "Buckinghamshire fire and rescue" },
-          { text: "Cambridgeshire fire and rescue" },
-          { text: "Cheshire fire and rescue" },
-          { text: "Cleveland Fire Brigade" },
-          { text: "Cornwall fire and rescue" },
-          { text: "County Durham and Darlington fire and rescue" },
-          { text: "Cumbria fire and rescue" },
-          { text: "Derbyshire fire and rescue" },
-          { text: "Devon and Somerset fire and rescue" },
-          { text: "Dorset and Wiltshire fire and rescue" },
-          { text: "East Sussex fire and rescue" },
-          { text: "Essex County fire and rescue" },
-          { text: "Gloucestershire fire and rescue" },
-          { text: "Greater Manchester fire and rescue" },
-          { text: "Hampshire & Isle of Wight fire and rescue" },
-          { text: "Hereford and Worcester fire and rescue" },
-          { text: "Hertfordshire fire and rescue" },
-          { text: "Humberside fire and rescue" },
-          { text: "Isles of Scilly fire and rescue" },
-          { text: "Kent fire and rescue" },
-          { text: "Lancashire fire and rescue" },
-          { text: "Leicestershire fire and rescue" },
-          { text: "Lincolnshire fire and rescue" },
-          { text: "London Fire Brigade" },
-          { text: "Merseyside fire and rescue" },
-          { text: "Norfolk fire and rescue" },
-          { text: "Northamptonshire fire and rescue" },
-          { text: "Northumberland fire and rescue" },
-          { text: "North Yorkshire fire and rescue" },
-          { text: "Nottinghamshire fire and rescue" },
-          { text: "Oxfordshire fire and rescue" },
-          { text: "Shropshire fire and rescue" },
-          { text: "South Yorkshire fire and rescue" },
-          { text: "Staffordshire fire and rescue" },
-          { text: "Suffolk fire and rescue" },
-          { text: "Surrey fire and rescue" },
-          { text: "Tyne and Wear fire and rescue" },
-          { text: "Warwickshire fire and rescue" },
-          { text: "West Midlands fire service" },
-          { text: "West Sussex fire and rescue" },
-          { text: "West Yorkshire fire and rescue" }
-          ]
-          }) }}
-          {% endset -%}
-
-          {% set council %}
-          {{ xGovukAutocomplete({
-          id: "create-reporter-council",
-          name: "create-reporter-council",
-          allowEmpty: false,
-          minLength: 2,
-          value: data['create-reporter-council'],
-          hint: {
-            text: "Start typing the name of the council",
-            classes: "govuk-!-padding-bottom-0"
-          },
-          items: [
-          { text: "Barnsley Borough Council" },
-          { text: "Birmingham City Council" },
-          { text: "Bolton Borough Council" },
-          { text: "Bradford City Council" },
-          { text: "Bury Borough Council" },
-          { text: "Calderdale Borough Council" },
-          { text: "Coventry City Council" },
-          { text: "Doncaster Borough Council" },
-          { text: "Dudley Borough Council" },
-          { text: "Gateshead Borough Council" },
-          { text: "Kirklees Borough Council" },
-          { text: "Knowsley Borough Council" },
-          { text: "Leeds City Council" },
-          { text: "Liverpool City Council" },
-          { text: "Manchester City Council" },
-          { text: "North Tyneside Borough Council" },
-          { text: "Newcastle Upon Tyne City Council" },
-          { text: "Oldham Borough Council" },
-          { text: "Rochdale Borough Council" },
-          { text: "Rotherham Borough Council" },
-          { text: "South Tyneside Borough Council" },
-          { text: "Salford City Council" },
-          { text: "Sandwell Borough Council" },
-          { text: "Sefton Borough Council" },
-          { text: "Sheffield City Council" },
-          { text: "Solihull Borough Council" },
-          { text: "St Helens Borough Council" },
-          { text: "Stockport Borough Council" },
-          { text: "Sunderland City Council" },
-          { text: "Tameside Borough Council" },
-          { text: "Trafford Borough Council" },
-          { text: "Wakefield City Council" },
-          { text: "Walsall Borough Council" },
-          { text: "Wigan Borough Council" },
-          { text: "Wirral Borough Council" },
-          { text: "Wolverhampton City Council" },
-          { text: "Barking and Dagenham LBC" },
-          { text: "Barnet LBC" },
-          { text: "Bexley LBC" },
-          { text: "Brent LBC" },
-          { text: "Bromley LBC" },
-          { text: "Camden LBC" },
-          { text: "Croydon LBC" },
-          { text: "Ealing LBC" },
-          { text: "Enfield LBC" },
-          { text: "Greenwich LBC" },
-          { text: "Hackney LBC" },
-          { text: "Hammersmith and Fulham LBC" },
-          { text: "Haringey LBC" },
-          { text: "Harrow LBC" },
-          { text: "Havering LBC" },
-          { text: "Hillingdon LBC" },
-          { text: "Hounslow LBC" },
-          { text: "Islington LBC" },
-          { text: "Kensington and Chelsea LBC" },
-          { text: "Kingston upon Thames LBC" },
-          { text: "Lambeth LBC" },
-          { text: "Lewisham LBC" },
-          { text: "Merton LBC" },
-          { text: "Newham LBC" },
-          { text: "Redbridge LBC" },
-          { text: "Richmond upon Thames LBC" },
-          { text: "Southwark LBC" },
-          { text: "Sutton LBC" },
-          { text: "Tower Hamlets LBC" },
-          { text: "Waltham Forest LBC" },
-          { text: "Wandsworth LBC" },
-          { text: "Westminster LBC" },
-          { text: "Bath and North East Somerset Council" },
-          { text: "Bedford Borough Council" },
-          { text: "Blackburn with Darwen Borough Council" },
-          { text: "Blackpool Council" },
-          { text: "Bournemouth, Christchurch and Poole Council" },
-          { text: "Bracknell Forest Borough Council" },
-          { text: "Brighton and Hove City Council" },
-          { text: "Bristol City Council" },
-          { text: "Buckinghamshire Council" },
-          { text: "Central Bedfordshire Council" },
-          { text: "Cheshire East Council" },
-          { text: "Cheshire West and Chester Council" },
-          { text: "Cornwall Council" },
-          { text: "Cumberland Council" },
-          { text: "Durham County Council" },
-          { text: "Darlington Borough Council" },
-          { text: "Derby City Council" },
-          { text: "Dorset Council" },
-          { text: "East Riding of Yorkshire Council" },
-          { text: "Halton Borough Council" },
-          { text: "Herefordshire Council" },
-          { text: "Isle of Wight Council" },
-          { text: "Hull City Council" },
-          { text: "Leicester City Council" },
-          { text: "Luton Borough Council" },
-          { text: "Medway Council" },
-          { text: "Middlesbrough Borough Council" },
-          { text: "Milton Keynes Council" },
-          { text: "North East Lincolnshire Council" },
-          { text: "North Lincolnshire Council" },
-          { text: "North Northamptonshire Council" },
-          { text: "North Somerset Council" },
-          { text: "North Yorkshire Council" },
-          { text: "Northumberland County Council" },
-          { text: "Nottingham City Council" },
-          { text: "Peterborough City Council" },
-          { text: "Plymouth City Council" },
-          { text: "Portsmouth City Council" },
-          { text: "Reading Borough Council" },
-          { text: "Redcar and Cleveland Borough Council" },
-          { text: "Rutland County Council" },
-          { text: "Shropshire Council" },
-          { text: "Slough Borough Council" },
-          { text: "Somerset Council" },
-          { text: "Southampton City Council" },
-          { text: "Southend-on-Sea Borough Council" },
-          { text: "South Gloucestershire Council" },
-          { text: "Stockton-on-Tees Borough Council" },
-          { text: "Stoke-on-Trent City Council" },
-          { text: "Swindon Borough Council" },
-          { text: "Telford and Wrekin Borough Council" },
-          { text: "Thurrock Council" },
-          { text: "Torbay Council" },
-          { text: "Warrington Borough Council" },
-          { text: "Westmorland and Furness Council" },
-          { text: "West Berkshire Council" },
-          { text: "West Northamptonshire Council" },
-          { text: "Wiltshire Council" },
-          { text: "Windsor and Maidenhead Borough Council" },
-          { text: "Wokingham Borough Council" },
-          { text: "City of York Council" },
-          { text: "Cambridgeshire County Council" },
-          { text: "Derbyshire County Council" },
-          { text: "Devon County Council" },
-          { text: "East Sussex County Council" },
-          { text: "Essex County Council" },
-          { text: "Gloucestershire County Council" },
-          { text: "Hampshire County Council" },
-          { text: "Hertfordshire County Council" },
-          { text: "Kent County Council" },
-          { text: "Lancashire County Council" },
-          { text: "Leicestershire County Council" },
-          { text: "Lincolnshire County Council" },
-          { text: "Norfolk County Council" },
-          { text: "Nottinghamshire County Council" },
-          { text: "Oxfordshire County Council" },
-          { text: "Staffordshire County Council" },
-          { text: "Suffolk County Council" },
-          { text: "Surrey County Council" },
-          { text: "Warwickshire County Council" },
-          { text: "West Sussex County Council" },
-          { text: "Worcestershire County Council" },
-          { text: "Adur District Council" },
-          { text: "Amber Valley Borough Council" },
-          { text: "Arun District Council" },
-          { text: "Ashfield District Council" },
-          { text: "Ashford Borough Council" },
-          { text: "Babergh District Council" },
-          { text: "Basildon Borough Council" },
-          { text: "Basingstoke & Deane Borough Council" },
-          { text: "Bassetlaw District Council" },
-          { text: "Blaby District Council" },
-          { text: "Bolsover District Council" },
-          { text: "Boston Borough Council" },
-          { text: "Braintree District Council" },
-          { text: "Breckland District Council" },
-          { text: "Brentwood Borough Council" },
-          { text: "Broadland District Council" },
-          { text: "Bromsgrove District Council" },
-          { text: "Broxbourne Borough Council" },
-          { text: "Broxtowe Borough Council" },
-          { text: "Burnley Borough Council" },
-          { text: "Cambridge City Council" },
-          { text: "Cannock Chase District Council" },
-          { text: "Canterbury City Council" },
-          { text: "Castle Point District Council" },
-          { text: "Charnwood Borough Council" },
-          { text: "Chelmsford City Council" },
-          { text: "Cheltenham Borough Council" },
-          { text: "Cherwell District Council" },
-          { text: "Chesterfield Borough Council" },
-          { text: "Chichester District Council" },
-          { text: "Chorley Borough Council" },
-          { text: "Colchester City Council" },
-          { text: "Cotswold District Council" },
-          { text: "Crawley Borough Council" },
-          { text: "Dacorum Borough Council" },
-          { text: "Dartford Borough Council" },
-          { text: "Derbyshire Dales District Council" },
-          { text: "Dover District Council" },
-          { text: "East Cambridgeshire District Council" },
-          { text: "East Devon District Council" },
-          { text: "East Hampshire District Council" },
-          { text: "East Hertfordshire District Council" },
-          { text: "East Lindsey District Council" },
-          { text: "East Staffordshire Borough Council" },
-          { text: "East Suffolk Council" },
-          { text: "Eastbourne Borough Council" },
-          { text: "Eastleigh Borough Council" },
-          { text: "Elmbridge Borough Council" },
-          { text: "Epping Forest District Council" },
-          { text: "Epsom & Ewell Borough Council" },
-          { text: "Erewash Borough Council" },
-          { text: "Exeter City Council" },
-          { text: "Fareham Borough Council" },
-          { text: "Fenland District Council" },
-          { text: "Folkestone and Hythe District Council" },
-          { text: "Forest of Dean District Council" },
-          { text: "Fylde Borough Council" },
-          { text: "Gedling Borough Council" },
-          { text: "Gloucester City Council" },
-          { text: "Gosport Borough Council" },
-          { text: "Gravesham Borough Council" },
-          { text: "Great Yarmouth Borough Council" },
-          { text: "Guildford Borough Council" },
-          { text: "Harborough District Council" },
-          { text: "Harlow District Council" },
-          { text: "Hart District Council" },
-          { text: "Hastings Borough Council" },
-          { text: "Havant Borough Council" },
-          { text: "Hertsmere Borough Council" },
-          { text: "High Peak Borough Council" },
-          { text: "Hinckley and Bosworth Borough Council" },
-          { text: "Horsham District Council" },
-          { text: "Huntingdonshire District Council" },
-          { text: "Hyndburn Borough Council" },
-          { text: "Ipswich Borough Council" },
-          { text: "Kings Lynn & West Norfolk Borough Council" },
-          { text: "Lancaster City Council" },
-          { text: "Lewes District Council" },
-          { text: "Lichfield City Council" },
-          { text: "Lincoln City Council" },
-          { text: "Maidstone Borough Council" },
-          { text: "Maldon District Council" },
-          { text: "Malvern Hills District Council" },
-          { text: "Mansfield District Council" },
-          { text: "Melton Borough Council" },
-          { text: "Mid Devon District Council" },
-          { text: "Mid Suffolk District Council" },
-          { text: "Mid Sussex District Council" },
-          { text: "Mole Valley District Council" },
-          { text: "New Forest District Council" },
-          { text: "Newark & Sherwood District Council" },
-          { text: "Newcastle-Under-Lyme Borough Council" },
-          { text: "North Devon District Council" },
-          { text: "North East Derbyshire District Council" },
-          { text: "North Hertfordshire District Council" },
-          { text: "North Kesteven District Council" },
-          { text: "North Norfolk District Council" },
-          { text: "North West Leicestershire District Council" },
-          { text: "North Warwickshire Borough Council" },
-          { text: "Norwich City Council" },
-          { text: "Nuneaton & Bedworth Borough Council" },
-          { text: "Oadby & Wigston Borough Council" },
-          { text: "Oxford City Council" },
-          { text: "Pendle Borough Council" },
-          { text: "Preston City Council" },
-          { text: "Redditch Borough Council" },
-          { text: "Reigate & Banstead Borough Council" },
-          { text: "Ribble Valley Borough Council" },
-          { text: "Rochford District Council" },
-          { text: "Rossendale Borough Council" },
-          { text: "Rother District Council" },
-          { text: "Rugby Borough Council" },
-          { text: "Runnymede Borough Council" },
-          { text: "Rushcliffe Borough Council" },
-          { text: "Rushmoor Borough Council" },
-          { text: "Sevenoaks District Council" },
-          { text: "South Cambridgeshire District Council" },
-          { text: "South Derbyshire District Council" },
-          { text: "South Hams District Council" },
-          { text: "South Holland District Council" },
-          { text: "South Kesteven District Council" },
-          { text: "South Norfolk District Council" },
-          { text: "South Oxfordshire District Council" },
-          { text: "South Ribble Borough Council" },
-          { text: "South Staffordshire District Council" },
-          { text: "Spelthorne Borough Council" },
-          { text: "St Albans City Council" },
-          { text: "Stafford Borough Council" },
-          { text: "Staffordshire Moorlands District Council" },
-          { text: "Stevenage Borough Council" },
-          { text: "Stratford on Avon District Council" },
-          { text: "Stroud District Council" },
-          { text: "Surrey Heath Borough Council" },
-          { text: "Swale Borough Council" },
-          { text: "Tamworth Borough Council" },
-          { text: "Tandridge District Council" },
-          { text: "Teignbridge District Council" },
-          { text: "Tendring District Council" },
-          { text: "Test Valley Borough Council" },
-          { text: "Tewkesbury Borough Council" },
-          { text: "Thanet District Council" },
-          { text: "Three Rivers District Council" },
-          { text: "Tonbridge & Malling Borough Council" },
-          { text: "Torridge District Council" },
-          { text: "Tunbridge Wells Borough Council" },
-          { text: "Uttlesford District Council" },
-          { text: "Vale of White Horse District Council" },
-          { text: "Warwick District Council" },
-          { text: "Watford Borough Council" },
-          { text: "Waverley Borough Council" },
-          { text: "Wealden District Council" },
-          { text: "Welwyn Hatfield Borough Council" },
-          { text: "West Devon District Council" },
-          { text: "West Lancashire District Council" },
-          { text: "West Lindsey District Council" },
-          { text: "West Oxfordshire District Council" },
-          { text: "West Suffolk Council" },
-          { text: "Winchester City Council" },
-          { text: "Woking Borough Council" },
-          { text: "Worcester City Council" },
-          { text: "Worthing Borough Council" },
-          { text: "Wychavon District Council" },
-          { text: "Wyre Borough Council" },
-          { text: "Wyre Forest District Council" }
-          ]
-          }) }}
-          {% endset -%}
-
-
-          {{ govukRadios({
-              classes: "govuk-radios--small",
-              name: "create-reporter-type",
-              value: data["create-reporter-type"],
-              items: [
-                {
-                  value: "citizen",
-                  text: "Member of public"
-                },
-                {
-                  value: "watercomp",
-                  text: "Water company",
-                  conditional: {
-                    html: watercomp
-                  }
-                },
-                {
-                  value: "fire",
-                  text: "Fire service or police",
-                  conditional: {
-                    html: fireservice
-                  }
-                },
-                {
-                  value: "council",
-                  text: "Local council",
-                  conditional: {
-                    html: council
-                  }
-                },
-                {
-                  value: "otherorg",
-                  text: "Other company or organisation",
-                  hint: {
-                    text: "For example the Environment Agency (internal reports), a government department, or a private company.",
-                    classes: "govuk-!-padding-bottom-2"
-                  },
-                  conditional: {
-                    html: otherorg
-                  }
-                }
-              ]
-          }) }}
-        {% endcall %}
-
-        </div>
-        {# /RIGHT COLUMN #}
-        </div>
-
-      </div>
-
-    </div>
-
-  </form>
   </div>
-
-</div>
 </div>
 
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
 
-{% endblock %}
+  <form id="create-v3-2-reporter">
 
-{% block pageScripts %}
+    {% call govukFieldset({
+      legend: {
+        text: pageName,
+        classes: "govuk-fieldset__legend--l govuk-!-padding-top-7",
+        isPageHeading: true
+      }
+    }) %}
+
+    {{ govukInput({
+      id: "create-reporter-first-name",
+      name: "create-reporter-first-name",
+      label: {
+        text: "First name"
+      },
+      classes: "govuk-!-width-three-quarters",
+      value: data['create-reporter-first-name'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukInput({
+      id: "create-reporter-last-name",
+      name: "create-reporter-last-name",
+      label: {
+        text: "Last name"
+      },
+      classes: "govuk-!-width-three-quarters",
+      value: data['create-reporter-last-name'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukInput({
+      id: "create-reporter-email",
+      name: "create-reporter-email",
+      label: {
+        text: "Email"
+      },
+      classes: "govuk-!-width-three-quarters",
+      value: data['create-reporter-email'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukInput({
+      id: "create-reporter-phone",
+      name: "create-reporter-phone",
+      label: {
+        text: "Phone number"
+      },
+      classes: "govuk-input--width-10",
+      value: data['create-reporter-phone'],
+      autocomplete: "off"
+    }) }}
+
+    {{ govukCheckboxes({
+      classes: "govuk-checkboxes--small",
+      name: "create-reporter-decline",
+      items: [
+        {
+          value: "create-reporter-decline",
+          text: "Anonymous, or partial information given"
+        }
+      ],
+      values: data['create-reporter-decline']
+    }) }}
+
+    <div class="govuk-!-padding-bottom-3"></div>
+
+
+    {# ------------- Date notified ------------- #}
+    {% set earlierDateHtml %}
+    {{ govukDateInput({
+      id: "create-date-notified-earlierdate",
+      fieldset: {
+        legend: {
+          text: "Date"
+        }
+      },
+      items: [
+        {
+          name: "create-date-notified-day",
+          label: "Day",
+          value: data['create-date-notified-day'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-notified-month",
+          label: "Month",
+          value: data['create-date-notified-month'],
+          classes: "govuk-input--width-2"
+        },
+        {
+          name: "create-date-notified-year",
+          label: "Year",
+          value: data['create-date-notified-year'],
+          classes: "govuk-input--width-4"
+        }
+      ]
+    }) }}
+    {{ govukInput({
+      id: "create-date-notified-earliertime",
+      name: "create-date-notified-earliertime",
+      classes: "govuk-input--width-5",
+      value: data['create-date-notified-earliertime'],
+      label: {
+        text: "Time"
+      },
+      hint: {
+        text: "For example, 9:30am or 2:55pm."
+      }
+    }) }}
+    {% endset -%}
+
+    {{ govukRadios({
+     classes: "govuk-radios--small",
+      name: "create-date-notified",
+      fieldset: {
+        legend: {
+          text: "Type of report",
+          classes: "govuk-fieldset__legend--m"
+        }
+      },
+      value: data['create-date-notified'],
+      items: [
+      {
+        value: "Now",
+        checked: true,
+        text: "Phone"
+      },
+      {
+        value: "Another time",
+        text: "Email",
+        conditional: {
+        html: earlierDateHtml
+        }
+      }
+    ]
+    }) }}
+    {# ------------- end Date notified ------------- #}
+
+
+    <div class="govuk-!-padding-bottom-3"></div>
+
+    {{ govukRadios({
+     classes: "govuk-radios--small",
+      name: "create-reporter-contact",
+      fieldset: {
+        legend: {
+          text: "Can be contacted if needed",
+          classes: "govuk-fieldset__legend--m"
+        }
+      },
+      value: data['create-reporter-contact'],
+      items: [
+        {
+          value: "Yes",
+          text: "Yes — check phone number or email provided"
+        },
+        {
+          value: "No",
+          text: "No"
+        }
+      ]
+    }) }}
+
+    {# <div class="govuk-!-padding-bottom-3"></div>
+
+    {{ govukRadios({
+     classes: "govuk-radios--small",
+      name: "create-reporter-photos",
+      fieldset: {
+        legend: {
+          text: "Has photos or videos of problem",
+          classes: "govuk-fieldset__legend--m"
+        }
+      },
+      value: data['create-reporter-photos'],
+      items: [
+        {
+          value: "Yes",
+          text: "Yes — check email provided"
+        },
+        {
+          value: "No",
+          text: "No"
+        }
+      ]
+    }) }} #}
+
+    </div>
+
+    {% endcall %}
+  </form>
+
+  </div>
+</div>
+
 
 {% endblock %}
