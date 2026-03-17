@@ -13,6 +13,23 @@
         {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
+          {{ xGovukAutocomplete({
+          id: "create-reporter-watercompanyname",
+          name: "create-reporter-watercompanyname",
+          allowEmpty: false,
+          minLength: 2,
+          value: data['create-reporter-watercompanyname'],
+          hint: {
+            text: "Start typing an officer, role or team to pass to",
+            classes: "govuk-!-padding-bottom-0"
+          },
+          items: [
+            { text: "Ben Waters, Area Manager" },
+            { text: "Jolene Benjamin, Regional Manager" },
+            { text: "Benjamin, Duty Manager" }
+          ]
+          }) }}
+
         {{ govukRadios({
           name: "hotsites",
           fieldset: {

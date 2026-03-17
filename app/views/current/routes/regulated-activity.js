@@ -101,5 +101,21 @@ module.exports = (router) => {
     }
   })
 
+  
+  
+  // new routes
+
+  router.post('/regulated-site-known-answer', function (req, res) {
+
+    var siteknown = req.session.data['siteknown']
+
+    if (siteknown == 'No'){
+      res.redirect('outcomes/call-us')
+    }
+    else {
+      res.redirect('regulated-sites/site-finder')
+    }
+  })
+
 
 };
