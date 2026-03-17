@@ -84,7 +84,7 @@
         rows: [
         {
           key: {
-            text: "What's the problem?"
+            text: "What type of problem are you reporting?"
           },
           value: {
             html: data["regulated-incident-type"]
@@ -94,14 +94,65 @@
               {
                 href: "cause",
                 text: "Change",
-                visuallyHiddenText: "What's the problem?"
+                visuallyHiddenText: "What type of problem are you reporting?"
               }
             ]
           }
         },
         {
           key: {
-            text: "Where is it coming from?"
+            text: "What type of vermin?"
+          },
+          value: {
+            html: data["vermin-type"]
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-possibility",
+                text: "Change",
+                visuallyHiddenText: "Type of vermin"
+              }
+            ]
+          }
+        } if data['regulated-incident-type'] == "Vermin",
+        {
+          key: {
+            text: "What type of activity is causing the problem?"
+          },
+          value: {
+            html: data["ea-regulated"]
+          },
+          actions: {
+            items: [
+              {
+                href: "cause",
+                text: "Change",
+                visuallyHiddenText: "source"
+              }
+            ]
+          }
+        } if data['ea-regulated'],
+        {
+          key: {
+            text: "Details of site causing the problem"
+          },
+          value: {
+            html: data["source-name"]+"<br />"+ data["source-town"]+"<br />"+ data["source-postcode"]
+          },
+          actions: {
+            items: [
+              {
+                href: "cause",
+                text: "Change",
+                visuallyHiddenText: "source"
+              }
+            ]
+          }
+        } if data['ea-regulated'],
+        {
+          key: {
+            text: "Details of site causing the problem"
           },
           value: {
             html: data["hotsites"]
@@ -115,58 +166,7 @@
               }
             ]
           }
-        } if data["hotsites"],
-        {
-          key: {
-            text: "Where is it coming from?"
-          },
-          value: {
-            html: data["hotsites"] + data["ea-regulated"] + data["source-name"]
-          },
-          actions: {
-            items: [
-              {
-                href: "cause",
-                text: "Change",
-                visuallyHiddenText: "source"
-              }
-            ]
-          }
-        } if data["ea-regulated"],
-        {
-          key: {
-            text: "Do you know who's responsible for the blockage?"
-          },
-          value: {
-            html: data["blockage-source"]
-          },
-          actions: {
-            items: [
-              {
-                href: "cause",
-                text: "Change",
-                visuallyHiddenText: "Who's responsible?"
-              }
-            ]
-          }
-        } if data['blockage-source'] == "No",
-        {
-          key: {
-            text: "Does it look like the river will overflow?"
-          },
-          value: {
-            html: data["flood-possibility"]
-          },
-          actions: {
-            items: [
-              {
-                href: "flood-possibility",
-                text: "Change",
-                visuallyHiddenText: "Risk of flooding"
-              }
-            ]
-          }
-        },
+        } if (data['hotsites'] !='no'),
         {
           key: {
             text: "How soon do you think the river will overflow if the blockage is not removed?"
@@ -186,24 +186,41 @@
         } if data['flood-imminence'],
         {
           key: {
-            text: "What is at risk from any flooding?"
+            text: "What days does the problem occur on?"
           },
           value: {
-            html: data["flood-danger"]
+            html: data["recurringDaysOfWeek"]
           },
           actions: {
             items: [
               {
-                href: "flood-risk-danger",
+                href: "days-of-week",
                 text: "Change",
-                visuallyHiddenText: "What is at risk from flooding"
+                visuallyHiddenText: "What days the problem occurs on"
               }
             ]
           }
-        },
+        } if data['recurringDaysOfWeek'],
         {
           key: {
-            text: "When did you see this?"
+            text: "What time of day does the problem occur?"
+          },
+          value: {
+            html: data["recurringDaysOfWeek"]
+          },
+          actions: {
+            items: [
+              {
+                href: "days-of-week",
+                text: "Change",
+                visuallyHiddenText: "What time the problem occurs"
+              }
+            ]
+          }
+        } if data['recurringTimeOfDay'],
+        {
+          key: {
+            text: "When did this most recently happen"
           },
           value: {
             text: dateToday
@@ -221,7 +238,7 @@
 
           {
             key: {
-              text: "When did you see this?"
+              text: "When did this most recently happen?"
             },
             value: {
               text: "Yesterday at " + data["yesterday-time"]
@@ -231,7 +248,7 @@
                 {
                   href: "when",
                   text: "Change",
-                  visuallyHiddenText: "When did you see this happen"
+                  visuallyHiddenText: "When did this most recently happen"
                 }
               ]
             }
@@ -239,7 +256,7 @@
 
           {
             key: {
-              text: "When did you see this happen?"
+              text: "When did this most recently happen?"
             },
             value: {
               text: "Before " + dateYesterday
@@ -257,7 +274,7 @@
 
           {
             key: {
-              text: "When did you see this happen?"
+              text: "When did this most recently happen?"
             },
             value: {
               text: "Not known"

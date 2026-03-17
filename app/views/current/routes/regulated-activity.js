@@ -73,37 +73,19 @@ module.exports = (router) => {
     }
   })
 
-  router.post('/regulated-recurring-answer', function (req, res) {
-
-    var incidenttype = req.session.data['regulated-incident-type']
-
-    if (incidenttype == 'dust' || incidenttype == 'mud' || incidenttype == 'litter' || incidenttype == 'noise')
-    {
-      // Send user to next page
-      res.redirect('regulated-sites/description-'+incidenttype)
-    }
-    else {
-      res.redirect('regulated-sites/effect-on-daily-life')
-    }
-  })
-
   router.post('/regulated-effect-on-health-answer', function (req, res) {
 
     var check = req.session.data['health-issues']
     if (!(check)){
-      res.redirect('contact-details')
+      res.redirect('regulated-sites/incident-type-other')
     }
     else if (check.includes("None")){
-      res.redirect('contact-details')
+      res.redirect('regulated-sites/incident-type-other')
     }
     else {
       res.redirect('regulated-sites/medical-help')
     }
   })
-
-  
-  
-  // new routes
 
   router.post('/regulated-site-known-answer', function (req, res) {
 
@@ -114,6 +96,20 @@ module.exports = (router) => {
     }
     else {
       res.redirect('regulated-sites/site-finder')
+    }
+  })
+
+  router.post('/other-incident-answer', function (req, res) {
+
+    var otherincident = req.session.data['otherIncident']
+    if (!(otherincident)){
+      res.redirect('contact-details')
+    }
+    else if (otherincident.includes("None")){
+      res.redirect('contact-details')
+    }
+    else {
+      res.redirect('regulated-sites/secondary-report')
     }
   })
 

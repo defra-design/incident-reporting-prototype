@@ -1,8 +1,8 @@
 {% extends "../layouts/main.html" %}
 {% if (data['regulated-incident-type']=='noise') %}
-{% set pageName = "Are there particular times of day when you notice the noise?" %}
+{% set pageName = "Are there particular times of day when the noise is more noticeable?" %}
 {% else %}
-{% set pageName = "Are there particular times of day when you notice the problem?" %}
+{% set pageName = "Are there particular times of day when the problem is more noticeable?" %}
 {% endif %}
 
 {% block pageTitle %}
@@ -46,8 +46,8 @@
               divider: "or"
             },
             {
-              value: "No",
-              text: "Any time of day or you have not noticed",
+              value: "Any",
+              text: "No, happens any time",
               behaviour: "exclusive"
             }
             ]

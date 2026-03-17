@@ -302,18 +302,31 @@ router.post('/check-answers-routing', function (req, res) {
 
 router.post('/effect-on-health-answer', function (req, res) {
 
+  var regulated = req.session.data['regulated-incident-type']
   var check = req.session.data['symptoms']
-  if (!(check)){
-    res.redirect('contact-details')
-  }
-  else if (check.includes("None")){
-    res.redirect('contact-details')
+  if (!(regulated)){
+    if (!(check)){
+      res.redirect('contact-details')
+    }
+    else if (check.includes("None")){
+      res.redirect('contact-details')
+    }
+    else {
+      res.redirect('smell/medical-help')
+    }
   }
   else {
-    res.redirect('smell/medical-help')
+    if (!(check)){
+      res.redirect('regulated-sites/incident-type-other')
+    }
+    else if (check.includes("None")){
+      res.redirect('regulated-sites/incident-type-other')
+    }
+    else {
+      res.redirect('smell/medical-help')
+    }
   }
 })
-
 
 //agent
 
