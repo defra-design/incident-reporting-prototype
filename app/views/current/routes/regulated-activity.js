@@ -52,11 +52,8 @@ module.exports = (router) => {
     else if (response == 'smell'){
       res.redirect('smell/location')
     }
-    else if (response == 'vermin'){
-      res.redirect('regulated-sites/vermin-type')
-    }
     else {
-      res.redirect('regulated-sites/description')
+      res.redirect('regulated-sites/home')
     }
   })
 

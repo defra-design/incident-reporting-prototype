@@ -21,14 +21,14 @@
         {% if (data['incidentType']=='regulated') %}
           {% if (data['regulated-incident-type']=='vermin') %}
             {% if (data['other-vermin']) %}
-            When did you most recently see {{ data['other-vermin']}} here?
+            When did you most recently see {{ data['other-vermin']}}?
             {% else %}
-            When did you most recently see {{ data['vermin-type']}} here?
+            When did you most recently see {{ data['vermin-type']}}?
             {% endif %}
           {% elseif (data['regulated-incident-type']=='smell') %}
-          When did you most recently notice the {{ data['regulated-incident-type']}} here?
+          When did you most recently notice the {{ data['regulated-incident-type']}}?
           {% elseif (data['regulated-incident-type']=='noise') %}
-          When did you most recently notice the {{ data['regulated-incident-type']}} here?
+          When did you most recently hear the {{ data['regulated-incident-type']}}?
           {% endif %}
         {% else %}
         {{pageName}}

@@ -108,6 +108,15 @@ router.post('/location-exit', function (req, res) {
       if (req.session.data['flood-danger']){
         res.redirect('contact-details')
       }
+      else if (incidenttype == "regulated"){
+        var response = req.session.data['regulated-incident-type']
+        if (response == 'vermin'){
+          res.redirect('regulated-sites/vermin-type')
+        }
+        else {
+        res.redirect('regulated-sites/description')
+        }
+      }
       else {
       res.redirect('date-and-time/when')
       }

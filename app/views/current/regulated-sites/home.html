@@ -8,11 +8,7 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
         {% if (data['regulated-incident-type']=='vermin') %}
-          {% if (data['other-vermin']) %}
-          Where are the {{ data['other-vermin']}} causing a problem?
-          {% else %}
-          Where are the {{ data['vermin-type']}} causing a problem?
-          {% endif %}
+          Where are the vermin or pests causing a problem?
         {% else %}
           Where is the {{ data['regulated-incident-type']}} causing a problem?
         {% endif %}
