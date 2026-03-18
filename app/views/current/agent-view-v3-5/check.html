@@ -31,13 +31,17 @@
 
   {% set changeLinkHtml %}
     {% if ((data["create-type"] == "Water pollution") or (data["create-type"] == "Odour") or (data["create-type"] == "Blockage in a watercourse"))%}
-
      <p class="govuk-body govuk-!-margin-bottom-0"><a href="description" class="govuk-link govuk-link--no-visited-state">Change</a></p>
-
     {% else %}
-
     <p class="govuk-body govuk-!-margin-bottom-0"><a href="description-showall" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+    {% endif %}
+  {% endset %}
 
+  {% set locationChangeLinkHtml %}
+    {% if (data["create-location-choice"] == "gridref") %}
+     <p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+    {% else %}
+    <p class="govuk-body govuk-!-margin-bottom-0"><a href="location-lookup-address" class="govuk-link govuk-link--no-visited-state">Change</a></p>
     {% endif %}
   {% endset %}
 
@@ -247,7 +251,7 @@
       actions: {
         items: [
           {
-            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            html: locationChangeLinkHtml,
             visuallyHiddenText: "reporter details"
           }
         ]
@@ -288,7 +292,7 @@
         value: {
           text: "Yes"
         }
-      } if data["home-address"] == "yes",
+      } if ((data["create-location-choice"] == "gridref") and (data["home-address-gridref"] == "yes")),
 
       {
         key: {
@@ -297,7 +301,7 @@
         value: {
           text: "Yes"
         }
-      } if data["home-address-gridref"] == "yes"
+      } if ((data["create-location-choice"] == "address") and (data["home-address"] == "yes"))
 
     ]
   }) }}

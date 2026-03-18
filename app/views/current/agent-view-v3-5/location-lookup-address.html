@@ -90,13 +90,8 @@
 
               {{ govukCheckboxes({
                 classes: "govuk-checkboxes--small",
-                name: "home-address",
-                value: data['home-address'],
-                fieldset: {
-                  legend: {
-                    text: ""
-                  }
-                },
+                name: "home-address-gridref",
+                values: data['home-address-gridref'],
                 items: [
                   {
                     value: "yes",
@@ -112,15 +107,11 @@
               <div class="govuk-!-padding-bottom-3"></div>
               <a href="location" class="govuk-link govuk-link--no-visited-state">Find a different address</a>
               <div class="govuk-!-padding-bottom-3"></div>
+
               {{ govukCheckboxes({
                 classes: "govuk-checkboxes--small",
                 name: "home-address",
-                value: data['home-address'],
-                fieldset: {
-                  legend: {
-                    text: ""
-                  }
-                },
+                values: data['home-address'],
                 items: [
                   {
                     value: "yes",
@@ -128,6 +119,7 @@
                   }
                 ]
               }) }}
+
             {% endset -%}
 
             {{ govukRadios({
