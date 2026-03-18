@@ -1,9 +1,24 @@
 {% extends "../layouts/main.html" %}
-
-{% if (data['regulated-incident-type']=='noise') %}
-  {% set pageName = "Are there particular days when the noise is more noticeable?" %}
+{% if (data['regulated-incident-type']=='vermin') %}
+        {% if (data['vermin-type']=='gulls') %}
+          {% set pageName = "Are there particular days when the gulls are worse?" %}
+        {% elseif (data['vermin-type']=='rats') %}
+          {% set pageName = "Are there particular days when the rats are worse?" %}
+        {% elseif (data['vermin-type']=='flies') %}
+          {% set pageName = "Are there particular days when the flies are worse?" %}
+        {% elseif (data['vermin-type']=='other') %}
+          {% set pageName = "Are there particular days when any vermin or pests are worse?" %}
+        {% endif %}
+{% elseif (data['regulated-incident-type']=='noise') %}
+  {% set pageName = "Are there particular days when you hear the noise?" %}
+{% elseif (data['regulated-incident-type']=='dust') %}
+  {% set pageName = "Are there particular days when you notice the dust?" %}
+{% elseif (data['regulated-incident-type']=='litter') %}
+  {% set pageName = "Are there particular days when any littering happens?" %}
+{% elseif (data['regulated-incident-type']=='mud') %}
+  {% set pageName = "Are there particular days when the mud is worse?" %}
 {% else %}
-  {% set pageName = "Are there particular days when the problem is more noticeable?" %}
+  {% set pageName = "Are there particular days when the problem happens?" %}
 {% endif %}
 
 {% block pageTitle %}
@@ -13,16 +28,19 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
+      <h1 class="govuk-heading-l">
+      {% if (data['other-vermin']) %}
+          Are there particular times of day  when the {{ data['other-vermin']}} are worse?
+      {% else %}
+        {{pageName}}
+      {% endif %}
+      </h1>
       <form class="form" action="time-of-day" method="post">
         {{ govukCheckboxes({
           classes: "govuk-radios",
           name: "recurringDaysOfWeek",
           fieldset: {
             legend: {
-              text: pageName,
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
             }
           },
           value: data["recurringDaysOfWeek"],
@@ -60,7 +78,7 @@
             },
             {
               value: "Any",
-              text: "No, happens any day",
+              text: "No, it happens any day",
               behaviour: "exclusive"
             }
             ]

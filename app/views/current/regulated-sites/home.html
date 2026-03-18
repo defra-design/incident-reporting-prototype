@@ -8,11 +8,13 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
         {% if (data['regulated-incident-type']=='vermin') %}
-        Are the {{ data['vermin-type']}} causing a problem at your home?
-        {% elseif (data['regulated-incident-type']=='noise') %}
-        Do you hear the {{ data['regulated-incident-type']}} at your home?
+          {% if (data['other-vermin']) %}
+          Where are the {{ data['other-vermin']}} causing a problem?
+          {% else %}
+          Where are the {{ data['vermin-type']}} causing a problem?
+          {% endif %}
         {% else %}
-        Is the {{ data['regulated-incident-type']}} causing a problem at your home?
+          Where is the {{ data['regulated-incident-type']}} causing a problem?
         {% endif %}
       </h1>
       <form class="form" action="../location-home-or-away" method="post">
@@ -26,11 +28,11 @@
           items: [
             {
               value: "Yes",
-              text: "Yes"
+              text: "At your home"
             },
             {
               value: "no",
-              text: "No, somewhere else"
+              text: "Somewhere else"
             }
           ]
         }) }}
