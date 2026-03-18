@@ -59,75 +59,86 @@
           <div class="govuk-grid-column-full">
 
             {% set gridref %}
-            {{ govukInput({
-              name: "create-location-gridref",
-              id: "create-location-gridref",
-              label: {
-                text: "National grid reference"
-              },
-              classes: "govuk-input--width-10",
-              value: data['create-location-gridref'],
-              errorMessage: {
-              text: "Enter a grid reference"
-              } if (data['create-location-choice'] == "gridref") and (not data['create-location-gridref']) and (data.locationError > []),
-              autocomplete: "off"
-            }) }}
+              {{ govukInput({
+                name: "create-location-gridref",
+                id: "create-location-gridref",
+                label: {
+                  text: "National grid reference"
+                },
+                classes: "govuk-input--width-10",
+                value: data['create-location-gridref'],
+                errorMessage: {
+                text: "Enter a grid reference"
+                } if (data['create-location-choice'] == "gridref") and (not data['create-location-gridref']) and (data.locationError > []),
+                autocomplete: "off"
+              }) }}
 
-            <div class="govuk-!-padding-bottom-0"></div>
+              <div class="govuk-!-padding-bottom-0"></div>
 
-            {{ govukTextarea({
-              name: "create-location-description",
-              id: "create-location-description",
-              rows: "4",
-              classes: "govuk-!-width-three-quarters",
-              label: {
-                text: "Location description (optional)"
-              },
-              hint: {
-                html: "Include things like distances, road names, nearby towns or landmarks. Also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references, if the reporter has them.",
-                classes: "govuk-!-width-three-quarters"
-              },
-              value: data['create-location-description']
-            }) }}
+              {{ govukTextarea({
+                name: "create-location-description",
+                id: "create-location-description",
+                rows: "4",
+                classes: "govuk-!-width-three-quarters",
+                label: {
+                  text: "Location description (optional)"
+                },
+                hint: {
+                  html: "Include things like distances, road names, nearby towns or landmarks. Also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references, if the reporter has them.",
+                  classes: "govuk-!-width-three-quarters"
+                },
+                value: data['create-location-description']
+              }) }}
+              
+              {{ govukCheckboxes({
+                classes: "govuk-checkboxes--small",
+                name: "home-address-gridref",
+                values: data['home-address-gridref'],
+                items: [
+                  {
+                    value: "yes",
+                    text: "This is the reporter's home address"
+                  }
+                ]
+              }) }}
 
             {% endset -%}
 
             {% set address %}
+              {{ govukInput({
+                name: "create-location-building",
+                id: "create-location-building",
+                label: {
+                  text: "Building number or name (optional)"
+                },
+                errorMessage: {
+                text: "Enter a building number or name"
+                } if (data['create-location-choice'] == "address") and (not data['create-location-building']) and (data.locationError > []),
+                classes: "govuk-input--width-20",
+                value: data['create-location-building'],
+                autocomplete: "off"
+              }) }}
 
-            {{ govukInput({
-              name: "create-location-building",
-              id: "create-location-building",
-              label: {
-                text: "Building number or name"
-              },
-              errorMessage: {
-              text: "Enter a building number or name"
-              } if (data['create-location-choice'] == "address") and (not data['create-location-building']) and (data.locationError > []),
-              classes: "govuk-input--width-20",
-              value: data['create-location-building'],
-              autocomplete: "off"
-            }) }}
+              {{ govukInput({
+                name: "create-location-postcode",
+                id: "create-location-postcode",
+                label: {
+                  text: "Postcode"
+                },
+                errorMessage: {
+                text: "Enter a postcode"
+                } if (data['create-location-choice'] == "address") and (not data['create-location-postcode']) and (data.locationError > []),
+                classes: "govuk-input--width-10",
+                value: data['create-location-postcode'],
+                autocomplete: "off"
+              }) }}
 
-            {{ govukInput({
-              name: "create-location-postcode",
-              id: "create-location-postcode",
-              label: {
-                text: "Postcode"
-              },
-              errorMessage: {
-              text: "Enter a postcode"
-              } if (data['create-location-choice'] == "address") and (not data['create-location-postcode']) and (data.locationError > []),
-              classes: "govuk-input--width-10",
-              value: data['create-location-postcode'],
-              autocomplete: "off"
-            }) }}
+              <div class="govuk-!-padding-bottom-0"></div>
 
-            <div class="govuk-!-padding-bottom-0"></div>
-
-            {{ govukButton({
-              text: "Find address",
-              classes: "govuk-button--secondary"
-            }) }}
+              {{ govukButton({
+                text: "Find address",
+                classes: "govuk-button--secondary"
+              }) }}
 
             {% endset -%}
 

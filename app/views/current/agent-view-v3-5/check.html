@@ -31,13 +31,17 @@
 
   {% set changeLinkHtml %}
     {% if ((data["create-type"] == "Water pollution") or (data["create-type"] == "Odour") or (data["create-type"] == "Blockage in a watercourse"))%}
-
      <p class="govuk-body govuk-!-margin-bottom-0"><a href="description" class="govuk-link govuk-link--no-visited-state">Change</a></p>
-
     {% else %}
-
     <p class="govuk-body govuk-!-margin-bottom-0"><a href="description-showall" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+    {% endif %}
+  {% endset %}
 
+  {% set locationChangeLinkHtml %}
+    {% if (data["create-location-choice"] == "gridref") %}
+     <p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+    {% else %}
+    <p class="govuk-body govuk-!-margin-bottom-0"><a href="location-lookup-address" class="govuk-link govuk-link--no-visited-state">Change</a></p>
     {% endif %}
   {% endset %}
 
@@ -97,7 +101,6 @@
       actions: {
         items: [
           {
-            href: "reporter",
             html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="reporter" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
             visuallyHiddenText: "reporter details"
           }
@@ -238,7 +241,7 @@
     ]
   }) }}
 
-    {# -------------------- LOCATION -------------------- #}
+  {# -------------------- LOCATION -------------------- #}
   {{ govukSummaryList({
     card: {
     classes: "govuk-!-margin-bottom-3",
@@ -248,8 +251,7 @@
       actions: {
         items: [
           {
-            href: "location",
-            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            html: locationChangeLinkHtml,
             visuallyHiddenText: "reporter details"
           }
         ]
@@ -281,7 +283,25 @@
         value: {
            html: '<p class="govuk-body">52, Ash Street<br>Stockport<br>SK3 9ES</p>'
         }
-      } if data["create-location-choice"] == "address"
+      } if data["create-location-choice"] == "address",
+
+      {
+        key: {
+          text: "This is the home address"
+        },
+        value: {
+          text: "Yes"
+        }
+      } if ((data["create-location-choice"] == "gridref") and (data["home-address-gridref"] == "yes")),
+
+      {
+        key: {
+          text: "This is the home address"
+        },
+        value: {
+          text: "Yes"
+        }
+      } if ((data["create-location-choice"] == "address") and (data["home-address"] == "yes"))
 
     ]
   }) }}
@@ -296,7 +316,6 @@
       actions: {
         items: [
           {
-            href: "date",
             html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="date" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
             visuallyHiddenText: "date observed"
           }
@@ -382,59 +401,58 @@
     ]
   }) }}
 
-    {# -------------------- CATEGORISING -------------------- #}
-
-    {{ govukRadios({
-      name: "category",
-      fieldset: {
-        legend: {
-          text: "Incident category",
-          classes: "govuk-fieldset__legend--m"
-        }
+  {# -------------------- CATEGORISING -------------------- #}
+  {# {{ govukRadios({
+    name: "category",
+    fieldset: {
+      legend: {
+        text: "Incident category",
+        classes: "govuk-fieldset__legend--m"
+      }
+    },
+    value: data.category,
+    items: [
+      {
+        value: "Category 1",
+        text: "Category 1 – Major"
       },
-      value: data.category,
-      items: [
-        {
-          value: "Category 1",
-          text: "Category 1 – Major"
-        },
-        {
-          value: "Category 2",
-          text: "Category 2 – Significant"
-        },
-        {
-          value: "Category 3",
-          text: "Category 3 – Minor"
-        },
-        {
-          value: "Category 4",
-          text: "Category 4 – No impact"
-        },
-        {
-          divider: "or"
-        },
-        {
-          value: "No category",
-          text: "No category"
-        }
-      ]
-    }) }}
-
-    {{ govukInput({
-      id: "category-reason",
-      name: "category-reason",
-      classes: "govuk-!-width-two-thirds",
-      label: {
-        text: "Reason for categorisation",
-        classes: "govuk-label--m"
+      {
+        value: "Category 2",
+        text: "Category 2 – Significant"
       },
-      value: data["category-reason"]
-    }) }}
+      {
+        value: "Category 3",
+        text: "Category 3 – Minor"
+      },
+      {
+        value: "Category 4",
+        text: "Category 4 – No impact"
+      },
+      {
+        divider: "or"
+      },
+      {
+        value: "No category",
+        text: "No category"
+      }
+    ]
+  }) }}
+
+  {{ govukInput({
+    id: "category-reason",
+    name: "category-reason",
+    classes: "govuk-!-width-two-thirds",
+    label: {
+      text: "Reason for categorisation",
+      classes: "govuk-label--m"
+    },
+    value: data["category-reason"]
+  }) }} #}
 
   <div class="govuk-button-group">
     {{ govukButton({
-      text: "Send report to NIRS",
-      href: "check_pass"
+      text: "Send report",
+      href: "report-submitted"
     }) }}
     {{ govukButton({
       text: "Cancel report",

@@ -59,59 +59,67 @@
           <div class="govuk-grid-column-three-quarters">
 
             {% set gridref %}
-            {{ govukInput({
-              name: "create-location-gridref",
-              id: "create-location-gridref",
-              label: {
-                text: "National grid reference"
-              },
-              classes: "govuk-input--width-10",
-              value: data['create-location-gridref'],
-              errorMessage: {
-              text: "Enter a grid reference"
-              } if (not data['create-location-gridref']) and (data.locationError > []),
-              autocomplete: "off"
-            }) }}
+              {{ govukInput({
+                name: "create-location-gridref",
+                id: "create-location-gridref",
+                label: {
+                  text: "National grid reference"
+                },
+                classes: "govuk-input--width-10",
+                value: data['create-location-gridref'],
+                errorMessage: {
+                text: "Enter a grid reference"
+                } if (not data['create-location-gridref']) and (data.locationError > []),
+                autocomplete: "off"
+              }) }}
 
-            <div class="govuk-!-padding-bottom-0"></div>
+              <div class="govuk-!-padding-bottom-0"></div>
 
-            {{ govukTextarea({
-              name: "create-location-description",
-              id: "create-location-description",
-              rows: "4",
-              label: {
-                text: "Location description (optional)"
-              },
-              hint: {
-                html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
-              },
-              value: data['create-location-description']
-            }) }}
+              {{ govukTextarea({
+                name: "create-location-description",
+                id: "create-location-description",
+                rows: "4",
+                label: {
+                  text: "Location description (optional)"
+                },
+                hint: {
+                  html: "Include things like the name of the watercourse and nearest town or landmarks. You can also include things like <a href='http://www.what3words.com' target='_new'>what3words</a> or map references."
+                },
+                value: data['create-location-description']
+              }) }}
 
+              {{ govukCheckboxes({
+                classes: "govuk-checkboxes--small",
+                name: "home-address-gridref",
+                values: data['home-address-gridref'],
+                items: [
+                  {
+                    value: "yes",
+                    text: "This is the reporter's home address"
+                  }
+                ]
+              }) }}
             {% endset -%}
 
             {% set address %}
+              <div class="govuk-!-padding-bottom-3"></div>
+              <p class="govuk-body">{{data['create-location-building']}}, Ash Street<br>Stockport<br> {{data['create-location-postcode']}}</p>
+              <div class="govuk-!-padding-bottom-3"></div>
+              <a href="location" class="govuk-link govuk-link--no-visited-state">Find a different address</a>
+              <div class="govuk-!-padding-bottom-3"></div>
 
-            <div class="govuk-!-padding-bottom-3"></div>
-            <p class="govuk-body">{{data['create-location-building']}}, Ash Street<br>Stockport<br> {{data['create-location-postcode']}}</p>
-            <div class="govuk-!-padding-bottom-3"></div>
-            <a href="location" class="govuk-link govuk-link--no-visited-state">Find a different address</a>
-            <div class="govuk-!-padding-bottom-3"></div>
-            {{ govukCheckboxes({
-              classes: "govuk-checkboxes--small",
-              name: "home-address",
-              fieldset: {
-                legend: {
-                  text: ""
-                }
-              },
-              items: [
-                {
-                  value: "yes",
-                  text: "This is the reporter's home address"
-                }
-              ]
-            }) }}
+              {{ govukCheckboxes({
+                classes: "govuk-checkboxes--small",
+                name: "home-address",
+                values: data['home-address'],
+                items: [
+                  {
+                    value: "yes",
+                    text: "This is the reporter's home address"
+                  }
+                ]
+              }) }}
+
             {% endset -%}
 
             {{ govukRadios({
@@ -145,8 +153,6 @@
                 }
               ]
             }) }}
-
-
 
         </div>
       </div>
