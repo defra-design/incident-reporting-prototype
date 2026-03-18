@@ -18,12 +18,18 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        {% if (data['regulated-incident-type']=='vermin') %}
-        When did you most recently see {{ data['vermin-type']}} here?
-        {% elseif (data['regulated-incident-type']=='smell') %}
-        When did you most recently notice the {{ data['regulated-incident-type']}} here?
-        {% elseif (data['regulated-incident-type']=='noise') %}
-        When did you most recently notice the {{ data['regulated-incident-type']}} here?
+        {% if (data['incidentType']=='regulated') %}
+          {% if (data['regulated-incident-type']=='vermin') %}
+            {% if (data['other-vermin']) %}
+            When did you most recently see {{ data['other-vermin']}} here?
+            {% else %}
+            When did you most recently see {{ data['vermin-type']}} here?
+            {% endif %}
+          {% elseif (data['regulated-incident-type']=='smell') %}
+          When did you most recently notice the {{ data['regulated-incident-type']}} here?
+          {% elseif (data['regulated-incident-type']=='noise') %}
+          When did you most recently notice the {{ data['regulated-incident-type']}} here?
+          {% endif %}
         {% else %}
         {{pageName}}
         {% endif %}

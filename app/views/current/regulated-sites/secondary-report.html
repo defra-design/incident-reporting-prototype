@@ -16,10 +16,11 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Briefly describe the problems</h1>
+      <h1 class="govuk-heading-l">Describe the problems</h1>
 
       <p>Include:</p>
       <ul class="govuk-list govuk-list--bullet">
+        {% if data.otherIncident %}
         {% if data.otherIncident.includes('smell') %}
           <li>a description of the smell</li>
         {% endif %}
@@ -37,6 +38,7 @@
         {% endif %}
         {% if data.otherIncident.includes('litter') %}
           <li>the type of litter, for example any recognisable objects or material</li>
+        {% endif %}
         {% endif %}
         <li>any specific times any problems happen or are more noticeable</li>
         <li>how specific problems affect your daily life</li>

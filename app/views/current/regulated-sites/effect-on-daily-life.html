@@ -1,9 +1,7 @@
 {% extends "../layouts/main.html" %}
 
-{% set pageName = "Did you have to do any of the following because of the problem?" %}
-
 {% block pageTitle %}
-  {{ pageName }} – {{ serviceName }} – GOV.UK
+    Effect on daily life  – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block content %}
@@ -17,6 +15,18 @@
         errorList: data.dailylifeError
       }) }}
     {% endif %}
+
+    <h1 class="govuk-heading-l">
+      {% if (data['regulated-incident-type']=='vermin') %}
+          {% if (data['other-vermin']) %}
+              Did you have to do any of the following because of the {{ data['other-vermin']}}?
+          {% else %}
+            Did you have to do any of the following because of the {{ data['vermin-type']}}?
+          {% endif %}
+      {% else %}
+          Did you have to do any of the following because of the {{ data['regulated-incident-type']}}?
+      {% endif %}
+    </h1>
 
     <form class="form" action="effect-on-health" method="post">
 
