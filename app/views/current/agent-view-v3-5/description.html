@@ -63,11 +63,11 @@
             (data.descriptionError > []) and (not data['create-description'] or (not data['create-type']) 
             or 
             (
-              (data['create-method-notified'] == "Email today") and (not data["create-notified-today-time"])
+              (data['create-email-report'] == "email-today") and (not data["create-notified-today-time"])
             )
             or 
             (
-              (data['create-method-notified'] == "Email before today") 
+              (data['create-email-report'] == "email-before-today") 
               and 
               (
                 (not data["create-notified-date-day"]) 
@@ -118,7 +118,7 @@
             {{ govukCharacterCount({
               name: "create-description",
               id: "create-description",
-              rows: 22,
+              rows: 20,
               maxlength: 1750,
               threshold: 90,
               spellcheck: true,
@@ -133,7 +133,6 @@
             {% endif %}
           
             {# INPUTS FOR EMAIL REPORTS #}
-
             {% set todayTimeInput %}
               {{ govukInput({
                 classes: "govuk-input--width-5",
@@ -148,7 +147,7 @@
                 },
                 errorMessage: {
                   text: "Enter the time the email was received today"
-                  } if ((data['create-method-notified'] == "Email today") and (not data["create-notified-today-time"])),
+                  } if ((data['create-email-report'] == "email-today") and (not data["create-notified-today-time"])),
                 autocomplete: "off"
               }) }}
             {% endset -%}
@@ -214,46 +213,10 @@
               }) }}
             {% endset -%}
 
-            {# Report method radios #}            
-            {# {{ govukRadios({
-              classes: "govuk-radios--small",
-              name: "create-method-notified",
-              id: "create-method-notified",
-              fieldset: {
-                legend: {
-                  text: "Report method",
-                  classes: "govuk-fieldset__legend--m"
-                }
-              },
-              value: data["create-method-notified"],
-              items:
-              [
-                {
-                  value: "Phone",
-                  text: "Phone",
-                  checked: true
-                },
-                {
-                  value: "Email today",
-                  text: "Email – received today",
-                  conditional: {
-                    html: todayTimeInput
-                  }
-                },
-                {
-                  value: "Email before today",
-                  text: "Email – received before today",
-                  conditional: {
-                    html: beforeTodayInputs
-                  }
-                }
-              ]
-            }) }} #}
-
               {{ govukRadios({
                 classes: "govuk-radios--small",
-                name: "email-report",
-                values: data['email-report'],
+                name: "create-email-report",
+                value: data["create-email-report"],
                 items: [
                   {
                     value: "email-today",

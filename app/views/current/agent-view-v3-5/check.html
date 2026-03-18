@@ -71,6 +71,7 @@
           html: data["create-description"] | nl2br
         }
       },
+
       {
         key: {
           text: "Date and time of email report"
@@ -78,7 +79,8 @@
         value: {
           html: 'Today at ' + data['create-notified-today-time']
         }
-      } if (data['create-method-notified'] == "Email today"),
+      } if (data['create-email-report'] == "email-today"),
+      
       {
         key: {
           text: "Date and time of email report"
@@ -86,7 +88,7 @@
         value: {
           html: (data['create-notified-date-day'] + " " + (data['create-notified-date-month'] | monthName) + " " + data['create-notified-date-year'] + " at " + data['create-notified-before-today-time'])
         }
-      } if (data['create-method-notified'] == "Email before today")
+      } if (data['create-email-report'] == "email-before-today")
 
     ]
   }) }}
@@ -287,7 +289,7 @@
 
       {
         key: {
-          text: "This is the home address"
+          text: "This is the reporter's home"
         },
         value: {
           text: "Yes"
@@ -296,7 +298,7 @@
 
       {
         key: {
-          text: "This is the home address"
+          text: "This is the reporter's home address"
         },
         value: {
           text: "Yes"
