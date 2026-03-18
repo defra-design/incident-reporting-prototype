@@ -402,7 +402,7 @@
   }) }}
 
   {# -------------------- CATEGORISING -------------------- #}
-  {{ govukRadios({
+  {# {{ govukRadios({
     name: "category",
     fieldset: {
       legend: {
@@ -447,12 +447,12 @@
       classes: "govuk-label--m"
     },
     value: data["category-reason"]
-  }) }}
+  }) }} #}
 
   <div class="govuk-button-group">
     {{ govukButton({
-      text: "Send report to NIRS",
-      href: "check_pass"
+      text: "Send report",
+      href: "report-submitted"
     }) }}
     {{ govukButton({
       text: "Cancel report",

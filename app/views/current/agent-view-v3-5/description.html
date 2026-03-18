@@ -133,6 +133,7 @@
             {% endif %}
           
             {# INPUTS FOR EMAIL REPORTS #}
+
             {% set todayTimeInput %}
               {{ govukInput({
                 classes: "govuk-input--width-5",
@@ -214,7 +215,7 @@
             {% endset -%}
 
             {# Report method radios #}            
-            {{ govukRadios({
+            {# {{ govukRadios({
               classes: "govuk-radios--small",
               name: "create-method-notified",
               id: "create-method-notified",
@@ -247,7 +248,30 @@
                   }
                 }
               ]
-            }) }}
+            }) }} #}
+
+              {{ govukRadios({
+                classes: "govuk-radios--small",
+                name: "email-report",
+                values: data['email-report'],
+                items: [
+                  {
+                    value: "email-today",
+                    text: "Reported by email today",
+                    conditional: {
+                    html: todayTimeInput
+                  }
+                  },
+                  {
+                    value: "email-before-today",
+                    text: "Reported by email before today",
+                    conditional: {
+                    html: beforeTodayInputs
+                  }
+                  }
+                ]
+              }) }}
+            
 
           </div>
 
