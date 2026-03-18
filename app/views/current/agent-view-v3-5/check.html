@@ -97,7 +97,6 @@
       actions: {
         items: [
           {
-            href: "reporter",
             html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="reporter" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
             visuallyHiddenText: "reporter details"
           }
@@ -238,7 +237,7 @@
     ]
   }) }}
 
-    {# -------------------- LOCATION -------------------- #}
+  {# -------------------- LOCATION -------------------- #}
   {{ govukSummaryList({
     card: {
     classes: "govuk-!-margin-bottom-3",
@@ -248,7 +247,6 @@
       actions: {
         items: [
           {
-            href: "location",
             html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
             visuallyHiddenText: "reporter details"
           }
@@ -281,7 +279,25 @@
         value: {
            html: '<p class="govuk-body">52, Ash Street<br>Stockport<br>SK3 9ES</p>'
         }
-      } if data["create-location-choice"] == "address"
+      } if data["create-location-choice"] == "address",
+
+      {
+        key: {
+          text: "This is the home address"
+        },
+        value: {
+          text: "Yes"
+        }
+      } if data["home-address"] == "yes",
+
+      {
+        key: {
+          text: "This is the home address"
+        },
+        value: {
+          text: "Yes"
+        }
+      } if data["home-address-gridref"] == "yes"
 
     ]
   }) }}
@@ -296,7 +312,6 @@
       actions: {
         items: [
           {
-            href: "date",
             html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="date" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
             visuallyHiddenText: "date observed"
           }
@@ -382,54 +397,53 @@
     ]
   }) }}
 
-    {# -------------------- CATEGORISING -------------------- #}
-
-    {{ govukRadios({
-      name: "category",
-      fieldset: {
-        legend: {
-          text: "Incident category",
-          classes: "govuk-fieldset__legend--m"
-        }
+  {# -------------------- CATEGORISING -------------------- #}
+  {{ govukRadios({
+    name: "category",
+    fieldset: {
+      legend: {
+        text: "Incident category",
+        classes: "govuk-fieldset__legend--m"
+      }
+    },
+    value: data.category,
+    items: [
+      {
+        value: "Category 1",
+        text: "Category 1 – Major"
       },
-      value: data.category,
-      items: [
-        {
-          value: "Category 1",
-          text: "Category 1 – Major"
-        },
-        {
-          value: "Category 2",
-          text: "Category 2 – Significant"
-        },
-        {
-          value: "Category 3",
-          text: "Category 3 – Minor"
-        },
-        {
-          value: "Category 4",
-          text: "Category 4 – No impact"
-        },
-        {
-          divider: "or"
-        },
-        {
-          value: "No category",
-          text: "No category"
-        }
-      ]
-    }) }}
-
-    {{ govukInput({
-      id: "category-reason",
-      name: "category-reason",
-      classes: "govuk-!-width-two-thirds",
-      label: {
-        text: "Reason for categorisation",
-        classes: "govuk-label--m"
+      {
+        value: "Category 2",
+        text: "Category 2 – Significant"
       },
-      value: data["category-reason"]
-    }) }}
+      {
+        value: "Category 3",
+        text: "Category 3 – Minor"
+      },
+      {
+        value: "Category 4",
+        text: "Category 4 – No impact"
+      },
+      {
+        divider: "or"
+      },
+      {
+        value: "No category",
+        text: "No category"
+      }
+    ]
+  }) }}
+
+  {{ govukInput({
+    id: "category-reason",
+    name: "category-reason",
+    classes: "govuk-!-width-two-thirds",
+    label: {
+      text: "Reason for categorisation",
+      classes: "govuk-label--m"
+    },
+    value: data["category-reason"]
+  }) }}
 
   <div class="govuk-button-group">
     {{ govukButton({
