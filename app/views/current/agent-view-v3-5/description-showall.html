@@ -5,6 +5,7 @@
 {% endblock %}
 
 {% set pageName = "Incident description" %}
+{% set todayDate = "" | dateToday %}
 
 {% block content %}
 
@@ -58,13 +59,20 @@
         <div class="govuk-grid-row">
 
           <div class="govuk-grid-column-full">
-            {% if (data.descriptionError > []) and (not data['create-description'] or (not data['create-type']) or (data['create-method-notified'] == "Email") and ((not data["create-date-notified-day"]) or (not data["create-date-notified-month"]) or (not data["create-date-notified-year"]) or (not data["create-date-notified-time"])))%}
+          {# Error summary #}
+          {% if 
+            (data.descriptionError > []) and (not data['create-description'] or (not data['create-type']) 
+            or 
+            (
+              (data['create-email-report'] == "email-report") and (not data["create-email-time"])
+            )
+            )%}
             {{ govukErrorSummary({
               titleText: "There is a problem",
               errorList: data.descriptionError,
               classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
             }) }}
-            {% endif %}
+          {% endif %}
           </div>
 
           {# LEFT COLUMN #}
@@ -97,7 +105,7 @@
             {{ govukCharacterCount({
               name: "create-description",
               id: "create-description",
-              rows: 22,
+              rows: 20,
               maxlength: 1750,
               threshold: 90,
               spellcheck: true,
@@ -112,125 +120,74 @@
             {% endif %}
           
             {# INPUTS FOR EMAIL REPORTS #}
-            {% set todayTimeInput %}
-              {{ govukInput({
-                classes: "govuk-input--width-5",
-                id: "create-notified-today-time",
-                name: "create-notified-today-time",
-                value: data['create-notified-today-time'],
-                label: {
-                  text: "Time of email"
-                },
-                hint: {
-                  text: "For example, 09:30 or 18:45"
-                },
-                errorMessage: {
-                  text: "Enter the time the email was received today"
-                  } if ((data['create-method-notified'] == "Email today") and (not data["create-notified-today-time"])),
-                autocomplete: "off"
-              }) }}
-            {% endset -%}
+            {% set emailInput %}
 
-            {% set beforeTodayInputs %}
-              {{ govukDateInput({
-                id: "create-notified-before-today-date",
-                fieldset: {
-                  legend: {
-                    text: "Date of email",
-                    classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
-                  }
-                },
-                errorMessage: {
-                    text: "Enter the day, month and year the email was received"
-                    } if (
-                      (data['create-method-notified'] == "Email before today") 
-                      and 
-                      (
-                      (not data["create-notified-date-day"]) or (not data["create-notified-date-month"]) or (not data["create-notified-date-year"])
-                      )
-                      ),
-                items: [
-                  {
-                    name: "create-notified-date-day",
-                    id: "create-notified-date-day",
-                    label: "Day",
-                    value: data['create-notified-date-day'],
-                    classes: "govuk-input--width-2"
-                  },
-                  {
-                    name: "create-notified-date-month",
-                    id: "create-notified-date-month",
-                    label: "Month",
-                    value: data['create-notified-date-month'],
-                    classes: "govuk-input--width-2"
-                  },
-                  {
-                    name: "create-notified-date-year",
-                    id: "create-notified-date-year",
-                    label: "Year",
-                    value: data['create-notified-date-year'],
-                    classes: "govuk-input--width-4"
-                  }
-                ]
-              }) }}
               {{ govukInput({
                 classes: "govuk-input--width-5",
-                id: "create-notified-before-today-time",
-                name: "create-notified-before-today-time",
-                value: data['create-notified-before-today-time'],
+                id: "create-email-time",
+                name: "create-email-time",
+                value: data['create-email-time'],
                 label: {
                   text: "Time of email",
-                  classes: "govuk-fieldset__legend--s"
+                  classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
                 },
                 hint: {
                   text: "For example, 09:30 or 18:45"
                 },
                 errorMessage: {
                   text: "Enter the time the email was received"
-                  } if ((data['create-method-notified'] == "Email before today") and (not data["create-notified-before-today-time"])),
+                  } if ((data['create-email-report'] == "email-report") and (not data["create-email-time"])),
                 autocomplete: "off"
+              }) }}
+          
+              {{ govukDateInput({
+                id: "create-email-before-today-date",
+                fieldset: {
+                  legend: {
+                    text: "Date of email",
+                    classes: "govuk-fieldset__legend--s govuk-!-padding-top-2"
+                  }
+                },
+                items: [
+                  {
+                    name: "create-email-date-day",
+                    id: "create-email-date-day",
+                    label: "Day",
+                    value: data['create-email-date-day'] or todayDate.day,
+                    classes: "govuk-input--width-2"
+                  },
+                  {
+                    name: "create-email-date-month",
+                    id: "create-email-date-month",
+                    label: "Month",
+                    value: data['create-email-date-month'] or todayDate.month,
+                    classes: "govuk-input--width-2"
+                  },
+                  {
+                    name: "create-email-date-year",
+                    id: "create-email-date-year",
+                    label: "Year",
+                    value: data['create-email-date-year'] or todayDate.year,
+                    classes: "govuk-input--width-4"
+                  }
+                ]
               }) }}
             {% endset -%}
 
-            {# Report method radios #}            
-            {{ govukRadios({
-              classes: "govuk-radios--small",
-              name: "create-method-notified",
-              id: "create-method-notified",
-              fieldset: {
-                legend: {
-                  text: "Report method",
-                  classes: "govuk-fieldset__legend--m"
-                }
-              },
-              value: data["create-method-notified"],
-              items:
-              [
-                {
-                  value: "Phone",
-                  text: "Phone",
-                  checked: true
-                },
-                {
-                  value: "Email today",
-                  text: "Email – received today",
-                  conditional: {
-                    html: todayTimeInput
+              {{ govukCheckboxes({
+                classes: "govuk-checkboxes--small",
+                name: "create-email-report",
+                values: data["create-email-report"],
+                items: [
+                  {
+                    value: "email-report",
+                    text: "Reported by email",
+                    conditional: {
+                    html: emailInput
                   }
-                },
-                {
-                  value: "Email before today",
-                  text: "Email – received before today",
-                  conditional: {
-                    html: beforeTodayInputs
                   }
-                }
-              ]
-            }) }}
-
-
-
-
+                ]
+              }) }}
 
           </div>
 
@@ -391,11 +348,9 @@
               ]
             }) }}
 
-            <form method="post">
-              <button type="submit" class="govuk-body pretendlink" formaction="description">
-                Hide all incident types
+              <button type="submit" class="govuk-body pretendlink" formaction="description-showall">
+                Show all incident types
               </button>
-            </form>
 
             <div class="govuk-!-padding-bottom-5"></div>
           </div>
@@ -412,3 +367,5 @@
 </div>
 
 {% endblock %}
+
+
