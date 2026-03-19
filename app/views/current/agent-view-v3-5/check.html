@@ -71,22 +71,13 @@
           html: data["create-description"] | nl2br
         }
       },
-
-      {
-        key: {
-          text: "Date and time of email report"
-        },
-        value: {
-          html: 'Today at ' + data['create-email-today-time']
-        }
-      } if (data['create-email-report'] == "email-report"),
       
       {
         key: {
           text: "Date and time of email report"
         },
         value: {
-          html: (data['create-email-date-day'] + " " + (data['create-email-date-month'] | monthName) + " " + data['create-email-date-year'] + " at " + data['create-email-before-today-time'])
+          html: (data['create-email-date-day'] + " " + (data['create-email-date-month'] | monthName) + " " + data['create-email-date-year'] + " at " + data['create-email-time'])
         }
       } if (data['create-email-report'] == "email-report")
 
