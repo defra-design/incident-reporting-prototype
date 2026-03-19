@@ -29,3 +29,12 @@ addFilter("tagStyle", (cat) => {
       return '<strong class="govuk-tag no-cat-tag">No category</strong>';
   }
 });
+
+addFilter("dateToday", () => {
+  const today = new Date();
+  return {
+    day: today.getDate(),
+    month: today.getMonth() + 1,
+    year: today.getFullYear()
+  };
+});

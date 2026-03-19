@@ -5,6 +5,7 @@
 {% endblock %}
 
 {% set pageName = "Incident description" %}
+{% set todayDate = "" | dateToday %}
 
 {% block content %}
 
@@ -63,7 +64,7 @@
             (data.descriptionError > []) and (not data['create-description'] or (not data['create-type']) 
             or 
             (
-              (data['create-email-report'] == "email-today") and (not data["create-email-today-time"])
+              (data['create-email-report'] == "email-report") and (not data["create-email-time"])
             )
             )%}
             {{ govukErrorSummary({
@@ -124,13 +125,13 @@
 
 
             {# INPUTS FOR EMAIL REPORTS #}
-            {% set emailInputs %}
+            {% set emailInput %}
 
               {{ govukInput({
                 classes: "govuk-input--width-5",
-                id: "create-email-today-time",
-                name: "create-email-today-time",
-                value: data['create-email-today-time'],
+                id: "create-email-time",
+                name: "create-email-time",
+                value: data['create-email-time'],
                 label: {
                   text: "Time of email",
                   classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
@@ -139,13 +140,13 @@
                   text: "For example, 09:30 or 18:45"
                 },
                 errorMessage: {
-                  text: "Enter the time the email was received today"
-                  } if ((data['create-email-report'] == "email-today") and (not data["create-email-today-time"])),
+                  text: "Enter the time the email was received"
+                  } if ((data['create-email-report'] == "email-report") and (not data["create-email-time"])),
                 autocomplete: "off"
               }) }}
           
               {{ govukDateInput({
-                id: "create-notified-before-today-date",
+                id: "create-email-before-today-date",
                 fieldset: {
                   legend: {
                     text: "Date of email",
@@ -157,21 +158,21 @@
                     name: "create-email-date-day",
                     id: "create-email-date-day",
                     label: "Day",
-                    value: data['create-email-date-day'],
+                    value: data['create-email-date-day'] or todayDate.day,
                     classes: "govuk-input--width-2"
                   },
                   {
                     name: "create-email-date-month",
                     id: "create-email-date-month",
                     label: "Month",
-                    value: data['create-email-date-month'],
+                    value: data['create-email-date-month'] or todayDate.month,
                     classes: "govuk-input--width-2"
                   },
                   {
                     name: "create-email-date-year",
                     id: "create-email-date-year",
                     label: "Year",
-                    value: data['create-email-date-year'],
+                    value: data['create-email-date-year'] or todayDate.year,
                     classes: "govuk-input--width-4"
                   }
                 ]
@@ -184,10 +185,10 @@
                 values: data["create-email-report"],
                 items: [
                   {
-                    value: "email-today",
+                    value: "email-report",
                     text: "Reported by email",
                     conditional: {
-                    html: emailInputs
+                    html: emailInput
                   }
                   }
                 ]

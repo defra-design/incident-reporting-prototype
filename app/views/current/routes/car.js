@@ -28,7 +28,7 @@ module.exports = (router) => {
     let type = req.session.data["create-type"]
 
     let emailReport = req.session.data["create-email-report"]
-    let emailTodayTime = req.session.data["create-email-today-time"]
+    let emailTime = req.session.data["create-email-time"]
     let photos = req.session.data["create-reporter-photos"]
     let email = req.session.data["create-reporter-email"]
     let reporterType = req.session.data["create-reporter-type"]
@@ -75,10 +75,10 @@ module.exports = (router) => {
         href: "#create-type",
       });
     }
-    if ((emailReport == "email-today") & (!emailTodayTime)) {
+    if ((emailReport == "email-report") & (!emailTime)) {
       req.session.data.descriptionError.push({
-        text: "Enter the time the email was received today",
-        href: "#create-email-today-time",
+        text: "Enter the time the email was received",
+        href: "#create-email-time",
       });
     }
     if (req.session.data.descriptionError.length > []) {

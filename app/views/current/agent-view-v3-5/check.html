@@ -77,18 +77,18 @@
           text: "Date and time of email report"
         },
         value: {
-          html: 'Today at ' + data['create-notified-today-time']
+          html: 'Today at ' + data['create-email-today-time']
         }
-      } if (data['create-email-report'] == "email-today"),
+      } if (data['create-email-report'] == "email-report"),
       
       {
         key: {
           text: "Date and time of email report"
         },
         value: {
-          html: (data['create-notified-date-day'] + " " + (data['create-notified-date-month'] | monthName) + " " + data['create-notified-date-year'] + " at " + data['create-notified-before-today-time'])
+          html: (data['create-email-date-day'] + " " + (data['create-email-date-month'] | monthName) + " " + data['create-email-date-year'] + " at " + data['create-email-before-today-time'])
         }
-      } if (data['create-email-report'] == "email-before-today")
+      } if (data['create-email-report'] == "email-report")
 
     ]
   }) }}
