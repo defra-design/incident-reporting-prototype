@@ -21,9 +21,9 @@
         {% if (data['incidentType']=='regulated') %}
           {% if (data['regulated-incident-type']=='vermin') %}
             {% if (data['other-vermin']) %}
-            When did you most recently see {{ data['other-vermin']}}?
+            When did you most recently see the {{ data['other-vermin']}}?
             {% else %}
-            When did you most recently see {{ data['vermin-type']}}?
+            When did you most recently see the {{ data['vermin-type']}}?
             {% endif %}
           {% elseif (data['regulated-incident-type']=='smell') %}
           When did you most recently notice the {{ data['regulated-incident-type']}}?
