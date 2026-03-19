@@ -6,6 +6,8 @@
           {% set pageName = "Are there particular days when the rats are worse?" %}
         {% elseif (data['vermin-type']=='flies') %}
           {% set pageName = "Are there particular days when the flies are worse?" %}
+        {% elseif (data['vermin-type']=='insects') %}
+            {% set pageName = "Are there particular days when the insects are worse?" %}
         {% elseif (data['vermin-type']=='other') %}
           {% set pageName = "Are there particular days when any vermin or pests are worse?" %}
         {% endif %}
