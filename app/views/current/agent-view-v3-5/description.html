@@ -63,21 +63,7 @@
             (data.descriptionError > []) and (not data['create-description'] or (not data['create-type']) 
             or 
             (
-              (data['create-email-report'] == "email-today") and (not data["create-notified-today-time"])
-            )
-            or 
-            (
-              (data['create-email-report'] == "email-before-today") 
-              and 
-              (
-                (not data["create-notified-date-day"]) 
-                or 
-                (not data["create-notified-date-month"]) 
-                or
-                (not data["create-notified-date-year"]) 
-                or 
-                (not data["create-notified-before-today-time"])
-              )
+              (data['create-email-report'] == "email-today") and (not data["create-email-today-time"])
             )
             )%}
             {{ govukErrorSummary({
@@ -136,9 +122,9 @@
             {% set todayTimeInput %}
               {{ govukInput({
                 classes: "govuk-input--width-5",
-                id: "create-notified-today-time",
-                name: "create-notified-today-time",
-                value: data['create-notified-today-time'],
+                id: "create-email-today-time",
+                name: "create-email-today-time",
+                value: data['create-email-today-time'],
                 label: {
                   text: "Time of email"
                 },
@@ -147,7 +133,7 @@
                 },
                 errorMessage: {
                   text: "Enter the time the email was received today"
-                  } if ((data['create-email-report'] == "email-today") and (not data["create-notified-today-time"])),
+                  } if ((data['create-email-report'] == "email-today") and (not data["create-email-today-time"])),
                 autocomplete: "off"
               }) }}
             {% endset -%}
