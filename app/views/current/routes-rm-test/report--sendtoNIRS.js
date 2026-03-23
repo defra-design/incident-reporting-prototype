@@ -13,9 +13,8 @@ module.exports = router => {
   })
 
   // "Send for verbal passing" button
-  // when you post to "sendtoNIRS.html"
   router.post('/current/report-manager-testing/reports/:reportId/sendtoNIRS', (req, res) => {
-    res.redirect(`/current/report-manager-testing/reports/${req.params.reportId}/sendtoNIRS/check`)
+    res.redirect(`/current/report-manager-testing/reports/${req.params.reportId}/sendtoNIRS/send`)
   })
 
 
@@ -40,7 +39,7 @@ module.exports = router => {
   // })
 
 
-  
+
   // "Send to NIRS and close" button 
   // router.get('/current/report-manager-testing/reports/:reportId/sendtoNIRS/close', (req, res) => {
   //   let report = req.session.data.testreports.find(report => report.id === req.params.reportId)
