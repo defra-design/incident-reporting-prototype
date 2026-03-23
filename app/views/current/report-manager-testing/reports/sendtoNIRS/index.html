@@ -85,7 +85,9 @@
           }) }}
 
           {{ govukButton({
-            text: "Send for verbal passing"
+            text: "Send for verbal passing",
+            name: "action",
+            value: "verbal"
           }) }}
 
           <p><a href="{{reportUrl}}">Cancel</a></p>
@@ -148,7 +150,9 @@
           }) }}
           
           {{ govukButton({
-            text: "Send for silent passing"
+            text: "Send for silent passing",
+            name: "action",
+            value: "silent"
           }) }}
 
           <p><a href="{{reportUrl}}">Cancel</a></p>
@@ -159,7 +163,9 @@
         <p class="govuk-body">This will create the report in NIRS and mark it as closed, rather than send it for passing.</p>
 
           {{ govukButton({
-            text: "Send to NIRS and close"
+            text: "Send to NIRS and close",
+            name: "action",
+            value: "close"
           }) }}
 
           <p class="govuk-body"><a href="{{reportUrl}}" class="govuk-link">Cancel</a></p>
