@@ -2,7 +2,7 @@
 
 {% if data.sendToNIRS != "Close in NIRS" %}
 
-  {% set pageName = "Confirm send to NIRS" %}
+  {% set pageName = "Confirm verbal pass" %}
 
 {% else %}
 
@@ -39,7 +39,7 @@
                 text: "Officer, role or team to verbally pass to"
               },
               value: {
-                html: data.verbalPassTeam
+                text: "Steve Beech, Team lead"
               },
               actions: {
                 items: [
@@ -50,14 +50,14 @@
                   }
                 ]
               }
-            }  if data.sendToNIRS == "Verbal pass" and data.verbalPassTeam,
+            }  if data.sendToNIRS == "Verbal pass",
 
             {
               key: {
                 text: "Phone number"
               },
               value: {
-                html: data.verbalPassPhone
+               text: "07803 776701"
               },
               actions: {
                 items: [
@@ -68,32 +68,14 @@
                   }
                 ]
               }
-            } if data.sendToNIRS == "Verbal pass" and data.verbalPassPhone,
-
-            {
-              key: {
-                text: "Officer, role or team to silently pass to"
-              },
-              value: {
-                html: data.silentPassTeam
-              },
-              actions: {
-                items: [
-                  {
-                    href: "/current/report-manager-testing/reports/" + report.id,
-                    text: "Change",
-                    visuallyHiddenText: "category"
-                  }
-                ]
-              }
-            } if data.sendToNIRS == "Silent pass" and data.silentPassTeam,
+            } if data.sendToNIRS == "Verbal pass",
 
             {
               key: {
                 text: "Email"
               },
               value: {
-                html: data.silentPassEmail
+               text: "steve.beech@email.com"
               },
               actions: {
                 items: [
@@ -104,7 +86,7 @@
                   }
                 ]
               }
-            } if data.sendToNIRS == "Silent pass" and data.silentPassEmail
+            } if data.sendToNIRS == "Verbal pass"
 
           ]
         }) }}
