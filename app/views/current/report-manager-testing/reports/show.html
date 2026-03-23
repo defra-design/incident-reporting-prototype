@@ -18,7 +18,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {% if report.action == "Send to NIRS" %}
+    {% if report.action == "Pass" %}
 
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
@@ -51,7 +51,7 @@
           minLength: 2,
           value: data['create-reporter-watercompanyname'],
           hint: {
-            text: "Start typing an officer, role or team to pass to",
+            text: "Start typing an officer or team to pass to",
             classes: "govuk-!-padding-bottom-0"
           },
           items: [
@@ -109,13 +109,10 @@
           name: "sendToNIRS",
           fieldset: {
             legend: {
-              text: "Send to NIRS",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--xl"
             }
-          },
-          hint: {
-            html: "<p class='govuk-body'>This will create a report in NIRS and add any passing instructions.</p>"
           },
           value: data.sendToNIRS,
           items: [

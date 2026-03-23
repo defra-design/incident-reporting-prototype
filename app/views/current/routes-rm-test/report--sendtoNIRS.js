@@ -1,6 +1,6 @@
 module.exports = router => {
 
-  // "Send to NIRS" button
+  // "Send to NIRS" button (Now "Continue" button)
   router.get('/current/report-manager-testing/reports/:reportId/sendtoNIRS', (req, res) => {
     let report = req.session.data.testreports.find(report => report.id === req.params.reportId)
 
@@ -12,7 +12,7 @@ module.exports = router => {
     res.redirect(`/current/report-manager-testing/reports/${req.params.reportId}/sendtoNIRS`)
   })
 
-  // "Send to NIRS" button confirm 
+  // "Send to NIRS" button confirm (Now "Send to passing queue" button)
   router.post('/current/report-manager-testing/reports/:reportId/sendtoNIRS', (req, res) => {
     let report = req.session.data.testreports.find(report => report.id === req.params.reportId)
 

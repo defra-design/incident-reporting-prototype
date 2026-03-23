@@ -97,7 +97,7 @@
   {
     "id": "test3",
     "incidentType": "Illegal fishing",
-    "action": "Send to NIRS",
+    "action": "Pass",
     "reportStatus": "queued",
     "area": "Greater Manchester, Merseyside and Cheshire",
     "gridRef": "SJ 96582 90822",
