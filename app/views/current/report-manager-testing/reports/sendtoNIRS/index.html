@@ -168,10 +168,16 @@
 
         {% else %}
         <p class="govuk-body">This will create the report in NIRS and mark it as closed, rather than send it for passing.</p>
+
+          <form method="post">
+            {{ govukButton({
+              text: "Send to NIRS and close"
+            }) }}
+          </form>
+
+          <p class="govuk-body"><a href="{{reportUrl}}" class="govuk-link">Cancel</a></p>
+
         {% endif %}
-
-
-
 
       </fieldset>
 
