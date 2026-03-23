@@ -143,6 +143,18 @@
             },
             value: data.passingInstructions
           }) }}
+
+          {{ govukCheckboxes({
+            classes: "govuk-checkboxes--small",
+            name: "discretionarySilentPass",
+            values: data.discretionarySilentPass,
+            items: [
+              {
+                value: "discretionarySilentPass",
+                text: "Mark as a discretionary silent pass"
+              }
+            ]
+          }) }}
           
           <form method="post">
             {{ govukButton({
