@@ -12,7 +12,7 @@ module.exports = router => {
     res.redirect(`/current/report-manager-testing/reports/${req.params.reportId}/sendtoNIRS`)
   })
 
-  // "Send to NIRS" button confirm (Now "Send to passing queue" button)
+  // "Send to NIRS" button confirm
   router.post('/current/report-manager-testing/reports/:reportId/sendtoNIRS', (req, res) => {
     let report = req.session.data.testreports.find(report => report.id === req.params.reportId)
 

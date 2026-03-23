@@ -20,36 +20,16 @@
 
     {% if report.action == "Pass" %}
 
-
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
         <form method="post">
 
         {% set verbalPassing %}
-          {# {{ govukInput({
-            id: "verbalPassTeam",
-            name: "verbalPassTeam",
-            label: {
-              text: "Officer, role or team to pass to"
-            },
-            classes: "govuk-input govuk-input--width-20",
-            value: data.verbalPassTeam
-          }) }} 
-          {{ govukInput({
-            id: "verbalPassPhone",
-            name: "verbalPassPhone",
-            label: {
-              text: "Phone number"
-            },
-            classes: "govuk-input govuk-input--width-20",
-            value: data.verbalPassPhone
-          }) }} #}
-
           {{ xGovukAutocomplete({
-          id: "create-reporter-watercompanyname",
-          name: "create-reporter-watercompanyname",
+          id: "verbalPass",
+          name: "verbalPass",
           allowEmpty: false,
           minLength: 2,
-          value: data['create-reporter-watercompanyname'],
+          value: data['verbalPass'],
           hint: {
             text: "Start typing an officer or team to pass to",
             classes: "govuk-!-padding-bottom-0"
@@ -80,33 +60,50 @@
           ]
           }) }}
           <br>
-
         {% endset -%}
 
         {% set silentPassing %}
-          {{ govukInput({
-            id: "silentPassTeam",
-            name: "silentPassTeam",
-            label: {
-              text: "Officer, role or team to pass to"
-            },
-            classes: "govuk-input govuk-input--width-20",
-            value: data.silentPassTeam
+          {{ xGovukAutocomplete({
+          id: "silentPass",
+          name: "silentPass",
+          allowEmpty: false,
+          minLength: 2,
+          value: data['silentPass'],
+          hint: {
+            text: "Start typing an officer or team to pass to",
+            classes: "govuk-!-padding-bottom-0"
+          },
+          items: [
+            { text: "Ben Waters, Area Manager" },
+            { text: "Jolene Benjamin, Regional Manager" },
+            { text: "Fazia Ahmed, Duty Manager" },
+            { text: "Trevor Marsh, Duty Manager" },
+            { text: "Sophie Turner, Regional Manager" },
+            { text: "Liam Smith, Regional Manager" },
+            { text: "Olivia Jones, Area Manager" },
+            { text: "Ananya Wilson, Duty Manager" },
+            { text: "Emily Davis, Area Manager" },
+            { text: "Steven Jones, Area Coordinator" },
+            { text: "Charlie Morton-Grant, Regional Manager" },
+            { text: "Amelia Taylor, Duty Manager" },
+            { text: "Georgia West, Area Manager" },
+            { text: "Isabella Moore, Regional Manager" },
+            { text: "Jack Anderson, Duty Manager" },
+            { text: "Mia Thomas, Area Manager" },
+            { text: "David McFadden, Area Coordinator" },
+            { text: "Harry Jackson, Regional Manager" },
+            { text: "John White, Duty Manager" },
+            { text: "Charlie Harris, Area Manager" },
+            { text: "Meera Martins, Duty Manager"},
+            { text: "Steve Beech, Team lead"}
+          ]
           }) }}
-          {{ govukInput({
-            id: "silentPassEmail",
-            name: "silentPassEmail",
-            label: {
-              text: "Email address"
-            },
-            classes: "govuk-input govuk-input--width-20",
-            value: data.silentPassEmail
-          }) }}
+          <br>
         {% endset -%}
 
         {{ govukRadios({
-          id: "sendToNIRS",
-          name: "sendToNIRS",
+          id: "passType",
+          name: "passType",
           fieldset: {
             legend: {
               text: pageName,
@@ -114,7 +111,7 @@
               classes: "govuk-fieldset__legend--xl"
             }
           },
-          value: data.sendToNIRS,
+          value: data.passType,
           items: [
             {
               value: "Verbal pass",

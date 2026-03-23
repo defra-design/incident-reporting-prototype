@@ -1,13 +1,11 @@
 {% extends "../../../layouts/report-manager.html" %}
 
-{% if data.sendToNIRS != "Close in NIRS" %}
-
-  {% set pageName = "Confirm verbal passing" %}
-
+{% if data.passType == "Verbal pass" %}
+  {% set pageName = "Send for verbal passing" %}
+{% elif data.passType == "Silent pass" %}
+  {% set pageName = "Send for silent passing" %}
 {% else %}
-
   {% set pageName = "Confirm send to NIRS and close" %}
-
 {% endif %}
 
 {% set reportUrl = "/current/report-manager-testing/reports/" + report.id %}
@@ -32,79 +30,136 @@
           </h1>
         </legend>
 
-        <p class="govuk-body">Send this report to the passing queue to be verbally passed by a colleague.</p>
-
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: {
-                text: "Officer, role or team to verbally pass to"
+        {# Verbal pass content #}
+        {% if data.passType == "Verbal pass" %}
+          <p class="govuk-body">Send this report to the passing queue to be verbally passed by a colleague.</p>
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: {
+                  text: "Officer, role or team to verbally pass to"
+                },
+                value: {
+                  text: "Steve Beech, Team lead"
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/current/report-manager-testing/reports/" + report.id,
+                      text: "Change",
+                      visuallyHiddenText: "category"
+                    }
+                  ]
+                }
               },
-              value: {
-                text: "Steve Beech, Team lead"
+              {
+                key: {
+                  text: "Phone number"
+                },
+                value: {
+                text: "07102 477732"
+                }
               },
-              actions: {
-                items: [
-                  {
-                    href: "/current/report-manager-testing/reports/" + report.id,
-                    text: "Change",
-                    visuallyHiddenText: "category"
-                  }
-                ]
+              {
+                key: {
+                  text: "Email"
+                },
+                value: {
+                text: "steve.beech@email.com"
+                }
               }
-            }  if data.sendToNIRS == "Verbal pass",
+            ]
+          }) }}
 
-            {
-              key: {
-                text: "Phone number"
-              },
-              value: {
-               text: "07803 776701"
-              }
-            } if data.sendToNIRS == "Verbal pass",
+          <p class="govuk-body govuk-!-margin-bottom-8"><a href="#" class="govuk-link">Add another officer or team to pass to</a></p>
 
-            {
-              key: {
-                text: "Email"
-              },
-              value: {
-               text: "steve.beech@email.com"
-              }
-            } if data.sendToNIRS == "Verbal pass"
-
-          ]
-        }) }}
-
-        <p class="govuk-body govuk-!-margin-bottom-8"><a href="#" class="govuk-link">Add another officer or team to pass to</a></p>
-
-        {{ govukTextarea({
-          id: "passingInstructions",
-          name: "passingInstructions",
-          rows: 3,          
-          label: {
-            text: "Passing instructions (optional)"
-          },
-          value: data.passingInstructions
-        }) }}
-        {% if data.sendToNIRS == "Close in NIRS" %}
-        
-        <p>This will create the report in NIRS and mark it as closed, rather than send it for passing.</p>
+          {{ govukTextarea({
+            id: "passingInstructions",
+            name: "passingInstructions",
+            rows: 3,          
+            label: {
+              text: "Passing instructions (optional)"
+            },
+            value: data.passingInstructions
+          }) }}
+          
           <form method="post">
             {{ govukButton({
-              text: "Send to NIRS and close"
+              text: "Send for verbal passing"
             }) }}
           </form>
+
+          <p><a href="{{reportUrl}}">Cancel</a></p>
+
+        {# Silent pass content #}
+        {% elif data.passType == "Silent pass" %}
+          <p class="govuk-body">Send this report to NIRS to be silently passed.</p>
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: {
+                  text: "Officer, role or team to verbally pass to"
+                },
+                value: {
+                  text: "Jolene Benjamin, Regional manager"
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/current/report-manager-testing/reports/" + report.id,
+                      text: "Change",
+                      visuallyHiddenText: "category"
+                    }
+                  ]
+                }
+              },
+              {
+                key: {
+                  text: "Phone number"
+                },
+                value: {
+                text: "07803 776701"
+                }
+              },
+              {
+                key: {
+                  text: "Email"
+                },
+                value: {
+                text: "jolene.benjamin@email.com"
+                }
+              } 
+            ]
+          }) }}
+
+          <p class="govuk-body govuk-!-margin-bottom-8"><a href="#" class="govuk-link">Add another officer or team to pass to</a></p>
+
+          {{ govukTextarea({
+            id: "passingInstructions",
+            name: "passingInstructions",
+            rows: 3,          
+            label: {
+              text: "Passing instructions (optional)"
+            },
+            value: data.passingInstructions
+          }) }}
+          
+          <form method="post">
+            {{ govukButton({
+              text: "Send for silent passing"
+            }) }}
+          </form>
+
+          <p><a href="{{reportUrl}}">Cancel</a></p>
+
+
 
         {% else %}
-          <form method="post">
-            {{ govukButton({
-              text: "Send to passing queue"
-            }) }}
-          </form>
-
+          {# close content #}
         {% endif %}
 
-        <p><a href="{{reportUrl}}">Cancel</a></p>
+
+
 
       </fieldset>
 
