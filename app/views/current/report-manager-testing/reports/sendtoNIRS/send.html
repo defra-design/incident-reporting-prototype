@@ -1,0 +1,202 @@
+{% extends "../../../layouts/report-manager.html" %}
+
+{% if data.passType == "Verbal pass" %}
+  {% set pageName = "Confirm verbal passing" %}
+{% elif data.passType == "Silent pass" %}
+  {% set pageName = "Confirm silent passing" %}
+{% else %}
+  {% set pageName = "Confirm send to NIRS and close" %}
+{% endif %}
+
+{% set reportUrl = "/current/report-manager-testing/reports/" + report.id %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to list of reports",
+    href: "/current/report-manager-testing/reports/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        <form method="post">
+
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            {{ pageName }}
+          </h1>
+        </legend>
+
+        {# Verbal pass content #}
+        {% if data.passType == "Verbal pass" %}
+          <p class="govuk-body">Send this report to the passing queue to be verbally passed by a colleague.</p>
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: {
+                  text: "Officer, role or team to verbally pass to"
+                },
+                value: {
+                  text: data.verbalPass
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/current/report-manager-testing/reports/" + report.id,
+                      text: "Change",
+                      visuallyHiddenText: "category"
+                    }
+                  ]
+                }
+              },
+              {
+                key: {
+                  text: "Phone number"
+                },
+                value: {
+                text: "07102 477732"
+                }
+              },
+              {
+                key: {
+                  text: "Email"
+                },
+                value: {
+                text: "manager.name@email.com"
+                }
+              },
+              
+              {
+              key: {
+                text: "Passing instructions"
+              },
+               actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-testing/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              },
+                value: {
+                text: data.verbalPassingInstructions
+                }
+            } if data.verbalPassingInstructions
+            ]
+          }) }}
+      
+          {{ govukButton({
+            text: "Confirm verbal passing"
+          }) }}
+
+          <p><a href="{{reportUrl}}">Cancel</a></p>
+
+        {# Silent pass content #}
+        {% elif data.passType == "Silent pass" %}
+          <p class="govuk-body">Send this report to NIRS to be silently passed.</p>
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: {
+                  text: "Officer, role or team to verbally pass to"
+                },
+                value: {
+                  text: data.silentPass
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/current/report-manager-testing/reports/" + report.id,
+                      text: "Change",
+                      visuallyHiddenText: "category"
+                    }
+                  ]
+                }
+              },
+              {
+                key: {
+                  text: "Phone number"
+                },
+                value: {
+                text: "07803 776701"
+                }
+              },
+              {
+                key: {
+                  text: "Email"
+                },
+                value: {
+                text: "manager.name@email.com"
+                }
+              },
+              {
+              key: {
+                text: "Passing instructions"
+              },
+               actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-testing/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              },
+                value: {
+                text: data.silentPassingInstructions
+                }
+            } if data.silentPassingInstructions,            
+            {
+                key: {
+                  text: "Discretionary silent pass"
+                },
+               actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-testing/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "discretionary silent pass"
+                  }
+                ]
+              },                
+                value: {
+                  text: "Yes"
+                }
+              } if data.discretionarySilentPass
+            ]
+          }) }}
+          
+          {{ govukButton({
+            text: "Confirm silent passing"
+          }) }}
+
+          <p><a href="{{reportUrl}}">Cancel</a></p>
+
+        
+        {# Close #}
+        {% else %}
+        <p class="govuk-body">This will create the report in NIRS and mark it as closed, rather than send it for passing.</p>
+
+          {{ govukButton({
+            text: "Send to NIRS and close"
+          }) }}
+
+          <p class="govuk-body"><a href="{{reportUrl}}" class="govuk-link">Cancel</a></p>
+
+        {% endif %}
+
+        </form>
+      </fieldset>
+
+
+    </div>
+  </div>
+
+  {% include "../../_includes/incident-details.html" %}
+
+{% endblock %}
