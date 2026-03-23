@@ -23,7 +23,8 @@
     <div class="govuk-grid-column-two-thirds">
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        
+        <form method="post">
+
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
             {{ pageName }}
@@ -74,20 +75,18 @@
           <p class="govuk-body govuk-!-margin-bottom-8"><a href="#" class="govuk-link">Add another officer or team to pass to</a></p>
 
           {{ govukTextarea({
-            id: "passingInstructions",
-            name: "passingInstructions",
+            id: "verbalPassingInstructions",
+            name: "verbalPassingInstructions",
             rows: 3,          
             label: {
               text: "Passing instructions (optional)"
             },
-            value: data.passingInstructions
+            value: data.verbalPassingInstructions
           }) }}
-          
-          <form method="post">
-            {{ govukButton({
-              text: "Send for verbal passing"
-            }) }}
-          </form>
+
+          {{ govukButton({
+            text: "Send for verbal passing"
+          }) }}
 
           <p><a href="{{reportUrl}}">Cancel</a></p>
 
@@ -135,13 +134,13 @@
           <p class="govuk-body govuk-!-margin-bottom-8"><a href="#" class="govuk-link">Add another officer or team to pass to</a></p>
 
           {{ govukTextarea({
-            id: "passingInstructions",
-            name: "passingInstructions",
+            id: "silentPassingInstructions",
+            name: "silentPassingInstructions",
             rows: 3,          
             label: {
               text: "Passing instructions (optional)"
             },
-            value: data.passingInstructions
+            value: data.silentPassingInstructions
           }) }}
 
           {{ govukCheckboxes({
@@ -156,29 +155,26 @@
             ]
           }) }}
           
-          <form method="post">
-            {{ govukButton({
-              text: "Send for silent passing"
-            }) }}
-          </form>
+          {{ govukButton({
+            text: "Send for silent passing"
+          }) }}
 
           <p><a href="{{reportUrl}}">Cancel</a></p>
 
-
-
+        
+        {# Close #}
         {% else %}
         <p class="govuk-body">This will create the report in NIRS and mark it as closed, rather than send it for passing.</p>
 
-          <form method="post">
-            {{ govukButton({
-              text: "Send to NIRS and close"
-            }) }}
-          </form>
+          {{ govukButton({
+            text: "Send to NIRS and close"
+          }) }}
 
           <p class="govuk-body"><a href="{{reportUrl}}" class="govuk-link">Cancel</a></p>
 
         {% endif %}
 
+        </form>
       </fieldset>
 
     </div>
