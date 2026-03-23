@@ -6,7 +6,7 @@ module.exports = router => {
     router.get('/current/report-manager-testing/reports/:reportId/confirmcat', (req, res) => {
     let report = req.session.data.testreports.find(report => report.id === req.params.reportId)
 
-    report.action = 'Send to NIRS'
+    report.action = 'Pass'
 
     req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Category confirmed</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/report-manager-testing/reports" class="govuk-link--no-visited-state">Back to list of reports</a></p>')
 
@@ -45,7 +45,7 @@ module.exports = router => {
 
     delete req.session.data.editCat
 
-    report.action = 'Send to NIRS'
+    report.action = 'Pass'
 
     req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Category changed</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/report-manager-testing/reports" class="govuk-link--no-visited-state">Back to list of reports</a></p>')
 
