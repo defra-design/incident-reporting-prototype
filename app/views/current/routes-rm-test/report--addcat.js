@@ -17,7 +17,7 @@ module.exports = router => {
     report.cat = req.session.data.addCat.newCat
     report.categoryReason = req.session.data.addCat.newCatReason
 
-    report.action = "Send to NIRS"
+    report.action = "Pass"
 
     req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Category added</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/report-manager-testing/reports" class="govuk-link--no-visited-state">Back to list of reports</a></p>')
 

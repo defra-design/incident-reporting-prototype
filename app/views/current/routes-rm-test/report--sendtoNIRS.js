@@ -26,13 +26,12 @@ module.exports = router => {
 
     req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent for passing</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v3-5/description" class="govuk-link--no-visited-state">Create a new report</a></p>')
 
-    delete req.session.data.verbalPassTeam
-    delete req.session.data.silentPassTeam
-    delete req.session.data.verbalPassPhone
-    delete req.session.data.silentPassEmail
+    delete req.session.data.verbalPass
+    delete req.session.data.silentPass
     delete req.session.data.sendToNIRS
     delete req.session.data.verbalPassingInstructions
     delete req.session.data.silentPassingInstructions
+    delete req.session.data.passType
 
     res.redirect(`/current/report-manager-testing/reports/${report.id}`)
   })
@@ -48,13 +47,12 @@ module.exports = router => {
 
       req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent to NIRS and closed</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v3-5/description" class="govuk-link--no-visited-state">Create a new report</a></p>')
 
-      delete req.session.data.verbalPassTeam
-      delete req.session.data.silentPassTeam
-      delete req.session.data.verbalPassPhone
-      delete req.session.data.silentPassEmail
-      delete req.session.data.sendToNIRS
-      delete req.session.data.verbalPassingInstructions
-      delete req.session.data.silentPassingInstructions
+    delete req.session.data.verbalPass
+    delete req.session.data.silentPass
+    delete req.session.data.sendToNIRS
+    delete req.session.data.verbalPassingInstructions
+    delete req.session.data.silentPassingInstructions
+    delete req.session.data.passType
 
       res.redirect(`/current/report-manager-testing/reports/${report.id}`)
     } else {
