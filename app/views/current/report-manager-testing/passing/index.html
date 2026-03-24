@@ -1,6 +1,6 @@
 {% extends "../../layouts/report-manager-testing.html" %}
 
-{% set pageName = "Reports" %}
+{% set pageName = "Passing queue" %}
 
 {% block govukServiceNavigation %}
   {{ govukServiceNavigation({
@@ -24,22 +24,13 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-    <h1 class="govuk-heading-l">{{ pageName }} ({{ filteredReportCount }})</h1>
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
   </div>
 </div>
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-one-third">
-    {% include "../_includes/report-filter.html" %}
-  </div>
-  <div class="govuk-grid-column-two-thirds">
-    
-    {% if addedToNIRSSelected %}
-      {% include "../_includes/search-form-NIRS.html" %}
-    {% endif %}
-    
-    {% include "../_includes/report-list.html" %}
-    {# {% include "../_includes/pagination.html" %} #}
+  <div class="govuk-grid-column-two-thirds">    
+
   </div>
 </div>
 
