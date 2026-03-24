@@ -18,13 +18,27 @@ module.exports = router => {
       report
     })
   })
+  
+
+
   router.post('/current/report-manager-testing/reports/:reportId/sendtoNIRS/send', (req, res) => {
     let report = req.session.data.testreports.find(report => report.id === req.params.reportId)
+    let passType = req.session.data.passType
+    let successMessage = ''
 
     report.action = 'View report'
     report.reportStatus = 'passingqueue'
 
-    req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent for passing</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v3-5/description" class="govuk-link--no-visited-state">Create a new report</a></p>')
+    // Set success message based on pass type
+    if (passType === 'Verbal pass') {
+      successMessage = '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent to passing queue</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v3-5/description" class="govuk-link--no-visited-state">Create a new report</a></p>'
+    } else if (passType === 'Silent pass') {
+      successMessage = '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent to to NIRS</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v3-5/description" class="govuk-link--no-visited-state">Create a new report</a></p>'
+    } else if (passType === 'Close in NIRS') {
+      successMessage = '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent to to NIRS and closed</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v3-5/description" class="govuk-link--no-visited-state">Create a new report</a></p>'
+    }
+
+    req.flash('success', successMessage)
 
     delete req.session.data.verbalPass
     delete req.session.data.silentPass
@@ -37,27 +51,7 @@ module.exports = router => {
   })
 
   router.post('/current/report-manager-testing/reports/:reportId/sendtoNIRS', (req, res) => {
-    if (req.body.action === 'verbal' || req.body.action === 'silent') {
-      res.redirect(`/current/report-manager-testing/reports/${req.params.reportId}/sendtoNIRS/send`)
-    } else if (req.body.action === 'close') {
-      let report = req.session.data.testreports.find(report => report.id === req.params.reportId)
-
-      report.action = 'View report'
-      report.reportStatus = 'passingqueue'
-
-      req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent to NIRS and closed</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v3-5/description" class="govuk-link--no-visited-state">Create a new report</a></p>')
-
-    delete req.session.data.verbalPass
-    delete req.session.data.silentPass
-    delete req.session.data.sendToNIRS
-    delete req.session.data.verbalPassingInstructions
-    delete req.session.data.silentPassingInstructions
-    delete req.session.data.passType
-
-      res.redirect(`/current/report-manager-testing/reports/${report.id}`)
-    } else {
-      res.redirect(`/current/report-manager-testing/reports/${req.params.reportId}/sendtoNIRS/send`)
-    }
+    res.redirect(`/current/report-manager-testing/reports/${req.params.reportId}/sendtoNIRS/send`)
   })
 
 }
