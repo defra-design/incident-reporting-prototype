@@ -70,7 +70,7 @@
           minLength: 2,
           value: data['silentPass'],
           hint: {
-            text: "Start typing an officer or team to pass to",
+            text: "Start typing an officer or team to assign to",
             classes: "govuk-!-padding-bottom-0"
           },
           items: [
@@ -106,7 +106,7 @@
           name: "passType",
           fieldset: {
             legend: {
-              text: pageName,
+              text: "Pass report",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--xl"
             }
@@ -115,21 +115,21 @@
           items: [
             {
               value: "Verbal pass",
-              text: "For verbal passing",
+              text: "Send to passing queue (verbal pass)",
               conditional: {
                 html: verbalPassing
               }
             },
             {
               value: "Silent pass",
-              text: "For silent passing",
+              text: "Create and assign in NIRS (silent pass)",
               conditional: {
                 html: silentPassing
               }
             },
             {
               value: "Close in NIRS",
-              text: "Close in NIRS (does not need to be passed)"
+              text: "Create and close in NIRS (does not need to be passed)"
             }
           ]
         }) }}

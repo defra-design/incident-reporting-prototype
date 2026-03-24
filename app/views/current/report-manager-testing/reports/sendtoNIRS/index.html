@@ -1,11 +1,11 @@
 {% extends "../../../layouts/report-manager-testing.html" %}
 
 {% if data.passType == "Verbal pass" %}
-  {% set pageName = "Send for verbal passing" %}
+  {% set pageName = "Confirm send to passing queue" %}
 {% elif data.passType == "Silent pass" %}
-  {% set pageName = "Send for silent passing" %}
+  {% set pageName = "Confirm create and assign in NIRS" %}
 {% else %}
-  {% set pageName = "Confirm send to NIRS and close" %}
+  {% set pageName = "Confirm create in NIRS and close" %}
 {% endif %}
 
 {% set reportUrl = "/current/report-manager-testing/reports/" + report.id %}
@@ -33,12 +33,12 @@
 
         {# Verbal pass content #}
         {% if data.passType == "Verbal pass" %}
-          <p class="govuk-body">Send this report to the passing queue to be verbally passed by a colleague.</p>
+          <p class="govuk-body">This will not create a report in NIRS.</p>
           {{ govukSummaryList({
             rows: [
               {
                 key: {
-                  text: "Officer or team to verbally pass to"
+                  text: "Officer or team to pass to"
                 },
                 value: {
                   text: data.verbalPass
@@ -72,12 +72,12 @@
             ]
           }) }}
 
-          <p class="govuk-body govuk-!-margin-bottom-8"><a href="#" class="govuk-link govuk-link--no-visited-state">Add another officer or team to pass to</a></p>
+          <p class="govuk-body govuk-!-margin-bottom-8"><a href="#" class="govuk-link govuk-link--no-visited-state">Add another officer or team</a></p>
 
           {{ govukTextarea({
             id: "verbalPassingInstructions",
             name: "verbalPassingInstructions",
-            rows: 3,          
+            rows: 3,
             label: {
               text: "Passing instructions (optional)"
             },
@@ -91,13 +91,13 @@
             items: [
               {
                 value: "discretionarySilentPass",
-                text: "Mark as a discretionary silent pass"
+                text: "Discretionary silent pass"
               }
             ]
           }) }}
 
           {{ govukButton({
-            text: "Send for verbal passing",
+            text: "Send to passing queue",
             name: "action",
             value: "verbal"
           }) }}
@@ -106,12 +106,12 @@
 
         {# Silent pass content #}
         {% elif data.passType == "Silent pass" %}
-          <p class="govuk-body">Send this report to NIRS to be silently passed.</p>
+          <p class="govuk-body">This will create a report in NIRS and assign it to the named officer or team.</p>
           {{ govukSummaryList({
             rows: [
               {
                 key: {
-                  text: "Officer or team to verbally pass to"
+                  text: "Officer or team to assign to"
                 },
                 value: {
                   text: data.silentPass
@@ -133,34 +133,46 @@
                 value: {
                 text: "manager.name@email.com"
                 }
-              } 
+              }
             ]
           }) }}
 
-          <p class="govuk-body govuk-!-margin-bottom-8"><a href="#" class="govuk-link govuk-link--no-visited-state">Add another officer or team to pass to</a></p>
+          <p class="govuk-body govuk-!-margin-bottom-8"><a href="#" class="govuk-link govuk-link--no-visited-state">Add another officer or team</a></p>
 
           {{ govukTextarea({
             id: "silentPassingInstructions",
             name: "silentPassingInstructions",
-            rows: 3,          
+            rows: 3,
             label: {
               text: "Passing instructions (optional)"
             },
             value: data.silentPassingInstructions
           }) }}
-          
+
+          {{ govukCheckboxes({
+            classes: "govuk-checkboxes--small",
+            name: "discretionarySilentPass",
+            values: data.discretionarySilentPass,
+            items: [
+              {
+                value: "discretionarySilentPass",
+                text: "Discretionary silent pass"
+              }
+            ]
+          }) }}
+
           {{ govukButton({
-            text: "Send for silent passing",
+            text: "Create and assign in NIRS",
             name: "action",
             value: "silent"
           }) }}
 
           <p><a href="{{reportUrl}}">Cancel</a></p>
 
-        
+
         {# Close #}
         {% else %}
-        <p class="govuk-body">This will create the report in NIRS and mark it as closed, rather than send it for passing.</p>
+        <p class="govuk-body">This will create the report in NIRS and close it, no officer will be assigned.</p>
 
           {{ govukButton({
             text: "Send to NIRS and close",

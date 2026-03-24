@@ -1,11 +1,11 @@
 {% extends "../../../layouts/report-manager-testing.html" %}
 
 {% if data.passType == "Verbal pass" %}
-  {% set pageName = "Confirm verbal passing" %}
+  {% set pageName = "Confirm send to passing queue" %}
 {% elif data.passType == "Silent pass" %}
-  {% set pageName = "Confirm silent passing" %}
+  {% set pageName = "Confirm create and assign in NIRS" %}
 {% else %}
-  {% set pageName = "Confirm send to NIRS and close" %}
+  {% set pageName = "Confirm create in NIRS and close" %}
 {% endif %}
 
 {% set reportUrl = "/current/report-manager-testing/reports/" + report.id %}
@@ -69,7 +69,7 @@
                 text: "manager.name@email.com"
                 }
               },
-              
+
               {
               key: {
                 text: "Passing instructions"
@@ -99,14 +99,14 @@
                     visuallyHiddenText: "discretionary silent pass"
                   }
                 ]
-              },                
+              },
                 value: {
                   text: "Yes"
                 }
               } if data.discretionarySilentPass
             ]
           }) }}
-      
+
           {{ govukButton({
             text: "Confirm verbal passing"
           }) }}
@@ -159,17 +159,17 @@
                 value: {
                 text: data.silentPassingInstructions
                 }
-            } if data.silentPassingInstructions            
+            } if data.silentPassingInstructions
             ]
           }) }}
-          
+
           {{ govukButton({
             text: "Confirm silent passing"
           }) }}
 
           <p><a href="{{reportUrl}}">Cancel</a></p>
 
-        
+
         {# Close #}
         {% else %}
         <p class="govuk-body">This will create the report in NIRS and mark it as closed, rather than send it for passing.</p>
