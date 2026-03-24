@@ -27,15 +27,27 @@
         <li>a description of the invasive plant or animal</li>
         <li>how it's affecting any local plants or wildlife</li>
       </ul>
-    {% endif %}
-      {% if data.myIncident == "damage" %}
+      {% elseif data.myIncident == "damage" %}
       <ul class="govuk-list govuk-list--bullet">
         <li>the nature of the environmental damage, for example illegal tree felling</li>
         <li>any wildlife affected</li>
         <li>what you think will happen if the damage is not repaired, for example any flood danger</li>
       </ul>
-          {% endif %}
-      {% if data.myIncident == "reservoir" %}
+      {% elseif data.myIncident == "wastecrime" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>what illegal activity is taking place, for example someone operating without a waste licence</li>
+        <li>any details about the person or business responsible</li>
+        <li>any specific times regular illegal activity takes place</li>
+        <li>if it's an illegal waste site, are the people aggressive or do they keep guard dogs</li>
+      </ul>
+      {% elseif data.myIncident == "land" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>what has contaminated the land</li>
+        <li>how large an area you think is affected</li>
+        <li>whether there are any drains or watercourses nearby</li>
+        <li>who is reponsible, if known</li>
+      </ul>
+      {% elseif data.myIncident == "reservoir" %}
         <ul class="govuk-list govuk-list--bullet">
           <li>the name of the reservoir</li>
         </ul>
