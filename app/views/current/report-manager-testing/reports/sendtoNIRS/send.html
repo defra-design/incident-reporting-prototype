@@ -86,7 +86,24 @@
                 value: {
                 text: data.verbalPassingInstructions
                 }
-            } if data.verbalPassingInstructions
+            } if data.verbalPassingInstructions,
+            {
+                key: {
+                  text: "Discretionary silent pass"
+                },
+               actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-testing/reports/" + report.id + "/sendtoNIRS",
+                    text: "Change",
+                    visuallyHiddenText: "discretionary silent pass"
+                  }
+                ]
+              },                
+                value: {
+                  text: "Yes"
+                }
+              } if data.discretionarySilentPass
             ]
           }) }}
       
@@ -142,24 +159,7 @@
                 value: {
                 text: data.silentPassingInstructions
                 }
-            } if data.silentPassingInstructions,            
-            {
-                key: {
-                  text: "Discretionary silent pass"
-                },
-               actions: {
-                items: [
-                  {
-                    href: "/current/report-manager-testing/reports/" + report.id + "/sendtoNIRS",
-                    text: "Change",
-                    visuallyHiddenText: "discretionary silent pass"
-                  }
-                ]
-              },                
-                value: {
-                  text: "Yes"
-                }
-              } if data.discretionarySilentPass
+            } if data.silentPassingInstructions            
             ]
           }) }}
           

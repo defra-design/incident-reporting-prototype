@@ -84,6 +84,18 @@
             value: data.verbalPassingInstructions
           }) }}
 
+          {{ govukCheckboxes({
+            classes: "govuk-checkboxes--small",
+            name: "discretionarySilentPass",
+            values: data.discretionarySilentPass,
+            items: [
+              {
+                value: "discretionarySilentPass",
+                text: "Mark as a discretionary silent pass"
+              }
+            ]
+          }) }}
+
           {{ govukButton({
             text: "Send for verbal passing",
             name: "action",
@@ -135,18 +147,6 @@
               text: "Passing instructions (optional)"
             },
             value: data.silentPassingInstructions
-          }) }}
-
-          {{ govukCheckboxes({
-            classes: "govuk-checkboxes--small",
-            name: "discretionarySilentPass",
-            values: data.discretionarySilentPass,
-            items: [
-              {
-                value: "discretionarySilentPass",
-                text: "Mark as a discretionary silent pass"
-              }
-            ]
           }) }}
           
           {{ govukButton({
