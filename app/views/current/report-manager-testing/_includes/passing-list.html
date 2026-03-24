@@ -1,0 +1,43 @@
+{% if reports.length %}
+
+  {% for report in reports %}
+
+  <div class="clickable-card">
+
+    <p class="govuk-body govuk-!-margin-bottom-0">
+
+      <b>{{ report.incidentType }} – {{ report.area }}</b>
+      <br>
+      {{ govukTag({
+        classes: "tag-hide",
+        html: report.cat | tagStyle
+      }) }}
+
+    </p>
+
+    <div class="card-bottom">
+
+      <p class="govuk-body govuk-!-margin-bottom-0">
+      {% if report.reportStatus == 'queued' %}
+        {{ report.queueTime }} mins in queue
+      {% endif %}
+
+      {% if report.reportStatus == 'added' %}
+        NIRS reference: {{ report.NIRSref }}
+      {% endif %}
+
+      </p>
+
+      <p class="govuk-body govuk-!-margin-bottom-0">
+      This is a report in the passing queue.     
+      </p>
+
+    </div>
+
+  </div>
+
+  {% endfor %}
+
+{% else %}
+  <p>There are no results for the selected filters.</p>
+{% endif %}
