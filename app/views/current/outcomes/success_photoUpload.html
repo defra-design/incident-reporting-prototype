@@ -1,0 +1,63 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Report sent – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% set panelHtml %}
+        <p class="govuk-body-l govuk-!-margin-bottom-0" style="color: white;">We have your report</p>
+      {% endset %}
+
+      {{ govukPanel({
+        titleText: "Report sent",
+        html: panelHtml
+      }) }}
+      {% if data.media %}
+      <p>You can now <a href='/current/media-upload/start'>upload any photos</a> you have that might help us investigate the problem.</p>
+        {% if data.email %}<p>We will also send you this link by email, if you would like to do this later.</p>{% endif %}
+      {% endif %}
+      <h2 class="govuk-heading-m">
+        What happens next
+      </h2>
+
+      <p>The Environment Agency will look into the problem. This involves:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>checking for similar reports in the area</li>
+        <li>deciding how much danger to the environment there is</li>
+        <li>deciding how best to deal with the problem</li>
+      </ul>
+      <p>We may:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>send people to investigate</li>
+        <li>contact any people or organisations involved</li>
+        <li>pass details of the problem to local teams or other organisations</li>
+      </ul>
+      <!-- conditional if the user has given some contact details -->
+      {% if data.email %}
+      <p>Check your email for confirmation of your report and a reference number.
+      </p>
+      {% endif %}
+
+      <p>We will only contact you if we need more information about the problem - you do not need to call us.</p>
+
+      {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+            {{ govukInsetText({
+              text: "The Environment Agency incident hotline cannot give updates on your report."
+            }) }}
+      <!--
+      <p><a href="public-report-{{ data['incidentType']}}">See your report and track the response status online</a></p>
+      <p><a style="text-decoration:none" href='./emails/GOVemail.html'><font color="#d4d2d2">See email confirmation</font></a></p>
+      <p>
+        <a href="#">What did you think of this service?</a> (takes 30 seconds)
+      </p> -->
+      <p><a href="/notices/feedback">Give feedback</a> on the service to help improve it.</p>
+
+
+    </div>
+  </div>
+
+{% endblock %}
