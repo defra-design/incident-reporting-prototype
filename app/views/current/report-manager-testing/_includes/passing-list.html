@@ -18,16 +18,18 @@
     <div class="card-bottom">
 
       <p class="govuk-body govuk-!-margin-bottom-0">
-      Pass to:<b>{{ report.passTo }} on {{ report.passNumber }}</b>
+      Pass to: <b>{{ report.passTo }} on {{ report.passNumber }}</b>
       <br>
       <br>
       Passing instructions: {{ report.passInstructions }}
-      </p>
-
-      <p class="govuk-body govuk-!-margin-bottom-0">
-        <a href="/current/report-manager-testing/reports/{{report.id}}" class="govuk-link--no-visited-state">
-          {{report.action}}
-        </a>
+      <br>
+      {% if report.discretionarySilentPass %}
+      Discretionary silent pass
+      {% endif %}
+      <br>
+      <a href="/current/report-manager-testing/reports/{{report.id}}" class="govuk-link--no-visited-state">
+        {{report.action}}
+      </a>
       </p>
 
     </div>

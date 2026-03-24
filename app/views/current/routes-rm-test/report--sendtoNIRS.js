@@ -25,12 +25,14 @@ module.exports = router => {
     let passType = req.session.data.passType
     let passTo = req.session.data.verbalPass
     let passInstructions = req.session.data.verbalPassingInstructions
+    let discretionarySilentPass = req.session.data.discretionarySilentPass
     let successMessage = ''
 
     report.action = 'View report'
     report.reportStatus = passType === 'Silent pass' ? 'added' : 'passingqueue'
     report.passTo = passTo
     report.passInstructions = passInstructions
+    report.discretionarySilentPass = discretionarySilentPass
 
     if (passType === 'Verbal pass') {
       successMessage = '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent to passing queue</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v3-5/description" class="govuk-link--no-visited-state">Create a new report</a></p>'
