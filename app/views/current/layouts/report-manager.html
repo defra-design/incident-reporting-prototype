@@ -6,7 +6,7 @@
 {# This is to stop Safari from converting number sequences resembling phone numbers into links #}
 <meta name="format-detection" content="telephone=no">
 
-<header class="govuk-header " role="banner" data-module="govuk-header">
+{# <header class="govuk-header " role="banner" data-module="govuk-header">
   <div class="govuk-header__container govuk-width-container">
       <div class="space-between">
       <a href="/" class="govuk-header__link govuk-header__service-name">
@@ -17,7 +17,25 @@
       </div>
     </div>
   </div>
-</header>
+</header> #}
+
+{% block govukServiceNavigation %}
+  {{ govukServiceNavigation({
+    serviceName: "Report an environmental problem",
+    serviceUrl: "/current/report-manager-testing/reports",
+    navigation: [
+      {
+        href: "/current/report-manager-testing/reports",
+        text: "Report manager",
+        active: true
+      },
+      {
+        href: "/current/report-manager-testing/passing",
+        text: "Passing queue"
+      }
+    ]
+  }) }}
+{% endblock %}
 
 {% endblock %}
 

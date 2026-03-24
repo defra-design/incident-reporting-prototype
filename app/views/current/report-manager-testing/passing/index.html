@@ -1,0 +1,46 @@
+{% extends "../../layouts/report-manager.html" %}
+
+{% set pageName = "Reports" %}
+
+{% block govukServiceNavigation %}
+  {{ govukServiceNavigation({
+    serviceName: "Report an environmental problem",
+    serviceUrl: "/current/report-manager-testing/reports",
+    navigation: [
+      {
+        href: "/current/report-manager-testing/reports",
+        text: "Report manager"
+      },
+      {
+        href: "/current/report-manager-testing/passing",
+        text: "Passing queue",
+        active: true
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-l">{{ pageName }} ({{ filteredReportCount }})</h1>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-third">
+    {% include "../_includes/report-filter.html" %}
+  </div>
+  <div class="govuk-grid-column-two-thirds">
+    
+    {% if addedToNIRSSelected %}
+      {% include "../_includes/search-form-NIRS.html" %}
+    {% endif %}
+    
+    {% include "../_includes/report-list.html" %}
+    {# {% include "../_includes/pagination.html" %} #}
+  </div>
+</div>
+
+{% endblock %}
