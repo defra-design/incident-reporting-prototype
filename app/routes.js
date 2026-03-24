@@ -48,6 +48,7 @@ require("./views/current/routes-rm-mvp/report--completeInNIRS")(router);
 
 // Report manager testing
 require("./views/current/routes-rm-test/report--reports")(router);
+require("./views/current/routes-rm-test/report--passing")(router);
 require("./views/current/routes-rm-test/report--addcat")(router);
 require("./views/current/routes-rm-test/report--addlocation")(router);
 require("./views/current/routes-rm-test/report--checkcat")(router);

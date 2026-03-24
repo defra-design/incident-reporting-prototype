@@ -18,18 +18,16 @@
     <div class="card-bottom">
 
       <p class="govuk-body govuk-!-margin-bottom-0">
-      {% if report.reportStatus == 'queued' %}
-        {{ report.queueTime }} mins in queue
-      {% endif %}
-
-      {% if report.reportStatus == 'added' %}
-        NIRS reference: {{ report.NIRSref }}
+      {% if report.reportStatus == 'passingqueue' %}
+        In passing queue
       {% endif %}
 
       </p>
 
       <p class="govuk-body govuk-!-margin-bottom-0">
-      This is a report in the passing queue.     
+        <a href="/current/report-manager-testing/reports/{{report.id}}" class="govuk-link--no-visited-state">
+          {{report.action}}
+        </a>
       </p>
 
     </div>
@@ -39,5 +37,5 @@
   {% endfor %}
 
 {% else %}
-  <p>There are no results for the selected filters.</p>
+  <p>There are no reports in the passing queue.</p>
 {% endif %}
