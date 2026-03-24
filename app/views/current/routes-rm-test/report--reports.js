@@ -127,9 +127,11 @@ module.exports = router => {
   // Show individual report
   router.get('/current/report-manager-testing/reports/:reportId', (req, res) => {
     let report = req.session.data.testreports.find(report => report.id === req.params.reportId)
+    let fromPassingQueue = req.query.from === 'passing'
 
     res.render('/current/report-manager-testing/reports/show', {
-      report
+      report,
+      fromPassingQueue
     })
   })
 

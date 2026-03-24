@@ -17,20 +17,57 @@
 
     <div class="card-bottom">
 
-      <p class="govuk-body govuk-!-margin-bottom-0">
-      Pass to: <b>{{ report.passTo }} on {{ report.passNumber }}</b>
-      <br>
-      <br>
-      Passing instructions: {{ report.passInstructions }}
-      <br>
-      {% if report.discretionarySilentPass %}
-      Discretionary silent pass
-      {% endif %}
-      <br>
-      <a href="/current/report-manager-testing/reports/{{report.id}}" class="govuk-link--no-visited-state">
-        {{report.action}}
-      </a>
-      </p>
+      {{ govukSummaryList({
+        classes: "govuk-summary-list--no-border",
+        rows: [
+          {
+            key: {
+              text: "Pass to"
+            },
+            value: {
+              text: report.passTo
+            }
+          },
+          {
+            key: {
+              text: "Phone"
+            },
+            value: {
+              text: report.passNumber
+            }
+          },
+          {
+            key: {
+              text: "Passing instructions"
+            },
+            value: {
+              text: report.passInstructions
+            }
+          },
+          {
+            key: {
+              text: "Discretionary silent pass"
+            },
+            value: {
+              text: ""
+            },
+            actions: {
+              items: [
+                {
+                  href: "/current/report-manager-testing/reports/" + report.id + "?from=passing",
+                  text: report.action
+                }
+              ]
+            }
+          } if report.discretionarySilentPass
+        ]
+      }) }}
+
+      {# <p class="govuk-body">
+        <a href="/current/report-manager-testing/reports/{{report.id}}" class="govuk-link--no-visited-state">
+          {{report.action}}
+        </a>
+      </p> #}
 
     </div>
 

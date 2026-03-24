@@ -4,8 +4,8 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-  text: "Back to list of reports",
-  href: "/current/report-manager-testing/reports"
+  text: "Back to passing queue" if fromPassingQueue else "Back to list of reports",
+  href: "/current/report-manager-testing/passing" if fromPassingQueue else "/current/report-manager-testing/reports"
 }) }}
 {% endblock %}
 
