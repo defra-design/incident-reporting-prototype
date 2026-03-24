@@ -18,16 +18,15 @@
     <div class="card-bottom">
 
       <p class="govuk-body govuk-!-margin-bottom-0">
-      {% if report.reportStatus == 'passingqueue' %}
-        In passing queue
-      {% endif %}
-
+      Pass to: {{ report.passTo }}
+      <br>
+      Passing instructions: {{ report.passInstructions }}
       </p>
 
       <p class="govuk-body govuk-!-margin-bottom-0">
-        <a href="/current/report-manager-testing/reports/{{report.id}}" class="govuk-link--no-visited-state">
+        {# <a href="/current/report-manager-testing/reports/{{report.id}}" class="govuk-link--no-visited-state">
           {{report.action}}
-        </a>
+        </a> #}
       </p>
 
     </div>
