@@ -19,8 +19,6 @@ module.exports = router => {
     })
   })
   
-
-
   router.post('/current/report-manager-testing/reports/:reportId/sendtoNIRS/send', (req, res) => {
     let report = req.session.data.testreports.find(report => report.id === req.params.reportId)
     let passType = req.session.data.passType
@@ -46,11 +44,31 @@ module.exports = router => {
     delete req.session.data.verbalPassingInstructions
     delete req.session.data.silentPassingInstructions
     delete req.session.data.passType
+    delete req.session.data.discretionarySilentPass
 
     res.redirect(`/current/report-manager-testing/reports/${report.id}`)
   })
 
   router.post('/current/report-manager-testing/reports/:reportId/sendtoNIRS', (req, res) => {
+    if (req.session.data.passType === 'Close in NIRS') {
+      let report = req.session.data.testreports.find(report => report.id === req.params.reportId)
+      let successMessage = '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent to to NIRS and closed</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v3-5/description" class="govuk-link--no-visited-state">Create a new report</a></p>'
+
+      report.action = 'View report'
+      report.reportStatus = 'passingqueue'
+
+      req.flash('success', successMessage)
+
+      delete req.session.data.verbalPass
+      delete req.session.data.silentPass
+      delete req.session.data.sendToNIRS
+      delete req.session.data.verbalPassingInstructions
+      delete req.session.data.silentPassingInstructions
+      delete req.session.data.passType
+      delete req.session.data.discretionarySilentPass
+      return res.redirect(`/current/report-manager-testing/reports/${report.id}`)
+    }
+
     res.redirect(`/current/report-manager-testing/reports/${req.params.reportId}/sendtoNIRS/send`)
   })
 
