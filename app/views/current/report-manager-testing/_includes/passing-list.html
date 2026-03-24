@@ -4,7 +4,7 @@
 
   <div class="clickable-card">
 
-    <p class="govuk-body govuk-!-margin-bottom-0">
+    <p class="govuk-body govuk-!-margin-bottom-3">
 
       <b>{{ report.incidentType }} – {{ report.area }}</b>
       <br>
@@ -18,15 +18,16 @@
     <div class="card-bottom">
 
       <p class="govuk-body govuk-!-margin-bottom-0">
-      Pass to: {{ report.passTo }}
+      Pass to:<b>{{ report.passTo }} on {{ report.passNumber }}</b>
+      <br>
       <br>
       Passing instructions: {{ report.passInstructions }}
       </p>
 
       <p class="govuk-body govuk-!-margin-bottom-0">
-        {# <a href="/current/report-manager-testing/reports/{{report.id}}" class="govuk-link--no-visited-state">
+        <a href="/current/report-manager-testing/reports/{{report.id}}" class="govuk-link--no-visited-state">
           {{report.action}}
-        </a> #}
+        </a>
       </p>
 
     </div>
