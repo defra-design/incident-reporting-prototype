@@ -84,18 +84,6 @@
             value: data.verbalPassingInstructions
           }) }}
 
-          {{ govukCheckboxes({
-            classes: "govuk-checkboxes--small",
-            name: "discretionarySilentPass",
-            values: data.discretionarySilentPass,
-            items: [
-              {
-                value: "discretionarySilentPass",
-                text: "Discretionary silent pass"
-              }
-            ]
-          }) }}
-
           {{ govukButton({
             text: "Send to passing queue",
             name: "action",
