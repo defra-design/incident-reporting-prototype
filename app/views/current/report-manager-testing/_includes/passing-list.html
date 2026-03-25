@@ -2,20 +2,28 @@
 
 {% for report in reports %}
 
-<div class="clickable-card">
+<div class="passing-card">
   <div class="card-flex-conainer">
 
     {# left column #}
     <div class="card-column">
 
       <p class="govuk-body govuk-!-margin-bottom-3">
+      
       <b>{{ report.incidentType }} – {{ report.area }}</b>
-      <br>
+      
+      <div class="card-space-between">
       {{ govukTag({
         classes: "tag-hide",
         html: report.cat | tagStyle
       }) }}
+      <p class="govuk-body">
+        <a href="#" class="govuk-link">View report</a>
       </p>
+    </div>
+
+    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+
     
       {{ govukSummaryList({
         classes: "govuk-summary-list--no-border govuk-!-margin-bottom-0",
@@ -38,22 +46,19 @@
           },
           {
             key: {
-              text: "Passing instructions"
+              text: "Email"
             },
             value: {
-              text: report.passInstructions
+              text: "manager.name@email.com"
             }
-          },
-          {
-            key: {
-              text: "Discretionary silent pass"
-            },
-            value: {
-              text: ""
-            }
-          } if report.discretionarySilentPass
+          }
         ]
       }) }}
+
+      <p class="govuk-body-s">{{ report.passInstructions }}</p>
+      {% if report.discretionarySilentPass %}
+        <p class="govuk-body-s"><em>Discretionary silent pass</em></p>
+      {% endif %}
 
     </div>
 
@@ -65,7 +70,7 @@
     <div class="card-column">
 
       <p class="govuk-body">
-      Last passers notes go here
+      Previous passing notes go here
       </p>
 
       {{ govukTextarea({
@@ -81,10 +86,6 @@
       {{ govukButton({
         text: "Add note"
       }) }}
-
-      <p class="govuk-body">
-        <a href="#" class="govuk-link">View report</a>
-      </p>
 
     </div>
 
