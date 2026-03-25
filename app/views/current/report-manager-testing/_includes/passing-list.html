@@ -17,8 +17,8 @@
         classes: "tag-hide",
         html: report.cat | tagStyle
       }) }}
-      <p class="govuk-body">
-        <a href="#" class="govuk-link">View report</a>
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        <a href="/current/report-manager-testing/reports/{{ report.id }}?from=passing" class="govuk-link">View report</a>
       </p>
     </div>
 
@@ -55,7 +55,7 @@
         ]
       }) }}
 
-      <p class="govuk-body-s">{{ report.passInstructions }}</p>
+      <p class="govuk-body govuk-!-margin-top-3">{{ report.passInstructions }}</p>
 
     </div>
 

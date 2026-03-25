@@ -26,7 +26,6 @@
 
 .card-column {
   flex: 1;
-  // border: 1px solid pink;
 }
 
 .card-middle-column {
@@ -38,6 +37,7 @@
 .card-space-between {
   display: flex;
 	justify-content: space-between;
+  align-items: flex-end;
 }
 
 
