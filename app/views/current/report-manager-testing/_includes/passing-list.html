@@ -22,40 +22,39 @@
       </p>
     </div>
 
-    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+    <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    
-      {{ govukSummaryList({
-        classes: "govuk-summary-list--no-border govuk-!-margin-bottom-0",
-        rows: [
-          {
-            key: {
-              text: "Pass to"
-            },
-            value: {
-              text: report.passTo
-            }
+    {{ govukSummaryList({
+      classes: "govuk-summary-list--no-border",
+      rows: [
+        {
+          key: {
+            text: "Pass to"
           },
-          {
-            key: {
-              text: "Phone"
-            },
-            value: {
-              text: report.passNumber
-            }
-          },
-          {
-            key: {
-              text: "Email"
-            },
-            value: {
-              text: "manager.name@email.com"
-            }
+          value: {
+            text: report.passTo
           }
-        ]
-      }) }}
+        },
+        {
+          key: {
+            text: "Phone"
+          },
+          value: {
+            text: report.passNumber
+          }
+        },
+        {
+          key: {
+            text: "Email"
+          },
+          value: {
+            text: "manager.name@email.com"
+          }
+        }
+      ]
+    }) }}
 
-      <p class="govuk-body govuk-!-margin-top-3">{{ report.passInstructions }}</p>
+    <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">{{ report.passInstructions }}</p>
 
     </div>
 
@@ -73,6 +72,10 @@
       {{ govukTextarea({
         id: "test",
         name: "test",
+        formGroup: {
+          classes: "govuk-!-margin-bottom-2"
+        },
+        classes: "govuk-!-margin-bottom-0",
         rows: 2,
         label: {
           text: "Passing note"
@@ -80,8 +83,11 @@
         value: data.test
       }) }}
 
+      <p class="govuk-body govuk-!-margin-top-0"><a href="#" class="govuk-link govuk-!-margin-top-0">Add note</a></p>
+
       {{ govukButton({
-        text: "Add note"
+        text: "Mark as passed",
+        classes: "govuk-!-margin-top-1"
       }) }}
 
     </div>
