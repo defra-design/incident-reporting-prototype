@@ -64,7 +64,7 @@ module.exports = router => {
         report.passingNotes = []
       }
 
-      report.passingNotes.unshift({
+      report.passingNotes.push({
         text: passingNote,
         createdAt: new Date().toISOString()
       })
