@@ -64,15 +64,27 @@
     {# right column #}
     <div class="card-column">
 
+      <p class="govuk-body">
+      Last passers notes go here
+      </p>
 
+      {{ govukTextarea({
+        id: "test",
+        name: "test",
+        rows: 2,
+        label: {
+          text: "Passing note"
+        },
+        value: data.test
+      }) }}
 
-      <div class="card-bottom">
-        <p class="govuk-body"><a href="#" class="govuk-link">View report</a>
-        <br><br>
-        Passers notes go here
+      {{ govukButton({
+        text: "Add note"
+      }) }}
 
-        </p>
-      </div>
+      <p class="govuk-body">
+        <a href="#" class="govuk-link">View report</a>
+      </p>
 
     </div>
 

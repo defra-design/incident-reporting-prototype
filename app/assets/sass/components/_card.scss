@@ -18,12 +18,12 @@
 
 .card-column {
   flex: 1;
-  border: 1px solid pink;
+  // border: 1px solid pink;
 }
 
 .card-middle-column {
   flex: 1;
-  max-width: 50px;
+  max-width: 1px;
   border-left: 1px solid $govuk-border-colour;
 }
 
