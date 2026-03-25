@@ -2,6 +2,18 @@ const _ = require('lodash')
 
 module.exports = router => {
 
+  function getPassingQueueMinutes(report) {
+    if (!report.passingQueueTimestamp) {
+      return report.queueTime || '0'
+    }
+
+    const now = Date.now()
+    const queuedAt = new Date(report.passingQueueTimestamp).getTime()
+    const elapsedMinutes = Math.floor((now - queuedAt) / 60000)
+
+    return String(Math.max(0, elapsedMinutes))
+  }
+
   // create passing note
   function formatPassingNoteHeading(createdAt) {
     const noteDate = new Date(createdAt)
@@ -39,6 +51,7 @@ module.exports = router => {
 
         return {
           ...report,
+          passingQueueTime: getPassingQueueMinutes(report),
           formattedPassingNotes: passingNotes.map(note => ({
             text: note.text,
             heading: formatPassingNoteHeading(note.createdAt)

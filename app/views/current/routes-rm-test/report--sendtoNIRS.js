@@ -30,6 +30,9 @@ module.exports = router => {
 
     report.action = 'View report'
     report.reportStatus = passType === 'Silent pass' ? 'added' : 'passingqueue'
+    if (report.reportStatus === 'passingqueue') {
+      report.passingQueueTimestamp = new Date().toISOString()
+    }
     report.passTo = passTo
     report.passInstructions = passInstructions
     report.discretionarySilentPass = discretionarySilentPass
@@ -61,6 +64,7 @@ module.exports = router => {
 
       report.action = 'View report'
       report.reportStatus = 'passingqueue'
+      report.passingQueueTimestamp = new Date().toISOString()
 
       req.flash('success', successMessage)
 

@@ -9,14 +9,17 @@
     <div class="passing-card-column-left">
 
       <p class="govuk-body govuk-!-margin-bottom-3">
-      
-      <b>{{ report.incidentType }} – {{ report.area }}</b>
+        <b>{{ report.incidentType }} – {{ report.area }}</b><br>
+              {{ govukTag({
+          classes: "tag-hide",
+          html: report.cat | tagStyle
+        }) }}
+      </p>
       
       <div class="card-space-between">
-      {{ govukTag({
-        classes: "tag-hide",
-        html: report.cat | tagStyle
-      }) }}
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        {{ report.passingQueueTime }} mins in queue
+      </p>
       <p class="govuk-body govuk-!-margin-bottom-0">
         <a href="/current/report-manager-testing/reports/{{ report.id }}?from=passing" class="govuk-link govuk-link--no-visited-state">View report</a>
       </p>
@@ -83,7 +86,7 @@
           </p>
         {% endfor %}
       {% else %}
-        <p class="govuk-body">No passing notes yet.</p>
+        {# <p class="govuk-body">No passing notes yet.</p> #}
       {% endif %}
 
       <form method="post" action="/current/report-manager-testing/passing/{{ report.id }}/note">
