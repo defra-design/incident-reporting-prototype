@@ -1,24 +1,24 @@
 {% if reports.length %}
 
-  {% for report in reports %}
+{% for report in reports %}
 
-  <div class="clickable-card">
+<div class="clickable-card">
+  <div class="card-flex-conainer">
 
-    <p class="govuk-body govuk-!-margin-bottom-3">
+    {# left column #}
+    <div class="card-column">
 
+      <p class="govuk-body govuk-!-margin-bottom-3">
       <b>{{ report.incidentType }} – {{ report.area }}</b>
       <br>
       {{ govukTag({
         classes: "tag-hide",
         html: report.cat | tagStyle
       }) }}
-
-    </p>
-
-    <div class="card-bottom">
-
+      </p>
+    
       {{ govukSummaryList({
-        classes: "govuk-summary-list--no-border",
+        classes: "govuk-summary-list--no-border govuk-!-margin-bottom-0",
         rows: [
           {
             key: {
@@ -50,30 +50,36 @@
             },
             value: {
               text: ""
-            },
-            actions: {
-              items: [
-                {
-                  href: "/current/report-manager-testing/reports/" + report.id + "?from=passing",
-                  text: report.action
-                }
-              ]
             }
           } if report.discretionarySilentPass
         ]
       }) }}
 
-      {# <p class="govuk-body">
-        <a href="/current/report-manager-testing/reports/{{report.id}}" class="govuk-link--no-visited-state">
-          {{report.action}}
-        </a>
-      </p> #}
+    </div>
+
+    {# middle column #}
+    <div class="card-middle-column">
+    </div>
+
+    {# right column #}
+    <div class="card-column">
+
+
+
+      <div class="card-bottom">
+        <p class="govuk-body"><a href="#" class="govuk-link">View report</a>
+        <br><br>
+        Passers notes go here
+
+        </p>
+      </div>
 
     </div>
 
   </div>
+</div>
 
-  {% endfor %}
+{% endfor %}
 
 {% else %}
   <p>There are no reports in the passing queue.</p>
