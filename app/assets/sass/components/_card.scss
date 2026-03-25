@@ -10,6 +10,40 @@
   position: relative;
 }
 
+// passing card styles:
+
+.passing-card {
+  border: 1px solid $govuk-border-colour;
+  padding: govuk-spacing(3);
+  margin-bottom: govuk-spacing(5);
+}
+
+.card-flex-conainer {
+  display: flex;
+  vertical-align: top;
+  gap: govuk-spacing(3);
+}
+
+.card-column {
+  flex: 1;
+}
+
+.card-middle-column {
+  flex: 1;
+  max-width: 1px;
+  border-left: 1px solid $govuk-border-colour;
+}
+
+.card-space-between {
+  display: flex;
+	justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+
+
+
 .card-bottom {
   display: flex;
 	justify-content: space-between;

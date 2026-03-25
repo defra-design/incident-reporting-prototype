@@ -1,79 +1,101 @@
 {% if reports.length %}
 
-  {% for report in reports %}
+{% for report in reports %}
 
-  <div class="clickable-card">
+<div class="passing-card">
+  <div class="card-flex-conainer">
 
-    <p class="govuk-body govuk-!-margin-bottom-3">
+    {# left column #}
+    <div class="card-column">
 
+      <p class="govuk-body govuk-!-margin-bottom-3">
+      
       <b>{{ report.incidentType }} – {{ report.area }}</b>
-      <br>
+      
+      <div class="card-space-between">
       {{ govukTag({
         classes: "tag-hide",
         html: report.cat | tagStyle
       }) }}
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        <a href="/current/report-manager-testing/reports/{{ report.id }}?from=passing" class="govuk-link">View report</a>
+      </p>
+    </div>
 
-    </p>
+    <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    <div class="card-bottom">
+    {{ govukSummaryList({
+      classes: "govuk-summary-list--no-border",
+      rows: [
+        {
+          key: {
+            text: "Pass to"
+          },
+          value: {
+            text: report.passTo
+          }
+        },
+        {
+          key: {
+            text: "Phone"
+          },
+          value: {
+            text: report.passNumber
+          }
+        },
+        {
+          key: {
+            text: "Email"
+          },
+          value: {
+            text: "manager.name@email.com"
+          }
+        }
+      ]
+    }) }}
 
-      {{ govukSummaryList({
-        classes: "govuk-summary-list--no-border",
-        rows: [
-          {
-            key: {
-              text: "Pass to"
-            },
-            value: {
-              text: report.passTo
-            }
-          },
-          {
-            key: {
-              text: "Phone"
-            },
-            value: {
-              text: report.passNumber
-            }
-          },
-          {
-            key: {
-              text: "Passing instructions"
-            },
-            value: {
-              text: report.passInstructions
-            }
-          },
-          {
-            key: {
-              text: "Discretionary silent pass"
-            },
-            value: {
-              text: ""
-            },
-            actions: {
-              items: [
-                {
-                  href: "/current/report-manager-testing/reports/" + report.id + "?from=passing",
-                  text: report.action
-                }
-              ]
-            }
-          } if report.discretionarySilentPass
-        ]
+    <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">{{ report.passInstructions }}</p>
+
+    </div>
+
+    {# middle column #}
+    <div class="card-middle-column">
+    </div>
+
+    {# right column #}
+    <div class="card-column">
+
+      <p class="govuk-body">
+      Previous passing notes go here
+      </p>
+
+      {{ govukTextarea({
+        id: "test",
+        name: "test",
+        formGroup: {
+          classes: "govuk-!-margin-bottom-2"
+        },
+        classes: "govuk-!-margin-bottom-0",
+        rows: 2,
+        label: {
+          text: "Passing note"
+        },
+        value: data.test
       }) }}
 
-      {# <p class="govuk-body">
-        <a href="/current/report-manager-testing/reports/{{report.id}}" class="govuk-link--no-visited-state">
-          {{report.action}}
-        </a>
-      </p> #}
+      <p class="govuk-body govuk-!-margin-top-0"><a href="#" class="govuk-link govuk-!-margin-top-0">Add note</a></p>
+
+      {{ govukButton({
+        text: "Mark as passed",
+        classes: "govuk-!-margin-top-1"
+      }) }}
 
     </div>
 
   </div>
+</div>
 
-  {% endfor %}
+{% endfor %}
 
 {% else %}
   <p>There are no reports in the passing queue.</p>
