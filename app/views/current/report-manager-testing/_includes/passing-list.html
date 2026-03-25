@@ -80,8 +80,10 @@
 
       {% if report.formattedPassingNotes.length %}
         {% for note in report.formattedPassingNotes %}
+          <p class="govuk-body-s govuk-!-margin-bottom-0">
+          <b>{{ note.heading }}</b>
+          </p>
           <p class="govuk-body">
-          <b>{{ note.heading }}</b><br>
           {{ note.text }}
           </p>
         {% endfor %}
