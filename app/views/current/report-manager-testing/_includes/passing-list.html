@@ -18,14 +18,14 @@
         html: report.cat | tagStyle
       }) }}
       <p class="govuk-body govuk-!-margin-bottom-0">
-        <a href="/current/report-manager-testing/reports/{{ report.id }}?from=passing" class="govuk-link">View report</a>
+        <a href="/current/report-manager-testing/reports/{{ report.id }}?from=passing" class="govuk-link govuk-link--no-visited-state">View report</a>
       </p>
     </div>
 
     <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
     {{ govukSummaryList({
-      classes: "govuk-summary-list--no-border",
+      classes: "govuk-summary-list--no-border govuk-!-margin-bottom-2",
       rows: [
         {
           key: {
@@ -54,7 +54,7 @@
       ]
     }) }}
 
-    <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">{{ report.passInstructions }}</p>
+    <p class="govuk-body govuk-!-margin-top-0 govuk-!-margin-bottom-0"><b>Passing instructions</b><br> {{ report.passInstructions }}</p>
 
     </div>
 
@@ -83,7 +83,7 @@
         value: data.test
       }) }}
 
-      <p class="govuk-body govuk-!-margin-top-0"><a href="#" class="govuk-link govuk-!-margin-top-0">Add note</a></p>
+      <p class="govuk-body govuk-!-margin-top-0"><a href="#" class="govuk-link govuk-link--no-visited-state govuk-!-margin-top-0">Add note</a></p>
 
       {{ govukButton({
         text: "Mark as passed",
