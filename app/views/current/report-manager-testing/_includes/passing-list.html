@@ -3,10 +3,10 @@
 {% for report in reports %}
 
 <div class="passing-card">
-  <div class="card-flex-conainer">
+  <div class="passing-card-flex-container">
 
     {# left column #}
-    <div class="card-column">
+    <div class="passing-card-column-left">
 
       <p class="govuk-body govuk-!-margin-bottom-3">
       
@@ -20,53 +20,56 @@
       <p class="govuk-body govuk-!-margin-bottom-0">
         <a href="/current/report-manager-testing/reports/{{ report.id }}?from=passing" class="govuk-link govuk-link--no-visited-state">View report</a>
       </p>
-    </div>
+      </div>
 
-    <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
+      <hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible">
 
-    {{ govukSummaryList({
-      classes: "govuk-summary-list--no-border govuk-!-margin-bottom-2",
-      rows: [
-        {
-          key: {
-            text: "Pass to"
+      {{ govukSummaryList({
+        classes: "govuk-summary-list--no-border govuk-!-margin-bottom-2",
+        rows: [
+          {
+            key: {
+              text: "Pass to"
+            },
+            value: {
+              text: report.passTo
+            }
           },
-          value: {
-            text: report.passTo
-          }
-        },
-        {
-          key: {
-            text: "Phone"
+          {
+            key: {
+              text: "Phone"
+            },
+            value: {
+              text: report.passNumber
+            }
           },
-          value: {
-            text: report.passNumber
+          {
+            key: {
+              text: "Email"
+            },
+            value: {
+              text: "manager.name@email.com"
+            }
           }
-        },
-        {
-          key: {
-            text: "Email"
-          },
-          value: {
-            text: "manager.name@email.com"
-          }
-        }
-      ]
-    }) }}
+        ]
+      }) }}
 
-    <p class="govuk-body govuk-!-margin-top-0 govuk-!-margin-bottom-0"><b>Passing instructions</b><br> {{ report.passInstructions }}</p>
+      <p class="govuk-body govuk-!-margin-top-0 govuk-!-margin-bottom-0"><b>Passing instructions</b><br> {{ report.passInstructions }}</p>
 
     </div>
 
     {# middle column #}
-    <div class="card-middle-column">
+    <div class="passing-card-column-middle">
     </div>
 
     {# right column #}
-    <div class="card-column">
+    <div class="passing-card-column-right">
+
+      <h1 class="govuk-heading-m">Passing notes</h1>
 
       <p class="govuk-body">
-      Previous passing notes go here
+      <b>Today at 10:32</b><br>
+      Called, message left requesting call back asap
       </p>
 
       {{ govukTextarea({

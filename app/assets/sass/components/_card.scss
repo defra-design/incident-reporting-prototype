@@ -18,20 +18,26 @@
   margin-bottom: govuk-spacing(5);
 }
 
-.card-flex-conainer {
+.passing-card-flex-container {
   display: flex;
   vertical-align: top;
   gap: govuk-spacing(3);
 }
 
-.card-column {
-  flex: 1;
+.passing-card-column-left 
+{
+  flex: 4;
 }
 
-.card-middle-column {
+.passing-card-column-middle {
   flex: 1;
   max-width: 1px;
   border-left: 1px solid $govuk-border-colour;
+}
+
+.passing-card-column-right 
+{
+  flex: 3;
 }
 
 .card-space-between {
@@ -41,8 +47,7 @@
   margin-bottom: 10px;
 }
 
-
-
+// end passing card styles
 
 .card-bottom {
   display: flex;
