@@ -8,17 +8,13 @@
     {# left column #}
     <div class="passing-card-column-left">
 
-      <p class="govuk-body govuk-!-margin-bottom-3">
+      <div class="card-space-between">
+      <p class="govuk-body govuk-!-margin-bottom-0">
         <b>{{ report.incidentType }} – {{ report.area }}</b><br>
               {{ govukTag({
           classes: "tag-hide",
           html: report.cat | tagStyle
         }) }}
-      </p>
-      
-      <div class="card-space-between">
-      <p class="govuk-body govuk-!-margin-bottom-0">
-        {{ report.passingQueueTime }} mins in queue
       </p>
       <p class="govuk-body govuk-!-margin-bottom-0">
         <a href="/current/report-manager-testing/reports/{{ report.id }}?from=passing" class="govuk-link govuk-link--no-visited-state">View report</a>
@@ -51,7 +47,7 @@
               text: "Email"
             },
             value: {
-              text: "manager.name@email.com"
+              text: "name@email.com"
             }
           },
           {
@@ -77,18 +73,20 @@
     <div class="passing-card-column-right">
 
       <h1 class="govuk-heading-m">Passing notes</h1>
+      
+      <p class="govuk-body">
+      <b>Today at {{ report.passingQueueTimestampFormatted }}</b>&nbsp;&nbsp;Added to queue
+      {% if report.passingQueueTime %}
+        ({{ report.passingQueueTime }} minute{{ "s" if report.passingQueueTime != "1" }} ago)
+      {% endif %}
+      </p>
 
       {% if report.formattedPassingNotes.length %}
         {% for note in report.formattedPassingNotes %}
-          <p class="govuk-body-s govuk-!-margin-bottom-0">
-          <b>{{ note.heading }}</b>
-          </p>
-          <p class="govuk-body">
-          {{ note.text }}
+          <p class="govuk-body govuk-!-margin-bottom-2">
+          <b>{{ note.heading }}</b>&nbsp;&nbsp;{{ note.text }}
           </p>
         {% endfor %}
-      {% else %}
-        {# <p class="govuk-body">No passing notes yet.</p> #}
       {% endif %}
 
       <form method="post" action="/current/report-manager-testing/passing/{{ report.id }}/note">
