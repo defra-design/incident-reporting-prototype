@@ -75,8 +75,7 @@
       <h1 class="govuk-heading-m">Passing notes</h1>
       
       <p class="govuk-body">
-      <b>{{ report.passingQueueTimestampFormatted }}</b>
-      Added to queue
+      <b>Today at {{ report.passingQueueTimestampFormatted }}</b>&nbsp;&nbsp;Added to queue
       {% if report.passingQueueTime %}
         ({{ report.passingQueueTime }} minute{{ "s" if report.passingQueueTime != "1" }} ago)
       {% endif %}
@@ -85,8 +84,7 @@
       {% if report.formattedPassingNotes.length %}
         {% for note in report.formattedPassingNotes %}
           <p class="govuk-body govuk-!-margin-bottom-2">
-          <b>{{ note.heading }}</b>
-          {{ note.text }}
+          <b>{{ note.heading }}</b>&nbsp;&nbsp;{{ note.text }}
           </p>
         {% endfor %}
       {% endif %}
