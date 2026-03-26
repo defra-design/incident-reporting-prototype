@@ -3,9 +3,9 @@
 {% if data.passType == "Verbal pass" %}
   {% set pageName = "Confirm send to passing queue" %}
 {% elif data.passType == "Silent pass" %}
-  {% set pageName = "Confirm create and assign in NIRS" %}
+  {% set pageName = "Create and assign in NIRS" %}
 {% else %}
-  {% set pageName = "Confirm create in NIRS and close" %}
+  {% set pageName = "Create in NIRS and close" %}
 {% endif %}
 
 {% set reportUrl = "/current/report-manager-testing/reports/" + report.id %}
@@ -33,8 +33,8 @@
 
         {# Verbal pass content #}
         {% if data.passType == "Verbal pass" %}
-          <p class="govuk-body">This will not create a report in NIRS.</p>
-          {{ govukSummaryList({
+        <p class="govuk-body">This will not create a report in NIRS - the report will be created once the named officer or team has been contacted.</p>
+        {{ govukSummaryList({
             rows: [
               {
                 key: {
