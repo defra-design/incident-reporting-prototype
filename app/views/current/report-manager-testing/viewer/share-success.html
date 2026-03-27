@@ -1,12 +1,12 @@
 {% extends "../../layouts/report-manager-testing.html" %}
 
-{% set pageName="Water pollution report shared" %}
+{% set pageName="Report shared" %}
 
 {% block beforeContent %}
-  {# {{ govukBackLink({
+  {{ govukBackLink({
   text: "Back to report",
-  href: "javascript:window.history.back()"
-  }) }} #}
+  href: "javascript:window.history.back(2)"
+  }) }}
 {% endblock %}
 
 {% block content %}
@@ -16,8 +16,7 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
-      <h1 class="govuk-heading-xl">
+      <h1 class="govuk-heading-l">
         {{ pageName }}
         <span class="govuk-caption-l">NIRS reference 02750001</span>
       </h1>
