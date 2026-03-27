@@ -1,7 +1,7 @@
 {% extends "../../../layouts/report-manager-testing.html" %}
 
 {% if data.passType == "Verbal pass" %}
-  {% set pageName = "Confirm send to passing queue" %}
+  {% set pageName = "Send to passing queue" %}
 {% elif data.passType == "Silent pass" %}
   {% set pageName = "Create and assign in NIRS" %}
 {% else %}
