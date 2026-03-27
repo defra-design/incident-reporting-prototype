@@ -34,19 +34,28 @@
       </ul>
       {% elseif data.myIncident == "wastecrime" %}
       <ul class="govuk-list govuk-list--bullet">
-        <li>what activity is taking place, for example an illegal waste site, or unlicensed skip hire business</li>
-        <li>names or addresses of the people or business involved</li>
-        <li>any specific times regular illegal activity takes place</li>
-        <li>if it's an illegal waste site, are the people running it aggressive or do they keep guard dogs</li>
-      </ul>
-      {% elseif data.myIncident == "land" %}
-      <ul class="govuk-list govuk-list--bullet">
-        <li>what has contaminated the land</li>
-        <li>how large an area you think is affected</li>
-        <li>whether there are any drains or watercourses nearby</li>
-        <li>who is reponsible, if known</li>
+        <li>what activity is taking place, for example is it an illegal waste site, or unlicensed skip hire business</li>
+        <li>if it's an illegal waste site, how large is it</li>
+        <li>if there is burning of waste, what is being burned</li>
+        <li>any regular days and times of day any activity takes place</li>
+        <li>who is responsible, if known</li>
       </ul>
       {% elseif data.myIncident == "abstraction" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>how the water is being taken, for example if there are any pumps or machines</li>
+        <li>where the water is going and what it's being used for</li>
+        <li>who is taking the water, if known</li>
+        <li>how much water is being taken, for example does it look like the water level has gone down</li>
+        <li>are there any dead or struggling fish</li>
+      </ul>
+      {% elseif data.myIncident == "deadfish" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>how many dead fish there are, for example are there more than 10</li>
+        <li>can you see any live fish struggling or in distress</li>
+        <li>the type of fish, or a description if not known</li>
+        <li>what you think may have caused the problem, for example if there is any visible pollution</li>
+      </ul>
+      {% elseif data.myIncident == "land" %}
       <ul class="govuk-list govuk-list--bullet">
         <li>what has contaminated the land</li>
         <li>how large an area you think is affected</li>

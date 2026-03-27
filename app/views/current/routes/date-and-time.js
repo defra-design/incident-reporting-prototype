@@ -48,7 +48,7 @@ router.post('/date-and-time-next', function (req, res) {
         }
         else if (incidentype == "other")
           {
-          res.redirect("other/report")
+          res.redirect("allincidents/report")
         }
         else {
           res.redirect("date-and-time/next-question")
@@ -86,7 +86,7 @@ router.post('/time-next', function (req, res) {
         }
         else if (incidentype == "other")
           {
-          res.redirect("other/report")
+          res.redirect("allincidents/report")
         }
         else
           {
