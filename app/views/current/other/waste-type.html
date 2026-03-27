@@ -1,0 +1,54 @@
+{% extends "../layouts/main.html" %}
+    {% set pageName = "What is the issue?" %}
+    {% block pageTitle %}
+      {{pageName }} – {{ serviceName }} – GOV.UK
+    {% endblock %}
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../other-incident-type-answer" method="post">
+        {{ govukRadios({
+          name: "mywasteIncident",
+          ID: "mywasteIncident",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "burning",
+            text: "Burning of waste"
+          },
+          {
+            value: "site",
+            text: "An illegal waste business, for example unlicensed skip hire"
+          },
+          {
+            value: "dumping",
+            text: "Large scale dumping of waste, for example an illegal tip"
+          },
+          {
+            divider: "or"
+          },
+            {
+              value: "other",
+              text: "Something else"
+            }
+          ]
+        }) }}
+
+                {{ govukButton({
+                  text: "Continue"
+                }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

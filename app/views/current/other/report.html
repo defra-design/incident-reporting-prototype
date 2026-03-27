@@ -23,24 +23,30 @@
 
       {% if data.myIncident == "invasive" %}
       <ul class="govuk-list govuk-list--bullet">
-        <li>the species or name of the invasive plant or animal<</li>
-        <li>a description of the invasive plant or animal</li>
+        <li>a description of the invasive plant or animal, including the name or species if known</li>
         <li>how it's affecting any local plants or wildlife</li>
       </ul>
       {% elseif data.myIncident == "damage" %}
       <ul class="govuk-list govuk-list--bullet">
-        <li>the nature of the environmental damage, for example illegal tree felling</li>
+        <li>what kind of damage has taken place, for example cutting down of trees</li>
         <li>any wildlife affected</li>
-        <li>what you think will happen if the damage is not repaired, for example any flood danger</li>
+        <li>what you think will happen if the damage is not repaired, for example is there a danger of floods</li>
       </ul>
       {% elseif data.myIncident == "wastecrime" %}
       <ul class="govuk-list govuk-list--bullet">
-        <li>what illegal activity is taking place, for example someone operating without a waste licence</li>
-        <li>any details about the person or business responsible</li>
+        <li>what activity is taking place, for example an illegal waste site, or unlicensed skip hire business</li>
+        <li>names or addresses of the people or business involved</li>
         <li>any specific times regular illegal activity takes place</li>
-        <li>if it's an illegal waste site, are the people aggressive or do they keep guard dogs</li>
+        <li>if it's an illegal waste site, are the people running it aggressive or do they keep guard dogs</li>
       </ul>
       {% elseif data.myIncident == "land" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>what has contaminated the land</li>
+        <li>how large an area you think is affected</li>
+        <li>whether there are any drains or watercourses nearby</li>
+        <li>who is reponsible, if known</li>
+      </ul>
+      {% elseif data.myIncident == "abstraction" %}
       <ul class="govuk-list govuk-list--bullet">
         <li>what has contaminated the land</li>
         <li>how large an area you think is affected</li>
@@ -50,6 +56,8 @@
       {% elseif data.myIncident == "reservoir" %}
         <ul class="govuk-list govuk-list--bullet">
           <li>the name of the reservoir</li>
+          <li>what's happened</li>
+          <li>what's happened</li>
         </ul>
       {% endif %}
 

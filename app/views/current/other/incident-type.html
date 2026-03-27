@@ -1,21 +1,20 @@
-{% extends "layouts/main.html" %}
-
-{% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
+{% extends "../layouts/main.html" %}
+    {% set pageName = "What environmental problem do you want to report?" %}
+    {% block pageTitle %}
+      {{pageName }} – {{ serviceName }} – GOV.UK
+    {% endblock %}
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../other-incident-type-answer" method="post">
+      <form class="form" action="../all-incident-type-answer" method="post">
         {{ govukRadios({
           name: "myIncident",
           ID: "myIncident",
           fieldset: {
             legend: {
-              text: "Are you reporting any of these environmental problems?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -31,31 +30,27 @@
           },
           {
             value: "wastecrime",
-            text: "Illegal storage, treatment, disposal or dumping of waste, including burning of waste ('waste crime')"
+            text: "Illegal disposal or dumping of waste, including burning of waste"
           },
           {
             value: "air",
             text: "Air pollution"
           },
           {
-            value: "land",
-            text: "Land contamination"
+            value: "Oil and chemical spills",
+            text: "Oil and chemical spills"
           },
           {
             value: "fish",
-            text: "Dead fish"
+            text: "Dead or ill fish"
           },
           {
             value: "abstraction",
-            text: "People taking water illegally from rivers, lakes or other watercourses"
+            text: "Someone taking water illegally from rivers, lakes or other watercourses"
           },
           {
-            value: "river",
-            text: "Changes in river levels or flow<"
-          },
-          {
-            value: "reservoir",
-            text: "A problem in or with a reservoir"
+            value: "fishing",
+            text: "Illegal fishing"
           },
           {
             divider: "or"
