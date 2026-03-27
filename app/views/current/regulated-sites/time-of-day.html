@@ -1,17 +1,5 @@
 {% extends "../layouts/main.html" %}
-{% if (data['vermin-type']) %}
-    {% if (data['vermin-type']=='gulls') %}
-      {% set pageName = "Are there particular times of day when the gulls are worse?" %}
-    {% elseif (data['vermin-type']=='rats') %}
-      {% set pageName = "Are there particular times of day  when the rats are worse?" %}
-    {% elseif (data['vermin-type']=='flies') %}
-      {% set pageName = "Are there particular times of day  when the flies are worse?" %}
-    {% elseif (data['vermin-type']=='insects') %}
-        {% set pageName = "Are there particular days when the insects are worse?" %}
-    {% elseif (data['vermin-type']=='other') %}
-      {% set pageName = "Are there particular times of day  when any vermin or pests are worse?" %}
-    {% endif %}
-{% elseif (data['regulated-incident-type']=='noise') %}
+{% if (data['regulated-incident-type']=='noise') %}
   {% set pageName = "Are there particular times of day when you hear the noise?" %}
 {% elseif (data['regulated-incident-type']=='dust') %}
   {% set pageName = "Are there particular times of day when you notice the dust?" %}
@@ -19,6 +7,16 @@
   {% set pageName = "Are there particular times of day when any littering happens?" %}
 {% elseif (data['regulated-incident-type']=='mud') %}
   {% set pageName = "Are there particular times of day when the mud is worse?" %}
+{% elseif (data['vermin-type']) %}
+  {% if (data['vermin-type']=='gulls') %}
+    {% set pageName = "Are there particular times of day when the gulls are worse?" %}
+  {% elseif (data['vermin-type']=='rats') %}
+    {% set pageName = "Are there particular times of day  when the rats are worse?" %}
+  {% elseif (data['vermin-type']=='flies') %}
+    {% set pageName = "Are there particular times of day  when the flies are worse?" %}
+  {% elseif (data['vermin-type']=='other') %}
+    {% set pageName = "Are there particular times of day when any vermin or pests are worse?" %}
+  {% endif %}
 {% else %}
 {% set pageName = "Are there particular times of day when the problem happens?" %}
 {% endif %}
@@ -32,7 +30,7 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
         {% if (data['other-vermin']) %}
-            Are there particular times of day  when the {{ data['other-vermin']}} are worse?
+            Are there particular times of day when the {{ data['other-vermin']}} are worse?
         {% else %}
           {{pageName}}
         {% endif %}
