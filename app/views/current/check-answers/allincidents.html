@@ -1,0 +1,417 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Check your answers – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set locationMap %}
+<img src="/public/images/map-CYA.png" alt="" width="100%">
+{% endset %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds-from-desktop">
+
+      <h1 class="govuk-heading-l">
+        Check your answers before sending your report
+      </h1>
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Your details</h2>
+      {{ govukSummaryList({
+        rows: [
+
+          {
+            key: {
+              text: "Name"
+            },
+            value: {
+              text: data['full-name']
+            },
+            actions: {
+              items: [
+                {
+                  href: "/current/contact",
+                  text: "Change",
+                  visuallyHiddenText: "Name"
+                }
+              ]
+            }
+          } if data['full-name'],
+
+          {
+            key: {
+              text: "Email address"
+            },
+            value: {
+              text: data['email']
+            },
+            actions: {
+              items: [
+                {
+                  href: "/current/contact",
+                  text: "Change",
+                  visuallyHiddenText: "Email address"
+                }
+              ]
+            }
+          } if data['email'],
+
+          {
+            key: {
+              text: "Phone number"
+            },
+            value: {
+              text: data['phone']
+            },
+            actions: {
+              items: [
+                {
+                  href: "/current/contact",
+                  text: "Change",
+                  visuallyHiddenText: "Phone number"
+                }
+              ]
+            }
+          } if data['phone'],
+
+          {
+            key: {
+              text: "Photos available"
+            },
+            value: {
+              text: 'Yes'
+            },
+            actions: {
+              items: [
+                {
+                  href: "/current/media",
+                  text: "Change",
+                  visuallyHiddenText: "Do you want to include any photos or videos"
+                }
+              ]
+            }
+          } if data['media'].includes("Photos"),
+          {
+            key: {
+              text: "Video available"
+            },
+            value: {
+              text: 'Yes'
+            },
+            actions: {
+              items: [
+                {
+                  href: "/current/media",
+                  text: "Change",
+                  visuallyHiddenText: "Do you want to include any photos or videos"
+                }
+              ]
+            }
+          } if data['media'].includes("Video")
+        ]
+      }) }}
+
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Location of problem</h2>
+      {% if data['more-detail'] %}
+       <!-- Type and location - DESCRIPTION USED -->
+       {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
+        rows: [
+
+          {
+            key: {
+              text: "Location",
+              classes: "vertical-align-top"
+            },
+            value: {
+              text: data['more-detail']
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+              {
+                href: "/current/water-pollution/select-location-method",
+                text: "Change",
+                visuallyHiddenText: "location"
+              }
+            ]
+            }
+          }
+
+          ]
+        }) }}
+
+      {% else %}
+      <!-- Type and location - MAP USED -->
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
+        rows: [
+          {
+            key: {
+              text: "Type of water"
+            },
+            value: {
+              text: data['pollution-watertype']
+            },
+            actions: {
+              items: [
+                {
+                  href: "/current/water-pollution/watertype",
+                  text: "Change",
+                  visuallyHiddenText: "Type of water"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Location",
+              classes: "vertical-align-top"
+            },
+            value: {
+              html: locationMap
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "/current/water-pollution/select-location-method",
+                  text: "Change",
+                  visuallyHiddenText: "Location"
+                }
+              ]
+            }
+          }
+
+          ]
+        }) }}
+      {% endif %}
+      <!-- Extent -->
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
+        rows: [
+          {
+            key: {
+              text: "More than 10m in size"
+            },
+            value: {
+              text: data['pollution-size']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Spreads more than 10m"
+                }
+              ]
+            }
+          },
+
+          {
+            key: {
+              text: "Size (estimated)"
+            },
+            value: {
+              text: data['pollution-length']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Size (estimated)"
+                }
+              ]
+            }
+          } if data['pollution-length'],
+
+          {
+            key: {
+              text: "On both sides of the river"
+            },
+            value: {
+              text: data['pollution-width']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Pollution touches both sides or banks of the river"
+                }
+              ]
+            }
+          }  if data['pollution-width']
+
+        ]
+      }) }}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the pollution</h2>
+      <!-- When -->
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
+        rows: [
+
+        {
+          key: {
+            text: "When did you see the pollution?"
+          },
+          value: {
+            text: data['when']+ " at " +data['time']
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "When did you most recently see pollution here"
+              }
+            ]
+          }
+        } if data['time'],
+
+        {
+          key: {
+            text: "When did you see the pollution?"
+          },
+          value: {
+            text: data['incident-time-hour'] + ":" + data['incident-time-min'] + data['incident-time-ampm']
+
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "When did you see the pollution?"
+              }
+            ]
+          }
+        } if data['incident-time-hour']
+
+        ]
+      }) }}
+
+      <!-- What -->
+      {{ govukSummaryList({
+        rows: [
+        {
+          key: {
+            text: "What do you think the pollution is?"
+          },
+          value: {
+            text: data['waterquality-substance']
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "What do you think the pollution is"
+              }
+            ]
+          }
+        },
+          {
+            key: {
+              text: "What does the pollution look like?"
+            },
+            value: {
+              text: data['waterquality-appearance']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "What does the pollution look like"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Is there a smell?"
+            },
+            value: {
+              text: data['waterquality-smell'] + " - " + data['smell-details']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Is there a smell"
+                }
+              ]
+            }
+          } if data['smell-details'],
+          {
+            key: {
+              text: "Do you know where the pollution is coming from?"
+            },
+            value: {
+              text: data['waterquality-source-detail'] + " - " + data['source-details']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Do you know where the pollution is coming from"
+                }
+              ]
+            }
+          } if data['source-details'],
+          {
+            key: {
+              text: "Has the pollution affected any fish or wildlife, that you can see?"
+            },
+            value: {
+              text: data['deadfish'] + " - " + data['aquaticlife_details']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Has the pollution affected any fish or wildlife, that you can see?"
+                }
+              ]
+            }
+          } if data['aquaticlife_details'],
+          {
+            key: {
+              text: "Is there anything else you'd like to add?"
+            },
+            value: {
+              text: data['otherInfo']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "Is there anything else you'd like to add?"
+                }
+              ]
+            }
+          } if data['otherInfo']
+
+
+        ]
+      }) }}
+
+      <form action="/current/outcomes/success" method="post" novalidate>
+
+      {{ govukButton({
+        text: "Finish and send report"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

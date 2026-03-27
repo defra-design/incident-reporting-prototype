@@ -24,13 +24,14 @@
       {% if data.myIncident == "invasive" %}
       <ul class="govuk-list govuk-list--bullet">
         <li>a description of the invasive plant or animal, including the name or species if known</li>
-        <li>how it's affecting any local plants or wildlife</li>
+        <li>whether any local plants or wildlife has been affected</li>
       </ul>
       {% elseif data.myIncident == "damage" %}
       <ul class="govuk-list govuk-list--bullet">
         <li>what kind of damage has taken place, for example cutting down of trees</li>
-        <li>any wildlife affected</li>
-        <li>what you think will happen if the damage is not repaired, for example is there a danger of floods</li>
+        <li>whether any wildlife has been affected</li>
+        <li>what you think will happen if the damage is not repaired, for example is there a danger of flooding</li>
+        <li>who is responsible, if known</li>
       </ul>
       {% elseif data.myIncident == "wastecrime" %}
       <ul class="govuk-list govuk-list--bullet">
@@ -44,20 +45,21 @@
       <ul class="govuk-list govuk-list--bullet">
         <li>how the water is being taken, for example if there are any pumps or machines</li>
         <li>where the water is going and what it's being used for</li>
-        <li>who is taking the water, if known</li>
         <li>how much water is being taken, for example does it look like the water level has gone down</li>
         <li>are there any dead or struggling fish</li>
+        <li>who is responsible, if known</li>
       </ul>
-      {% elseif data.myIncident == "deadfish" %}
+      {% elseif data.myIncident == "fishkill" %}
       <ul class="govuk-list govuk-list--bullet">
-        <li>how many dead fish there are, for example are there more than 10</li>
+        <li>how many dead fish there are, for example more or less than 10</li>
         <li>can you see any live fish struggling or in distress</li>
         <li>the type of fish, or a description if not known</li>
         <li>what you think may have caused the problem, for example if there is any visible pollution</li>
+        <li>who is responsible, if known</li>
       </ul>
       {% elseif data.myIncident == "land" %}
       <ul class="govuk-list govuk-list--bullet">
-        <li>what has contaminated the land</li>
+        <li>what you think has contaminated the land</li>
         <li>how large an area you think is affected</li>
         <li>whether there are any drains or watercourses nearby</li>
         <li>who is reponsible, if known</li>
@@ -66,7 +68,8 @@
         <ul class="govuk-list govuk-list--bullet">
           <li>the name of the reservoir</li>
           <li>what's happened</li>
-          <li>what's happened</li>
+          <li>whether there is any risk of the reservoir flooding</li>
+          <li>who is responsible, if known</li>
         </ul>
       {% endif %}
 
@@ -74,8 +77,8 @@
       <form class="form" action="../contact-details" method="post">
 
         {{ govukTextarea({
-          name: "location-description",
-          id: "location-description",
+          name: "report-description",
+          id: "report-description",
           rows: "10"
         }) }}
 

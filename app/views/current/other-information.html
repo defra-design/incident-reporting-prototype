@@ -13,33 +13,17 @@
 
       {% if data.incidentType == "water-pollution" %}
         <form class="form" action="check-answers/water-pollution" method="post">
-      {% endif %}
-
-      {% if data.incidentType == "smell" %}
+      {% elseif data.incidentType == "smell" %}
         <form class="form" action="check-answers/odour-v1" method="post">
-      {% endif %}
-
-      {% if data.incidentType == "fishing" %}
+      {% elseif data.incidentType == "fishing" %}
         <form class="form" action="check-answers/fishing" method="post">
-      {% endif %}
-
-      {% if data.incidentType == "fishing-test" %}
+      {% elseif data.incidentType == "fishing-test" %}
         <form class="form" action="fishing-test/CYA" method="post">
-      {% endif %}
-
-      {% if data.incidentType == "blockage" %}
+      {% elseif data.incidentType == "blockage" %}
         <form class="form" action="blockage/CYA" method="post">
-      {% endif %}
-
-      {% if data.incidentType == "regulated" %}
+      {% elseif data.incidentType == "regulated" %}
         <form class="form" action="regulated-sites/CYA" method="post">
-      {% endif %}
-
-      {% if data.incidentType == "flood" %}
-        <form class="form" action="outcomes/success" method="post">
-      {% endif %}
-
-      {% if data.incidentType == "floodrisk" %}
+      {% else %}
         <form class="form" action="outcomes/success" method="post">
       {% endif %}
 
