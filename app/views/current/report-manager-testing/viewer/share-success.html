@@ -19,9 +19,13 @@
 
       <h1 class="govuk-heading-xl">
         {{ pageName }}
+        <span class="govuk-caption-l">NIRS reference 02750001</span>
       </h1>
 
-      <p class="govuk-body govuk-!-margin-bottom-7">A link to this report has been sent to <b>{{ data['share-report-email-1']}}</b>.</p>
+      <p class="govuk-body">A link to this report has been sent to:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
+        <li>{{ data['share-report-email-1']}}</li>
+      </ul>
 
       <p><a href="/current/report-manager-testing/reports/photo-test-1" class="govuk-link govuk-link--no-visited-state">Back to report</a></p>
 
