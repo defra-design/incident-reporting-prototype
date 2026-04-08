@@ -15,7 +15,6 @@
         {% if data['email'] %}
 
           {% set contactHtml %}
-            <p>We will let you know how to share any photos or video, after you complete your report.</p>
           {% endset -%}
 
         {% else %}
@@ -59,8 +58,12 @@
             },
             {
               value: "Video",
-              text: "Yes, you have video"
+              text: "Yes, you have video",
+              conditional: {
+                html: contactHtml
+              }
             },
+
             {
               divider: "or"
             },
