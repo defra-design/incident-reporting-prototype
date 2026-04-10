@@ -13,46 +13,6 @@
       <form class="form" action="contact-details" method="post">
 
 
-        {% if data['incidentType']=='smell' %}
-        {{ govukCheckboxes({
-          name: "media",
-          id: "media",
-          values: data["media"],
-          fieldset: {
-            legend: {
-              text: pageName,
-              isPageHeading: true,
-              classes: "govuk-fieldset__legend--l"
-            }
-          },
-          hint: {
-            text: "We will let you know how to include these when you complete your report."
-          },
-          items: [
-            {
-              value: "Photos",
-              text: "Yes, you have photos"
-            },
-            {
-              value: "Video",
-              text: "Yes, you have video"
-            },
-
-            {
-              divider: "or"
-            },
-            {
-              value: "No",
-              text: "No",
-              behaviour: "exclusive"
-            }
-          ]
-        }) }}
-
-
-
-        {% else %}
-
         {{ govukCheckboxes({
           name: "media",
           id: "media",
@@ -90,8 +50,6 @@
             }
           ]
         }) }}
-
-        {% endif %}
 
 
         {{ govukButton({

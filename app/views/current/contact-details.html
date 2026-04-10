@@ -19,13 +19,16 @@
             isPageHeading: true
           }
         }) %}
-
-        <p>We will only use your email and phone number to:</p>
+        <p>We will only contact you to:</p>
         <ul class="govuk-list govuk-list--bullet">
           <li>send you confirmation of your report, including a reference number</li>
           <li>ask for more information about the problem, if needed</li>
         </ul>
+        {% if (data['media'].includes('No')) %}
         <p>You do not have to give any details, but we cannot send you a reference number without an email.</p>
+        {% else %}
+        <p>You need to give an email to include photos or video with your report. You do not have to give any other details.</p>
+        {% endif %}
         <p><a href='../notices/privacy'>Find out how we use your personal data</a>.</p>
         {{ govukInput({
           label: {
@@ -37,6 +40,7 @@
           autocomplete: "name",
           spellcheck: false
         }) }}
+        {% if (data['media'].includes('No')) %}
         {{ govukInput({
           id: "email",
           name: "email",
@@ -52,6 +56,23 @@
             text: "We will send your reference number to this email"
           }
         }) }}
+        {% else %}
+        {{ govukInput({
+          id: "email",
+          name: "email",
+          value: data["email"],
+          type: "email",
+          autocomplete: "email",
+          spellcheck: false,
+          classes: "govuk-!-width-two-thirds",
+          label: {
+            text: "Email"
+          },
+          hint: {
+            text: "We will send your reference number to this email"
+          }
+        }) }}
+        {% endif %}
         {{ govukInput({
           id: "phone",
           name: "phone",
