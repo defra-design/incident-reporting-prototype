@@ -69,7 +69,7 @@ router.post('/flood-danger-answer', function (req, res) {
   }
   else
   {
-  res.redirect("contact-details")
+  res.redirect("media")
   }
 })
 };

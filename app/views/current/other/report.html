@@ -1,0 +1,101 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem",
+    serviceUrl: "/current/index-allincidents"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Your report</h1>
+
+      <p>Enter as detailed a description of the problem as you can.</p>
+      <p>You could include:</p>
+
+      {% if data.myIncident == "invasive" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>a description of the invasive plant or animal, including the name or species if known</li>
+        <li>how it's affecting any local plants or wildlife</li>
+      </ul>
+      {% elseif data.myIncident == "damage" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>what kind of damage has taken place, for example cutting down of trees</li>
+        <li>any wildlife affected</li>
+        <li>what you think will happen if the damage is not repaired, for example is there a danger of floods</li>
+      </ul>
+      {% elseif data.myIncident == "wastecrime" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>what activity is taking place, for example an illegal waste site, or unlicensed skip hire business</li>
+        <li>names or addresses of the people or business involved</li>
+        <li>any specific times regular illegal activity takes place</li>
+        <li>if it's an illegal waste site, how large is it</li>
+        <li>if it's an illegal waste site, are the people running it aggressive or do they keep guard dogs</li>
+      </ul>
+      {% elseif data.myIncident == "burning" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>the type of material that is being burned</li>
+        <li>names of the people or business burning the waste</li>
+        <li>how big is the fire</li>
+        <li>whether this happens regularly</li>
+        <li>if there is a lot of smoke</li>
+      </ul>
+      {% elseif data.myIncident == "abstraction" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>how the water is being taken, for example are there any pumps or machines</li>
+        <li>where the water is going, or how it is being used</li>
+        <li>who is taking the water, if known</li>
+        <li>how much water is being taken, for example does it look like the water level has gone down</li>
+        <li>are there any dead or struggling fish</li>
+      </ul>
+      {% elseif data.myIncident == "deadfish" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>how many dead fish there are, for example more or less than 10</li>
+        <li>if you can see any fish struggling or in distress</li>
+        <li>the type of fish involved or a description, for example their size and colour</li>
+        <li>what you think may have caused the problem, for example if there is any pollution</li>
+      </ul>
+      {% elseif data.myIncident == "land" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>what has contaminated the land</li>
+        <li>how large an area you think is affected</li>
+        <li>whether there are any drains or watercourses nearby</li>
+        <li>who is reponsible, if known</li>
+      </ul>
+      {% elseif data.myIncident == "reservoir" %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>the name of the reservoir</li>
+          <li>what's happened</li>
+          <li>what's happened</li>
+        </ul>
+      {% endif %}
+
+
+      <form class="form" action="../media" method="post">
+
+        {{ govukTextarea({
+          name: "location-description",
+          id: "location-description",
+          rows: "10"
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}

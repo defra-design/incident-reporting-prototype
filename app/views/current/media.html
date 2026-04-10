@@ -10,31 +10,8 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="other-information" method="post">
+      <form class="form" action="contact-details" method="post">
 
-        {% if data['email'] %}
-
-          {% set contactHtml %}
-          {% endset -%}
-
-        {% else %}
-
-          {% set contactHtml %}
-            <p>You need to give your email address to include photos or video.</p>
-            {{ govukInput({
-              id: "email",
-              name: "email",
-              type: "email",
-              autocomplete: "email",
-              spellcheck: false,
-              classes: "govuk-!-width-two-thirds",
-              label: {
-                text: "Email address"
-              }
-            }) }}
-          {% endset -%}
-
-        {% endif %}
 
         {% if data['incidentType']=='smell' %}
         {{ govukCheckboxes({
@@ -58,10 +35,7 @@
             },
             {
               value: "Video",
-              text: "Yes, you have video",
-              conditional: {
-                html: contactHtml
-              }
+              text: "Yes, you have video"
             },
 
             {
@@ -91,7 +65,7 @@
             }
           },
           hint: {
-            text: "We will let you know how to include these when you complete your report."
+            text: "We will let you know how to include these when you complete your report, you will need an email address."
           },
           items: [
             {

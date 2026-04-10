@@ -100,10 +100,10 @@ module.exports = (router) => {
 
     var otherincident = req.session.data['otherIncident']
     if (!(otherincident)){
-      res.redirect('contact-details')
+      res.redirect('media')
     }
     else if (otherincident.includes("None")){
-      res.redirect('contact-details')
+      res.redirect('media')
     }
     else {
       res.redirect('regulated-sites/secondary-report')

@@ -128,7 +128,7 @@ router.post('/contact-details-answer', function (req, res) {
     res.redirect('fishing-test/angling-trust')
   }
   else {
-    res.redirect('media')
+    res.redirect('other-information')
   }
 })
 

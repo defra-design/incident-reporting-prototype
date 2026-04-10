@@ -106,7 +106,7 @@ router.post('/location-exit', function (req, res) {
 
     if (req.session.data['incidentType']){
       if (req.session.data['flood-danger']){
-        res.redirect('contact-details')
+        res.redirect('media')
       }
       else if (incidenttype == "regulated"){
         var response = req.session.data['regulated-incident-type']
