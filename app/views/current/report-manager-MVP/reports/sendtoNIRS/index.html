@@ -34,23 +34,6 @@
 
         {{ govukSummaryList({
           rows: [
-            {
-              key: {
-                text: "Officer, role or team to verbally pass to"
-              },
-              value: {
-                html: data.verbalPassTeam
-              },
-              actions: {
-                items: [
-                  {
-                    href: "/current/report-manager-MVP/reports/" + report.id,
-                    text: "Change",
-                    visuallyHiddenText: "category"
-                  }
-                ]
-              }
-            }  if data.sendToNIRS == "Verbal pass" and data.verbalPassTeam,
 
             {
               key: {
@@ -72,10 +55,10 @@
 
             {
               key: {
-                text: "Officer, role or team to silently pass to"
+                text: "Email address"
               },
               value: {
-                html: data.silentPassTeam
+                html: data.verbalPassEmail
               },
               actions: {
                 items: [
@@ -86,7 +69,48 @@
                   }
                 ]
               }
-            } if data.sendToNIRS == "Silent pass" and data.silentPassTeam,
+            }  if data.sendToNIRS == "Verbal pass" and data.verbalPassEmail,
+
+            {
+              key: {
+                text: "Passing notes"
+              },
+              value: {
+                html: data.verbalPassNotes
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-MVP/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            }  if data.sendToNIRS == "Verbal pass" and data.verbalPassNotes,
+
+
+
+
+
+
+            {
+              key: {
+                text: "Name"
+              },
+              value: {
+                html: data.silentPassName
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-MVP/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            } if data.sendToNIRS == "Silent pass" and data.silentPassName,
 
             {
               key: {
@@ -104,7 +128,65 @@
                   }
                 ]
               }
-            } if data.sendToNIRS == "Silent pass" and data.silentPassEmail
+            } if data.sendToNIRS == "Silent pass" and data.silentPassEmail,
+
+            {
+              key: {
+                text: "Passing notes"
+              },
+              value: {
+                html: data.silentPassNotes
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-MVP/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            }  if data.sendToNIRS == "Silent pass" and data.silentPassNotes,
+
+            {
+              key: {
+                text: "Discretionary silent pass"
+              },
+              value: {
+                html: "Yes"
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-MVP/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            }  if data.sendToNIRS == "Silent pass" and data.silentPassDSP,
+
+
+
+
+
+            {
+              key: {
+                text: "Email address"
+              },
+              value: {
+                html: data.closeEmail
+              },
+              actions: {
+                items: [
+                  {
+                    href: "/current/report-manager-MVP/reports/" + report.id,
+                    text: "Change",
+                    visuallyHiddenText: "category"
+                  }
+                ]
+              }
+            } if data.sendToNIRS == "Close in NIRS" and data.closeEmail
 
           ]
         }) }}

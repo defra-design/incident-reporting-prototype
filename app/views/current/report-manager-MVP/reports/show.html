@@ -23,54 +23,93 @@
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
         <form method="post">
 
-        {# <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
-          <h1 class="govuk-fieldset__heading">
-            {{ pageName }}
-          </h1>
-        </legend>
-
-        <p class="govuk-body">This will create a report in NIRS and add any instructions for next steps if needed.</p> #}
-
         {% set verbalPassing %}
-          {{ govukInput({
-            id: "verbalPassTeam",
-            name: "verbalPassTeam",
-            label: {
-              text: "Officer, role or team to pass to"
-            },
-            classes: "govuk-input govuk-input--width-20",
-            value: data.verbalPassTeam
-          }) }}
-
           {{ govukInput({
             id: "verbalPassPhone",
             name: "verbalPassPhone",
             label: {
               text: "Phone number"
             },
-            classes: "govuk-input govuk-input--width-20",
+            classes: "govuk-input govuk-input--width-10",
             value: data.verbalPassPhone
+          }) }}
+
+          {{ govukInput({
+              id: "verbalPassEmail",
+              name: "verbalPassEmail",
+              label: {
+                text: "Email address"
+              },
+              classes: "govuk-input govuk-input--width-full",
+              value: data.verbalPassEmail
+            }) }}
+
+          {{ govukTextarea({
+            id: "verbalPassNotes",
+            name: "verbalPassNotes",
+            rows: "2",
+            label: {
+              text: "Passing notes (optional)"
+            },
+            value: data.verbalPassNotes
           }) }}
         {% endset -%}
 
         {% set silentPassing %}
           {{ govukInput({
-            id: "silentPassTeam",
-            name: "silentPassTeam",
+            id: "silentPassName",
+            name: "silentPassName",
             label: {
-              text: "Officer, role or team to pass to"
+              text: "Name"
             },
-            classes: "govuk-input govuk-input--width-20",
-            value: data.silentPassTeam
+            classes: "govuk-input govuk-input--width-10",
+            value: data.silentPassName
           }) }}
+
           {{ govukInput({
             id: "silentPassEmail",
             name: "silentPassEmail",
             label: {
               text: "Email address"
             },
-            classes: "govuk-input govuk-input--width-20",
+            classes: "govuk-input govuk-input--width-full",
             value: data.silentPassEmail
+          }) }}
+
+          {{ govukTextarea({
+            id: "silentPassNotes",
+            name: "silentPassNotes",
+            rows: "2",
+            label: {
+              text: "Passing notes (optional)"
+            },
+            value: data.silentPassNotes
+          }) }}
+
+          {{ govukCheckboxes({
+            name: "silentPassDSP",
+            id: "silentPassDSP",
+            values: data.silentPassDSP,
+            classes: "govuk-checkboxes--small",
+            items: [
+              {
+                value: "silentPassDSP",
+                text: "Discretionary silent pass"
+              }
+            ]
+          }) }}
+
+        {% endset -%}
+
+        {% set close %}
+          {{ govukInput({
+            id: "closeEmail",
+            name: "closeEmail",
+            label: {
+              text: "Email address"
+            },
+            classes: "govuk-input govuk-input--width-full",
+            value: data.closeEmail
           }) }}
         {% endset -%}
 
@@ -105,44 +144,18 @@
             },
             {
               value: "Close in NIRS",
-              text: "Close in NIRS (does not need to be passed)"
+              text: "Close in NIRS (does not need to be passed)",
+              conditional: {
+                html: close
+              }
             }
           ]
         }) }}
-
-        {# {{ govukTextarea({
-          name: "passingNotes",
-          id: "passingNotes",
-          value: data.passingNotes,
-          rows: "3",
-          label: {
-            text: "Passing notes"
-          }
-        }) }} #}
-
-        {# {{ govukInput({
-          id: "passingAction",
-          name: "passingAction",
-          label: {
-            text: "Action required"
-          },
-          hint: {
-          text: "Voice pass, silent pass"
-          },
-          classes: "govuk-input",
-          value: data.passingAction
-        }) }} #}
-
 
         <div class="govuk-button-group">
           {{ govukButton({
             text: "Send to NIRS"
           }) }}
-          {# {{ govukButton({
-            text: "Send to NIRS and close",
-            href: "/current/report-manager-MVP/reports/" + report.id + "/sendtoNIRS/close",
-            classes: "govuk-button--secondary"
-          }) }} #}
           {{ govukButton({
             text: "Reject report",
             href: "/current/report-manager-MVP/reports/" + report.id + "/reject",

@@ -21,10 +21,14 @@ module.exports = router => {
 
     req.flash('success', '<p class="govuk-heading-m govuk-!-margin-bottom-4">Report sent to NIRS</p><p class="govuk-body govuk-!-margin-bottom-0"><a href="/current/agent-view-v3-5/description" class="govuk-link--no-visited-state">Create a new report</a></p>')
 
-    delete req.session.data.verbalPassTeam
-    delete req.session.data.silentPassTeam
     delete req.session.data.verbalPassPhone
+    delete req.session.data.verbalPassEmail
+    delete req.session.data.verbalPassNotes
+    delete req.session.data.silentPassName
     delete req.session.data.silentPassEmail
+    delete req.session.data.silentPassNotes
+    delete req.session.data.silentPassDSP
+    delete req.session.data.closeEmail
     delete req.session.data.sendToNIRS
 
     res.redirect(`/current/report-manager-MVP/reports/${report.id}`)
