@@ -50,7 +50,7 @@
           }
         ]
       } if report.categoryReason and report.reportStatus == "queued" and report.action != "Check category" and report.action != "Add category" and report.action != "Manually add to NIRS"
-    } if report.action != "Check category" and report.action != "Add category",
+    } if report.action != "Check category" and report.action != "Add category" and report.action != "Manually add to NIRS",
 
     {
     key: {
@@ -59,7 +59,7 @@
     value: {
         html: report.categoryReason
     }
-    } if report.categoryReason and report.action != "Check category" and report.action != "Add category" and report.action != "Add location",
+    } if report.categoryReason and report.action != "Check category" and report.action != "Add category" and report.action != "Add location" and report.action != "Manually add to NIRS",
 
     {
     key: {
@@ -69,6 +69,24 @@
         html: report.area
     }
     } if report.area,
+
+    {
+    key: {
+        text: "Passing instruction"
+    },
+    value: {
+        html: report.passingInstruction or "0800 023 4467 - Odour - Cat 3 - No designated area - CAL"
+    }
+    } if report.action == "Manually add to NIRS",
+
+    {
+    key: {
+        text: "Passing note"
+    },
+    value: {
+        html: report.passingNote or "Jameson Road - area asked all to be verbally passed for next 12 hours"
+    }
+    } if report.action == "Manually add to NIRS",
 
     {
     key: {

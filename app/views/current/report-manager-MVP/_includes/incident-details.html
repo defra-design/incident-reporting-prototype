@@ -1,9 +1,12 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
     {% include "../_includes/incident-details/generic.html" %}
-    {% if report.action == "Manually add to NIRS" %}
+    <!-- in case we want passing separate for manually adding
+
+      {% if report.action == "Manually add to NIRS" %}
       {% include "../_includes/incident-details/passing.html" %}
-    {% endif %}
+      {% endif %}
+    -->
     {% if report.reportSource == "mop" and report.incidentType == "Water pollution" %}
     {% include "../_includes/incident-details/mop-waterpoll.html" %}
 
