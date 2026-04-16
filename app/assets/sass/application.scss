@@ -17,6 +17,13 @@
   background-color: #ffe5cc;
 }
 
+.blueCard {
+  background-color: #1d70b8;
+  color: white;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
 .gps-map-image {
   width: 100%;
   @include govuk-media-query($from: tablet) {
