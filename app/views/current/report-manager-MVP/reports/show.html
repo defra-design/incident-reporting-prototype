@@ -38,7 +38,10 @@
               id: "verbalPassEmail",
               name: "verbalPassEmail",
               label: {
-                text: "Email address"
+                text: "Duty officer email"
+              },
+              hint: {
+                html: "This must be a shared inbox - a link to view this report will be sent here."
               },
               classes: "govuk-input govuk-input--width-full",
               value: data.verbalPassEmail
@@ -51,6 +54,9 @@
             label: {
               text: "Passing notes (optional)"
             },
+            hint: {
+              html: "For example, if a copy of this report needs to be sent to a water company."
+            },
             value: data.verbalPassNotes
           }) }}
         {% endset -%}
@@ -60,7 +66,7 @@
             id: "silentPassName",
             name: "silentPassName",
             label: {
-              text: "Name"
+              text: "Team leader name"
             },
             classes: "govuk-input govuk-input--width-full",
             value: data.silentPassName
@@ -70,7 +76,10 @@
             id: "silentPassEmail",
             name: "silentPassEmail",
             label: {
-              text: "Email address"
+              text: "EMDO email"
+            },
+            hint: {
+              html: "This must be a shared inbox - a link to view this report will be sent here if needed."
             },
             classes: "govuk-input govuk-input--width-full",
             value: data.silentPassEmail
@@ -82,6 +91,9 @@
             rows: "2",
             label: {
               text: "Passing notes (optional)"
+            },
+            hint: {
+              html: "For example, if a copy of this report needs to be sent to a water company."
             },
             value: data.silentPassNotes
           }) }}
@@ -106,7 +118,10 @@
             id: "closeEmail",
             name: "closeEmail",
             label: {
-              text: "Email address"
+              text: "EMDO email"
+            },
+            hint: {
+              html: "This must be a shared inbox - a link to view this report will be sent here if needed."
             },
             classes: "govuk-input govuk-input--width-full",
             value: data.closeEmail
