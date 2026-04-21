@@ -23,6 +23,8 @@
         <form class="form" action="blockage/CYA" method="post">
       {% elseif data.incidentType == "regulated" %}
         <form class="form" action="regulated-sites/CYA" method="post">
+      {% elseif data.incidentType == "other" %}
+        <form class="form" action="allincidents/CYA" method="post">
       {% else %}
         <form class="form" action="outcomes/success" method="post">
       {% endif %}

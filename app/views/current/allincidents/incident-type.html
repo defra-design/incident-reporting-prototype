@@ -9,6 +9,19 @@
     <div class="govuk-grid-column-two-thirds">
 
       <form class="form" action="../all-incident-type-answer" method="post">
+
+        {% set otherHtml %}
+        {{ govukInput({
+          id: "other-myIncident-description",
+          name: "other-myIncident-description",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give details about the problem"
+          }
+        }) }}
+        {% endset -%}
+
         {{ govukRadios({
           name: "myIncident",
           ID: "myIncident",
@@ -22,7 +35,7 @@
           items: [
           {
             value: "damage",
-            text: "Deliberate damage to nature"
+            text: "Illegal damage to nature, for example cutting down trees"
           },
           {
             value: "invasive",
@@ -37,8 +50,8 @@
             text: "Air pollution"
           },
           {
-            value: "Oil and chemical spills",
-            text: "Oil and chemical spills"
+            value: "oilandchem",
+            text: "Oil or chemical spill"
           },
           {
             value: "fishkill",
@@ -61,7 +74,10 @@
           },
             {
               value: "other",
-              text: "Something else"
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
             }
           ]
         }) }}
