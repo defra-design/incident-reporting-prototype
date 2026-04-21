@@ -20,6 +20,20 @@ html: data['address-selection']+" Washington Street<br>Worcester<br>"+data['sear
 }) }}
 
 <form class="form" action="../location-exit" method="post">
+  {{ govukCheckboxes({
+    classes: "govuk-checkboxes--small",
+    name: "home",
+    values: data["home-yes"],
+    items: [
+      {
+        value: "home-yes",
+        text: "This is my home address",
+        conditional: {
+        html: emailInput
+      }
+      } if data.incidentType == "other"
+    ]
+  }) }}
 {{ govukButton({
 text: "Use this address"
 }) }}
