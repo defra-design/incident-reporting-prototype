@@ -11,14 +11,14 @@ module.exports = router => {
     let NIRSref = _.get(req.session.data.search, 'NIRSref')
     if(NIRSref) {
       reports = reports.filter(report => {
-        return report.NIRSref.indexOf(NIRSref) > -1
+        return report.NIRSref && report.NIRSref.indexOf(NIRSref) > -1
       })
     }
     // Search for ICS agent (not shown in UI)
     let ICSagent = _.get(req.session.data.search, 'ICSagent')
     if(ICSagent) {
       reports = reports.filter(report => {
-        return report.ICSagent.indexOf(ICSagent) > -1
+        return report.ICSagent && report.ICSagent.indexOf(ICSagent) > -1
       })
     }
 
