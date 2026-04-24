@@ -25,7 +25,7 @@
     <div class="govuk-grid-column-two-thirds">
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
-        
+
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
           <h1 class="govuk-fieldset__heading">
             {{ pageName }}
@@ -37,10 +37,10 @@
 
             {
               key: {
-                text: "Phone number"
+                text: "Passing instruction"
               },
               value: {
-                html: data.verbalPassPhone
+                html: data.verbalPassPhone + "&nbsp; - " + report.areaShort  + "&nbsp; - " + report.categoryReason
               },
               actions: {
                 items: [
@@ -89,14 +89,9 @@
               }
             }  if data.sendToNIRS == "Verbal pass" and data.verbalPassNotes,
 
-
-
-
-
-
             {
               key: {
-                text: "Team leader name"
+                text: "Team leader"
               },
               value: {
                 html: data.silentPassName
@@ -166,10 +161,6 @@
               }
             }  if data.sendToNIRS == "Silent pass" and data.silentPassDSP,
 
-
-
-
-
             {
               key: {
                 text: "EMDO email"
@@ -192,7 +183,7 @@
         }) }}
 
         {% if data.sendToNIRS == "Close in NIRS" %}
-        
+
         <p>This will create the report in NIRS and mark it as closed, rather than send it for passing.</p>
           <form method="post">
             {{ govukButton({
