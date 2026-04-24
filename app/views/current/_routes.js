@@ -1228,6 +1228,10 @@ router.post("/agent-view-v4/details-showall", (req, res) => {
       res.redirect('questions-blockage.html')
       req.session.data.incidentTypeError = false;
     }
+    else if (incidenttype == "Fire service report"){
+      res.redirect('questions-fireservice.html')
+      req.session.data.incidentTypeError = false;
+    }
     else {
       res.redirect('questions-generic.html')
       req.session.data.incidentTypeError = false;
