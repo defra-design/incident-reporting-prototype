@@ -1,6 +1,6 @@
 {% extends "../../layouts/create-main.html" %}
 
-{% set pageName = "Have you seen any dead or distressed fish or animals nearby?" %}
+{% set pageName = "How many appliances are in attendance?" %}
 
 {% block pageTitle %}
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
@@ -62,14 +62,56 @@
 
     {{ govukBackLink({
       text: "Back to previous question",
-      href: "size"
+      href: "appearance"
     }) }}
 
-    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+    {% set somethingelseHtml %}
+    {{ govukInput({
+      id: "create-fireservice-appliances-other",
+      name: "create-fireservice-appliances-other",
+      classes: "govuk-!-width-one-half",
+      value: data["create-fire-service-appliances-other"],
+      label: {
+        text: "Give details of the appliances"
+      },
+      autocomplete: "off"
+    }) }}
+    {% endset -%}
 
-    <form id="create-v3-2-fireservice-animals">
+    <form>
+      {{ govukRadios({
+        name: "create-fireservice-appliances",
+        id: "create-fireservice-appliances",
+        classes: "govuk-radios--small",
+        fieldset: {
+          legend: {
+            text: pageName,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        value: data["create-fireservice-appliances"],
+        items: [
+          {
+            value: "One",
+            text: "One"
+          },
+          {
+            value: "Two",
+            text: "Two"
+          },
+          {
+            value: "More than two",
+            text: "More than two"
+          },
+          {
+            value: "Unknown",
+            text: "Not known"
+          }
+        ]
+      }) }}
+    <form>
       <div class="govuk-button-group">
-      <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="anythingelse">
+      <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="foam">
       Next question
       </button>
 

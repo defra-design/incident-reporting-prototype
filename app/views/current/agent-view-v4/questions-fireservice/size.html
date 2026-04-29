@@ -1,6 +1,6 @@
 {% extends "../../layouts/create-main.html" %}
 
-{% set pageName = "How much pollution have you seen?" %}
+{% set pageName = "How large is the fire?" %}
 
 {% block pageTitle %}
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
@@ -65,7 +65,20 @@
       href: "appearance"
     }) }}
 
-    <form id="create-v3-2-fireservice-watertype">
+    {% set somethingelseHtml %}
+    {{ govukInput({
+      id: "create-fireservice-size-other",
+      name: "create-fireservice-size-other",
+      classes: "govuk-!-width-one-half",
+      value: data["create-fire-service-size-other"],
+      label: {
+        text: "Give details of the size"
+      },
+      autocomplete: "off"
+    }) }}
+    {% endset -%}
+
+    <form>
       {{ govukRadios({
         name: "create-fireservice-size",
         classes: "govuk-radios--small",
@@ -78,33 +91,39 @@
         value: data["create-fireservice-watertype"],
         items: [
           {
-            value: "10",
-            text: "Less than 10 metres"
+            value: "Less than 10 sq m",
+            text: "Less than 10 square metres (sq m)"
           },
           {
-            value: "100",
-            text: "10 to 100 metres"
+            value: "100 sq m",
+            text: "10 to 100 sq m"
           },
           {
-            value: "500",
-            text: "100 to 500 metres"
+            value: "500 sq m",
+            text: "100 to 500 sq m"
           },
           {
-            value: "501",
-            text: "More than 500 metres"
+            value: "More than 500 sq m",
+            text: "More than 500 sq m"
           },
           {
             divider: "or"
           },
           {
-            value: "You do not know",
-            text: "You do not know"
+            value: "Something else",
+            text: "Give the size in a different way",
+            hint: {
+              text: "For example, 'size of a car' or 'a skip'"
+            },
+            conditional: {
+            html: somethingelseHtml
+            }
           }
         ]
       }) }}
-    <form id="create-v3-2-fireservice-size">
+    <form>
       <div class="govuk-button-group">
-      <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="animals">
+      <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="substance">
       Next question
       </button>
 

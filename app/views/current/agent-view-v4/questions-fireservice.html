@@ -78,31 +78,6 @@
 
     <div class="question-list--top"></div>
 
-    {% if data["create-fireservice-watertype"] %}
-
-      <section class="question-list--row">
-        <div>
-          <span class="question">
-            <p class="govuk-label--s">In what kind of water is the pollution?</p>
-          </span>
-          <span class="answer">
-            <p class="govuk-body">
-              {% if (data["create-fireservice-watertype-other"] and data["create-fireservice-watertype"] == "Something else") %}
-                {{ data["create-fireservice-watertype"] }} – {{ data["create-fireservice-watertype-other"] }}</p>
-              {% else %}
-                {{ data["create-fireservice-watertype"] }}
-              {% endif %}
-          </span>
-        </div>
-        <span class="actions">
-            <p class="govuk-body">
-            <a href="questions-fireservice/watertype" class="govuk-link--no-visited-state">
-              Change</a></p>
-        </span>
-      </section>
-
-      {% else %}
-
       <section class="question-list--row">
         <div>
           <span class="question">
@@ -110,16 +85,74 @@
           </span>
           <span class="answer">
             <p class="govuk-body">
-            <a href="questions-fireservice/firetype" class="govuk-link--no-visited-state">
-              Answer</a></p>
+              {% if (data["create-fireservice-firetype-other"] and data["create-fireservice-firetype"] == "Something else") %}
+                {{ data["create-fire-service-firetype"] }} – {{ data["create-fire-service-firetype-other"] }}
+              {% elseif (data["create-fireservice-firetype"]) %}
+                {{ data["create-fireservice-firetype"] }}
+              {% else %}
+                <a href="questions-fireservice/firetype" class="govuk-link--no-visited-state">Answer</a>
+              {% endif %}
+            </p>
           </span>
         </div>
         <span class="actions">
-            <p class="govuk-body"></p>
+            {% if (data["create-fireservice-firetype"]) %}
+            <p class="govuk-body">
+            <a href="questions-fireservice/firetype" class="govuk-link--no-visited-state">
+              Change</a></p>
+            {% endif %}
         </span>
       </section>
 
-    {% endif %}
+
+    <section class="question-list--row">
+      <div>
+        <span class="question">
+          <p class="govuk-label--s">Is the fire in progress?</p>
+        </span>
+        <span class="answer">
+          <p class="govuk-body">
+            {% if (data["create-fireservice-current"]) %}
+              {{ data["create-fireservice-current"] }}
+            {% else %}
+              <a href="questions-fireservice/ongoing" class="govuk-link--no-visited-state">Answer</a>
+            {% endif %}
+        </span>
+      </div>
+      <span class="actions">
+          {% if (data["create-fireservice-current"]) %}
+          <p class="govuk-body">
+          <a href="questions-fireservice/ongoing" class="govuk-link--no-visited-state">Change</a></p>
+          {% endif %}
+      </span>
+    </section>
+
+    <section class="question-list--row">
+      <div>
+        <span class="question">
+          <p class="govuk-label--s">How large is the fire?</p>
+        </span>
+        <span class="answer">
+          <p class="govuk-body">
+            {% if (data["create-fireservice-size"]) %}
+              {% if (data["create-fireservice-size-other"]) %}
+                {{ data["create-fireservice-size-other"] }}
+              {% else %}
+                {{ data["create-fireservice-size"] }}
+              {% endif %}
+            {% else %}
+             <a href="questions-fireservice/size" class="govuk-link--no-visited-state">Answer</a>
+            {% endif %}
+        </span>
+      </div>
+      <span class="actions">
+          {% if (data["create-fireservice-size"]) %}
+          <p class="govuk-body">
+          <a href="questions-fireservice/size" class="govuk-link--no-visited-state">
+            Change</a></p>
+          {% endif %}
+      </span>
+    </section>
 
 
       <section class="question-list--row">
@@ -130,17 +163,17 @@
           <span class="answer">
             <p class="govuk-body">
               {% if (data["create-fireservice-substance-other"]) %}
-                {{ data["create-fireservice-substance"] }} – {{ data["create-fireservice-substance-other"] }}
-              {% elseif (data["create-fireservice-substance-other"]) %}
+                {{ data["create-fireservice-substance"] }} - {{ data["create-fireservice-substance-other"] }}
+              {% elseif (data["create-fireservice-substance"]) %}
                 {{ data["create-fireservice-substance"] }}
               {% else %}
-              <a href="questions-fireservice/substance" class="govuk-link--no-visited-state">Answer</a>
+                <a href="questions-fireservice/substance" class="govuk-link--no-visited-state">Answer</a>
               {% endif %}
               </p>
           </span>
         </div>
         <span class="actions">
-            {% if (data["create-fireservice-substance-other"]) %}
+            {% if (data["create-fireservice-substance"]) %}
             <p class="govuk-body">
             <a href="questions-fireservice/substance" class="govuk-link--no-visited-state">
               Change</a></p>
@@ -148,122 +181,30 @@
         </span>
       </section>
 
-    {% if data["create-fireservice-appearance"] %}
+
 
       <section class="question-list--row">
         <div>
           <span class="question">
-            <p class="govuk-label--s">What does the pollution look like?</p>
+            <p class="govuk-label--s">How many appliances are attending the fire?</p>
           </span>
           <span class="answer">
             <p class="govuk-body">
-               {{ data["create-fireservice-appearance"] }}
+              {% if data["create-fireservice-appliances"] %}
+                {{ data["create-fireservice-appliances"] }}
+               {% else %}
+                <a href="questions-fireservice/appliances" class="govuk-link--no-visited-state">Answer</a>
+              {% endif %}
           </span>
         </div>
         <span class="actions">
+            {% if data["create-fireservice-appliances"] %}
             <p class="govuk-body">
-            <a href="questions-fireservice/appearance" class="govuk-link--no-visited-state">
-              Change</a></p>
+              <a href="questions-fireservice/appliances" class="govuk-link--no-visited-state">Change</a>
+            </p>
+            {% endif %}
         </span>
       </section>
-
-      {% else %}
-
-      <section class="question-list--row">
-        <div>
-          <span class="question">
-            <p class="govuk-label--s">What does the pollution look like?</p>
-          </span>
-          <span class="answer">
-            <p class="govuk-body">
-            <a href="questions-fireservice/appearance" class="govuk-link--no-visited-state">
-              Answer</a></p>
-          </span>
-        </div>
-        <span class="actions">
-            <p class="govuk-body"></p>
-        </span>
-      </section>
-
-    {% endif %}
-
-    {% if data["create-fireservice-size"] %}
-
-      <section class="question-list--row">
-        <div>
-          <span class="question">
-            <p class="govuk-label--s">How large is the fire?</p>
-          </span>
-          <span class="answer">
-            <p class="govuk-body">
-               {{ data["create-fireservice-size"] }}
-          </span>
-        </div>
-        <span class="actions">
-            <p class="govuk-body">
-            <a href="questions-fireservice/size" class="govuk-link--no-visited-state">
-              Change</a></p>
-        </span>
-      </section>
-
-      {% else %}
-
-      <section class="question-list--row">
-        <div>
-          <span class="question">
-            <p class="govuk-label--s">How large is the fire?</p>
-          </span>
-          <span class="answer">
-            <p class="govuk-body">
-            <a href="questions-fireservice/size" class="govuk-link--no-visited-state">
-              Answer</a></p>
-          </span>
-        </div>
-        <span class="actions">
-            <p class="govuk-body"></p>
-        </span>
-      </section>
-
-    {% endif %}
-
-    {% if data["create-fireservice-appliances"] %}
-
-      <section class="question-list--row">
-        <div>
-          <span class="question">
-            <p class="govuk-label--s">How many appliances are in attendance?</p>
-          </span>
-          <span class="answer">
-            <p class="govuk-body">
-               {{ data["create-fireservice-appliances"] }}
-          </span>
-        </div>
-        <span class="actions">
-            <p class="govuk-body">
-            <a href="questions-fireservice/appliances" class="govuk-link--no-visited-state">
-              Change</a></p>
-        </span>
-      </section>
-
-      {% else %}
-
-      <section class="question-list--row">
-        <div>
-          <span class="question">
-            <p class="govuk-label--s">How many appliances are in attendance?</p>
-          </span>
-          <span class="answer">
-            <p class="govuk-body">
-            <a href="questions-fireservice/appliances" class="govuk-link--no-visited-state">
-              Answer</a></p>
-          </span>
-        </div>
-        <span class="actions">
-            <p class="govuk-body"></p>
-        </span>
-      </section>
-
-    {% endif %}
 
       <section class="question-list--row">
         <div>
@@ -275,20 +216,45 @@
               {% if data["create-fireservice-foam"] %}
                {{ data["create-fireservice-foam"] }}
               {% else %}
-              <a href="questions-fireservice/appliances" class="govuk-link--no-visited-state">Answer</a>
+              <a href="questions-fireservice/foam" class="govuk-link--no-visited-state">Answer</a>
               {% endif %}
           </span>
         </div>
-        {% if data["create-fireservice-foam"] %}
         <span class="actions">
-            <p class="govuk-body">
-            <a href="questions-fireservice/foam" class="govuk-link--no-visited-state">
-              Change</a></p>
-        </span>
-        {% endif %}
+            {% if data["create-fireservice-foam"] %}
+              <p class="govuk-body">
+                <a href="questions-fireservice/foam" class="govuk-link--no-visited-state">Change</a>
+              </p>
+            {% endif %}
+            </span>
       </section>
 
-    {% if data["create-fireservice-anythingelse"] %}
+      <section class="question-list--row">
+        <div>
+          <span class="question">
+            <p class="govuk-label--s">Has this been declared a major incident?</p>
+          </span>
+          <span class="answer">
+            <p class="govuk-body">
+              <p class="govuk-body">
+                {% if (data["create-fireservice-major-org"]) %}
+                  {{ data["create-fireservice-major"] }} - {{ data["create-fireservice-major-org"] }}
+                {% elseif (data["create-fireservice-major"]) %}
+                  {{ data["create-fireservice-major"] }}
+                {% else %}
+                  <a href="questions-fireservice/major" class="govuk-link--no-visited-state">Answer</a>
+                {% endif %}
+                </p>
+          </span>
+        </div>
+        <span class="actions">
+            {% if data["create-fireservice-major"] %}
+              <p class="govuk-body">
+                <a href="questions-fireservice/major" class="govuk-link--no-visited-state">Change</a>
+              </p>
+            {% endif %}
+            </span>
+      </section>
 
       <section class="question-list--row">
         <div>
@@ -297,35 +263,21 @@
           </span>
           <span class="answer">
             <p class="govuk-body">
-               {{ data["create-fireservice-anythingelse"] }}
+              {% if data["create-fireservice-anythingelse"] %}
+                {{ data["create-fireservice-anythingelse"] }}
+              {% else %}
+                <a href="questions-fireservice/anythingelse" class="govuk-link--no-visited-state">Answer</a>
+              {% endif %}
           </span>
         </div>
         <span class="actions">
+            {% if data["create-fireservice-anythingelse"] %}
             <p class="govuk-body">
-            <a href="questions-fireservice/anythingelse" class="govuk-link--no-visited-state">
-              Change</a></p>
+              <a href="questions-fireservice/anythingelse" class="govuk-link--no-visited-state">Change</a>
+            </p>
+            {% endif %}
         </span>
       </section>
-
-      {% else %}
-
-      <section class="question-list--row">
-        <div>
-          <span class="question">
-            <p class="govuk-label--s">Is there anything else you'd like to add?</p>
-          </span>
-          <span class="answer">
-            <p class="govuk-body">
-            <a href="questions-fireservice/anythingelse" class="govuk-link--no-visited-state">
-              Answer</a></p>
-          </span>
-        </div>
-        <span class="actions">
-            <p class="govuk-body"></p>
-        </span>
-      </section>
-
-    {% endif %}
 
 
   </div>
