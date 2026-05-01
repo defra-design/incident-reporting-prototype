@@ -9,6 +9,12 @@
   {% set pageName = "When did you notice this?" %}
 {% endif %}
 
+{% if (data['recurring']) %}
+  {% if not(data['recurring']=='no') %}
+      {% set recentText = "most recently " %}
+  {% endif %}
+{% endif %}
+
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
@@ -21,16 +27,16 @@
         {% if (data['incidentType']=='regulated') %}
           {% if (data['regulated-incident-type']=='vermin') %}
             {% if (data['other-vermin']) %}
-              When did you most recently see the {{ data['other-vermin']}}?
+              When did you {{recentText}}see the {{ data['other-vermin']}}?
             {% else %}
-              When did you most recently see the {{ data['vermin-type']}}?
+              When did you {{recentText}}see the {{ data['vermin-type']}}?
             {% endif %}
           {% elseif (data['regulated-incident-type']=='smell') %}
-            When did you most recently notice the {{ data['regulated-incident-type']}}?
+            When did you {{recentText}}notice the {{ data['regulated-incident-type']}}?
           {% elseif (data['regulated-incident-type']=='noise') %}
-            When did you most recently hear the {{ data['regulated-incident-type']}}?
+            When did you {{recentText}}hear the {{ data['regulated-incident-type']}}?
           {% else %}
-            When did you most recently notice the {{ data['regulated-incident-type']}}?
+            When did you {{recentText}}notice the {{ data['regulated-incident-type']}}?
           {% endif %}
         {% else %}
           {{pageName}}

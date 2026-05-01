@@ -59,7 +59,7 @@ module.exports = (router) => {
 
   router.post('/regulated-recurring-answer', function (req, res) {
 
-    var recurrence = req.session.data['recurring']
+    var recurrence = req.session.data['recurringPattern']
 
     if (recurrence == 'no')
     {

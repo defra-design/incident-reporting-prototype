@@ -1,56 +1,62 @@
-{% extends "../layouts/main.html" %}
+{% extends "layouts/main.html" %}
 
 {% if (data['regulated-incident-type']=='dust') %}
-{% set pageName = "Can you describe the dust?" %}
+{% set pageName = "Description of the dust" %}
+{% set entryLabel = "Describe the dust" %}
 {% set hintText = "For example the colour, or if it has a smell" %}
 {% elseif (data['regulated-incident-type']=='litter') %}
-{% set pageName = "Can you describe the litter or debris?" %}
+{% set pageName = "Description of the litter" %}
+{% set entryLabel = "Describe the litter" %}
 {% elseif (data['regulated-incident-type']=='mud') %}
-{% set pageName = "Can you describe the mud?" %}
+{% set pageName = "Description of the mud" %}
+{% set entryLabel = "Describe the mud" %}
 {% set hintText = "For example the colour, or how thick it is" %}
 {% elseif (data['regulated-incident-type']=='noise') %}
-{% set pageName = "Can you describe the noise?" %}
+{% set pageName = "Noise description" %}
+{% set entryLabel = "Describe the noise" %}
 {% else %}
-{% set pageName = "Can you describe the problem?" %}
+{% set pageName = "Description of the problem" %}
 {% endif %}
 
-
-
 {% block pageTitle %}
-  {{pageName }} – {{ serviceName }} – GOV.UK
+  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
-
-
 
 {% block content %}
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+    <p>Enter as detailed a description of the noise as you can.</p>
+    <p>You can include:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>what type of sound it is, for example a buzzing or banging</li>
+      <li>what it sounds like, for example a car engine or someone using a hammer</li>
+      <li>what activity you think is causing the noise, for example breaking-up cars or digging</li>
+      {% if data.incidentType == "fishing-test" %}
+      <li>what side of the river or lake the fishing is taking place on</li>
+      {% endif %}
+    </ul>
+    <form class="form" action="recurring" method="post">
 
-      <form class="form" action="../date-and-time/when" method="post">
-        {{ govukTextarea({
-          id: "problem-description",
-          name: "problem-description",
-          value: data["problem-description"],
-          spellcheck: false,
-          classes: "govuk-!-width-two-third",
-          label: {
-            text: pageName,
-            classes: "govuk-label--l",
-            isPageHeading: true
-          },
-          hint: {
-                text: hintText
-          }
-        }) }}
+      {{ govukTextarea({
+        name: "problem-description",
+        id: "problem-description",
+        rows: "6",
+        label: {
+          text: entryLabel,
+          classes: "govuk-label--m",
+          isPageHeading: false
+        }
+      }) }}
 
       {{ govukButton({
         text: "Continue"
       }) }}
 
-      </form>
-
-    </div>
+    </form>
   </div>
+</div>
+
 
 {% endblock %}

@@ -24,7 +24,7 @@ router.post('/date-and-time-next', function (req, res) {
         let incidentype = req.session.data['incidentType'];
         if (incidentype == "regulated")
           {
-          res.redirect("regulated-sites/recurring")
+          res.redirect("regulated-sites/pattern")
         }
         else if (incidentype == "smell")
           {
@@ -70,7 +70,7 @@ router.post('/time-next', function (req, res) {
         var incidentype = req.session.data['incidentType']
         if (incidentype == "regulated")
           {
-          res.redirect("regulated-sites/recurring")
+          res.redirect("regulated-sites/pattern")
         }
         else if (incidentype == "smell")
           {
