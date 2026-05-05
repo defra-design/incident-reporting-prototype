@@ -1,24 +1,24 @@
 {% extends "../layouts/main.html" %}
 {% if (data['regulated-incident-type']=='noise') %}
-  {% set pageName = "Are there particular days when you hear the noise?" %}
+  {% set pageName = "On which days of the week do you hear the noise?" %}
 {% elseif (data['regulated-incident-type']=='dust') %}
-  {% set pageName = "Are there particular days when you notice the dust?" %}
+  {% set pageName = "On which days of the week do you notice the dust?" %}
 {% elseif (data['regulated-incident-type']=='litter') %}
-  {% set pageName = "Are there particular days when any littering happens?" %}
+  {% set pageName = "On which days of the week do you notice litter?" %}
 {% elseif (data['regulated-incident-type']=='mud') %}
-  {% set pageName = "Are there particular days when the mud is worse?" %}
+  {% set pageName = "On which days of the week do you do you notice the mud?" %}
 {% elseif (data['vermin-type']) %}
   {% if (data['vermin-type']=='gulls') %}
-    {% set pageName = "Are there particular days when the gulls are worse?" %}
+    {% set pageName = "On which days of the week do you notice the gulls?" %}
   {% elseif (data['vermin-type']=='rats') %}
-    {% set pageName = "Are there particular days when the rats are worse?" %}
+    {% set pageName = "On which days of the week do you notice the rats?" %}
   {% elseif (data['vermin-type']=='flies') %}
-    {% set pageName = "Are there particular days when the flies are worse?" %}
+    {% set pageName = "On which days of the week do you notice the flies?" %}
   {% elseif (data['vermin-type']=='other') %}
-    {% set pageName = "Are there particular days when any vermin or pests are worse?" %}
+    {% set pageName = "On which days of the week do you notice the vermin or pests?" %}
   {% endif %}
 {% else %}
-{% set pageName = "Are there particular days when the problem is worse?" %}
+{% set pageName = "On which days of the week do you notice the problem?" %}
 {% endif %}
 
 {% block pageTitle %}
@@ -30,7 +30,7 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
       {% if (data['other-vermin']) %}
-          Are there particular days when the {{ data['other-vermin']}} are worse?
+          On which days of the week do you notice the {{ data['other-vermin']}}?
       {% else %}
         {{pageName}}
       {% endif %}
