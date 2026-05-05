@@ -27,14 +27,30 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <h1 class="govuk-heading-l">{{ pageName }}</h1>
-    <p>Enter as detailed a description of the noise as you can.</p>
-    <p>You can include:</p>
+    <p>Enter as detailed a description of the {{ data['regulated-incident-type'] }} as you can.</p>
+    <p>You might want to include:</p>
     <ul class="govuk-list govuk-list--bullet">
-      <li>what type of sound it is, for example a buzzing or banging</li>
-      <li>what it sounds like, for example a car engine or someone using a hammer</li>
-      <li>what activity you think is causing the noise, for example breaking-up cars or digging</li>
-      {% if data.incidentType == "fishing-test" %}
-      <li>what side of the river or lake the fishing is taking place on</li>
+      {% if (data['regulated-incident-type']=='dust') %}
+        <li>the colour of the dust</li>
+        <li>how thick or coarse the dust is</li>
+        <li>if there is any smell accompanying the dust</li>
+        <li>what activity you think is causing the dust</li>
+      {% elseif (data['regulated-incident-type']=='litter') %}
+        <li>what type of material the litter is made up of, for example household waste or packaging</li>
+        <li>any distinctive or recognisable objects</li>
+        <li>what activity you think is causing the litter, for example vehicle spillages</li>
+      {% elseif (data['regulated-incident-type']=='mud') %}
+        <li>the colour of the mud</li>
+        <li>how deep the mud is</li>
+        <li>if there is any smell from the mud</li>
+        <li>what activity you think is causing the mud, for example large vehicles driving on verges</li>
+      {% elseif (data['regulated-incident-type']=='noise') %}
+        <li>what type of sound it is, for example a buzzing or banging</li>
+        <li>what it sounds similar to, for example a car engine or a hammer</li>
+        <li>what activity you think is causing the noise, for example car breaking, or digging</li>
+      {% else %}
+        <li>how you know the problem is connected to the site you have named</li>
+        <li>what activity you think is causing the problem</li>
       {% endif %}
     </ul>
     <form class="form" action="recurring" method="post">
