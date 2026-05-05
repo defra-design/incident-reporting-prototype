@@ -60,9 +60,9 @@
 
           <div class="govuk-grid-column-full">
           {# Error summary #}
-          {% if 
-            (data.descriptionError > []) and (not data['create-description'] or (not data['create-type']) 
-            or 
+          {% if
+            (data.descriptionError > []) and (not data['create-description'] or (not data['create-type'])
+            or
             (
               (data['create-email-report'] == "email-report") and (not data["create-email-time"])
             )
@@ -118,7 +118,7 @@
             }) }}
 
             {% endif %}
-          
+
             {# INPUTS FOR EMAIL REPORTS #}
             {% set emailInput %}
 
@@ -139,7 +139,7 @@
                   } if ((data['create-email-report'] == "email-report") and (not data["create-email-time"])),
                 autocomplete: "off"
               }) }}
-          
+
               {{ govukDateInput({
                 id: "create-email-before-today-date",
                 fieldset: {
@@ -252,4 +252,3 @@
 </div>
 
 {% endblock %}
-

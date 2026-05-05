@@ -1,0 +1,321 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Incident description" %}
+{% set todayDate = "" | dateToday %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+
+  <div class="govuk-form-group">
+  <form method="post">
+
+    {# Cancel and check buttons #}
+    <div class="button-container">
+      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
+        Cancel report
+      </button>
+
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
+        Check report
+      </button>
+    </div>
+
+    {# Tabs – links are actually buttons in order to save data easiily #}
+    <div class="govuk-tabs" data-module="govuk-tabs">
+      <h2 class="govuk-tabs__title">
+        Contents
+      </h2>
+      <ul class="govuk-tabs__list">
+        <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+          <button type="submit" class="govuk-body tabpretendlink-currentpage" formaction="incidentType">
+            Incident type
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="description">
+            Incident details
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="reporter">
+            Reporter
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="location">
+            Location of incident
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="date">
+            Date of incident
+          </button>
+        </li>
+      </ul>
+
+      {# Content #}
+      <div class="govuk-tabs__panel">
+        <div class="govuk-grid-row">
+
+
+
+          {# LEFT COLUMN #}
+          <div class="govuk-grid-column-two-thirds">
+            {{ govukRadios({
+              name: "create-type",
+              id: "create-type",
+              classes: "govuk-radios--small",
+              fieldset: {
+                legend: {
+                  text: "Incident type",
+                  isPageHeading: true,
+                  classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-4"
+                }
+              },
+              value: data['create-type'],
+              errorMessage: {
+              text: data.incidentTypeError[0].text
+              } if data.incidentTypeError > [],
+              items: [
+              {
+                value: "Water pollution",
+                text: "Water pollution, including sewage"
+              },
+              {
+                value: "Odour",
+                text: "Odour (report of unpleasant smell)"
+              },
+              {
+                value: "Blockage in a watercourse",
+                text: "Blockage in a watercourse"
+              },
+              {
+                value: "Abstraction",
+                text: "Abstraction/low levels"
+              },
+              {
+                value: "Alteration to a water course",
+                text: "Alteration to a water course"
+              },
+              {
+                value: "Beach pollution",
+                text: "Beach pollution"
+              },
+              {
+                value: "Burning of waste",
+                text: "Burning of waste"
+              },
+              {
+                value: "Damage to nature",
+                text: "Damage to nature"
+              },
+              {
+                value: "Dust",
+                text: "Dust"
+              },
+              {
+                value: "Fire service report",
+                text: "Fire service report"
+              },
+              {
+                value: "Fire",
+                text: "Fire - reported by member of the public"
+              },
+              {
+                value: "Fish disease",
+                text: "Fish disease"
+              },
+              {
+                value: "Fish kill",
+                text: "Fish kill"
+              },
+              {
+                value: "Flies",
+                text: "Flies"
+              },
+              {
+                value: "Flooding - external report",
+                text: "Flooding - external report"
+              },
+              {
+                value: "Flooding - internal report",
+                text: "Flooding - internal report"
+              },
+              {
+                value: "Flytipping",
+                text: "Flytipping"
+              },
+              {
+                value: "Healthy concern",
+                text: "Healthy concern"
+              },
+              {
+                value: "Illegal fishing",
+                text: "Illegal fishing"
+              },
+              {
+                value: "Illegal waste site",
+                text: "Illegal waste site"
+              },
+              {
+                value: "Invasive species",
+                text: "Invasive species"
+              },
+              {
+                value: "Land contamination",
+                text: "Land contamination"
+              },
+              {
+                value: "Litter",
+                text: "Litter"
+              },
+              {
+                value: "Mud",
+                text: "Mud"
+              },
+              {
+                value: "Navigation incident",
+                text: "Navigation incident"
+              },
+              {
+                value: "Noise",
+                text: "Noise"
+              },
+              {
+                value: "Oil and chemical spills",
+                text: "Oil and chemical spills"
+              },
+              {
+                value: "Radioactive and nuclear",
+                text: "Radioactive and nuclear"
+              },
+              {
+                value: "Reservoir incident",
+                text: "Reservoir incident"
+              },
+              {
+                value: "Road traffic collision",
+                text: "Road traffic collision"
+              },
+              {
+                value: "Suspected permit breach",
+                text: "Suspected permit breach"
+              },
+              {
+                value: "Vermin",
+                text: "Vermin"
+              },
+              {
+                value: "Waste carrier",
+                text: "Waste carrier"
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "Other",
+                text: "Other"
+              }
+              ]
+            }) }}
+
+            <div class="govuk-!-padding-bottom-0"></div>
+            <p><a href="incidentType" class="govuk-link">Hide all incident types</a></p>
+            <div class="govuk-!-padding-bottom-5"></div>
+
+
+
+            {# INPUTS FOR EMAIL REPORTS #}
+            {% set emailInput %}
+
+              {{ govukInput({
+                classes: "govuk-input--width-5",
+                id: "create-email-time",
+                name: "create-email-time",
+                value: data['create-email-time'],
+                label: {
+                  text: "Time of email",
+                  classes: "govuk-fieldset__legend--s govuk-!-padding-top-3"
+                },
+                hint: {
+                  text: "For example, 09:30 or 18:45"
+                },
+                errorMessage: {
+                  text: "Enter the time the email was received"
+                  } if ((data['create-email-report'] == "email-report") and (not data["create-email-time"])),
+                autocomplete: "off"
+              }) }}
+
+              {{ govukDateInput({
+                id: "create-email-before-today-date",
+                fieldset: {
+                  legend: {
+                    text: "Date of email",
+                    classes: "govuk-fieldset__legend--s govuk-!-padding-top-2"
+                  }
+                },
+                items: [
+                  {
+                    name: "create-email-date-day",
+                    id: "create-email-date-day",
+                    label: "Day",
+                    value: data['create-email-date-day'] or todayDate.day,
+                    classes: "govuk-input--width-2"
+                  },
+                  {
+                    name: "create-email-date-month",
+                    id: "create-email-date-month",
+                    label: "Month",
+                    value: data['create-email-date-month'] or todayDate.month,
+                    classes: "govuk-input--width-2"
+                  },
+                  {
+                    name: "create-email-date-year",
+                    id: "create-email-date-year",
+                    label: "Year",
+                    value: data['create-email-date-year'] or todayDate.year,
+                    classes: "govuk-input--width-4"
+                  }
+                ]
+              }) }}
+            {% endset -%}
+
+              {{ govukCheckboxes({
+                classes: "govuk-checkboxes--small",
+                name: "create-email-report",
+                values: data["create-email-report"],
+                items: [
+                  {
+                    value: "email-report",
+                    text: "Reported by email",
+                    conditional: {
+                    html: emailInput
+                  }
+                  }
+                ]
+              }) }}
+
+          </div>
+
+          {# RIGHT COLUMN #}
+
+            <div class="govuk-!-padding-bottom-5"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+{% endblock %}

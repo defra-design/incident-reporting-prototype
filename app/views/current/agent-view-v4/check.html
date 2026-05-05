@@ -28,43 +28,28 @@
 <div class="govuk-grid-row">
 <div class="govuk-grid-column-full">
 
-<h1 class="govuk-heading-l govuk-!-padding-top-4">{{pageName}}</h1>
+<h1 class="govuk-heading-l govuk-!-padding-top-4">{{pageName}} {{ data["createDescription"] }}</h1>
 
   {% set incidenttypeHtml %}
   <div>
     <span class="govuk-caption-m">Incident type</span>
-    <h1 class="govuk-heading-m govuk-!-margin-bottom-0">{{ data["create-type"] }}</h1>
+    <h1 class="govuk-heading-m govuk-!-margin-bottom-0">{{ data["create-type"] }} {{ data["createDescription"] }}</h1>
   </div>
   {% endset %}
 
   {# -------------------- INCIDENT DETAILS -------------------- #}
-  {{ govukSummaryList({
-    card: {
-    classes: "govuk-!-margin-bottom-3",
-      title: {
-        html: incidenttypeHtml
-      },
-      actions: {
-        items: [
-          {
-            href: "details",
-            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="details" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
-            visuallyHiddenText: "reporter details"
-          }
-        ]
-      }
-    },
-    rows: [
-      {
-        key: {
-          text: "Incident details"
-        },
-        value: {
-          html: '<p class="govuk-body govuk-!-margin-bottom-0">Soil runoff possibly from forestry operation, river looks brown-greyish and has a scum. <br>Several dead fish</p>' | nl2br
-        }
-      }
-    ]
-  }) }}
+
+  {% if data.create-type == "Fire service report" %}
+  {% include "../_includes/createreport-fire-service-details.html" %}
+
+  {% elif data.create-type == "Water pollution" %}
+  {% include "../_includes/createreport-pollution-details.html" %}
+
+  {% else %}
+  {% include "../agent-view-v4/_includes/createreport-generic.html" %}
+  {% endif %}
+
+
 
   {# -------------------- REPORTER -------------------- #}
   {{ govukSummaryList({
@@ -205,7 +190,3 @@
 </div>
 
 {% endblock %}
-
-
-
-

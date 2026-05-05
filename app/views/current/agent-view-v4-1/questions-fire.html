@@ -1,0 +1,342 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Incident details" %}
+{% set todayDate = "" | dateToday %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+
+  <div class="govuk-form-group">
+  <form method="post">
+
+    {# Cancel and check buttons #}
+    <div class="button-container">
+      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
+        Cancel report
+      </button>
+
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
+        Check report
+      </button>
+    </div>
+
+    {# Tabs – links are actually buttons in order to save data easiily #}
+    <div class="govuk-tabs" data-module="govuk-tabs">
+      <ul class="govuk-tabs__list">
+        <li class="govuk-tabs__list-item govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="incidentType">
+            Incident type
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+          <button type="submit" class="govuk-body tabpretendlink-currentpage" formaction="description">
+            Incident details
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="reporter">
+            Reporter
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="location">
+            Location of incident
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="date">
+            Date of incident
+          </button>
+        </li>
+      </ul>
+
+      {# Content #}
+      <div class="govuk-tabs__panel">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-full">
+          {# LEFT COLUMN #}
+          {# QUESTION LIST #}
+              <div class="type-container">
+
+                      <div>
+                        <span class="govuk-caption-m">Incident type</span>
+                        <h1 class="govuk-heading-l">{{ data['create-type']}}</h1>
+                      </div>
+
+                      <div class="">
+                        <br>
+                        <p class="govuk-body"><a href="incidentType" class="govuk-link govuk-link--no-visited-state">Change incident type</a></p>
+                      </div>
+
+                </div>
+
+              <div class="question-list--top"></div>
+
+                <section class="question-list--row">
+                  <div>
+                    <span class="question">
+                      <p class="govuk-label--s">What is on fire?</p>
+                    </span>
+                    <span class="answer">
+                      <p class="govuk-body">
+                        {% if (data["create-fireservice-firetype-other"] and data["create-fireservice-firetype"] == "Something else") %}
+                          {{ data["create-fire-service-firetype"] }} – {{ data["create-fire-service-firetype-other"] }}
+                        {% elseif (data["create-fireservice-firetype"]) %}
+                          {{ data["create-fireservice-firetype"] }}
+                        {% else %}
+                          <a href="questions-fireservice/firetype" class="govuk-link--no-visited-state">Answer</a>
+                        {% endif %}
+                      </p>
+                    </span>
+                  </div>
+                  <span class="actions">
+                      {% if (data["create-fireservice-firetype"]) %}
+                      <p class="govuk-body">
+                      <a href="questions-fireservice/firetype" class="govuk-link--no-visited-state">
+                        Change</a></p>
+                      {% endif %}
+                  </span>
+                </section>
+
+
+              <section class="question-list--row">
+                <div>
+                  <span class="question">
+                    <p class="govuk-label--s">Is the fire in progress?</p>
+                  </span>
+                  <span class="answer">
+                    <p class="govuk-body">
+                      {% if (data["create-fireservice-current"]) %}
+                        {{ data["create-fireservice-current"] }}
+                      {% else %}
+                        <a href="questions-fireservice/ongoing" class="govuk-link--no-visited-state">Answer</a>
+                      {% endif %}
+                  </span>
+                </div>
+                <span class="actions">
+                    {% if (data["create-fireservice-current"]) %}
+                    <p class="govuk-body">
+                    <a href="questions-fireservice/ongoing" class="govuk-link--no-visited-state">Change</a></p>
+                    {% endif %}
+                </span>
+              </section>
+
+              <section class="question-list--row">
+                <div>
+                  <span class="question">
+                    <p class="govuk-label--s">How large is the fire?</p>
+                  </span>
+                  <span class="answer">
+                    <p class="govuk-body">
+                      {% if (data["create-fireservice-size"]) %}
+                        {% if (data["create-fireservice-size-other"]) %}
+                          {{ data["create-fireservice-size-other"] }}
+                        {% else %}
+                          {{ data["create-fireservice-size"] }}
+                        {% endif %}
+                      {% else %}
+                       <a href="questions-fireservice/size" class="govuk-link--no-visited-state">Answer</a>
+                      {% endif %}
+                  </span>
+                </div>
+                <span class="actions">
+                    {% if (data["create-fireservice-size"]) %}
+                    <p class="govuk-body">
+                    <a href="questions-fireservice/size" class="govuk-link--no-visited-state">
+                      Change</a></p>
+                    {% endif %}
+                </span>
+              </section>
+
+
+                <section class="question-list--row">
+                  <div>
+                    <span class="question">
+                      <p class="govuk-label--s">Are there hazardous substances at the site?</p>
+                    </span>
+                    <span class="answer">
+                      <p class="govuk-body">
+                        {% if (data["create-fireservice-substance-other"]) %}
+                          {{ data["create-fireservice-substance"] }} - {{ data["create-fireservice-substance-other"] }}
+                        {% elseif (data["create-fireservice-substance"]) %}
+                          {{ data["create-fireservice-substance"] }}
+                        {% else %}
+                          <a href="questions-fireservice/substance" class="govuk-link--no-visited-state">Answer</a>
+                        {% endif %}
+                        </p>
+                    </span>
+                  </div>
+                  <span class="actions">
+                      {% if (data["create-fireservice-substance"]) %}
+                      <p class="govuk-body">
+                      <a href="questions-fireservice/substance" class="govuk-link--no-visited-state">
+                        Change</a></p>
+                      {% endif %}
+                  </span>
+                </section>
+
+
+
+                <section class="question-list--row">
+                  <div>
+                    <span class="question">
+                      <p class="govuk-label--s">How many appliances are attending the fire?</p>
+                    </span>
+                    <span class="answer">
+                      <p class="govuk-body">
+                        {% if data["create-fireservice-appliances"] %}
+                          {{ data["create-fireservice-appliances"] }}
+                         {% else %}
+                          <a href="questions-fireservice/appliances" class="govuk-link--no-visited-state">Answer</a>
+                        {% endif %}
+                    </span>
+                  </div>
+                  <span class="actions">
+                      {% if data["create-fireservice-appliances"] %}
+                      <p class="govuk-body">
+                        <a href="questions-fireservice/appliances" class="govuk-link--no-visited-state">Change</a>
+                      </p>
+                      {% endif %}
+                  </span>
+                </section>
+
+                <section class="question-list--row">
+                  <div>
+                    <span class="question">
+                      <p class="govuk-label--s">Is retardent foam being used?</p>
+                    </span>
+                    <span class="answer">
+                      <p class="govuk-body">
+                        {% if data["create-fireservice-foam"] %}
+                         {{ data["create-fireservice-foam"] }}
+                        {% else %}
+                        <a href="questions-fireservice/foam" class="govuk-link--no-visited-state">Answer</a>
+                        {% endif %}
+                    </span>
+                  </div>
+                  <span class="actions">
+                      {% if data["create-fireservice-foam"] %}
+                        <p class="govuk-body">
+                          <a href="questions-fireservice/foam" class="govuk-link--no-visited-state">Change</a>
+                        </p>
+                      {% endif %}
+                      </span>
+                </section>
+
+                <section class="question-list--row">
+                  <div>
+                    <span class="question">
+                      <p class="govuk-label--s">Has this been declared a major incident?</p>
+                    </span>
+                    <span class="answer">
+                      <p class="govuk-body">
+                        <p class="govuk-body">
+                          {% if (data["create-fireservice-major-org"]) %}
+                            {{ data["create-fireservice-major"] }} - {{ data["create-fireservice-major-org"] }}
+                          {% elseif (data["create-fireservice-major"]) %}
+                            {{ data["create-fireservice-major"] }}
+                          {% else %}
+                            <a href="questions-fireservice/major" class="govuk-link--no-visited-state">Answer</a>
+                          {% endif %}
+                          </p>
+                    </span>
+                  </div>
+                  <span class="actions">
+                      {% if data["create-fireservice-major"] %}
+                        <p class="govuk-body">
+                          <a href="questions-fireservice/major" class="govuk-link--no-visited-state">Change</a>
+                        </p>
+                      {% endif %}
+                      </span>
+                </section>
+
+                <section class="question-list--row">
+                  <div>
+                    <span class="question">
+                      <p class="govuk-label--s">Is there anything else you'd like to add?</p>
+                    </span>
+                    <span class="answer">
+                      <p class="govuk-body">
+                        {% if data["create-fireservice-anythingelse"] %}
+                          {{ data["create-fireservice-anythingelse"] }}
+                        {% else %}
+                          <a href="questions-fireservice/anythingelse" class="govuk-link--no-visited-state">Answer</a>
+                        {% endif %}
+                    </span>
+                  </div>
+                  <span class="actions">
+                      {% if data["create-fireservice-anythingelse"] %}
+                      <p class="govuk-body">
+                        <a href="questions-fireservice/anythingelse" class="govuk-link--no-visited-state">Change</a>
+                      </p>
+                      {% endif %}
+                  </span>
+                </section>
+
+
+            </div>
+            </div>
+          </div>
+          <!--
+          {# RIGHT COLUMN #}
+          <div class="govuk-grid-column-one-third">
+            <div class="govuk-!-padding-bottom-9"></div>
+
+            {{ govukRadios({
+              classes: "govuk-radios--small",
+              name: "create-type",
+              id: "create-type",
+              fieldset: {
+                legend: {
+                  text: "Incident type",
+                  classes: "govuk-fieldset__legend--m govuk-!-margin-bottom-2"
+                }
+              },
+              value: data['create-type'],
+              errorMessage: {
+              text: "Select an incident type"
+              } if (not data['create-type']) and (data.descriptionError),
+              items: [
+                {
+                  value: "Odour",
+                  text: "Odour (unpleasant smell)"
+                },
+                {
+                  value: "Water pollution",
+                  text: "Water pollution, including sewage"
+                },
+                {
+                  value: "Noise",
+                  text: "Noise"
+                },
+                {
+                  value: "Blockage in a watercourse",
+                  text: "Blockage in a watercourse"
+                },
+                {
+                  value: "Burning of waste",
+                  text: "Burning of waste"
+                }
+              ]
+            }) }}
+
+              <button type="submit" class="govuk-body pretendlink" formaction="description-showall">
+                Show all incident types
+              </button>
+
+            <div class="govuk-!-padding-bottom-5"></div>
+          </div>
+          -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+{% endblock %}
