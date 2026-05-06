@@ -74,10 +74,10 @@ module.exports = (router) => {
 
     var check = req.session.data['health-issues']
     if (!(check)){
-      res.redirect('regulated-sites/incident-type-other')
+      res.redirect('media')
     }
     else if (check.includes("None")){
-      res.redirect('regulated-sites/incident-type-other')
+      res.redirect('media')
     }
     else {
       res.redirect('regulated-sites/medical-help')
