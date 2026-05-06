@@ -1,69 +1,27 @@
 {% extends "../../layouts/create-main.html" %}
 
-{% set pageName = "Has this been declared a major incident?" %}
-
 {% block pageTitle %}
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v3-2/details"
-  }) }}
-{% endblock %}
+{% set pageName = "Has the fire been declared a major incident?" %}
+{% set todayDate = "" | dateToday %}
 
 {% block content %}
 
-{# NAVIGATION #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
+    <div class="govuk-form-group">
+      <form method="post">
+      {# tabs #}
+      {% include "../_includes/tabs.html" %}
 
-    <div class="button-container">
-      {{ govukButton({
-        text: "Cancel report",
-        href: "../cancelreport",
-        classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
-      }) }}
-      {{ govukButton({
-        text: "Check report",
-        href: "../check",
-        classes: "govuk-!-margin-bottom-0"
-      }) }}
-    </div>
-
-    {{ xGovukSecondaryNavigation({
-      visuallyHiddenTitle: "Secondary menu",
-      items: [{
-        text: "Incident details",
-        href: "../questions-fireservice",
-        current: true
-      }, {
-        text: "Reporter",
-        href: "../reporter"
-      }, {
-        text: "Location of incident",
-        href: "../location"
-      }, {
-        text: "Date observed",
-        href: "../date"
-      }]
-    }) }}
-
-  </div>
-</div>
-
-{# QUESTION #}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-
-  <div class="govuk-!-margin-bottom-6"></div>
-
-    {{ govukBackLink({
-      text: "Back to previous question",
-      href: "foam"
-    }) }}
+      {# Content #}
+      <div class="govuk-tabs__panel">
+        <div class="govuk-grid-row">
+          {# LEFT COLUMN #}
+          {# QUESTION #}
+            <div class="govuk-grid-column-full">
 
     {% set somethingelseHtml %}
     {{ govukInput({
@@ -120,9 +78,15 @@
     View all questions
     </button>
     </div>
-  </form>
-
   </div>
+</div>
+
+</div>
+{# End Content #}
+</form>
+
+</div>
+</div>
 </div>
 
 {% endblock %}

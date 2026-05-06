@@ -10,57 +10,15 @@
 {% block content %}
 
 <div class="govuk-grid-row">
-<div class="govuk-grid-column-full">
-
-  <div class="govuk-form-group">
-  <form method="post">
-
-    {# Cancel and check buttons #}
-    <div class="button-container">
-      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
-        Cancel report
-      </button>
-
-      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
-        Check report
-      </button>
-    </div>
-
-    {# Tabs – links are actually buttons in order to save data easiily #}
-    <div class="govuk-tabs" data-module="govuk-tabs">
-      <ul class="govuk-tabs__list">
-        <li class="govuk-tabs__list-item govuk-tabs__list-item">
-          <button type="submit" class="govuk-body tabpretendlink" formaction="incidentType">
-            Incident type
-          </button>
-        </li>
-        <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
-          <button type="submit" class="govuk-body tabpretendlink-currentpage" formaction="description">
-            Incident details
-          </button>
-        </li>
-        <li class="govuk-tabs__list-item">
-          <button type="submit" class="govuk-body tabpretendlink" formaction="reporter">
-            Reporter
-          </button>
-        </li>
-        <li class="govuk-tabs__list-item">
-          <button type="submit" class="govuk-body tabpretendlink" formaction="location">
-            Location of incident
-          </button>
-        </li>
-        <li class="govuk-tabs__list-item">
-          <button type="submit" class="govuk-body tabpretendlink" formaction="date">
-            Date of incident
-          </button>
-        </li>
-      </ul>
+  <div class="govuk-grid-column-full">
+    <div class="govuk-form-group">
+      <form method="post">
+      {# tabs #}
+      {% include "../_includes/tabs.html" %}
 
       {# Content #}
       <div class="govuk-tabs__panel">
         <div class="govuk-grid-row">
-
-
           {# LEFT COLUMN #}
           {# QUESTION #}
             <div class="govuk-grid-column-full">
@@ -76,8 +34,6 @@
                 autocomplete: "off"
               }) }}
               {% endset -%}
-
-              <form id="create-v3-2-fireservice-substance">
                 {{ govukRadios({
                   name: "create-fireservice-firetype",
                   classes: "govuk-radios--small",
@@ -135,13 +91,10 @@
               Next question
               </button>
 
-              <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../questions-fireservice">
+              <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../description">
               View all questions
               </button>
               </div>
-            </form>
-
-          </div>
           <!--
           {# RIGHT COLUMN #}
           <div class="govuk-grid-column-one-third">
@@ -194,11 +147,11 @@
           -->
         </div>
       </div>
-
     </div>
-
   </form>
   </div>
+  {# End Content #}
+
 
 </div>
 </div>
