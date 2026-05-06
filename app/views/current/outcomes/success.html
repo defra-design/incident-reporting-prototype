@@ -9,11 +9,13 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       {% set panelHtml %}
-        {% if data.email %}<p class="govuk-body-l govuk-!-margin-bottom-0" style="color: white;">We have sent confirmation of your report and a reference number to <b>{{data["email"]}}</b></p>{% endif %}
+      <p class="govuk-body-l govuk-!-margin-bottom-0" style="color: white;">We have received your report.
+        {% if data.email %}Check <b>{{data["email"]}}</b> for your confirmation and reference number{% endif %}
+      </p>
       {% endset %}
 
       {{ govukPanel({
-        titleText: "Report sent",
+        titleText: "Thank you",
         classes: "blueCard",
         html: panelHtml
       }) }}
@@ -38,9 +40,11 @@
           {% endif %}
         {% endif %}
       {% endif %}
-
-
-
+      {% if data['regulated-incident-type'] %}
+      <div class="govuk-inset-text">
+      <a href="../regulated-sites/site-finder">Report another problem</a> with the same site.
+      </div>
+      {% endif %}
       <h2 class="govuk-heading-m">
         What happens next
       </h2>
