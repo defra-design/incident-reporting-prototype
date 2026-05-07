@@ -38,7 +38,7 @@
         <span class="answer">
           <p class="govuk-body">
             {% if (data["create-fireservice-current"]) %}
-              {{ data["create-fireservice-current"] }}
+              {{ data["create-fireservice-current"] }}{% if (data["create-fireservice-duration"]) %}: expected duration - {{ data["create-fireservice-duration"] }}{% endif %}
             {% else %}
               <a href="questions-fireservice/ongoing" class="govuk-link--no-visited-state">Answer</a>
             {% endif %}
@@ -126,6 +126,31 @@
             {% if data["create-fireservice-appliances"] %}
             <p class="govuk-body">
               <a href="questions-fireservice/appliances" class="govuk-link--no-visited-state">Change</a>
+            </p>
+            {% endif %}
+        </span>
+      </section>
+
+      <section class="question-list--row">
+        <div>
+          <span class="question">
+            <p class="govuk-label--s">Is water being used?</p>
+          </span>
+          <span class="answer">
+            <p class="govuk-body">
+              {% if (data["create-fireservice-water-amount"]) %}
+                {{ data["create-fireservice-substance"] }} - {{ data["create-fireservice-water-amount"] }}
+              {% elseif (data["create-fireservice-water"]) %}
+                {{ data["create-fireservice-water"] }}
+              {% else %}
+                <a href="questions-fireservice/water" class="govuk-link--no-visited-state">Answer</a>
+              {% endif %}
+          </span>
+        </div>
+        <span class="actions">
+            {% if data["create-fireservice-water"] %}
+            <p class="govuk-body">
+              <a href="questions-fireservice/water" class="govuk-link--no-visited-state">Change</a>
             </p>
             {% endif %}
         </span>

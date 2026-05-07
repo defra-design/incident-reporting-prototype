@@ -23,6 +23,18 @@
             <div class="govuk-grid-column-full">
               {# QUESTION #}
                 <div class="govuk-grid-column-full">
+                  {% set somethingelseHtml %}
+                  {{ govukInput({
+                    id: "create-fireservice-size-other",
+                    name: "create-fireservice-size-other",
+                    classes: "govuk-!-width-one-half",
+                    value: data["create-fireservice-size-other"],
+                    label: {
+                      text: "Give details of the size"
+                    },
+                    autocomplete: "off"
+                  }) }}
+                  {% endset -%}
                   {{ govukRadios({
                     name: "create-fireservice-size",
                     classes: "govuk-radios--small",
@@ -32,7 +44,7 @@
                         classes: "govuk-fieldset__legend--l"
                       }
                     },
-                    value: data["create-fireservice-watertype"],
+                    value: data["create-fireservice-size"],
                     items: [
                       {
                         value: "Less than 10 sq m",
@@ -74,17 +86,14 @@
                 View all questions
                 </button>
                 </div>
-
+              </div>
             </div>
           </div>
         </div>
-
-      </div>
-      {# End Content #}
-    </form>
-
+        {# End Content #}
+      </form>
+    </div>
   </div>
-</div>
 </div>
 
 {% endblock %}
