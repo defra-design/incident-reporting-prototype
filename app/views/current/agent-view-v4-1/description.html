@@ -96,7 +96,9 @@
 
               </div>
             {% if (data['create-type'] == "Fire service report") %}
-              {% include "./questions-fireservice/questions-fire.html" %}
+              {% include "./questions-fireservice/questions.html" %}
+            {% elseif (data['create-type'] == "Water pollution") %}
+                {% include "./questions-waterpoll/questions.html" %}
             {% else %}
               {# Textarea with error #}
               {% if (not data['create-description']) and (data.descriptionError > []) %}

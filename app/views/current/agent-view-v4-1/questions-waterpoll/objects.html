@@ -1,0 +1,98 @@
+{% extends "../../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Can you see any waste or objects in the water?" %}
+{% set todayDate = "" | dateToday %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <div class="govuk-form-group">
+      <form method="post">
+      {# tabs #}
+      {% include "../_includes/tabs.html" %}
+
+      {# Content #}
+      <div class="govuk-tabs__panel">
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-full">
+            {# QUESTION #}
+            {% set smallobjectsHtml %}
+            {{ govukInput({
+              id: "create-waterpoll-objects-other",
+              name: "create-waterpoll-objects-other",
+              spellcheck: false,
+              classes: "govuk-!-width-two-third",
+              label: {
+                text: "Give details of what you can see in the water"
+              }
+            }) }}
+            {% endset -%}
+            {% set largeobjectsHtml %}
+            {{ govukInput({
+              id: "create-waterpoll-large-objects-other",
+              name: "create-waterpoll-large-objects-other",
+              spellcheck: false,
+              classes: "govuk-!-width-two-third",
+              label: {
+                text: "Give details of what you can see in the water"
+              }
+            }) }}
+            {% endset -%}
+
+            {{ govukCheckboxes({
+            name: "create-waterpoll-objects-other",
+            classes: "govuk-checkboxes--small",
+            fieldset: {
+              legend: {
+                text:  pageName,
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [
+            {
+              value: "yes",
+              text: "Yes, you can see waste or litter such as paper",
+              conditional: {
+                  html: smallobjectsHtml
+                  }
+            },
+            {
+              value: "yes",
+              text: "Yes, you can see larger waste or objects, such as cans or containers",
+              conditional: {
+                  html: largeobjectsHtml
+                  }
+            },
+            {
+              divider: "or"
+            },
+              {
+                value: "no",
+                text: "No, nothing you recognise"
+              }
+            ]
+            }) }}
+            <div class="govuk-button-group">
+            <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="deadfish">
+            Next question
+            </button>
+
+            <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../description">
+            View all questions
+            </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {# End Content #}
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,140 +1,98 @@
 {% extends "../../layouts/create-main.html" %}
 
-{% set pageName = "What do you think the pollution is?" %}
-
 {% block pageTitle %}
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v3-2/details"
-  }) }}
-{% endblock %}
+{% set pageName = "What do you think the pollution is?" %}
+{% set todayDate = "" | dateToday %}
 
 {% block content %}
 
-{# NAVIGATION #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
+    <div class="govuk-form-group">
+      <form method="post">
+      {# tabs #}
+      {% include "../_includes/tabs.html" %}
 
-    <div class="button-container">
-      {{ govukButton({
-        text: "Cancel report",
-        href: "../cancelreport",
-        classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
-      }) }}
-      {{ govukButton({
-        text: "Check report",
-        href: "../check",
-        classes: "govuk-!-margin-bottom-0"
-      }) }}
+      {# Content #}
+      <div class="govuk-tabs__panel">
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-full">
+            {# QUESTION #}
+            {% set otherHtml %}
+            {{ govukInput({
+              id: "create-waterpoll-substance-other",
+              name: "create-waterpoll-substance-other",
+              spellcheck: false,
+              classes: "govuk-!-width-two-third",
+              label: {
+                text: "Give details about what you think the pollution is",
+                classes: "govuk-fieldset__label--s"
+              }
+            }) }}
+            {% endset -%}
+
+            {{ govukCheckboxes({
+            name: "create-waterpoll--substance",
+            classes: "govuk-checkboxes--small",
+            fieldset: {
+              legend: {
+                text:  "What do you think the pollution is?",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [
+            {
+              value: "sewage",
+              text: "Sewage"
+            },
+              {
+                value: "chemical",
+                text: "Oil or petrol"
+              },
+              {
+                value: "rural",
+                text: "Agricultural waste, for example slurry"
+              },
+              {
+                value: "refuse",
+                text: "General rubbish or waste"
+              },
+              {
+                value: "other",
+                text: "Something else",
+                conditional: {
+                    html: otherHtml
+                    }
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "Not known",
+                text: "You do not know",
+                behaviour: "exclusive"
+              }
+            ]
+            }) }}
+            <div class="govuk-button-group">
+            <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="size">
+            Next question
+            </button>
+
+            <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../description">
+            View all questions
+            </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {# End Content #}
+      </form>
     </div>
-
-    {{ xGovukSecondaryNavigation({
-      visuallyHiddenTitle: "Secondary menu",
-      items: [{
-        text: "Incident details",
-        href: "../questions-waterpoll",    
-        current: true
-      }, {
-        text: "Reporter",
-        href: "../reporter"
-      }, {
-        text: "Location of incident",
-        href: "../location"
-      }, {
-        text: "Date observed",
-        href: "../date"
-      }]
-    }) }}
-
   </div>
 </div>
-
-{# QUESTION #}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">  
-
-  <div class="govuk-!-margin-bottom-6"></div>
-
-    {{ govukBackLink({
-      text: "Back to previous question",
-      href: "watertype"
-    }) }}
-
-    {% set somethingelseHtml %}
-    {{ govukInput({
-      id: "create-waterpoll-substance-other",
-      name: "create-waterpoll-substance-other",
-      classes: "govuk-!-width-one-half",
-      value: data["create-waterpoll-substance-other"],
-      label: {
-        text: "Give details"
-      },
-      autocomplete: "off"
-    }) }}
-    {% endset -%}
-
-    <form id="create-v3-2-waterpoll-substance">
-      {{ govukRadios({
-        name: "create-waterpoll-substance",
-        classes: "govuk-radios--small",
-        fieldset: {
-          legend: {
-            text: pageName,
-            classes: "govuk-fieldset__legend--l"
-          }
-        },
-        value: data["create-waterpoll-substance"],
-        items: [
-          {
-            value: "Sewage",
-            text: "Sewage"
-          },
-          {
-            value: "Oil or petrol",
-            text: "Oil or petrol"
-          },
-          {
-            value: "Agricultural waste, for example from muck spreading",
-            text: "Agricultural waste, for example from muck spreading"
-          },
-          {
-            value: "Rubbish or refuse",
-            text: "Rubbish or refuse"
-          },
-          {
-            value: "Something else",
-            text: "Something else",
-            conditional: {
-            html: somethingelseHtml
-            }
-          },
-          {
-            divider: "or"
-          },
-          {
-            value: "You do not know",
-            text: "You do not know"
-          }
-        ]
-      }) }}
-
-    <div class="govuk-button-group">
-    <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="appearance">
-    Next question
-    </button>
-
-    <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../questions-waterpoll">
-    View all questions
-    </button>
-    </div>
-  </form>
-
-  </div>
-</div>
-
 {% endblock %}

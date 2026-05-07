@@ -1,87 +1,94 @@
 {% extends "../../layouts/create-main.html" %}
 
-{% set pageName = "What does the pollution look like?" %}
-
 {% block pageTitle %}
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v3-2/details"
-  }) }}
-{% endblock %}
+{% set pageName = "What does the pollution look like?" %}
+{% set todayDate = "" | dateToday %}
 
 {% block content %}
 
-{# NAVIGATION #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
+    <div class="govuk-form-group">
+      <form method="post">
+      {# tabs #}
+      {% include "../_includes/tabs.html" %}
 
-    <div class="button-container">
-      {{ govukButton({
-        text: "Cancel report",
-        href: "../cancelreport",
-        classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
-      }) }}
-      {{ govukButton({
-        text: "Check report",
-        href: "../check",
-        classes: "govuk-!-margin-bottom-0"
-      }) }}
-    </div>
+      {# Content #}
+      <div class="govuk-tabs__panel">
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-full">
+            {# QUESTION #}
+            {% set otherHtml %}
+            {{ govukInput({
+              id: "create-waterpoll-appearance-other",
+              name: "create-waterpoll-appearance-other",
+              spellcheck: false,
+              classes: "govuk-!-width-two-third",
+              label: {
+                text: "Give details about what the pollution looks like",
+                classes: "govuk-fieldset__label--s"
+              }
+            }) }}
+            {% endset -%}
 
-    {{ xGovukSecondaryNavigation({
-      visuallyHiddenTitle: "Secondary menu",
-      items: [{
-        text: "Incident details",
-        href: "../questions-waterpoll",
-        current: true
-      }, {
-        text: "Reporter",
-        href: "../reporter"
-      }, {
-        text: "Location of incident",
-        href: "../location"
-      }, {
-        text: "Date observed",
-        href: "../date"
-      }]
-    }) }}
+            {{ govukCheckboxes({
+            name: "create-waterpoll-appearance",
+            classes: "govuk-checkboxes--small",
+            fieldset: {
+              legend: {
+                text:  pageName,
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [
+            {
+              value: "Cloudy",
+              text: "Cloudy or grey water"
+            },
+              {
+                value: "Rainbow film",
+                text: "A 'rainbow' film on top of the water"
+              },
+              {
+                value: "A foam or scum",
+                text: "A foam or scum"
+              },
+              {
+                value: "Sludge",
+                text: "Sludge"
+              },
+              {
+                value: "Bubbles",
+                text: "Bubbles"
+              },
+              {
+                value: "other",
+                text: "Something else",
+                conditional: {
+                    html: otherHtml
+                    }
+              }
+            ]
+            }) }}
+            <div class="govuk-button-group">
+            <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="substance">
+            Next question
+            </button>
 
-  </div>
-</div>
-
-{# QUESTION #}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-
-  <div class="govuk-!-margin-bottom-6"></div>
-
-    {{ govukBackLink({
-      text: "Back to previous question",
-      href: "substance"
-    }) }}
-
-    <h1 class="govuk-heading-l">{{ pageName }}</h1>
-
-    <h2 class="govuk-heading-m">Do you want to send us any photos or videos of the pollution?</h2>
-
-    <form id="create-v3-2-waterpoll-appearance">
-      <div class="govuk-button-group">
-      <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="size">
-      Next question
-      </button>
-
-      <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../questions-waterpoll">
-      View all questions
-      </button>
+            <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../description">
+            View all questions
+            </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </form>
-
+      {# End Content #}
+      </form>
+    </div>
   </div>
 </div>
-
 {% endblock %}
