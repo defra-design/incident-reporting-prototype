@@ -1,7 +1,7 @@
 {% extends "../../layouts/main.html" %}
 {% if data.myIncident == "damage" %}
   {% set pageName = "Do you know who caused the damage?" %}
-{% if data.myIncident == "spills" %}
+{% elif data.myIncident == "spills" %}
   {% set pageName = "Do you know who is responsible for the spill?" %}
 {% elif data.myIncident == "abstraction" %}
     {% set pageName = "Do you know who is taking the water?" %}
