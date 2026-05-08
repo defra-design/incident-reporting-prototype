@@ -1,0 +1,325 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Reporter" %}
+
+{% block stylesheets %}
+  {{ super() }}
+  <link rel="stylesheet" href="/public/css/accessible-autocomplete.min.css" />
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+
+  <div class="govuk-form-group">
+  <form method="post">
+
+    {# Cancel and check buttons #}
+    <div class="button-container">
+      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-right-5" data-module="govuk-button" formaction="cancelreport">
+        Cancel report
+      </button>
+
+      <button type="submit" class="govuk-button" data-module="govuk-button" formaction="checkreport">
+        Check report
+      </button>
+    </div>
+
+    {# Tabs – links are actually buttons in order to save data easiily #}
+    <div class="govuk-tabs" data-module="govuk-tabs">
+      <h2 class="govuk-tabs__title">
+        Contents
+      </h2>
+      <ul class="govuk-tabs__list">
+        <li class="govuk-tabs__list-item govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="incidentType">
+            Incident type
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="description">
+            Incident details
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+          <button type="submit" class="govuk-body tabpretendlink-currentpage" formaction="reporter">
+            Reporter
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="location">
+            Location of incident
+          </button>
+        </li>
+        <li class="govuk-tabs__list-item">
+          <button type="submit" class="govuk-body tabpretendlink" formaction="date">
+            Date of incident
+          </button>
+        </li>
+      </ul>
+
+      {# Content #}
+      <div class="govuk-tabs__panel">
+
+        <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          {% if (data.reporterError > []) %}
+
+          {{ govukErrorSummary({
+            titleText: "There is a problem",
+            errorList: data.reporterError,
+            classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-5"
+          }) }}
+          {% endif %}
+
+          <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ pageName }}</h1>
+
+          <div class="govuk-inset-text agent-note">
+          If the reporter wants a reference number they must give an email address. The reference will be emailed to them after the report is sent to NIRS.
+          </div>
+        </div>
+        </div>
+
+        <div class="govuk-grid-row">
+        {# LEFT COLUMN #}
+        <div class="govuk-grid-column-one-half">
+
+          {% call govukFieldset({
+            legend: {
+              text: "Reporter details",
+              classes: "govuk-fieldset__legend--m govuk-!-padding-top-3",
+              isPageHeading: false
+            }
+          }) %}
+
+          <p class="govuk-body">If the reporter wants to remain anonymous, leave blank.</p>
+
+          {{ govukInput({
+            id: "create-reporter-first-name",
+            name: "create-reporter-first-name",
+            label: {
+              text: "First name"
+            },
+            classes: "govuk-input--width-10",
+            value: data['create-reporter-first-name'],
+            autocomplete: "off"
+          }) }}
+
+          {{ govukInput({
+            id: "create-reporter-last-name",
+            name: "create-reporter-last-name",
+            label: {
+              text: "Last name"
+            },
+            classes: "govuk-input--width-20",
+            value: data['create-reporter-last-name'],
+            autocomplete: "off"
+          }) }}
+
+          {{ govukInput({
+            id: "create-reporter-email",
+            name: "create-reporter-email",
+            label: {
+              text: "Email"
+            },
+            errorMessage: {
+              text: "Enter an email address"
+              } if (data['create-reporter-photos'] == "Yes") and (not data['create-reporter-email']) and (data.reporterError > []),
+            classes: "govuk-input--width-20",
+            value: data['create-reporter-email'],
+            autocomplete: "off"
+          }) }}
+
+          {{ govukInput({
+            id: "create-reporter-phone",
+            name: "create-reporter-phone",
+            label: {
+              text: "Phone number"
+            },
+            classes: "govuk-input--width-10",
+            value: data['create-reporter-phone'],
+            autocomplete: "off"
+          }) }}
+
+          {{ govukInput({
+            id: "create-reporter-reference",
+            name: "create-reporter-reference",
+            label: {
+              text: "Reporter's reference (optional)"
+            },
+            hint: {
+              text: "For example, an internal reference number if a water company report."
+            },
+            classes: "govuk-input--width-20",
+            value: data['create-reporter-reference'],
+            autocomplete: "off"
+          }) }}
+
+          {% endcall %}
+
+          <div class="govuk-!-padding-bottom-8"></div>
+
+          {{ govukCheckboxes({
+            name: "create-reporter-photos",
+            classes: "govuk-checkboxes--small",
+            fieldset: {
+              legend: {
+                text: "Photos or videos available",
+                classes: "govuk-fieldset__legend--m"
+              }
+            },
+            hint: {
+              text: "Reporter must give their email if they want to send photos or video."
+            },
+            values: data["create-reporter-photos"],
+            items: [
+              {
+                value: "Photos",
+                text: "Photos"
+              },
+              {
+                value: "Video",
+                text: "Video"
+              }
+            ]
+          }) }}
+
+        </div>
+        {# /LEFT COLUMN #}
+
+        {# RIGHT COLUMN #}
+        <div class="govuk-grid-column-one-half">
+
+        {% call govukFieldset({
+          legend: {
+            text: "Type of reporter",
+            classes: "govuk-fieldset__legend--m govuk-!-padding-top-3",
+            isPageHeading: false
+          }
+        }) %}
+
+          {% set otherorg %}
+          {{ govukInput({
+            name: "create-reporter-org-name",
+            id: "create-reporter-org-name",
+            value: data['create-reporter-org-name'],
+            label: {
+              text: "Organisation name"
+            },
+            errorMessage: {
+              text: "Enter an organisation name"
+              } if (data['create-reporter-type'] == "publicorg") and (not data['create-reporter-org-name']) and (data.reporterError > []),
+            classes: "govuk-input--width-20",
+            value: data['create-reporter-org-name'],
+            autocomplete: "off"
+          }) }}
+
+          {{ govukInput({
+            id: "create-reporter-role",
+            name: "create-reporter-role",
+            label: {
+              text: "Reporter role or job title (optional)"
+            },
+            classes: "govuk-input--width-10",
+            value: data['create-reporter-role'],
+            autocomplete: "off"
+          }) }}
+          {% endset -%}
+
+          {% set watercomp %}
+          {{ xGovukAutocomplete({
+          id: "create-reporter-watercompanyname",
+          name: "create-reporter-watercompanyname",
+          allowEmpty: false,
+          minLength: 2,
+          value: data['create-reporter-watercompanyname'],
+          hint: {
+            text: "Start typing a water company name",
+            classes: "govuk-!-padding-bottom-0"
+          },
+          items: [
+            { text: "Affinity Water Limited" },
+            { text: "Albion Water Ltd" },
+            { text: "Anglian Water Services Limited" },
+            { text: "Bristol Water plc" },
+            { text: "Cambridge Water Company plc" },
+            { text: "Dee Valley Water" },
+            { text: "Dwr Cymru (Welsh Water)" },
+            { text: "Essex & Suffolk Water plc" },
+            { text: "Hartlepool Water plc" },
+            { text: "Northumbrian Water plc" },
+            { text: "Portsmouth Water plc" },
+            { text: "Sembcorp Bournemouth Water" },
+            { text: "Severn Trent Water Ltd" },
+            { text: "South East Water Ltd" },
+            { text: "South Staffordshire Water plc" },
+            { text: "South West Water Ltd" },
+            { text: "Southern Water Services Ltd" },
+            { text: "Sutton and East Surrey Water plc" },
+            { text: "Thames Water Utilities Ltd" },
+            { text: "United Utilities Water Ltd" },
+            { text: "Veolia Water Central Ltd" },
+            { text: "Veolia Water South East" },
+            { text: "Wessex Water Service Ltd" },
+            { text: "Yorkshire Water Services Ltd" }
+          ]
+          }) }}
+          {% endset -%}
+
+          {{ govukRadios({
+              classes: "govuk-radios--small",
+              name: "create-reporter-type",
+              value: data["create-reporter-type"],
+              items: [
+                {
+                  value: "citizen",
+                  text: "Member of public"
+                },
+                {
+                  value: "watercomp",
+                  text: "Water company",
+                  conditional: {
+                    html: watercomp
+                  }
+                },
+                {
+                  value: "otherorg",
+                  text: "Other company or organisation",
+                  hint: {
+                    text: "For example the Environment Agency (internal reports), fire service or a local authority.",
+                    classes: "govuk-!-padding-bottom-2"
+                  },
+                  conditional: {
+                    html: otherorg
+                  }
+                }
+              ]
+          }) }}
+        {% endcall %}
+
+        </div>
+        {# /RIGHT COLUMN #}
+        </div>
+
+      </div>
+
+    </div>
+
+  </form>
+  </div>
+
+</div>
+</div>
+
+
+{% endblock %}
+
+{% block pageScripts %}
+
+{% endblock %}
