@@ -19,11 +19,11 @@
       <h1 class="govuk-heading-l">Your report</h1>
 
       <p>Enter as detailed a description of the problem as you can.</p>
-      <p>Include, if you know:</p>
+      <p>Include, if you can:</p>
 
       {% if data.myIncident == "invasive" %}
       <ul class="govuk-list govuk-list--bullet">
-        <li>a description of the invasive plant or animal, including the name or species</li>
+        <li>a description of the invasive plant or animal, including the name or species if known</li>
         <li>whether any local plants or wildlife has been affected</li>
       </ul>
       {% elseif data.myIncident == "damage" %}
