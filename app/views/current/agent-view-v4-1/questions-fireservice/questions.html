@@ -37,15 +37,15 @@
         </span>
         <span class="answer">
           <p class="govuk-body">
-            {% if (data["create-fireservice-current"]) %}
-              {{ data["create-fireservice-current"] }}{% if (data["create-fireservice-duration"]) %}: expected duration - {{ data["create-fireservice-duration"] }}{% endif %}
+            {% if (data["create-fireservice-ongoing"]) %}
+              {{ data["create-fireservice-ongoing"] }}{% if (data["create-fireservice-duration"]) %}: expected duration - {{ data["create-fireservice-duration"] }}{% endif %}
             {% else %}
               <a href="questions-fireservice/ongoing" class="govuk-link--no-visited-state">Answer</a>
             {% endif %}
         </span>
       </div>
       <span class="actions">
-          {% if (data["create-fireservice-current"]) %}
+          {% if (data["create-fireservice-ongoing"]) %}
           <p class="govuk-body">
           <a href="questions-fireservice/ongoing" class="govuk-link--no-visited-state">Change</a></p>
           {% endif %}
@@ -204,6 +204,29 @@
               </p>
             {% endif %}
             </span>
+      </section>
+
+      <section class="question-list--row">
+        <div>
+          <span class="question">
+            <p class="govuk-label--s">Do you need Enviroment Agency to attend?</p>
+          </span>
+          <span class="answer">
+            <p class="govuk-body">
+              {% if data["create-fireservice-attendance"] %}
+                {{ data["create-fireservice-attendance"] }}
+              {% else %}
+                <a href="questions-fireservice/attendance" class="govuk-link--no-visited-state">Answer</a>
+              {% endif %}
+          </span>
+        </div>
+        <span class="actions">
+            {% if data["create-fireservice-attendance"] %}
+            <p class="govuk-body">
+              <a href="questions-fireservice/attendance" class="govuk-link--no-visited-state">Change</a>
+            </p>
+            {% endif %}
+        </span>
       </section>
 
       <section class="question-list--row">

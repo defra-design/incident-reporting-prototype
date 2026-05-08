@@ -70,7 +70,51 @@
         value: {
           html: data["create-description"] | nl2br
         }
-      },
+      } if not(data["create-type"] == "Fire service report"),
+      {
+        key: {
+          text: "Fire type"
+        },
+        value: {
+          html: (data["create-fireservice-firetype"]) + " " + (data["create-fireservice-firetype-other"])
+        }
+      } if (data["create-type"] == "Fire service report"),
+
+      {
+        key: {
+          text: "Hazardous substances"
+        },
+        value: {
+          html: (data["create-fireservice-substance"]) + " " + (data["create-fireservice-substance-other"])
+        }
+      } if (data["create-fireservice-substance"]),
+
+      {
+        key: {
+          text: "Ongoing"
+        },
+        value: {
+          html: (data["create-fireservice-ongoing"])  + " - expected duration: " + (data["create-fireservice-duration"])
+        }
+      } if (data["create-fireservice-ongoing"]) and (data["create-fireservice-duration"]),
+
+      {
+        key: {
+          text: "Fire in progress"
+        },
+        value: {
+          html: (data["create-fireservice-ongoing"])
+        }
+      } if not(data["create-fireservice-duration"]),
+
+      {
+        key: {
+          text: "Attendance requested"
+        },
+        value: {
+          html: (data["create-fireservice-attendance"])
+        }
+      } if (data["create-fireservice-attendance"]),
 
       {
         key: {
