@@ -1,9 +1,11 @@
 {% extends "../../layouts/main.html" %}
 {% if data.myIncident == "damage" %}
   {% set pageName = "Do you know who caused the damage?" %}
-{% elif data.blockcause == "abstraction" %}
+{% if data.myIncident == "spills" %}
+  {% set pageName = "Do you know who is responsible for the spill?" %}
+{% elif data.myIncident == "abstraction" %}
     {% set pageName = "Do you know who is taking the water?" %}
-{% elif data.blockcause == "invasive" %}
+{% elif data.myIncident == "invasive" %}
     {% set pageName = "Do you know who is responsible for the plants, for example the landowner?" %}
 {% else %}
   {% set pageName = "Do you know who is responsible for the problem?" %}
