@@ -1,0 +1,43 @@
+{% extends "../../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "What does the fire look like?" %}
+{% set todayDate = "" | dateToday %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <div class="govuk-form-group">
+      <form method="post">
+      {# tabs #}
+      {% include "../_includes/tabs.html" %}
+
+      {# Content #}
+      <div class="govuk-tabs__panel">
+        <div class="govuk-grid-row">
+          {# LEFT COLUMN #}
+          {# QUESTION #}
+            <div class="govuk-grid-column-full">
+              <h1 class="govuk-heading-l">{{ pageName }}</h1>
+              <div class="govuk-button-group">
+              <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="size">
+              Next question
+              </button>
+
+              <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../questions-fireservice">
+              View all questions
+              </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {# End Content #}
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

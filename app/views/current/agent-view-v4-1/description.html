@@ -97,6 +97,8 @@
               </div>
             {% if (data['create-type'] == "Fire service report") %}
               {% include "./questions-fireservice/questions.html" %}
+            {% elseif (data['create-type'] == "Fire (citizen report)") %}
+              {% include "./questions-fire-citizen/questions.html" %}
             {% elseif (data['create-type'] == "Water pollution") %}
                 {% include "./questions-waterpoll/questions.html" %}
             {% else %}

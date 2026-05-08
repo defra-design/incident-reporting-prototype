@@ -1,0 +1,90 @@
+{% extends "../../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Has the fire been declared a major incident?" %}
+{% set todayDate = "" | dateToday %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <div class="govuk-form-group">
+      <form method="post">
+      {# tabs #}
+      {% include "../_includes/tabs.html" %}
+
+      {# Content #}
+      <div class="govuk-tabs__panel">
+        <div class="govuk-grid-row">
+          {# LEFT COLUMN #}
+          {# QUESTION #}
+            <div class="govuk-grid-column-full">
+
+    {% set somethingelseHtml %}
+    {{ govukInput({
+      id: "create-fireservice-major-org",
+      name: "create-fireservice-major-org",
+      classes: "govuk-!-width-one-half",
+      value: data["create-fireservice-major-org"],
+      label: {
+        text: "Which organisation has declared it a major incident?"
+      },
+      autocomplete: "off"
+    }) }}
+    {% endset -%}
+      {{ govukRadios({
+        name: "create-fireservice-major",
+        classes: "govuk-radios--small",
+        fieldset: {
+          legend: {
+            text: pageName,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        value: data["create-fireservice-major"],
+        items: [
+          {
+            value: "No",
+            text: "No"
+          },
+          {
+            value: "Yes",
+            text: "Yes",
+            conditional: {
+            html: somethingelseHtml
+            }
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "Unknown",
+            text: "You do not know"
+          }
+        ]
+      }) }}
+
+    <div class="govuk-button-group">
+    <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="attendance">
+    Next question
+    </button>
+
+    <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../description">
+    View all questions
+    </button>
+    </div>
+  </div>
+</div>
+
+</div>
+{# End Content #}
+</form>
+
+</div>
+</div>
+</div>
+
+{% endblock %}
