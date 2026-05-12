@@ -1,0 +1,78 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Give feedback on the Report an environmental problem: Create a Report service
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        Give feedback on the Report an environmental problem: Create a Report service
+      </h1>
+      <h2 class="govuk-heading-m">
+        Satisfaction survey
+      </h2>
+      <form class="form" action="feedback-thankyou" method="post">
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+        {{ govukRadios({
+          name: "satisfaction-rating",
+          fieldset: {
+            legend: {
+              text: "Overall, how do you feel about the service?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          items: [
+            {
+              value: "vsatisfied",
+              text: "Very satisfied"
+            },
+            {
+              value: "satisfied",
+              text: "Satisfied"
+            },
+            {
+              value: "neither",
+              text: "Neither satisfied or dissatisfied"
+            },
+            {
+              value: "dissatisfied",
+              text: "Dissatisfied"
+            },
+            {
+              value: "vdissatisfied",
+              text: "Very dissatisfied"
+            }
+          ]
+        }) }}
+
+        {{ govukTextarea({
+          name: "otherInfo",
+          id: "otherInfo",
+          rows: "10",
+          label: {
+            text: "How could we improve this service?",
+            classes: "govuk-label--s",
+            isPageHeading: true
+          },
+          hint: {
+            text: "Do not include any personal or financial information, for example your National Insurance or credit card numbers."
+          }
+
+        }) }}
+
+        {{ govukButton({
+          text: "Send feedback"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

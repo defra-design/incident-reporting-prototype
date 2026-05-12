@@ -16,9 +16,18 @@
         <p class="govuk-body">Peter Parker</p>
       </div>
     </div>
-  </div>
+  </div>  
 </header>
+{% endblock %}
 
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: 'This is a new service – <a class="govuk-link" href="/notices/feedback-report-manager">give feedback</a> to help us improve it.',
+    classes: "govuk-!-margin-bottom-6"
+  }) }}
 {% endblock %}
 
 {% block scripts %}

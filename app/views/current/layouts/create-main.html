@@ -17,6 +17,16 @@
 
 {% endblock %}
 
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: 'This is a new service – <a class="govuk-link govuk-link--no-visited-state" href="/notices/feedback-create-a-report">give feedback</a> to help us improve it.',
+    classes: "govuk-!-margin-bottom-6"
+  }) }}
+{% endblock %}
+
 {% block footer %}
  {{ govukFooter({
    meta: {
