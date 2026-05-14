@@ -1,0 +1,51 @@
+{% extends "../layouts/main.html" %}
+    {% set pageName = "What activity is taking place?" %}
+    {% block pageTitle %}
+      {{pageName }} – {{ serviceName }} – GOV.UK
+    {% endblock %}
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../location/location-option" method="post">
+        {{ govukCheckboxes({
+          name: "mywasteIncident",
+          ID: "mywasteIncident",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "Dumping of waste",
+            text: "Large-scale dumping of waste"
+          },
+          {
+            value: "An illegal waste business",
+            text: "Someone running an illegal waste business, for example unlicensed skip hire"
+          },
+          {
+            value: "Burning of waste",
+            text: "Burning of waste"
+          },
+            {
+              value: "other",
+              text: "Something else"
+            }
+          ]
+        }) }}
+
+                {{ govukButton({
+                  text: "Continue"
+                }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

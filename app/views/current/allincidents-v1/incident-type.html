@@ -1,0 +1,95 @@
+{% extends "../layouts/main.html" %}
+    {% set pageName = "What environmental problem do you want to report?" %}
+    {% block pageTitle %}
+      {{pageName }} – {{ serviceName }} – GOV.UK
+    {% endblock %}
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../all-incident-type-answer" method="post">
+
+        {% set otherHtml %}
+        {{ govukInput({
+          id: "other-myIncident-description",
+          name: "other-myIncident-description",
+          spellcheck: false,
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give details about the problem"
+          }
+        }) }}
+        {% endset -%}
+
+        {{ govukRadios({
+          name: "myIncident",
+          ID: "myIncident",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "air",
+            text: "Air pollution"
+          },
+          {
+            value: "damage",
+            text: "Deliberate damage to nature, for example cutting down trees"
+          },
+          {
+            value: "wastecrime",
+            text: "Illegal disposal or dumping of waste, and burning of waste"
+          },
+          {
+            value: "invasive",
+            text: "Invasive plants or animals"
+          },
+
+          {
+            value: "spills",
+            text: "Oil or chemical spills"
+          },
+          {
+            value: "waterdamage",
+            text: "Damage or alterations to a river or other watercourse"
+          },
+          {
+            value: "fishkill",
+            text: "Dead or ill fish"
+          },
+          {
+            value: "abstraction",
+            text: "Someone taking water from a river, lake or other watercourse"
+          },
+          {
+            value: "fishing",
+            text: "Illegal fishing"
+          },
+          {
+            divider: "or"
+          },
+            {
+              value: "other",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            }
+          ]
+        }) }}
+
+                {{ govukButton({
+                  text: "Continue"
+                }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

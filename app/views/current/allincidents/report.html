@@ -18,8 +18,13 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">Your report</h1>
 
+      {% if data.myIncident == "flooding" %}
+      <p>Give as much detail about the flooding as you can.</p>
+      <p>If possible, include:</p>
+      {% else %}
       <p>Enter as detailed a description of the problem as you can.</p>
       <p>Include, if you can:</p>
+      {% endif %}
 
       {% if data.myIncident == "invasive" %}
       <ul class="govuk-list govuk-list--bullet">
@@ -73,6 +78,13 @@
             <li>if anything is already being done to clean up or contain the spill</li>
             <li>any details from any containers you can see, for example a brand name or manufacturer</li>
             <li>if there are any drains or watercourses nearby</li>
+          </ul>
+        {% elseif data.myIncident == "flooding" %}
+          <ul class="govuk-list govuk-list--bullet">
+            <li>the name of the watercourse or where the flooding is coming from</li>
+            <li>how deep the water is and if levels are rising</li>
+            <li>what is flooded, for example a building, garden or road</li>
+            <li>what is at risk of flooding and how far the water is from them, for example any buildings</li>
           </ul>
         {% else %}
           <ul class="govuk-list govuk-list--bullet">

@@ -24,6 +24,8 @@
   {% set incidentName ="Damage or alterations to a river or other watercourse" %}
 {% elseif data.myIncident == "fishing" %}
   {% set incidentName ="Illegal fishing" %}
+{% elseif data.myIncident == "flooding" %}
+  {% set incidentName = "Flooding" %}
 {% else %}
   {% set incidentName ="Something else" %}
 {% endif %}

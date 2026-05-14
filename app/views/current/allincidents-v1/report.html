@@ -1,0 +1,104 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem",
+    serviceUrl: "/current/index-allincidents"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Your report</h1>
+
+      <p>Enter as detailed a description of the problem as you can.</p>
+      <p>Include, if you can:</p>
+
+      {% if data.myIncident == "invasive" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>a description of the invasive plant or animal, including the name or species if known</li>
+        <li>whether any local plants or wildlife has been affected</li>
+      </ul>
+      {% elseif data.myIncident == "damage" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>what kind of damage has taken place, for example cutting down of trees</li>
+        <li>whether any wildlife has been affected</li>
+        <li>what you think will happen if the damage is not repaired, for example is there a danger of flooding</li>
+      </ul>
+      {% elseif data.myIncident == "wastecrime" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>what activity is taking place, for example is it an illegal waste site, or unlicensed skip hire business</li>
+        <li>if it's an illegal waste site, how large is it</li>
+        <li>if there is burning of waste, what is being burned</li>
+        <li>any regular days and times of day any activity takes place</li>
+      </ul>
+      {% elseif data.myIncident == "abstraction" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>how the water is being taken, for example if there are any pumps or machines</li>
+        <li>where the water is going and what it's being used for</li>
+        <li>how much water is being taken, for example does it look like the water level has gone down</li>
+        <li>are there any dead or struggling fish</li>
+      </ul>
+      {% elseif data.myIncident == "fishkill" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>how many dead fish there are, for example more or less than 10</li>
+        <li>can you see any live fish struggling or in distress</li>
+        <li>the type of fish, or a description if not known</li>
+        <li>what you think may have caused the problem, for example if there is any visible pollution</li>
+      </ul>
+      {% elseif data.myIncident == "land" %}
+      <ul class="govuk-list govuk-list--bullet">
+        <li>what you think has contaminated the land</li>
+        <li>how large an area you think is affected</li>
+        <li>whether there are any drains or watercourses nearby</li>
+      </ul>
+      {% elseif data.myIncident == "reservoir" %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>the name of the reservoir</li>
+          <li>what's happened</li>
+          <li>whether there is any risk of the reservoir flooding</li>
+        </ul>
+        {% elseif data.myIncident == "spills" %}
+          <ul class="govuk-list govuk-list--bullet">
+            <li>what has been spilled</li>
+            <li>how much has been spilled</li>
+            <li>how far it spreads</li>
+            <li>if anything is already being done to clean up or contain the spill</li>
+            <li>any details from any containers you can see, for example a brand name or manufacturer</li>
+            <li>if there are any drains or watercourses nearby</li>
+          </ul>
+        {% else %}
+          <ul class="govuk-list govuk-list--bullet">
+            <li>what's happened</li>
+            <li>whether there is any risk to people, animals or property</li>
+          </ul>
+      {% endif %}
+
+
+      <form class="form" action="owner" method="post">
+
+        {{ govukTextarea({
+          name: "report-description",
+          id: "report-description",
+          rows: "10"
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}

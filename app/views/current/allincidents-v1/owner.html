@@ -1,0 +1,69 @@
+{% extends "../../layouts/main.html" %}
+{% if data.myIncident == "damage" %}
+  {% set pageName = "Do you know who caused the damage?" %}
+{% elif data.myIncident == "spills" %}
+  {% set pageName = "Do you know who is responsible for the spill?" %}
+{% elif data.myIncident == "abstraction" %}
+    {% set pageName = "Do you know who is taking the water?" %}
+{% elif data.myIncident == "invasive" %}
+    {% set pageName = "Do you know who is responsible for the plants, for example the landowner?" %}
+{% else %}
+  {% set pageName = "Do you know who is responsible for the problem?" %}
+{% endif %}
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../media" method="post">
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+        {% set sourcedetailsHtml %}
+        {{ govukTextarea({
+          id: "source-details",
+          name: "source-details",
+          classes: "govuk-!-width-two-third",
+          label: {
+            text: "Give any details you can about the person or company responsible"
+          }
+        }) }}
+        {% endset -%}
+
+        {{ govukRadios ({
+          name: "owner",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "Yes",
+              text: "Yes",
+              conditional: {
+                html: sourcedetailsHtml
+              }
+            },
+            {
+              value: "No",
+              text: "No"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

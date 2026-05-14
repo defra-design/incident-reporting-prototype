@@ -84,10 +84,10 @@ router.post('/time-next', function (req, res) {
           {
           res.redirect("blockage/history")
         }
-        else if (incidentype == "other")
+        else if (incidentype == "other" || incidentype == "flooding")
           {
           res.redirect("allincidents/report")
-        }
+        }        
         else
           {
           res.redirect("date-and-time/next-question")
