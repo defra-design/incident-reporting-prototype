@@ -92,7 +92,7 @@ data["myIncident"]
               classes: "vertical-align-top",
               items: [
                 {
-                  href: "location-description",
+                  href: "../location/location-description",
                   text: "Change",
                   visuallyHiddenText: "Location"
                 }
@@ -111,7 +111,7 @@ data["myIncident"]
               classes: "vertical-align-top",
               items: [
                 {
-                  href: "#",
+                  href: "../location/location-option",
                   text: "Change",
                   visuallyHiddenText: "Location"
                 }
@@ -130,7 +130,7 @@ data["myIncident"]
               classes: "vertical-align-top",
               items: [
                 {
-                  href: "#",
+                  href: "../location/location-option",
                   text: "Change",
                   visuallyHiddenText: "Location"
                 }
@@ -156,7 +156,7 @@ data["myIncident"]
           actions: {
             items: [
               {
-                href: "cause",
+                href: "incident-type",
                 text: "Change",
                 visuallyHiddenText: "What type of problem are you reporting?"
               }
@@ -191,7 +191,7 @@ data["myIncident"]
           actions: {
             items: [
               {
-                href: "when",
+                href: "../date-and-time/when",
                 text: "Change",
                 visuallyHiddenText: "When did you see this happen"
               }
@@ -204,12 +204,12 @@ data["myIncident"]
               text: "When did you see this?"
             },
             value: {
-              text: "Yesterday at " + data["yesterday-time"]
+              text: "Yesterday at " + data["recent-time"]
             },
             actions: {
               items: [
                 {
-                  href: "when",
+                  href: "../date-and-time/when",
                   text: "Change",
                   visuallyHiddenText: "when did you see this"
                 }
@@ -227,7 +227,7 @@ data["myIncident"]
             actions: {
               items: [
                 {
-                  href: "when",
+                  href: "../date-and-time/when",
                   text: "Change",
                   visuallyHiddenText: "date and time"
                 }
@@ -245,7 +245,7 @@ data["myIncident"]
             actions: {
               items: [
                 {
-                  href: "when",
+                  href: "../date-and-time/when",
                   text: "Change",
                   visuallyHiddenText: "date and time"
                 }
@@ -280,7 +280,7 @@ data["myIncident"]
             actions: {
               items: [
                 {
-                  href: "report",
+                  href: "owner",
                   text: "Change",
                   visuallyHiddenText: "report"
                 }
@@ -297,7 +297,7 @@ data["myIncident"]
             actions: {
               items: [
                 {
-                  href: "other-information",
+                  href: "../other-information",
                   text: "Change",
                   visuallyHiddenText: "anything else"
                 }
