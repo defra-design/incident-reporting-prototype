@@ -1,0 +1,67 @@
+{{ govukSummaryList({
+  card: {
+  classes: "govuk-!-margin-bottom-3",
+    title: {
+      html: incidenttypeHtml
+    },
+    actions: {
+      items: [
+        {
+          href: "description",
+          html: changeLinkHtml,
+          visuallyHiddenText: "reporter details"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Incident type"
+      },
+      value: {
+        html: data['create-type']
+      }
+    } if (data["create-waterpoll-watertype"]) and (data["create-waterpoll-watertype-other"]),
+    {
+      key: {
+        text: "Type of water"
+      },
+      value: {
+        text: data['create-waterpoll-watertype'] + " - " + data['create-waterpoll-watertype-other']
+      }
+    } if (data["create-waterpoll-substance"]) and (data["create-waterpoll-substance-other"]), 
+    {
+      key: {
+        text: "Substance"
+      },
+      value: {
+        html: data['create-waterpoll-substance'] + " - " + data['create-waterpoll-substance-other']
+      }
+    } if (data["create-waterpoll-appearance"]) and (data["create-waterpoll-appearance-other"]),
+    {
+      key: {
+        text: "Appearance"
+      },
+      value: {
+        html: data['create-waterpoll-appearance'] + " - " + data['create-waterpoll-appearance-other']
+      }
+    },
+    {
+      key: {
+        text: "Size of pollution"
+      },
+      value: {
+        html: data['create-waterpoll-size']
+      }
+    },
+    {
+      key: {
+        text: "Other information"
+      },
+      value: {
+        html: data['create-waterpoll-anythingelse']
+      }
+    }
+  ]
+}) }}

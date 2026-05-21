@@ -1,0 +1,37 @@
+{{ govukSummaryList({
+  card: {
+  classes: "govuk-!-margin-bottom-3",
+    title: {
+      html: incidenttypeHtml
+    },
+    actions: {
+      items: [
+        {
+          href: "details",
+          html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="details" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+          visuallyHiddenText: "details"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Incident details"
+      },
+      value: {
+        html: '<p class="govuk-body govuk-!-margin-bottom-0">Soil runoff possibly from forestry operation, river looks brown-greyish and has a scum. <br>Several dead fish</p>' | nl2br
+      }
+    },
+    {
+      key: {
+        text: "Incident details"
+      },
+      value: {
+        text: data['createDescription']
+      }
+    }
+  ]
+}) }}
+
+{{data['createDescription']}}

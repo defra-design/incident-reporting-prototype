@@ -21,7 +21,7 @@
           </span>
         </div>
         <span class="actions">
-            {% if (data["create-waterpoll-watertype"]) %}
+          {% if (data["create-waterpoll-substance"]) %}
             <p class="govuk-body">
             <a href="questions-waterpoll/watertype" class="govuk-link--no-visited-state">
               Change</a></p>
@@ -35,15 +35,14 @@
           </span>
           <span class="answer">
             <p class="govuk-body">
-              {% if (data["create-waterpoll-substance-other"]) %}
-                {% if (data["create-waterpoll-substance-other"] and data["create-waterpoll-substance"] == "Something else") %}
-                  {{ data["create-waterpoll-substance"] }} – {{ data["create-waterpoll-substance-other"] }}</p>
-                {% else %}
-                  {{ data["create-waterpoll-substance"] }}
-                {% endif %}
-              {% else %}
-                <a href="questions-waterpoll/substance" class="govuk-link--no-visited-state">Answer</a>
-              {% endif %}
+            {% if (data["create-waterpoll-substance-other"]) %}
+              {{ data["create-waterpoll-substance"] }} - {{ data["create-waterpoll-substance-other"] }}
+            {% elseif (data["create-waterpoll-substance"]) %}
+              {{ data["create-waterpoll-substance"] }}
+            {% else %}
+              <a href="questions-waterpoll/substance" class="govuk-link--no-visited-state">Answer</a>
+            {% endif %}
+            </p>
           </span>
         </div>
         <span class="actions">
@@ -62,7 +61,9 @@
         </span>
         <span class="answer">
           <p class="govuk-body">
-            {% if data["create-waterpoll-appearance"] %}
+            {% if (data["create-waterpoll-appearance-other"]) %}
+              {{ data["create-waterpoll-appearance"] }} - {{ data["create-waterpoll-appearance-other"] }}          
+            {% elseif data["create-waterpoll-appearance"] %}
               {{ data["create-waterpoll-appearance"] }}
             {% else %}
               <a href="questions-waterpoll/appearance" class="govuk-link--no-visited-state">Answer</a>

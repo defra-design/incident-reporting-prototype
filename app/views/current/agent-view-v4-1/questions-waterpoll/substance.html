@@ -35,7 +35,7 @@
             {% endset -%}
 
             {{ govukCheckboxes({
-            name: "create-waterpoll--substance",
+            name: "create-waterpoll-substance",
             classes: "govuk-checkboxes--small",
             fieldset: {
               legend: {
@@ -46,23 +46,23 @@
             },
             items: [
             {
-              value: "sewage",
+              value: "Sewage",
               text: "Sewage"
             },
               {
-                value: "chemical",
+                value: "Oil or petrol",
                 text: "Oil or petrol"
               },
               {
-                value: "rural",
+                value: "Agricultural waste, for example slurry",
                 text: "Agricultural waste, for example slurry"
               },
               {
-                value: "refuse",
+                value: "General rubbish or waste",
                 text: "General rubbish or waste"
               },
               {
-                value: "other",
+                value: "Something else",
                 text: "Something else",
                 conditional: {
                     html: otherHtml

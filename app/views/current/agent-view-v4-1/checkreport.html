@@ -45,88 +45,17 @@
     {% endif %}
   {% endset %}
 
-  {# -------------------- INCIDENT DESCRIPTION -------------------- #}
-  {{ govukSummaryList({
-    card: {
-    classes: "govuk-!-margin-bottom-3",
-      title: {
-        html: incidenttypeHtml
-      },
-      actions: {
-        items: [
-          {
-            href: "description",
-            html: changeLinkHtml,
-            visuallyHiddenText: "reporter details"
-          }
-        ]
-      }
-    },
-    rows: [
-      {
-        key: {
-          text: "Incident description"
-        },
-        value: {
-          html: data["create-description"] | nl2br
-        }
-      } if not(data["create-type"] == "Fire service report"),
-      {
-        key: {
-          text: "Fire type"
-        },
-        value: {
-          html: (data["create-fireservice-firetype"]) + " " + (data["create-fireservice-firetype-other"])
-        }
-      } if (data["create-type"] == "Fire service report"),
+  {# -------------------- INCIDENT DETAILS -------------------- #}
 
-      {
-        key: {
-          text: "Hazardous substances"
-        },
-        value: {
-          html: (data["create-fireservice-substance"]) + " " + (data["create-fireservice-substance-other"])
-        }
-      } if (data["create-fireservice-substance"]),
+  {% if data['create-type'] == "Fire (fire service report)" %}
+  {% include "../agent-view-v4-1/_includes/createreport-fire-service-details.html" %}
 
-      {
-        key: {
-          text: "Ongoing"
-        },
-        value: {
-          html: (data["create-fireservice-ongoing"])  + " - expected duration: " + (data["create-fireservice-duration"])
-        }
-      } if (data["create-fireservice-ongoing"]) and (data["create-fireservice-duration"]),
+  {% elif data['create-type'] == "Water pollution" %}
+  {% include "../agent-view-v4-1/_includes/createreport-pollution-details.html" %}
 
-      {
-        key: {
-          text: "Fire in progress"
-        },
-        value: {
-          html: (data["create-fireservice-ongoing"])
-        }
-      } if not(data["create-fireservice-duration"]),
-
-      {
-        key: {
-          text: "Attendance requested"
-        },
-        value: {
-          html: (data["create-fireservice-attendance"])
-        }
-      } if (data["create-fireservice-attendance"]),
-
-      {
-        key: {
-          text: "Date and time of email report"
-        },
-        value: {
-          html: (data['create-email-date-day'] + " " + (data['create-email-date-month'] | monthName) + " " + data['create-email-date-year'] + " at " + data['create-email-time'])
-        }
-      } if (data['create-email-report'] == "email-report")
-
-    ]
-  }) }}
+  {% else %}
+  {% include "../agent-view-v4-1/_includes/createreport-generic.html" %}
+  {% endif %}
 
   {# -------------------- REPORTER -------------------- #}
   {{ govukSummaryList({

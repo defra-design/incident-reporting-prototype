@@ -1,0 +1,516 @@
+{% extends "../layouts/create-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Check and submit report" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{{ data | log }}
+
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+
+<h1 class="govuk-heading-l govuk-!-padding-top-4">{{pageName}}</h1>
+
+  {% set incidenttypeHtml %}
+  <div>
+    <span class="govuk-caption-m">Incident type</span>
+    <h1 class="govuk-heading-m govuk-!-margin-bottom-0">{{ data["create-type"] }}</h1>
+  </div>
+  {% endset %}
+
+  {% set changeLinkHtml %}
+    {% if ((data["create-type"] == "Water pollution") or (data["create-type"] == "Odour") or (data["create-type"] == "Blockage in a watercourse"))%}
+     <p class="govuk-body govuk-!-margin-bottom-0"><a href="description" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+    {% else %}
+    <p class="govuk-body govuk-!-margin-bottom-0"><a href="description-showall" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+    {% endif %}
+  {% endset %}
+
+  {% set locationChangeLinkHtml %}
+    {% if (data["create-location-choice"] == "gridref") %}
+     <p class="govuk-body govuk-!-margin-bottom-0"><a href="location" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+    {% else %}
+    <p class="govuk-body govuk-!-margin-bottom-0"><a href="location-lookup-address" class="govuk-link govuk-link--no-visited-state">Change</a></p>
+    {% endif %}
+  {% endset %}
+
+  {# -------------------- INCIDENT DETAILS -------------------- #}
+
+  {% if data['create-type'] == "Fire (fire service report)" %}
+  {% include "../agent-view-v4-1/_includes/createreport-fire-service-details.html" %}
+
+  {% elif data['create-type'] == "Water pollution" %}
+  {% include "../agent-view-v4-1/_includes/createreport-pollution-details.html" %}
+
+  {% else %}
+  {% include "../agent-view-v4-1/_includes/createreport-generic.html" %}
+  {% endif %}
+
+  {# -------------------- INCIDENT DESCRIPTION -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-3",
+      title: {
+        html: incidenttypeHtml
+      },
+      actions: {
+        items: [
+          {
+            href: "description",
+            html: changeLinkHtml,
+            visuallyHiddenText: "reporter details"
+          }
+        ]
+      }
+    },
+    rows: [
+      {
+        key: {
+          text: "Incident description"
+        },
+        value: {
+          html: data["create-description"] | nl2br
+        }
+      } if not(data["create-type"] == "Fire service report"),
+      {
+        key: {
+          text: "Fire type"
+        },
+        value: {
+          html: (data["create-fireservice-firetype"]) + " " + (data["create-fireservice-firetype-other"])
+        }
+      } if (data["create-type"] == "Fire service report"),
+
+      {
+        key: {
+          text: "Hazardous substances"
+        },
+        value: {
+          html: (data["create-fireservice-substance"]) + " " + (data["create-fireservice-substance-other"])
+        }
+      } if (data["create-fireservice-substance"]),
+
+      {
+        key: {
+          text: "Ongoing"
+        },
+        value: {
+          html: (data["create-fireservice-ongoing"])  + " - expected duration: " + (data["create-fireservice-duration"])
+        }
+      } if (data["create-fireservice-ongoing"]) and (data["create-fireservice-duration"]),
+
+      {
+        key: {
+          text: "Fire in progress"
+        },
+        value: {
+          html: (data["create-fireservice-ongoing"])
+        }
+      } if not(data["create-fireservice-duration"]),
+
+      {
+        key: {
+          text: "Attendance requested"
+        },
+        value: {
+          html: (data["create-fireservice-attendance"])
+        }
+      } if (data["create-fireservice-attendance"]),
+
+      {
+        key: {
+          text: "Date and time of email report"
+        },
+        value: {
+          html: (data['create-email-date-day'] + " " + (data['create-email-date-month'] | monthName) + " " + data['create-email-date-year'] + " at " + data['create-email-time'])
+        }
+      } if (data['create-email-report'] == "email-report")
+
+    ]
+  }) }}
+
+  {# -------------------- REPORTER -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-3",
+      title: {
+        text: "Reporter"
+      },
+      actions: {
+        items: [
+          {
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="reporter" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            visuallyHiddenText: "reporter details"
+          }
+        ]
+      }
+    },
+    rows: [
+      {
+        key: {
+          text: "Reporter type"
+        },
+        value: {
+          text: "Member of public"
+        }
+      } if (data["create-reporter-type"] == "citizen"),
+      {
+        key: {
+          text: "Reporter type"
+        },
+        value: {
+          text: "Water company"
+        }
+      } if (data["create-reporter-type"] == "watercomp"),
+      {
+        key: {
+          text: "Reporter type"
+        },
+        value: {
+          text: "Company or organisation"
+        }
+      } if (data["create-reporter-type"] == "otherorg"),
+      {
+        key: {
+          text: "Water company name"
+        },
+        value: {
+          text: data["create-reporter-watercompanyname"]
+        }
+      } if (data["create-reporter-type"] == "watercomp"),
+      {
+        key: {
+          text: "Organisation name"
+        },
+        value: {
+          text: data["create-reporter-org-name"]
+        }
+      } if ((data["create-reporter-type"] == "otherorg") and (data["create-reporter-org-name"])),
+      {
+        key: {
+          text: "First name"
+        },
+        value: {
+          text: data["create-reporter-first-name"]
+        }
+      } if data["create-reporter-first-name"],
+
+    {
+        key: {
+          text: "Last name"
+        },
+        value: {
+          text: data["create-reporter-last-name"]
+        }
+      } if data["create-reporter-last-name"],
+
+      {
+        key: {
+          text: "Email address"
+        },
+        value: {
+          text: data["create-reporter-email"]
+        }
+      } if data["create-reporter-email"],
+
+      {
+        key: {
+          text: "Phone number"
+        },
+        value: {
+          text: data["create-reporter-phone"]
+        }
+      } if data["create-reporter-phone"],
+      {
+        key: {
+          text: "Reporter role or job title"
+        },
+        value: {
+          text: data["create-reporter-role"]
+        }
+      } if ((data["create-reporter-type"] == "otherorg") and (data["create-reporter-role"])),
+
+      {
+        key: {
+          text: "Reporter's reference"
+        },
+        value: {
+          text: data["create-reporter-reference"]
+        }
+      } if (data["create-reporter-reference"]),
+
+
+      {
+        key: {
+          text: "Photos"
+        },
+        value: {
+          text: "Yes"
+        }
+      } if data['create-reporter-photos'] and data['create-reporter-photos'].includes("Photos"),
+
+      {
+        key: {
+          text: "Photos"
+        },
+        value: {
+          text: "No"
+        }
+      } if not data['create-reporter-photos'] or not data['create-reporter-photos'].includes("Photos"),
+
+      {
+        key: {
+          text: "Video"
+        },
+        value: {
+          text: "Yes"
+        }
+      } if data['create-reporter-photos'] and data['create-reporter-photos'].includes("Video"),
+
+      {
+        key: {
+          text: "Video"
+        },
+        value: {
+          text: "No"
+        }
+      } if not data['create-reporter-photos'] or not data['create-reporter-photos'].includes("Video")
+
+    ]
+  }) }}
+
+  {# -------------------- LOCATION -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-3",
+      title: {
+        text: "Location of incident"
+      },
+      actions: {
+        items: [
+          {
+            html: locationChangeLinkHtml,
+            visuallyHiddenText: "reporter details"
+          }
+        ]
+      }
+    },
+    rows: [
+      {
+        key: {
+          text: "National grid reference"
+        },
+        value: {
+          text: data["create-location-gridref"]
+        }
+      } if data["create-location-choice"] == "gridref",
+
+      {
+        key: {
+          text: "Location description"
+        },
+        value: {
+          text: data["create-location-description"]
+        }
+      } if ((data["create-location-choice"] == "gridref") and (data["create-location-description"])),
+
+      {
+        key: {
+          text: "Address"
+        },
+        value: {
+           html: '<p class="govuk-body">52, Ash Street<br>Stockport<br>SK3 9ES</p>'
+        }
+      } if data["create-location-choice"] == "address",
+
+      {
+        key: {
+          text: "This is the reporter's home"
+        },
+        value: {
+          text: "Yes"
+        }
+      } if ((data["create-location-choice"] == "gridref") and (data["home-address-gridref"] == "yes")),
+
+      {
+        key: {
+          text: "This is the reporter's home address"
+        },
+        value: {
+          text: "Yes"
+        }
+      } if ((data["create-location-choice"] == "address") and (data["home-address"] == "yes"))
+
+    ]
+  }) }}
+
+  {# -------------------- DATE OBSERVED -------------------- #}
+  {{ govukSummaryList({
+    card: {
+    classes: "govuk-!-margin-bottom-6",
+      title: {
+        text: "Date of incident"
+      },
+      actions: {
+        items: [
+          {
+            html: '<p class="govuk-body govuk-!-margin-bottom-0"><a href="date" class="govuk-link govuk-link--no-visited-state">Change</a></p>',
+            visuallyHiddenText: "date observed"
+          }
+        ]
+      }
+    },
+    rows: [
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        text: "Today"
+      }
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-now"),
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        text: "Today"
+      }
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-todaytime"),
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        text: "Yesterday"
+      }
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime"),
+
+    {
+      key: {
+        text: "Date"
+      },
+      value: {
+        html: (data['create-date-observed-otherdate-day'] + " " + (data['create-date-observed-otherdate-month'] | monthName) + " " + data['create-date-observed-otherdate-year'])
+      }
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate"),
+
+
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['dateTimeNow'] | govukTime
+      }
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-now"),
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-date-observed-time-today']
+      }
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-todaytime" and (data["create-date-observed-time-today"])),
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-date-observed-time-yesterday']
+      }
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-yesterdaytime" and (data["create-date-observed-time-yesterday"])),
+
+    {
+      key: {
+        text: "Time"
+      },
+      value: {
+        html: data['create-date-observed-time-before']
+      }
+    } if (data['create-date-observed-choice'] == "create-date-observed-choice-otherdate" and (data["create-date-observed-time-before"]))
+
+    ]
+  }) }}
+
+  {# -------------------- CATEGORISING -------------------- #}
+  {# {{ govukRadios({
+    name: "category",
+    fieldset: {
+      legend: {
+        text: "Incident category",
+        classes: "govuk-fieldset__legend--m"
+      }
+    },
+    value: data.category,
+    items: [
+      {
+        value: "Category 1",
+        text: "Category 1 – Major"
+      },
+      {
+        value: "Category 2",
+        text: "Category 2 – Significant"
+      },
+      {
+        value: "Category 3",
+        text: "Category 3 – Minor"
+      },
+      {
+        value: "Category 4",
+        text: "Category 4 – No impact"
+      },
+      {
+        divider: "or"
+      },
+      {
+        value: "No category",
+        text: "No category"
+      }
+    ]
+  }) }}
+
+  {{ govukInput({
+    id: "category-reason",
+    name: "category-reason",
+    classes: "govuk-!-width-two-thirds",
+    label: {
+      text: "Reason for categorisation",
+      classes: "govuk-label--m"
+    },
+    value: data["category-reason"]
+  }) }} #}
+
+  <div class="govuk-button-group">
+    {{ govukButton({
+      text: "Send report",
+      href: "report-submitted"
+    }) }}
+    {{ govukButton({
+      text: "Cancel report",
+      href: "cancelreport",
+      classes: "govuk-button--secondary govuk-!-margin-right-5"
+    }) }}
+  </div>
+
+</div>
+</div>
+
+{% endblock %}
