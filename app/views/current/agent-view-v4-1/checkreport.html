@@ -30,7 +30,7 @@
   {% endset %}
 
   {% set changeLinkHtml %}
-    {% if ((data["create-type"] == "Water pollution") or (data["create-type"] == "Odour") or (data["create-type"] == "Blockage in a watercourse"))%}
+    {% if ((data["create-type"] == "Water pollution") or (data["create-type"] == "Fire (fire service report)") or (data["create-type"] == "Blockage in a watercourse"))%}
      <p class="govuk-body govuk-!-margin-bottom-0"><a href="description" class="govuk-link govuk-link--no-visited-state">Change</a></p>
     {% else %}
     <p class="govuk-body govuk-!-margin-bottom-0"><a href="description-showall" class="govuk-link govuk-link--no-visited-state">Change</a></p>

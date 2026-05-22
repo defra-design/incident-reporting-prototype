@@ -11,7 +11,7 @@
           <span class="answer">
             <p class="govuk-body">
               {% if (data["create-fireservice-firetype-other"] and data["create-fireservice-firetype"] == "Something else") %}
-                {{ data["create-fire-service-firetype"] }} – {{ data["create-fire-service-firetype-other"] }}
+                {{ data["create-fireservice-firetype"] }} – {{ data["create-fireservice-firetype-other"] }}
               {% elseif (data["create-fireservice-firetype"]) %}
                 {{ data["create-fireservice-firetype"] }}
               {% else %}
@@ -164,7 +164,7 @@
           <span class="answer">
             <p class="govuk-body">
               {% if (data["create-fireservice-water-amount"]) %}
-                {{ data["create-fireservice-substance"] }} - {{ data["create-fireservice-water-amount"] }}
+                {{ data["create-fireservice-water"] }} - {{ data["create-fireservice-water-amount"] }}
               {% elseif (data["create-fireservice-water"]) %}
                 {{ data["create-fireservice-water"] }}
               {% else %}

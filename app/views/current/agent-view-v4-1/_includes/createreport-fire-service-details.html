@@ -21,80 +21,79 @@
         text: "Incident description"
       },
       value: {
-        html: data['create-fire-service-firetype'] + " - " + data['create-fire-service--firetype-other']
+        html: data['create-fireservice-firetype'] + " - " + data['create-fireservice-firetype-other']
+      }
+    } if (data["create-fireservice-ongoing"]) and (data["create-fireservice-firetype-other"]),
+    {
+      key: {
+        text: "In progress?"
+      },
+      value: {
+        html: data['create-fireservice-ongoing'] + ": expected duration - " + data['create-fireservice-duration']
+      }
+    } if (data["create-fireservice-size"]) and (data["create-fireservice-size-other"]),
+    {
+      key: {
+        text: "Size of fire"
+      },
+      value: {
+        html: data['create-fireservice-size'] + " - " + data['create-fireservice-size-other']
+      }
+    } if (data["create-fireservice-regulated"]) and (data["create-fireservice-regulated-number"]),
+    {
+      key: {
+        text: "Regulated site?"
+      },
+      value: {
+        html: data['create-fireservice-regulated'] + " - " + data['create-fireservice-regulated-number']
+      }
+    } if (data["create-fireservice-substance"]) and (data["create-fireservice-substance-other"]),
+    {
+      key: {
+        text: "Hazardous substances"
+      },
+      value: {
+        html: data['create-fireservice-substance'] + " - " + data['create-fireservice-substance-other']
       }
     },
     {
       key: {
-        text: "Name of river"
+        text: "Number of appliances"
       },
       value: {
-        html: "Thames"
+        html: data["create-fireservice-appliances"]
+      }
+    } if (data["create-fireservice-water"]) and (data["create-fireservice-water-amount"]),
+    {
+      key: {
+        text: "Is water being used?"
+      },
+      value: {
+        html: data["create-fireservice-water"] + " - " + data['create-fireservice-water-amount']
       }
     },
     {
       key: {
-        text: "Blockage type"
+        text: "Is retardent foam being used?"
       },
       value: {
-        html: "Tree or vegetation"
+        html: data["create-fireservice-foam"]
+      }
+    } if (data["create-fireservice-major"]) and (data["create-fireservice-major-org"]),
+    {
+      key: {
+        text: "Is this a major incident?"
+      },
+      value: {
+        html: data["create-fireservice-major"] + " - " + data['create-fireservice-major-org']
       }
     },
     {
       key: {
-        text: "Extent of blockage"
+        text: "Environment Agency needed?"
       },
       value: {
-        html: "Full width"
-      }
-    },
-    {
-      key: {
-        text: "Blockage history"
-      },
-      value: {
-        html: "Been like this a month or more"
-      }
-    },
-    {
-      key: {
-        text: "Rising water level"
-      },
-      value: {
-        html: "Yes"
-      }
-    },
-    {
-      key: {
-        text: "Flood risk"
-      },
-      value: {
-        html: "Yes"
-      }
-    },
-    {
-      key: {
-        text: "Property at risk of flooding"
-      },
-      value: {
-        html: "Reporter's home <br/>
-              Commercial buildings: hospital"
-      }
-    },
-    {
-      key: {
-        text: "Person or company responsible"
-      },
-      value: {
-        html: "Not known"
-      }
-    },
-    {
-      key: {
-        text: "Images available"
-      },
-      value: {
-        html: "Yes"
+        html: data["create-fireservice-attendance"]
       }
     },
     {
@@ -102,7 +101,7 @@
         text: "Other information"
       },
       value: {
-        html: "This happens every year at around this time of year"
+        html: data["create-fireservice-anythingelse"]
       }
     }
   ]
