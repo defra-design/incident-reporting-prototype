@@ -1,0 +1,68 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName = "What type of site is causing the problem?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../regulated-source-answer" method="post">
+
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+        {{ govukRadios({
+          name: "ea-regulated",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "wastesite",
+            text: "A waste site, for example a rubbish tip, recycling centre or scrapyard"
+          },
+          {
+            value: "industry",
+            text: "An industrial site, factory or business, for example a food processing or chemical plant"
+          },
+          {
+            value: "sewage",
+            text: "A sewage or water treatment works"
+          },
+          {
+            value: "wastespreading",
+            text: "A farm or farming activity"
+          },
+          {
+            value: "local",
+            text: "A small local business, for example a restaurant"
+          },
+          {
+            value: "neighbour",
+            text: "A neighbour's property, including from their household rubbish"
+          },
+          {
+            value: "unknown",
+            text: "Something else or you do not know"
+          }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
