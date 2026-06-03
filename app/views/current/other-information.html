@@ -13,8 +13,10 @@
 
       {% if data.incidentType == "water-pollution" %}
         <form class="form" action="check-answers/water-pollution" method="post">
+      <!-- Send odour users straight to the success screen, bypassing CYA to reflect the current live journey -->
       {% elseif data.incidentType == "smell" %}
-        <form class="form" action="check-answers/odour-v1" method="post">
+        <!--<form class="form" action="check-answers/odour-v1" method="post">-->
+        <form class="form" action="outcomes/success" method="post">
       {% elseif data.incidentType == "fishing" %}
         <form class="form" action="check-answers/fishing" method="post">
       {% elseif data.incidentType == "fishing-test" %}
