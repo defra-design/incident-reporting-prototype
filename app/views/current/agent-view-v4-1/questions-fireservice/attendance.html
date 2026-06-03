@@ -4,7 +4,7 @@
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Do you need Enviroment Agency to attend the site?" %}
+{% set pageName = "Do you need the Enviroment Agency to attend the site?" %}
 {% set todayDate = "" | dateToday %}
 
 {% block content %}
@@ -31,7 +31,7 @@
                   classes: "govuk-fieldset__legend--l"
                 }
               },
-              value: data["create-fireservice-water"],
+              value: data["create-fireservice-attendance"],
               items: [
                 {
                   value: "Yes",
@@ -48,7 +48,7 @@
             Next question
             </button>
 
-            <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../questions-fireservice">
+            <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../description">
             View all questions
             </button>
             </div>

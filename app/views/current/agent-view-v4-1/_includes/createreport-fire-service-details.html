@@ -15,15 +15,14 @@
     }
   },
   rows: [
-
     {
       key: {
         text: "Incident description"
       },
       value: {
-        html: data['create-fireservice-firetype'] + " - " + data['create-fireservice-firetype-other']
+        html: data['create-fireservice-firetype'] + (" - " + data['create-fireservice-firetype-other'] if data['create-fireservice-firetype'] == "Something else" else "")
       }
-    } if (data["create-fireservice-ongoing"]) and (data["create-fireservice-firetype-other"]),
+    } if (data["create-fireservice-firetype"]),
     {
       key: {
         text: "In progress?"
@@ -31,7 +30,7 @@
       value: {
         html: data['create-fireservice-ongoing'] + ": expected duration - " + data['create-fireservice-duration']
       }
-    } if (data["create-fireservice-size"]) and (data["create-fireservice-size-other"]),
+    } if (data["create-fireservice-ongoing"]),
     {
       key: {
         text: "Size of fire"
@@ -39,7 +38,7 @@
       value: {
         html: data['create-fireservice-size'] + " - " + data['create-fireservice-size-other']
       }
-    } if (data["create-fireservice-regulated"]) and (data["create-fireservice-regulated-number"]),
+    } if (data["create-fireservice-size"]),
     {
       key: {
         text: "Regulated site?"
@@ -47,7 +46,7 @@
       value: {
         html: data['create-fireservice-regulated'] + " - " + data['create-fireservice-regulated-number']
       }
-    } if (data["create-fireservice-substance"]) and (data["create-fireservice-substance-other"]),
+    } if (data["create-fireservice-regulated"]),
     {
       key: {
         text: "Hazardous substances"
@@ -55,7 +54,7 @@
       value: {
         html: data['create-fireservice-substance'] + " - " + data['create-fireservice-substance-other']
       }
-    },
+    } if (data["create-fireservice-substance"]),
     {
       key: {
         text: "Number of appliances"
@@ -63,7 +62,7 @@
       value: {
         html: data["create-fireservice-appliances"]
       }
-    } if (data["create-fireservice-water"]) and (data["create-fireservice-water-amount"]),
+    } if (data["create-fireservice-appliances"]),
     {
       key: {
         text: "Is water being used?"
@@ -71,7 +70,7 @@
       value: {
         html: data["create-fireservice-water"] + " - " + data['create-fireservice-water-amount']
       }
-    },
+    } if (data["create-fireservice-water"]),
     {
       key: {
         text: "Is retardent foam being used?"
@@ -79,7 +78,7 @@
       value: {
         html: data["create-fireservice-foam"]
       }
-    } if (data["create-fireservice-major"]) and (data["create-fireservice-major-org"]),
+    } if (data["create-fireservice-foam"]),
     {
       key: {
         text: "Is this a major incident?"
@@ -87,7 +86,7 @@
       value: {
         html: data["create-fireservice-major"] + " - " + data['create-fireservice-major-org']
       }
-    },
+    } if (data["create-fireservice-major"]),
     {
       key: {
         text: "Environment Agency needed?"
@@ -95,7 +94,7 @@
       value: {
         html: data["create-fireservice-attendance"]
       }
-    },
+    } if (data["create-fireservice-attendance"]),
     {
       key: {
         text: "Other information"
@@ -103,6 +102,6 @@
       value: {
         html: data["create-fireservice-anythingelse"]
       }
-    }
+    } if (data["create-fireservice-anythingelse"])
   ]
 }) }}
