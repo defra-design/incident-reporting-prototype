@@ -80,7 +80,31 @@
       </span>
     </section>
 
-
+    <section class="question-list--row">
+      <div>
+        <span class="question">
+          <p class="govuk-label--s">Is there a smell?</p>
+        </span>
+        <span class="answer">
+          <p class="govuk-body">
+            {% if (data["create-waterpoll-smell"]) == "Yes" %}
+              {{ data["create-waterpoll-smell"] }} - {{ data["create-waterpoll-smell-other"] }}          
+            {% elseif data["create-waterpoll-smell"] == "No" %}
+              {{ data["create-waterpoll-smell"] }}
+            {% else %}
+              <a href="questions-waterpoll/smell" class="govuk-link--no-visited-state">Answer</a>
+            {% endif %}
+          </p>
+        </span>
+      </div>
+      <span class="actions">
+          {% if data["create-waterpoll-smell"] %}
+          <p class="govuk-body">
+          <a href="questions-waterpoll/smell" class="govuk-link--no-visited-state">
+            Change</a></p>
+          {% endif %}
+      </span>
+    </section>
 
 
       <section class="question-list--row">
