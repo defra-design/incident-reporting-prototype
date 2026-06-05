@@ -19,13 +19,17 @@
       {# Content #}
       <div class="govuk-tabs__panel">
         <div class="govuk-grid-row">
-          {# LEFT COLUMN #}
           {# QUESTION #}
             <div class="govuk-grid-column-full">
             {{ govukTextarea ({
               id: "create-waterpoll-anythingelse",
               name: "create-waterpoll-anythingelse",
               classes: "govuk-!-width-one-half",
+              label: {
+                text: pageName,
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              },
               value: data["create-waterpoll-anythingelse"]
             }) }}
             <div class="govuk-button-group">
