@@ -1,86 +1,78 @@
 {% extends "../../layouts/create-main.html" %}
 
-{% set pageName = "Have you seen any dead or distressed fish or animals nearby?" %}
-
 {% block pageTitle %}
   {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: "Report an environmental problem: create a report",
-    serviceUrl: "/current/agent-view-v3-2/details"
-  }) }}
-{% endblock %}
+{% set pageName = "Have you seen any dead or distressed fish or animals nearby?" %}
+{% set todayDate = "" | dateToday %}
 
 {% block content %}
 
-{# NAVIGATION #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
+    <div class="govuk-form-group">
+      <form method="post">
+      {# tabs #}
+      {% include "../_includes/tabs.html" %}
 
-    <div class="button-container">
-      {{ govukButton({
-        text: "Cancel report",
-        href: "../cancelreport",
-        classes: "govuk-button--secondary govuk-!-margin-right-5 govuk-!-margin-bottom-0"
-      }) }}
-      {{ govukButton({
-        text: "Check report",
-        href: "../check",
-        classes: "govuk-!-margin-bottom-0"
-      }) }}
-    </div>
+      {# Content #}
+      <div class="govuk-tabs__panel">
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-full">
+            {# QUESTION #}
+            
+            {% set animalsdetailsHtml %}
+            {{ govukTextarea({
+              id: "create-waterpoll-animals-details",
+              name: "create-waterpoll-animals-details",
+              classes: "govuk-!-width-one-half",
+              label: {
+                text: "Give details of what you've seen, include the type or number of fish or fish affected",
+                classes: "govuk-fieldset__label--m govuk-!-width-one-half"
+              }
+            }) }}
+            {% endset -%}
+            
+            {{ govukRadios({
+              name: "create-waterpoll-animals",
+              classes: "govuk-radios--animals",
+              fieldset: {
+                legend: {
+                  text:  "Have you seen any dead or distressed fish or animals nearby?",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },    
+              items: [
+              {
+                value: "Yes",
+                text: "Yes",
+                conditional: {
+                  html: animalsdetailsHtml
+                }
+              },
+              {
+                value: "No",
+                text: "No"
+              }
+              ]
+            }) }}
+            <div class="govuk-button-group">
+            <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="anythingelse">
+            Next question
+            </button>
 
-    {{ xGovukSecondaryNavigation({
-      visuallyHiddenTitle: "Secondary menu",
-      items: [{
-        text: "Incident details",
-        href: "../questions-waterpoll",   
-        current: true
-      }, {
-        text: "Reporter",
-        href: "../reporter"
-      }, {
-        text: "Location of incident",
-        href: "../location"
-      }, {
-        text: "Date observed",
-        href: "../date"
-      }]
-    }) }}
-
-  </div>
-</div>
-
-{# QUESTION #}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">  
-
-  <div class="govuk-!-margin-bottom-6"></div>
-
-    {{ govukBackLink({
-      text: "Back to previous question",
-      href: "size"
-    }) }}
-
-    <h1 class="govuk-heading-l">{{ pageName }}</h1>
-
-    <form id="create-v3-2-waterpoll-animals">
-      <div class="govuk-button-group">
-      <button type="submit" class="govuk-button govuk-!-margin-right-5" data-module="govuk-button" formaction="anythingelse">
-      Next question
-      </button>
-
-      <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../questions-waterpoll">
-      View all questions
-      </button>
+            <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button" formaction="../description">
+            View all questions
+            </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </form>
-
-
+      {# End Content #}
+      </form>
+    </div>
   </div>
 </div>
-
 {% endblock %}

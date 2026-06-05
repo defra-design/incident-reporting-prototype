@@ -17,36 +17,12 @@
   rows: [
     {
       key: {
-        text: "Incident type"
-      },
-      value: {
-        html: data['create-type']
-      }
-    } if (data["create-waterpoll-watertype"]) and (data["create-waterpoll-watertype-other"]),
-    {
-      key: {
         text: "Type of water"
       },
       value: {
-        text: data['create-waterpoll-watertype'] + " - " + data['create-waterpoll-watertype-other']
+        html: data['create-waterpoll-watertype'] + (" - " + data['create-waterpoll-watertype-other'] if data['create-waterpoll-watertype'] == "Something else" else "")
       }
-    } if (data["create-waterpoll-substance"]) and (data["create-waterpoll-substance-other"]), 
-    {
-      key: {
-        text: "Substance"
-      },
-      value: {
-        html: data['create-waterpoll-substance'] + " - " + data['create-waterpoll-substance-other']
-      }
-    } if (data["create-waterpoll-appearance"]) and (data["create-waterpoll-appearance-other"]),
-    {
-      key: {
-        text: "Appearance"
-      },
-      value: {
-        html: data['create-waterpoll-appearance'] + " - " + data['create-waterpoll-appearance-other']
-      }
-    },
+    } if (data["create-waterpoll-watertype"]),
     {
       key: {
         text: "Size of pollution"
@@ -54,14 +30,62 @@
       value: {
         html: data['create-waterpoll-size']
       }
-    },
+    } if (data["create-waterpoll-size"]),
+    {
+      key: {
+        text: "Pollution type"
+      },
+      value: {
+        html: data['create-waterpoll-substance']
+      }
+    } if (data["create-waterpoll-substance"]),
+    {
+      key: {
+        text: "Appearance"
+      },
+      value: {
+        html: data['create-waterpoll-appearance']
+      }
+    } if (data['create-waterpoll-appearance']),
+    {
+      key: {
+        text: "Is there a smell?"
+      },
+      value: {
+        html: data['create-waterpoll-smell'] + " - " + data['create-waterpoll-smell-details']
+      }
+    } if (data["create-waterpoll-smell"]),
+    {
+      key: {
+        text: "Origin"
+      },
+      value: {
+        html: data["create-waterpoll-origin"] + " - " + data['create-waterpoll-origin-details']
+      }
+    } if (data["create-waterpoll-origin"]),
+    {
+      key: {
+        text: "Extent"
+      },
+      value: {
+        html: data["create-waterpoll-width"]
+      }
+    } if (data["create-waterpoll-width"]),
+    {
+      key: {
+        text: "Fish or animals affected?"
+      },
+      value: {
+        html: data["create-waterpoll-animals"] + " - " + data['create-waterpoll-animals-details']
+      }
+    } if (data["create-waterpoll-animals"]),
     {
       key: {
         text: "Other information"
       },
       value: {
-        html: data['create-waterpoll-anythingelse']
+        html: data["create-waterpoll-anythingelse"]
       }
-    }
+    } if (data["create-waterpoll-anythingelse"])
   ]
 }) }}
