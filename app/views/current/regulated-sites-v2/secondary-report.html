@@ -1,0 +1,67 @@
+{% extends "../layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Report an environmental problem",
+    serviceUrl: "/current/index-allincidents"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Describe the problems</h1>
+
+      <p>Include:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        {% if data.otherIncident %}
+        {% if data.otherIncident.includes('smell') %}
+          <li>a description of the smell</li>
+        {% endif %}
+        {% if data.otherIncident.includes('noise') %}
+          <li>a description of any noise you hear</li>
+        {% endif %}
+        {% if data.otherIncident.includes('vermin') %}
+          <li>the type of vermin or pests</li>
+        {% endif %}
+        {% if data.otherIncident.includes('dust') %}
+          <li>what the dust looks like, for example the colour</li>
+        {% endif %}
+        {% if data.otherIncident.includes('mud') %}
+          <li>what the mud looks like, for example how thick it is</li>
+        {% endif %}
+        {% if data.otherIncident.includes('litter') %}
+          <li>the type of litter, for example any recognisable objects or material</li>
+        {% endif %}
+        {% endif %}
+        <li>any specific times any problems happen or are more noticeable</li>
+        <li>how specific problems affect your daily life</li>
+      </ul>
+
+
+      <form class="form" action="../media" method="post">
+
+        {{ govukTextarea({
+          name: "location-description",
+          id: "location-description",
+          rows: "10"
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}

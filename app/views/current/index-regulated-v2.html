@@ -1,0 +1,60 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Report a problem with a waste facility, industrial site or farm in England" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      {{ pageName }}
+    </h1>
+    <p>Use this service to tell the Environment Agency about problems from environmentally regulated sites or activities.</p>
+    <p>Regulated sites and activities include:</p>
+    <ul class="govuk-list govuk-list--bullet">
+     <li>rubbish tips and recycling centres</li>
+     <li>waste management, recycling and disposal, for example skip companies or scrapyards</li>
+     <li>pig or poultry farming</li>
+     <li>industrial food processing, for example abbatoirs</li>
+     <li>chemical production</li>
+    </ul>
+    <div class="govuk-inset-text">
+    Do not use this service to report problems coming from your neighbours, domestic rubbish or local businesses, such as restaurants. <a href="https://www.gov.uk/guidance/statutory-nuisances-how-councils-deal-with-complaints">Report these to your local council's environmental health department</a>.
+    </div>
+    <p>Common problems include things like:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>unpleasant smells</li>
+      <li>pollution</li>
+      <li>vermin</li>
+      <li>dust</li>
+      <li>noise</li>
+    </ul>
+    {% include "./includes/index-devolved-admin.html" %}
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p>You'll need to know:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>the type of activity causing the problem</li>
+      <li>details about the site or business responsible</li>
+    </ul>
+
+
+    <form class="form" action="regulated-sites-v2/source-activity" method="post">
+    <input type="hidden" id="incidentType" name="incidentType" value="regulated">
+    {{ govukButton({
+      text: "Start now",
+      isStartButton: true
+    }) }}
+    </form>
+
+    <input type="hidden" id="incidentType" name="incidentType" value="regulated-sites">
+    <h2 class="govuk-heading-m">Report problems by phone</h2>
+    {% include "./includes/index-other-ways-to-report.html" %}
+    {% include "./includes/index-what-happens.html" %}
+    {% include "./includes/index-other-incidents.html" %}
+
+</div>
+
+
+{% endblock %}
