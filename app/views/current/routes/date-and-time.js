@@ -21,7 +21,8 @@ router.post('/date-and-time-next', function (req, res) {
         res.redirect("date-and-time/date")
     }
     else {
-        let incidentype = req.session.data['incidentType'];
+        //let incidentype = req.session.data['incidentType'];
+        let incidentype = req.session.data['regulated-incident-type'];
         if (incidentype == "regulated")
           {
           res.redirect("regulated-sites/pattern")
@@ -93,6 +94,45 @@ router.post('/time-next', function (req, res) {
           res.redirect("date-and-time/next-question")
         }
     }
+})
+
+router.post('/time-next-v2', function (req, res) {
+  let recenttime = req.session.data['recent-time']
+  req.session.data.recenttimeError = [];
+  if (recenttime === undefined || recenttime.length == 0) {
+      req.session.data.recenttimeError.push({
+      text: "Enter a time",
+      href: "#how-known",
+      });
+      res.redirect('date-and-time/time')
+  }
+  else {
+      var incidentype = req.session.data['incidentType']
+      if (incidentype == "regulated")
+        {
+        res.redirect("regulated-sites-v2/pattern")
+      }
+      else if (incidentype == "smell")
+        {
+        res.redirect("smell/current")
+      }
+      else if (incidentype == "water-pollution")
+        {
+        res.redirect("water-pollution/substance")
+      }
+      else if (incidentype == "blockage")
+        {
+        res.redirect("blockage/history")
+      }
+      else if (incidentype == "other" || incidentype == "flooding")
+        {
+        res.redirect("allincidents/report")
+      }        
+      else
+        {
+        res.redirect("date-and-time/next-question")
+      }
+  }
 })
 
 };

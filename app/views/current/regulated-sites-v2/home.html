@@ -1,4 +1,4 @@
-{% extends "../layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
 
 {% set pageName = "Is the problem at home" %}
 
@@ -16,8 +16,7 @@
       <form class="form" action="../location-home-or-away" method="post">
         <!-- set incidentType in case skips the first page before sending to a shared feature -->
         <input type="hidden" id="incidentType" name="incidentType" value="regulated">
-        {% from "govuk/components/radios/macro.njk" import govukRadios %}
-
+        
         {{ govukRadios({
           classes: "govuk-radios",
           name: "at-home",

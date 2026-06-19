@@ -1,7 +1,7 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
 
 {% block pageTitle %}
-  How did the smell affect what you could do – {{ serviceName }} – GOV.UK Prototype Kit
+Did you do any of the following because of the smell{% if (data['recurring']=='yes') %}, on this occasion{% endif %}? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}

@@ -1,4 +1,5 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
+
 {% if (data['incidentType']=='regulated') %}
   {% set pageName = "When did you most recently notice the problem here?" %}
 {% elseif (data['incidentType']=='smell') %}

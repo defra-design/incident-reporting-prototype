@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "../current/layouts/rars-main.html" %}
 
 {% set pageName = "Is there anything else you'd like to add? (optional)" %}
 
@@ -24,7 +24,8 @@
       {% elseif data.incidentType == "blockage" %}
         <form class="form" action="blockage/CYA" method="post">
       {% elseif data.incidentType == "regulated" %}
-        <form class="form" action="regulated-sites/CYA" method="post">
+        <!--<form class="form" action="regulated-sites/CYA" method="post">-->
+        <form class="form" action="outcomes/success-regulated" method="post">
       {% elseif data.incidentType == "other" %}
         <form class="form" action="allincidents/CYA" method="post">
       {% else %}

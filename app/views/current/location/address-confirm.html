@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
 
 {% if (data['home']=='home') %}
 {% set pageName = "Confirm your address" %}
@@ -19,7 +19,8 @@
 html: data['address-selection']+" Washington Street<br>Worcester<br>"+data['searchPostcode']
 }) }}
 
-<form class="form" action="../location-exit" method="post">
+<form class="form" action="../location-exit-v2" method="post">
+
   {{ govukCheckboxes({
     classes: "govuk-checkboxes--small",
     name: "home",

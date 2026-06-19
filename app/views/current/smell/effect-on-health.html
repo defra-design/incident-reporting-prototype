@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
 
 {% block pageTitle %}
   Did the smell cause any of these health problems – {{ serviceName }} – GOV.UK Prototype Kit
@@ -11,12 +11,9 @@
       <h1 class="govuk-heading-l">
         Did the smell cause any of these health problems{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
       </h1>
-      <form class="form" action="../effect-on-health-answer" method="post">
+      <form class="form" action="../regulated-effect-on-health-answer-v2" method="post">
 
-        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-        {% from "govuk/components/input/macro.njk" import govukInput %}
-
-          {% set otherHtml %}
+        {% set otherHtml %}
           {{ govukInput({
             id: "other-symptoms",
             name: "other-symptoms",
@@ -30,6 +27,10 @@
           {{ govukCheckboxes ({
             name: "symptoms",
             items: [
+            {
+              value: "Disturbed sleep",
+              text: "Disturbed sleep"
+            },
             {
               value: "Headache",
               text: "Headache"

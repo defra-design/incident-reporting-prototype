@@ -12,6 +12,7 @@
     "govuk-frontend": "^5.10.2",
     "govuk-prototype-kit": "13.16.2",
     "lodash": "^4.17.21",
-    "multer": "^1.4.5-lts.2"
+    "multer": "^1.4.5-lts.2",
+    "radio-button-redirect": "^1.2.0"
   }
 }

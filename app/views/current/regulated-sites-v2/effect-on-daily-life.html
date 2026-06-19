@@ -1,7 +1,7 @@
-{% extends "../layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
 
 {% block pageTitle %}
-    Effect on daily life  – {{ serviceName }} – GOV.UK
+Did you do any of the following because of the {{ data['regulated-incident-type']}}{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?  – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block content %}
@@ -19,19 +19,17 @@
     <h1 class="govuk-heading-l">
       {% if (data['regulated-incident-type']=='vermin') %}
           {% if (data['other-vermin']) %}
-              Did you have to do any of the following because of the {{ data['other-vermin']}}?
+              Did you have to do any of the following because of the {{ data['other-vermin']}}{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
           {% else %}
-            Did you have to do any of the following because of the {{ data['vermin-type']}}?
+            Did you have to do any of the following because of the {{ data['vermin-type']}}{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
           {% endif %}
       {% else %}
-          Did you have to do any of the following because of the {{ data['regulated-incident-type']}}?
+          <!--Did you have to do any of the following because of the {{ data['regulated-incident-type']}}?-->
+          Did you do any of the following because of the {{ data['regulated-incident-type']}}{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
       {% endif %}
     </h1>
 
     <form class="form" action="effect-on-health" method="post">
-
-      {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-      {% from "govuk/components/input/macro.njk" import govukInput %}
 
       {% set otherHtmlPutoff %}
       {{ govukInput({

@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
@@ -39,7 +39,7 @@
     If you do not know the exact time, enter a rough or estimated time.
     </p>
 
-    <form action="../time-next" method="post" novalidate>
+    <form action="../time-next-v2" method="post" novalidate>
 
     {{ govukInput({
         id: "recent-time",

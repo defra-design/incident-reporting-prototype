@@ -1,4 +1,5 @@
-{% extends "../layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
+
 {% if (data['regulated-incident-type']=='noise') %}
   {% set pageName = "At which times of day do you hear the noise?" %}
 {% elseif (data['regulated-incident-type']=='dust') %}

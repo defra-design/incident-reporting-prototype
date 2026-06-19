@@ -126,4 +126,47 @@ router.post('/location-exit', function (req, res) {
     }
 })
 
+router.post('/location-exit-v2', function (req, res) {
+  var incidenttype = req.session.data['regulated-incident-type']
+
+    if (req.session.data['incidentType']){
+      if (req.session.data['flood-danger']){
+        res.redirect('media')
+      }
+      else if (incidenttype == 'smell'){
+        res.redirect('regulated-sites-v2/smell-description')
+      }
+      else if (incidenttype == 'noise'){
+        res.redirect('regulated-sites-v2/description')
+      }
+      else if (incidenttype == 'vermin'){
+        res.redirect('regulated-sites-v2/description')
+      }
+      else if (incidenttype == 'dust'){
+        res.redirect('regulated-sites-v2/description')
+      }
+      else if (incidenttype == 'mud'){
+        res.redirect('regulated-sites-v2/description')
+      }
+      else if (incidenttype == 'litter'){
+        res.redirect('regulated-sites-v2/description')
+      }
+      else if (incidenttype == "regulated"){
+        var response = req.session.data['regulated-incident-type']
+        if (response == 'vermin'){
+          res.redirect('regulated-sites-v2/vermin-type')
+        }        
+        else {
+        res.redirect('regulated-sites-v2/description')
+        }
+      }
+      else {
+      res.redirect('date-and-time/when')
+      }
+    }
+    else {
+      res.redirect('location/next-question')
+    }
+})
+
 };

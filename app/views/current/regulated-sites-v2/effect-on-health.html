@@ -1,7 +1,7 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
 
 {% block pageTitle %}
-  Effect on health – {{ serviceName }} – GOV.UK
+Has the {{ data['regulated-incident-type']}} caused any of the following issues{% if (data['recurring']=='yes') %}, on this occasion{% endif %}? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block content %}
@@ -11,18 +11,15 @@
       <h1 class="govuk-heading-l">
         {% if (data['regulated-incident-type']=='vermin') %}
             {% if (data['other-vermin']) %}
-                Have the {{ data['other-vermin']}} caused any of the following issues?
+                Have the {{ data['other-vermin']}} caused any of the following issues{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
             {% else %}
-              Have the {{ data['vermin-type']}} caused any of the following issues?
+              Have the {{ data['vermin-type']}} caused any of the following issues{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
             {% endif %}
         {% else %}
-            Has the {{ data['regulated-incident-type']}} caused any of the following issues?
+            Has the {{ data['regulated-incident-type']}} caused any of the following issues{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
         {% endif %}
       </h1>
-      <form class="form" action="../regulated-effect-on-health-answer" method="post">
-
-        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
-        {% from "govuk/components/input/macro.njk" import govukInput %}
+      <form class="form" action="../regulated-effect-on-health-answer-v2" method="post">
 
           {% set otherHtml %}
           {{ govukInput({

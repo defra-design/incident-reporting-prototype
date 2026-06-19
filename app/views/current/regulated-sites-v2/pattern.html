@@ -1,4 +1,4 @@
-{% extends "../layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
 
 {% set pageName = "Do you notice the problem is worse at particular times or on certain days?" %}
 
@@ -10,8 +10,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../regulated-recurring-answer" method="post">
-      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+      <form class="form" action="../regulated-recurring-answer-v2" method="post">
 
       {{ govukRadios({
         classes: "govuk-radios",
