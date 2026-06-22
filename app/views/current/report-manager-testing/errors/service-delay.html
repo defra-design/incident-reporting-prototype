@@ -1,0 +1,22 @@
+{% extends "../../layouts/report-manager-testing.html" %}
+
+{% set pageName = "Sorry, your report is taking longer than usual to process" %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">{{pageName}}</h1>
+      <p>It will appear in the list of reports when it's complete.</p>
+      <p>You can either:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a href="/current/agent-view-v3-5/description" class="govuk-link govuk-link--no-visited-state">start a new report</a></li>
+        <li><a href="/current/report-manager-testing/reports" class="govuk-link govuk-link--no-visited-state">check the list of reports</a></li>
+      </ul>
+      <!--<h2 class="govuk-heading-m">If you cannot find your report</h2>
+      <p>You will have to create it again manually.</p>-->
+    </div>
+  </div>
+{% endblock %}
