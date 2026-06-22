@@ -108,17 +108,21 @@ router.post('/time-next-v2', function (req, res) {
   }
   else {
       var incidentype = req.session.data['incidentType']
-      if (incidentype == "regulated")
-        {
-        res.redirect("regulated-sites-v2/pattern")
-      }
-      else if (incidentype == "vermin")
+      var regulatedincidenttype = req.session.data['regulated-incident-type']
+      //if (incidentype == "regulated")
+        //{
+        //res.redirect("regulated-sites-v2/pattern")
+     // } else 
+     if (regulatedincidenttype == "vermin")
         {
         res.redirect("regulated-sites-v2/effect-on-daily-life")
       }
-      else if (incidentype == "smell")
-        {
+      else if (incidentype == "smell")        {
         res.redirect("smell/current")
+      }
+      else if (regulatedincidenttype == "noise" || regulatedincidenttype == "dust" || regulatedincidenttype == "mud" || regulatedincidenttype == "litter")
+        {
+        res.redirect("regulated-sites-v2/pattern")
       }
       else if (incidentype == "water-pollution")
         {
@@ -134,6 +138,59 @@ router.post('/time-next-v2', function (req, res) {
       }        
       else
         {
+        res.redirect("date-and-time/next-question")
+      }
+  }
+})
+
+router.post('/date-and-time-next-v2', function (req, res) {
+  let when = req.session.data['when']
+  let recenttime = req.session.data['recent-time']
+  if (when == "Earlier today" || when == "Yesterday"){
+      res.redirect("date-and-time/time")
+  }
+  else if (when == "Before yesterday") {
+      res.redirect("date-and-time/date")
+  }
+  else {
+    var regulatedincidenttype = req.session.data['regulated-incident-type']
+    //if (incidentype == "regulated")
+      //{
+      //res.redirect("regulated-sites-v2/pattern")
+   // } else 
+      if (regulatedincidenttype == "vermin")
+      {
+      res.redirect("regulated-sites-v2/effect-on-daily-life")
+      }
+      else if (incidentype == "smell")
+        {
+        res.redirect("smell/smell-strength")
+      }
+      else if (regulatedincidenttype == "noise" || regulatedincidenttype == "dust" || regulatedincidenttype == "mud" || regulatedincidenttype == "litter")
+        {
+        res.redirect("regulated-sites-v2/pattern")
+      }
+      else if (incidentype == "water-pollution")
+        {
+        res.redirect("water-pollution/large-or-small")
+      }
+      else if (incidentype == "blockage")
+        {
+        res.redirect("blockage/history")
+      }
+      else if (incidentype == "floodrisk")
+        {
+        res.redirect("flooding/flood-possibility")
+      }
+      else if (incidentype == "flood")
+        {
+        res.redirect("flooding/flood-depth")
+      }
+      else if (incidentype == "other")
+        {
+        res.redirect("allincidents/report")
+      }
+      else {
         res.redirect("date-and-time/next-question")
       }
   }
