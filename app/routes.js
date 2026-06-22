@@ -14,14 +14,6 @@ router.all('*', (req, res, next) => {
   next()
 })
 
-// This allows you to append the value with a tilda and the onward url, eg:
-// value: “yes~nexturl”
-// Thanks to Craig Abbott: https://github.com/abbott567/radio-button-redirect
-
-const radioButtonRedirect = require('radio-button-redirect')
-router.use(radioButtonRedirect)
-
-
 // Start folder specific routes
 router.use('/iteration-01', require('./views/iteration-01/_routes'));
 router.use('/iteration-02', require('./views/iteration-02/_routes'));

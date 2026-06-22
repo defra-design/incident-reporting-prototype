@@ -112,6 +112,10 @@ router.post('/time-next-v2', function (req, res) {
         {
         res.redirect("regulated-sites-v2/pattern")
       }
+      else if (incidentype == "vermin")
+        {
+        res.redirect("regulated-sites-v2/effect-on-daily-life")
+      }
       else if (incidentype == "smell")
         {
         res.redirect("smell/current")

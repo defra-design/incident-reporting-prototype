@@ -1,0 +1,150 @@
+{% extends "../../layouts/report-manager-testing.html" %}
+
+{% set pageName="Review photo" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+
+    {% if data['unblock-photo'] == "Unblocked" %}
+    {% call govukNotificationBanner({
+      type: "success"
+    }) %}
+      <h3 class="govuk-notification-banner__heading">
+        Photo unblocked
+      </h3>
+    {% endcall %}
+    {% endif %}
+
+    {% if data['unblock-photo'] == "Left blocked" %}
+    {% call govukNotificationBanner({
+      type: "success"
+    }) %}
+      <h3 class="govuk-notification-banner__heading">
+        Photo left blocked
+      </h3>
+    {% endcall %}
+    {% endif %}
+
+    <h1 class="govuk-heading-xl">{{ pageName }}</h1>
+
+    <div class="photo-reveal-container">
+      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred" draggable="false">
+      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-overlay" draggable="false">
+    </div>
+
+    <div class="govuk-warning-text govuk-!-margin-top-2 govuk-!-margin-bottom-1">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-visually-hidden">Warning</span>
+        This photo is blurred because it might contain harmful content. View it at your discretion.
+      </strong>
+    </div>
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Show photo",
+        classes: "govuk-js-photo-toggle govuk-button--secondary",
+        attributes: {
+          "aria-pressed": "false"
+        }
+      }) }}
+      </div>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "File name"
+          },
+          value: {
+            text: "ghostbusters.png"
+          },
+          actions: {
+            items: [
+              {
+                href: "confirm-remove",
+                text: "Remove photo"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Blocked status"
+          },
+          value: {
+            text: data['unblock-photo']
+          }
+        },
+        {
+          key: {
+            text: "Date"
+          },
+          value: {
+            text: "11 January 2026, 1:19pm"
+          }
+        },
+        {
+          key: {
+            text: "Geotag"
+          },
+          value: {
+            html: "TQ 21587 77372"
+          }
+        },
+        {
+          key: {
+            text: "Incident type"
+          },
+          value: {
+            html: "Water pollution"
+          }
+        },
+        {
+          key: {
+            text: "Description"
+          },
+          value: {
+            html: "Content goes here"
+          }
+        },
+        {
+          key: {
+            text: "Category"
+          },
+          value: {
+            html: "2"
+          }
+        },
+        {
+          key: {
+            text: "Location"
+          },
+          value: {
+            html: "West Midlands"
+          }
+        }
+      ]
+    }) }}
+
+    <div class="govuk-button-group govuk-!-margin-top-5">
+      {{ govukButton({
+        text: "Review photo",
+        href: "confirm-action",
+        classes: "govuk-button"
+      }) }}
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
