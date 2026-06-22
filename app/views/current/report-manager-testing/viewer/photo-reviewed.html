@@ -82,7 +82,7 @@
             text: "Blocked status"
           },
           value: {
-            text: data['unblock-photo']
+            text: data['unblock-photo'] + " by System User"
           }
         },
         {
@@ -103,34 +103,18 @@
         },
         {
           key: {
-            text: "Incident type"
+            text: "NIRS reference"
           },
           value: {
-            html: "Water pollution"
-          }
-        },
-        {
-          key: {
-            text: "Description"
+            html: "02750001"
           },
-          value: {
-            html: "Content goes here"
-          }
-        },
-        {
-          key: {
-            text: "Category"
-          },
-          value: {
-            html: "2"
-          }
-        },
-        {
-          key: {
-            text: "Location"
-          },
-          value: {
-            html: "West Midlands"
+          actions: {
+            items: [
+              {
+                href: "/current/report-manager-testing/reports/photo-test-1",
+                text: "View report"
+              }
+            ]
           }
         }
       ]
