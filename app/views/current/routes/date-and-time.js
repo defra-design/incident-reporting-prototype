@@ -162,7 +162,7 @@ router.post('/date-and-time-next-v2', function (req, res) {
       {
       res.redirect("regulated-sites-v2/effect-on-daily-life")
       }
-      else if (incidentype == "smell")
+      else if (regulatedincidenttype == "smell")
         {
         res.redirect("smell/smell-strength")
       }
