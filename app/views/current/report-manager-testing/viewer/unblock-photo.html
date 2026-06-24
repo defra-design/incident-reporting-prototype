@@ -2,13 +2,6 @@
 
 {% set pageName="Review photo" %}
 
-{% block beforeContent %}
-  {{ govukBackLink({
-    text: "Back",
-    href: "javascript:window.history.back()"
-  }) }}
-{% endblock %}
-
 {% block content %}
 
 <div class="govuk-grid-row">
@@ -47,19 +40,11 @@
           },
           value: {
             text: "ghostbusters.png"
-          },
-          actions: {
-            items: [
-              {
-                href: "confirm-remove",
-                text: "Remove photo"
-              }
-            ]
           }
-        },
+        }, 
         {
           key: {
-            text: "Blocked status"
+            text: "Review status"
           },
           value: {
             text: "Blocked by AI agent"
@@ -67,7 +52,15 @@
         },
         {
           key: {
-            text: "Date"
+            text: "Reason for review"
+          },
+          value: {
+            text: "Severity score: Hate:4, Self Harm:6, Sexual:4, Violence:4"
+          }
+        },        
+        {
+          key: {
+            text: "Date uploaded"
           },
           value: {
             text: "11 January 2026, 1:19pm"

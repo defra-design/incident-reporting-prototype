@@ -16,7 +16,7 @@
 
     <h1 class="govuk-heading-xl">{{ pageName }}</h1>
 
-    <p>Confirm you want to either unblock <b>ghostbusters.png</b> or keep it blocked from this report.</p>
+    <p>Confirm you want to either unblock <b>ghostbusters.png</b> or leave it blocked.</p>
 
     <!--<p class="govuk-body">Do not remove photos unless they either:</p>
     <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
@@ -32,13 +32,12 @@
 
     <form action="photo-reviewed" method="post">
     {% set unblockHtml %}
-    {{ govukInput({
+    {{ govukTextarea({
       id: "unblock-reason",
       name: "unblock-reason",
-      type: "textarea",
-      autocomplete: "text",
       spellcheck: false,
-      classes: "govuk-!-width-full-width",
+      classes: "govuk-!-width-two-thirds",
+      rows: 4,
       label: {
         text: "Reason for unblocking"
       }
@@ -46,13 +45,12 @@
     {% endset -%}
 
     {% set blockHtml %}
-    {{ govukInput({
+    {{ govukTextarea({
       id: "block-reason",
       name: "block-reason",
-      type: "textarea",
-      autocomplete: "text",
       spellcheck: false,
-      classes: "govuk-!-width-full-width",
+      classes: "govuk-!-width-two-thirds",
+      rows: 4,
       label: {
         text: "Reason for leaving blocked"
       }
