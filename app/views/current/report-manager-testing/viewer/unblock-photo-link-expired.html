@@ -1,0 +1,107 @@
+{% extends "../../layouts/report-manager-testing.html" %}
+
+{% set pageName="Review photo - link expired" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+
+    <h1 class="govuk-heading-xl">{{ pageName }}</h1>
+
+    <!--<div class="photo-reveal-container">
+      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred" draggable="false">
+      <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-overlay" draggable="false">
+    </div>
+
+    <div class="govuk-warning-text govuk-!-margin-top-2 govuk-!-margin-bottom-1">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-visually-hidden">Warning</span>
+        This photo is blurred because it might contain harmful content. View it at your discretion.
+      </strong>
+    </div>
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Show photo",
+        classes: "govuk-js-photo-toggle govuk-button--secondary",
+        attributes: {
+          "aria-pressed": "false"
+        }
+      }) }}
+      </div>-->
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "File name"
+          },
+          value: {
+            text: "ghostbusters.png"
+          }
+        }, 
+        {
+          key: {
+            text: "Review status"
+          },
+          value: {
+            text: "Blocked by AI agent"
+          }
+        },
+        {
+          key: {
+            text: "Reason for review"
+          },
+          value: {
+            text: "Severity score: Hate:4, Self Harm:6, Sexual:4, Violence:4"
+          }
+        },        
+        {
+          key: {
+            text: "Date uploaded"
+          },
+          value: {
+            text: "11 January 2026, 1:19pm"
+          }
+        },
+        {
+          key: {
+            text: "Geotag"
+          },
+          value: {
+            html: "TQ 21587 77372"
+          }
+        },
+        {
+          key: {
+            text: "NIRS reference"
+          },
+          value: {
+            html: "02750001"
+          },
+          actions: {
+            items: [
+              {
+                href: "/current/report-manager-testing/reports/photo-test-1",
+                text: "View report"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <!--<div class="govuk-button-group govuk-!-margin-top-5">
+      {{ govukButton({
+        text: "Review photo",
+        href: "confirm-action",
+        classes: "govuk-button"
+      }) }}
+    </div>-->
+
+  </div>
+</div>
+
+{% endblock %}

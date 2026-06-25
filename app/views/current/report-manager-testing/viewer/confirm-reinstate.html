@@ -1,0 +1,95 @@
+{% extends "../../layouts/report-manager-testing.html" %}
+
+{% set pageName="Confirm removed photo review" %}
+
+
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+
+    <h1 class="govuk-heading-xl govuk-!-margin-top-9">{{ pageName }}</h1>
+
+    <p>Confirm you want to either reinstate <b>ghostbusters.png</b> or leave it removed.</p>
+
+    <!--<p class="govuk-body">Do not remove photos unless they either:</p>
+    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
+      <li>are not relevant to a report</li>
+      <li>do not meet our <a href="/notices/image-terms-of-use">terms for uploaded photos</a></li>
+    </ul>
+
+    {# <p class="govuk-body">Removing will:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>mean the photo is no longer available to anyone viewing this report</li>
+      <li>archive the photo, it will not be deleted permanently</li>
+    </ul> #}-->
+
+    <form action="removed-photo-reviewed" method="post">
+    {% set reinstateHtml %}
+    {{ govukTextarea({
+      id: "reinstate-reason",
+      name: "reinstate-reason",
+      spellcheck: false,
+      classes: "govuk-!-width-two-thirds",
+      rows: 4,
+      label: {
+        text: "Reason for reinstating"
+      }
+    }) }}
+    {% endset -%}
+
+    {% set leaveRemovedHtml %}
+    {{ govukTextarea({
+      id: "leave-removed-reason",
+      name: "leave-removed-reason",
+      spellcheck: false,
+      classes: "govuk-!-width-two-thirds",
+      rows: 4,
+      label: {
+        text: "Reason for leaving removed"
+      }
+    }) }}
+    {% endset -%}
+
+    {{ govukRadios({
+      name: "reinstate-photo",
+      fieldset: {
+        legend: {
+          text: "Do you want to reinstate this photo?",
+          isPageHeading: false,
+          classes: "govuk-fieldset__legend--m govuk-!-margin-top-9"
+        }
+      },
+      value: data['reinstate-photo'],
+      items: [
+        {
+          value: "Reinstated",
+          text: "Reinstate photo",
+          conditional: {
+            html: reinstateHtml
+          }
+        },
+        {
+          value: "Left removed",
+          text: "Leave removed",
+          conditional: {
+            html: leaveRemovedHtml
+          }
+        }
+      ]
+    }) }}
+    
+    <div class="govuk-button-group govuk-!-margin-top-5">
+      {{ govukButton({
+        text: "Confirm",
+        type: "submit",
+        classes: "govuk-button"
+      }) }}
+    </div>
+  </form>
+
+  </div>
+</div>
+
+{% endblock %}
