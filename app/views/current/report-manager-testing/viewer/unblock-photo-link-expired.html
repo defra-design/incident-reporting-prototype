@@ -1,13 +1,13 @@
 {% extends "../../layouts/report-manager-testing.html" %}
 
-{% set pageName="Review photo - link expired" %}
+{% set pageName="Review photo - unblocked" %}
 
 {% block content %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-three-quarters">
 
-    <h1 class="govuk-heading-xl">{{ pageName }}</h1>
+    <h1 class="govuk-heading-xl govuk-!-margin-top-9">{{ pageName }}</h1>
 
     <!--<div class="photo-reveal-container">
       <img src="/public/images/ghostbusters.png" alt="Ghostbusters" class="photo-reveal-blurred" draggable="false">
@@ -44,10 +44,18 @@
         }, 
         {
           key: {
+            text: "Severity score"
+          },
+          value: {
+            text: "Severity score: Hate:4, Self Harm:6, Sexual:4, Violence:4"
+          }
+        }, 
+        {
+          key: {
             text: "Review status"
           },
           value: {
-            text: "Blocked by AI agent"
+            text: "Unblocked by Sarah Phillips"
           }
         },
         {
@@ -55,7 +63,7 @@
             text: "Reason for review"
           },
           value: {
-            text: "Severity score: Hate:4, Self Harm:6, Sexual:4, Violence:4"
+            text: "Overturned AI checker decision"
           }
         },        
         {
@@ -93,13 +101,26 @@
       ]
     }) }}
 
-    <!--<div class="govuk-button-group govuk-!-margin-top-5">
-      {{ govukButton({
-        text: "Review photo",
-        href: "confirm-action",
-        classes: "govuk-button"
-      }) }}
-    </div>-->
+    <div class="govuk-!-margin-top-5">
+
+      {{ govukDetails({
+        summaryText: "Photo review history",
+        html: "<table class='govuk-table'>
+                <thead class='govuk-table__head'>
+                  <tr class='govuk-table__row'>                    
+                    <th class='govuk-table__header' scope='col'>Review status</th>
+                    <th class='govuk-table__header' scope='col'>Reason for review</th>
+                    <th class='govuk-table__header' scope='col'>Date reviewed</th>
+                  </tr>
+                  <tr class='govuk-table__row'>
+                    <td class='govuk-table__cell'>Blocked by AI agent</td>
+                    <td class='govuk-table__cell'>Severity score: Hate:4, Self Harm:6, Sexual:4, Violence:4</td>
+                    <td class='govuk-table__cell'>11 January 2026, 1:20pm</td>
+                  </tr>
+                </thead>
+              </table>"
+        }) }}      
+    </div>
 
   </div>
 </div>
