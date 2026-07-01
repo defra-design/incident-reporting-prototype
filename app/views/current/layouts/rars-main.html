@@ -4,14 +4,29 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 #}
 
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
-{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+
+{% if (data['regulated-incident-type']=='smell') %}
+  {% set incidentServiceName = "Report a smell from a waste facility, industrial site or farm in England" %}
+{% elseif (data['regulated-incident-type']=='noise') %}
+  {% set incidentServiceName = "Report noise from a waste facility, industrial site or farm in England" %}
+{% elseif (data['regulated-incident-type']=='vermin') %}
+{% set incidentServiceName = "Report a vermin or pest problem from a waste facility, industrial site or farm in England" %}
+{% elseif (data['regulated-incident-type']=='dust') %}
+  {% set incidentServiceName = "Report dust from a waste facility, industrial site or farm in England" %}
+{% elseif (data['regulated-incident-type']=='mud') %}
+  {% set incidentServiceName = "Report mud from a waste facility, industrial site or farm in England" %}
+{% elseif (data['regulated-incident-type']=='litter') %}
+  {% set incidentServiceName = "Report litter from a waste facility, industrial site or farm in England" %}
+{% else %}
+  {% set incidentServiceName = "Report a problem from a waste facility, industrial site or farm in England" %}
+{% endif %}
 
 {% block header %}
   {{ govukHeader({
     homepageUrl: "../../index"
   }) }}  
   {{ govukServiceNavigation({
-    serviceName: "Report a problem with a waste facility, industrial site or farm in England",
+    serviceName: incidentServiceName,
     serviceUrl: "../index-regulated-v2"
   }) }}
 {% endblock %}
@@ -23,6 +38,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
     },
     html: 'This is a new service – <a class="govuk-link" href="/notices/feedback">give feedback</a> to help us improve it.'
   }) }}
+  
   {{ govukBackLink({
     href: "javascript:window.history.back()",
     text: "Back"
