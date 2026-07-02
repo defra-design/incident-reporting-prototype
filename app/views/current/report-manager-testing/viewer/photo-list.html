@@ -1,6 +1,13 @@
-{% extends "../../layouts/report-manager-testing.html" %}
+{% extends "../../layouts/report-viewer.html" %}
 
 {% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: 'This is a new service – <a class="govuk-link" href="/notices/feedback">give feedback</a> to help us improve it.'
+  }) }}
+
   {{ govukBackLink({
     href: "/current/report-manager-testing/reports/photo-test-1",
     text: "Back to report"
