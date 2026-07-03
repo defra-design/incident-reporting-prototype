@@ -118,7 +118,8 @@ router.post('/time-next-v2', function (req, res) {
         res.redirect("regulated-sites-v2/effect-on-daily-life")
       }
       else if (incidentype == "smell")        {
-        res.redirect("smell/current")
+        //res.redirect("smell/current")
+        res.redirect("smell/smell-strength")
       }
       else if (regulatedincidenttype == "noise" || regulatedincidenttype == "dust" || regulatedincidenttype == "mud" || regulatedincidenttype == "litter")
         {
@@ -154,6 +155,7 @@ router.post('/date-and-time-next-v2', function (req, res) {
   }
   else {
     var regulatedincidenttype = req.session.data['regulated-incident-type']
+    var incidentype = req.session.data['incidentType']
     //if (incidentype == "regulated")
       //{
       //res.redirect("regulated-sites-v2/pattern")

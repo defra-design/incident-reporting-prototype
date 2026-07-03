@@ -1,9 +1,13 @@
 {% extends "../layouts/rars-main.html" %}
 
-{% if data['regulated-incident-type'] == "vermin" %}
-{% set pageName = "Where are the " + data['regulated-incident-type'] + " coming from?" %}
+{% if data['incidentType'] == "vermin" %}
+    {% if data['vermin-type'] != "vermin or pest" %}
+      {% set pageName = "Where are the " + data["vermin-type"] + " coming from?" %}
+    {% else %}
+  {% set pageName = "Where is the vermin or pest coming from?" %}
+{% endif %}
 {% else %}
-{% set pageName = "Where is the " + data['regulated-incident-type'] + " coming from?" %}
+  {% set pageName = "Where is the " + data['incidentType'] + " coming from?" %}
 {% endif %}
 
 {% block pageTitle %}

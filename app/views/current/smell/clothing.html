@@ -10,13 +10,12 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
         {% if (data['current']=='now') %}
-        Is the smell sticking to your clothing or hair?
+        Does the smell stick to your clothing or hair?
         {% else %}
         Did the smell stick to your clothing or hair?
         {% endif %}
       </h1>
       <form class="form" action="../regulated-sites-v2/effect-on-daily-life" method="post">
-        {% from "govuk/components/radios/macro.njk" import govukRadios %}
         {{ govukRadios({
           classes: "govuk-radios",
           name: "clothing",

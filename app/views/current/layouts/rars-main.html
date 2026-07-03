@@ -5,17 +5,17 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 
-{% if (data['regulated-incident-type']=='smell') %}
+{% if (data['incidentType']=='smell') %}
   {% set incidentServiceName = "Report a smell from a waste facility, industrial site or farm in England" %}
-{% elseif (data['regulated-incident-type']=='noise') %}
+{% elseif (data['incidentType']=='noise') %}
   {% set incidentServiceName = "Report noise from a waste facility, industrial site or farm in England" %}
-{% elseif (data['regulated-incident-type']=='vermin') %}
+{% elseif (data['incidentType']=='vermin') %}
 {% set incidentServiceName = "Report a vermin or pest problem from a waste facility, industrial site or farm in England" %}
-{% elseif (data['regulated-incident-type']=='dust') %}
+{% elseif (data['incidentType']=='dust') %}
   {% set incidentServiceName = "Report dust from a waste facility, industrial site or farm in England" %}
-{% elseif (data['regulated-incident-type']=='mud') %}
+{% elseif (data['incidentType']=='mud') %}
   {% set incidentServiceName = "Report mud from a waste facility, industrial site or farm in England" %}
-{% elseif (data['regulated-incident-type']=='litter') %}
+{% elseif (data['incidentType']=='litter') %}
   {% set incidentServiceName = "Report litter from a waste facility, industrial site or farm in England" %}
 {% else %}
   {% set incidentServiceName = "Report a problem from a waste facility, industrial site or farm in England" %}

@@ -7,15 +7,19 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        {% if (data['regulated-incident-type']=='vermin') %}
-          Where are the vermin or pests causing a problem?
+        {% if (data['incidentType']=='vermin') %}
+          {% if (data['vermin-type']=='other') %}
+          Where are the vermin/pests causing a problem?
+          {% else %}
+          Where are the {{ data['vermin-type']}} causing a problem?
+          {% endif %}
         {% else %}
-          Where is the {{ data['regulated-incident-type']}} causing a problem?
+          Where is the {{ data['incidentType']}} causing a problem?
         {% endif %}
       </h1>
-      <form class="form" action="../location-home-or-away" method="post">
-        <!-- set incidentType in case skips the first page before sending to a shared feature -->
-        <input type="hidden" id="incidentType" name="incidentType" value="regulated">
+      <form class="form" action="../location-home-or-away-v2" method="post">
+        <!-- set incidentType in case skips the first page before sending to a shared feature
+        <input type="hidden" id="incidentType" name="incidentType" value="regulated"> -->
         
         {{ govukRadios({
           classes: "govuk-radios",

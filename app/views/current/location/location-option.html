@@ -1,9 +1,17 @@
 {% extends "../layouts/rars-main.html" %}
 
-{% if (data['incidentType']=='regulated') %}
-  {% set pageName = "How do you want to tell us where you're experiencing the problem?" %}
-{% elseif (data['incidentType']=='smell') %}
-  {% set pageName = "How do you want to tell us where you're experiencing the smell?" %}
+{% if (data['incidentType']=='smell') %}
+  {% set pageName = "How do you want to tell us where the smell is causing a problem?" %}
+{% elseif (data['regulated-incident-type']=='noise') %}
+  {% set pageName = "How do you want to tell us where the noise is causing a problem?" %}
+{% elseif (data['regulated-incident-type']=='vermin') %}
+  {% set pageName = "How do you want to tell us where the vermin or pests are causing a problem?" %}
+{% elseif (data['regulated-incident-type']=='dust') %}
+  {% set pageName = "How do you want to tell us where the dust is causing a problem?" %}
+{% elseif (data['regulated-incident-type']=='mud') %}
+  {% set pageName = "How do you want to tell us where the mud is causing a problem?" %}
+{% elseif (data['regulated-incident-type']=='litter') %}
+  {% set pageName = "How do you want to tell us where the litter is causing a problem?" %}.
 {% elseif (data['incidentType']=='water-pollution') %}
   {% set pageName = "How do you want to tell us where the pollution is?" %}
 {% elseif (data['incidentType']=='blockage') %}
@@ -21,9 +29,6 @@
 {% else %}
   {% set pageName="How do you want to tell us where the problem is?" %}
 {% endif %}
-
-
-
 
 {% block pageTitle %}
   {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit

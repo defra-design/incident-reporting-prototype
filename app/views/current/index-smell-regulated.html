@@ -1,0 +1,58 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+{% block beforeContent %}
+
+{% endblock %}
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report a smell from a waste facility, industrial site or farm in England
+    </h1>
+    <p>Use this service to report unpleasant smells from waste processing, large industrial sites and farming activities.</p>
+      <p>This includes smells from:</p>
+      <ul class="govuk-list govuk-list--bullet">
+       <li>rubbish tips</li>
+       <li>recycling centres</li>
+       <li>industrial food processing</li>
+       <li>livestock management, such as pig or poultry farming</li>
+      </ul>
+
+      {% include "./includes/index-devolved-admin-smell.html" %}
+    <h2 class="govuk-heading-m">Report other types of smells</h2>
+    <p>You cannot use this service to report smells from:</p>
+    <ul class="govuk-list govuk-list--bullet">
+     <li>neighbours</li>
+     <li>domestic rubbish</li>
+     <li>small or local businesses such as restaurants.</li>
+    </ul>
+    <p>You'll need to <a href="https://www.gov.uk/find-local-council">contact your local council</a> and ask for their environmental health department.</p>
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p>You'll need to know:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>where the smell is coming from</li>
+      <li>where you noticed it</li>
+      <li>when you noticed it</li>
+    </ul>
+    {% include "./includes/index-personal-details.html" %}
+
+    <form class="form" action="regulated-sites-v2/source-activity" method="post">
+    <input type="hidden" id="incidentType" name="incidentType" value="smell">
+    {{ govukButton({
+      text: "Start now",
+      isStartButton: true
+    }) }}
+    </form>
+    <h2 class="govuk-heading-m">Report a smell by phone</h2>
+    {% include "./includes/index-other-ways-to-report.html" %}
+    {% include "./includes/index-what-happens.html" %}
+    {% include "./includes/index-other-incidents.html" %}
+
+  </div>
+</div>
+
+{% endblock %}

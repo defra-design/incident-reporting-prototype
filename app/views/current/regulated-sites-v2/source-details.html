@@ -1,6 +1,11 @@
 {% extends "../layouts/rars-main.html" %}
 
-{% set pageName = "Do you know the site or business responsible for the " + data['regulated-incident-type'] + "?" %}
+
+{% if data['incidentType'] == "vermin" %}
+{% set pageName = "Do you know the site or business responsible for the " + data['vermin-type'] + "?" %}
+{% else %}
+{% set pageName = "Do you know the site or business responsible for the " + data['incidentType'] + "?" %}
+{% endif %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK

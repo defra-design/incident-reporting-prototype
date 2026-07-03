@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
 
 {% set pageName = "Other location information (optional)" %}
 
@@ -27,7 +27,7 @@
         <li>nearby road names or paths</li>
       </ul>
       {% endif %}
-      <form class="form" action="../location-exit" method="post">
+      <form class="form" action="../location-exit-v2" method="post">
 
         {{ govukTextarea({
           name: "location-description",

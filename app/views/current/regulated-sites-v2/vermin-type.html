@@ -1,6 +1,6 @@
 {% extends "../layouts/rars-main.html" %}
 
-{% set pageName = "What type of vermin or pests are they?" %}
+{% set pageName = "What type of vermin or pest is causing a problem?" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
@@ -20,7 +20,8 @@
         }) }}
       {% endif %}
 
-      <form class="form" action="../date-and-time/when" method="post">
+      <!--<form class="form" action="../date-and-time/when" method="post">-->
+        <form class="form" action="source-activity" method="post">
 
           {% set otherHtml %}
           {{ govukInput({
@@ -51,19 +52,19 @@
             } if data.equipmentError > [],
           items: [
             {
-              value: "rats",
+              value: "flies",
+              text: "Flies"
+            },  
+            {
+                value: "rats",
               text: "Rats"
             },
             {
-              value: "gulls",
-              text: "Sea gulls"
-            },
+              value: "seagulls",
+              text: "Seagulls"
+            },            
             {
-              value: "flies",
-              text: "Flies"
-            },
-            {
-              value: "other",
+              value: "vermin or pest",
               text: "Something else",
               conditional: {
                   html: otherHtml

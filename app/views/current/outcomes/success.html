@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/rars-main.html" %}
 
 {% block pageTitle %}
   Report sent – {{ serviceName }} – GOV.UK Prototype Kit
@@ -40,9 +40,9 @@
           {% endif %}
         {% endif %}
       {% endif %}
-      {% if data['regulated-incident-type'] %}
+      {% if data['incidentType'] %}
       <div class="govuk-inset-text">
-      <a href="../regulated-sites/site-finder">Report another problem</a> with the same site.
+      <a href="../index-regulated-v2">Report another problem</a> with the same site.
       </div>
       {% endif %}
       <h2 class="govuk-heading-m">

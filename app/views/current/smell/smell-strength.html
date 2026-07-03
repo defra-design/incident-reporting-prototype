@@ -10,9 +10,9 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
         {% if (data['current']=='now') %}
-        How strong is the smell{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
+        How strong is the smell{% if (data['recurring']=='yes') %} on this occasion{% endif %}?
         {% else %}
-        How strong was the smell{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
+        How strong was the smell{% if (data['recurring']=='yes') %} on this occasion{% endif %}?
         {% endif %}
       </h1>
       <form class="form" action="inside" method="post">

@@ -83,6 +83,37 @@ router.post('/location-home-or-away', function (req, res) {
   }
 })
 
+router.post('/location-home-or-away-v2', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var risk = req.session.data['flood-or-risk']
+  var check = req.session.data['at-home']
+  if (incidenttype == "flooding"){
+    if (check == "no"){
+      res.redirect(incidenttype+'/'+risk+'/location-option')
+    }
+    else {
+      res.redirect(incidenttype+'/'+risk+'/location-address')
+    }
+  }
+  else if (incidenttype == "smell"){
+    if (check == "no"){
+      res.redirect('location/location-option')
+    }
+    else {
+      res.redirect('address-lookup/address-search')
+    }
+  }
+  else {
+    if (check == "no"){
+      res.redirect('location/location-option')
+    }
+    else {
+      res.redirect('location/address-search')
+    }
+  }
+})
+
 router.post('/location-option-answer', function (req, res) {
 
   var incidenttype = req.session.data['incidentType']
@@ -127,7 +158,7 @@ router.post('/location-exit', function (req, res) {
 })
 
 router.post('/location-exit-v2', function (req, res) {
-  var incidenttype = req.session.data['regulated-incident-type']
+  var incidenttype = req.session.data['incidentType']
 
     if (req.session.data['incidentType']){
       if (req.session.data['flood-danger']){
