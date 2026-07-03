@@ -113,7 +113,7 @@ router.post('/time-next-v2', function (req, res) {
         //{
         //res.redirect("regulated-sites-v2/pattern")
      // } else 
-     if (regulatedincidenttype == "vermin")
+     if (incidentype == "vermin")
         {
         res.redirect("regulated-sites-v2/effect-on-daily-life")
       }
@@ -121,7 +121,7 @@ router.post('/time-next-v2', function (req, res) {
         //res.redirect("smell/current")
         res.redirect("smell/smell-strength")
       }
-      else if (regulatedincidenttype == "noise" || regulatedincidenttype == "dust" || regulatedincidenttype == "mud" || regulatedincidenttype == "litter")
+      else if (incidentype == "noise" || incidentype == "dust" || incidentype == "mud" || incidentype == "litter")
         {
         res.redirect("regulated-sites-v2/pattern")
       }
@@ -160,7 +160,7 @@ router.post('/date-and-time-next-v2', function (req, res) {
       //{
       //res.redirect("regulated-sites-v2/pattern")
    // } else 
-      if (regulatedincidenttype == "vermin")
+      if (incidentype == "vermin")
       {
       res.redirect("regulated-sites-v2/effect-on-daily-life")
       }
@@ -168,7 +168,7 @@ router.post('/date-and-time-next-v2', function (req, res) {
         {
         res.redirect("smell/smell-strength")
       }
-      else if (regulatedincidenttype == "noise" || regulatedincidenttype == "dust" || regulatedincidenttype == "mud" || regulatedincidenttype == "litter")
+      else if (incidentype == "noise" || incidentype == "dust" || incidentype == "mud" || incidentype == "litter")
         {
         res.redirect("regulated-sites-v2/pattern")
       }

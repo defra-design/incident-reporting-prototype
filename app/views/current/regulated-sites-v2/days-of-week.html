@@ -1,15 +1,15 @@
 {% extends "../layouts/rars-main.html" %}
 
-{% if (data['regulated-incident-type']=='noise') %}
+{% if (data['incidentType']=='noise') %}
   {% set pageName = "On which days of the week do you hear the noise?" %}
-{% elseif (data['regulated-incident-type']=='dust') %}
+{% elseif (data['incidentType']=='dust') %}
   {% set pageName = "On which days of the week do you notice the dust?" %}
-{% elseif (data['regulated-incident-type']=='litter') %}
+{% elseif (data['incidentType']=='litter') %}
   {% set pageName = "On which days of the week do you notice litter?" %}
-{% elseif (data['regulated-incident-type']=='mud') %}
+{% elseif (data['incidentType']=='mud') %}
   {% set pageName = "On which days of the week do you do you notice the mud?" %}
 {% elseif (data['vermin-type']) %}
-  {% if (data['vermin-type']=='gulls') %}
+  {% if (data['vermin-type']=='seagulls') %}
     {% set pageName = "On which days of the week do you notice the gulls?" %}
   {% elseif (data['vermin-type']=='rats') %}
     {% set pageName = "On which days of the week do you notice the rats?" %}

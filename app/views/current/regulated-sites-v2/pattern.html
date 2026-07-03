@@ -1,6 +1,16 @@
 {% extends "../layouts/rars-main.html" %}
 
-{% set pageName = "Do you notice the problem is worse at particular times or on certain days?" %}
+{% if (data['incidentType']=='noise') %}
+  {% set pageName = "Do you notice the noise is worse on certain days or at a particular time?" %}
+{% elseif (data['incidentType']=='dust') %}
+  {% set pageName = "Do you notice the dust is worse on certain days or at a particular time?" %}
+{% elseif (data['incidentType']=='mud') %}
+  {% set pageName = "Do you notice the mud is worse on certain days or at a particular time?" %}
+{% elseif (data['incidentType']=='litter') %}
+  {% set pageName = "Do you notice the litter is worse on certain days or at a particular time?" %}
+{% else %}
+  {% set pageName = "Do you notice the problem is worse on certain days or at a particular time?" %}
+{% endif %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK Kit

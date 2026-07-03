@@ -1,9 +1,13 @@
 {% extends "../layouts/rars-main.html" %}
 
-{% if (data['incidentType']=='regulated') %}
-  {% set pageName = "When did you most recently notice the problem here?" %}
-{% elseif (data['incidentType']=='smell') %}
-  {% set pageName = "When did you most recently notice the smell?" %}
+{% if (data['incidentType']=='noise') %}
+  {% set pageName = "When did you most recently hear the noise?" %}
+{% elseif (data['incidentType']=='dust') %}
+  {% set pageName = "When did you most recently notice the dust?" %}
+{% elseif (data['incidentType']=='litter') %}
+  {% set pageName = "When did you most recently notice the litter?" %}
+{% elseif (data['incidentType']=='mud') %}
+  {% set pageName = "When did you most recently notice the mud?" %}
 {% elseif (data['incidentType']=='water-pollution') %}
   {% set pageName = "When did you see the pollution?" %}
 {% else %}
@@ -32,10 +36,16 @@
             {% else %}
               When did you {{recentText}}see the {{ data['vermin-type']}}?
             {% endif %}
-          {% elseif (data['regulated-incident-type']=='smell') %}
-            When did you {{recentText}}notice the {{ data['regulated-incident-type']}}?
-          {% elseif (data['regulated-incident-type']=='noise') %}
-            When did you {{recentText}}hear the {{ data['regulated-incident-type']}}?
+          {% elseif (data['incidentType']=='smell') %}
+            When did you {{recentText}}notice the {{ data['incidentType']}}?
+          {% elseif (data['incidentType']=='noise') %}
+            When did you {{recentText}}hear the {{ data['incidentType']}}?
+          {% elseif (data['incidentType']=='dust') %}
+            When did you {{recentText}}hear the {{ data['incidentType']}}?
+          {% elseif (data['incidentType']=='mud') %}
+            When did you {{recentText}}hear the {{ data['incidentType']}}?
+          {% elseif (data['incidentType']=='litter') %}
+            When did you {{recentText}}hear the {{ data['incidentType']}}?
           {% else %}
             When did you {{recentText}}notice the {{ data['regulated-incident-type']}}?
           {% endif %}

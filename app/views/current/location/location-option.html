@@ -2,15 +2,15 @@
 
 {% if (data['incidentType']=='smell') %}
   {% set pageName = "How do you want to tell us where the smell is causing a problem?" %}
-{% elseif (data['regulated-incident-type']=='noise') %}
+{% elseif (data['incidentType']=='noise') %}
   {% set pageName = "How do you want to tell us where the noise is causing a problem?" %}
-{% elseif (data['regulated-incident-type']=='vermin') %}
+{% elseif (data['incidentType']=='vermin') %}
   {% set pageName = "How do you want to tell us where the vermin or pests are causing a problem?" %}
-{% elseif (data['regulated-incident-type']=='dust') %}
+{% elseif (data['incidentType']=='dust') %}
   {% set pageName = "How do you want to tell us where the dust is causing a problem?" %}
-{% elseif (data['regulated-incident-type']=='mud') %}
+{% elseif (data['incidentType']=='mud') %}
   {% set pageName = "How do you want to tell us where the mud is causing a problem?" %}
-{% elseif (data['regulated-incident-type']=='litter') %}
+{% elseif (data['incidentType']=='litter') %}
   {% set pageName = "How do you want to tell us where the litter is causing a problem?" %}.
 {% elseif (data['incidentType']=='water-pollution') %}
   {% set pageName = "How do you want to tell us where the pollution is?" %}
