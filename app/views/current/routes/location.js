@@ -171,7 +171,7 @@ router.post('/location-exit-v2', function (req, res) {
         res.redirect('regulated-sites-v2/description')
       }
       else if (incidenttype == 'vermin'){
-        res.redirect('regulated-sites-v2/vermin-type')
+        res.redirect('regulated-sites-v2/recurring')
       }
       else if (incidenttype == 'dust'){
         res.redirect('regulated-sites-v2/description')

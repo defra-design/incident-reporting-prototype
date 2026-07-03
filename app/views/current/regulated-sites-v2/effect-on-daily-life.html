@@ -18,13 +18,8 @@ Did you do any of the following because of the {{ data['incidentType']}}{% if (d
 
     <h1 class="govuk-heading-l">
       {% if (data['incidentType']=='vermin') %}
-          {% if (data['other-vermin']) %}
-              Did you have to do any of the following because of the {{ data['other-vermin']}}{% if (data['recurring']=='yes') %} on this occasion{% endif %}?
-          {% else %}
-            Did you have to do any of the following because of the {{ data['vermin-type']}}{% if (data['recurring']=='yes') %} on this occasion{% endif %}?
-          {% endif %}
-      {% else %}
-          <!--Did you have to do any of the following because of the {{ data['regulated-incident-type']}}?-->
+          Did you have to do any of the following because of the {{ data['vermin-type']}}{% if (data['recurring']=='yes') %} on this occasion{% endif %}?
+      {% else %}          
           Did you do any of the following because of the {{ data['incidentType']}}{% if (data['recurring']=='yes') %} on this occasion{% endif %}?
       {% endif %}
     </h1>

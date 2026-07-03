@@ -8,6 +8,8 @@
   {% set pageName = "When did you most recently notice the litter?" %}
 {% elseif (data['incidentType']=='mud') %}
   {% set pageName = "When did you most recently notice the mud?" %}
+{% elseif (data['incidentType']=='vermin') %}
+  {% set pageName = "When did you most recently notice the " + data['vermin-type'] + "?" %}
 {% elseif (data['incidentType']=='water-pollution') %}
   {% set pageName = "When did you see the pollution?" %}
 {% else %}
@@ -30,12 +32,8 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
         {% if (data['incidentType']=='regulated') %}
-          {% if (data['regulated-incident-type']=='vermin') %}
-            {% if (data['other-vermin']) %}
-              When did you {{recentText}}see the {{ data['other-vermin']}}?
-            {% else %}
-              When did you {{recentText}}see the {{ data['vermin-type']}}?
-            {% endif %}
+          {% if (data['incidentType']=='vermin') %}
+              When did you {{recentText}}notice the {{ data['vermin-type']}}?
           {% elseif (data['incidentType']=='smell') %}
             When did you {{recentText}}notice the {{ data['incidentType']}}?
           {% elseif (data['incidentType']=='noise') %}
