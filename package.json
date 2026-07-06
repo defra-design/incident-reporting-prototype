@@ -2,7 +2,8 @@
   "scripts": {
     "dev": "govuk-prototype-kit dev",
     "serve": "govuk-prototype-kit serve",
-    "start": "govuk-prototype-kit start"
+    "start": "govuk-prototype-kit start",
+    "screenshots": "PLAYWRIGHT_BROWSERS_PATH=./.playwright-browsers playwright test scripts/screenshot-journeys.spec.js"
   },
   "dependencies": {
     "@govuk-prototype-kit/common-templates": "2.0.1",
@@ -13,5 +14,8 @@
     "govuk-prototype-kit": "13.16.2",
     "lodash": "^4.17.21",
     "multer": "^1.4.5-lts.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
   }
 }
