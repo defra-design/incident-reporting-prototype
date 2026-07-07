@@ -101,7 +101,9 @@ router.post('/location-home-or-away-v2', function (req, res) {
       res.redirect('location/location-option')
     }
     else {
-      res.redirect('address-lookup/address-search')
+      // not sure why this different address search is used for smell
+      //res.redirect('address-lookup/address-search')
+      res.redirect('location/address-search')
     }
   }
   else {
