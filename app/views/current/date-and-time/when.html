@@ -1,6 +1,8 @@
 {% extends "../layouts/rars-main.html" %}
 
-{% if (data['incidentType']=='noise') %}
+{% if (data['incidentType']=='smell') %}
+  {% set pageName = "When did you most recently notice the smell?" %}
+{% elseif (data['incidentType']=='noise') %}
   {% set pageName = "When did you most recently hear the noise?" %}
 {% elseif (data['incidentType']=='dust') %}
   {% set pageName = "When did you most recently notice the dust?" %}
