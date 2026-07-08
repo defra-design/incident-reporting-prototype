@@ -10,7 +10,7 @@
     <div class="govuk-grid-column-two-thirds">
       {% set panelHtml %}
       <p class="govuk-body-l govuk-!-margin-bottom-0" style="color: white;">We have received your report.
-        {% if data.email %}Check <b>{{data["email"]}}</b> for your confirmation and reference number{% endif %}
+        {% if data.email %}Check <span class="govuk-!-font-weight-bold govuk-!-word-break-break-word">{{data["email"]}}</span> for your confirmation and reference number{% endif %}
       </p>
       {% endset %}
 
