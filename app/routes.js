@@ -54,5 +54,6 @@ require("./views/current/routes-rm-test/report--addlocation")(router);
 require("./views/current/routes-rm-test/report--checkcat")(router);
 require("./views/current/routes-rm-test/report--manualadd")(router);
 require("./views/current/routes-rm-test/report--reject")(router);
+require("./views/current/routes-rm-test/report--reject-auto-email")(router);
 require("./views/current/routes-rm-test/report--sendtoNIRS")(router);
 require("./views/current/routes-rm-test/report--completeInNIRS")(router);
