@@ -1,0 +1,107 @@
+{% extends "../../../layouts/report-viewer.html" %}
+
+{% set pageName = "Why is it significant?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="/iws-date-determined" method="post">
+
+        <p>
+         
+          {{ govukCheckboxes({
+            name: "iws-reason",
+            fieldset: {
+              legend: {
+                text: pageName,
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [
+              {
+                value: "active-tipping",
+                text: "Active tipping"
+              },
+              {
+                value: "amenity-impacts",
+                text: "Amenity impacts"
+              },
+              {
+                value: "burning-smoke",
+                text: "Burning/smoke"
+              },
+              {
+                value: "care-home",
+                text: "Care home"
+              },
+              {
+                value: "commercial-scale-activity",
+                text: "Commercial scale activity"
+              },
+              {
+                value: "hazardous-waste",
+                text: "Hazardous waste"
+              },
+              {
+                value: "hospital",
+                text: "Hospital"
+              },
+              {
+                value: "media-interest",
+                text: "Media interest"
+              },
+              {
+                value: "mp-councillor-interest",
+                text: "MP/Councillor interest"
+              },
+              {
+                value: "multiple-complaints",
+                text: "Multiple complaints"
+              },
+              {
+                value: "organised-crime-indicators",
+                text: "Organised crime indicators"
+              },
+              {
+                value: "pollution-risk",
+                text: "Pollution risk"
+              },
+              {
+                value: "residential-area",
+                text: "Residential area"
+              },
+              {
+                value: "school",
+                text: "School"
+              },
+              {
+                value: "sensitive-location",
+                text: "Sensitive location"
+              }
+            ]
+          }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

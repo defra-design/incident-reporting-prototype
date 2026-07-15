@@ -1,0 +1,79 @@
+{% extends "../../../layouts/report-viewer.html" %}
+
+{% set pageName = "How has this report been substantiated?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="/iws-method-substantiation" method="post">
+
+        <p>
+         
+          {{ govukCheckboxes({
+            name: "iws-method-substantiation",
+            fieldset: {
+              legend: {
+                text: pageName,
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [
+              {
+                value: "desktop-assessment",
+                text: "Desktop assessment"
+              },  
+              {
+                value: "drive-by",
+                text: "Drive-by"
+              },
+              {
+                value: "drone",
+                text: "Drone"
+              },  
+              {
+                value: "ea-site-visit",
+                text: "EA site visit"
+              },
+              {
+                value: "existing-ea-records",
+                text: "Existing EA records"
+              },              
+              {
+                value: "partner-confirmation",
+                text: "Partner confirmation"
+              },
+              {
+                value: "reporter-photos",
+                text: "Reporter photos"
+              },
+              {
+                value: "reporter-video",
+                text: "Reporter video"
+              }
+            ]
+          }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

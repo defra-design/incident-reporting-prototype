@@ -1,0 +1,64 @@
+{% extends "../../../layouts/report-viewer.html" %}
+
+{% set pageName = "When was the substantiation made?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+  text: "Back",
+  href: "javascript:window.history.back()"
+}) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-l">
+          {{pageName}}
+        </h1>
+
+      <form action="date-substantiated" method="post" novalidate>
+
+        {{ govukDateInput({
+          id: "date-substantiated",
+          namePrefix: "date-substantiated",
+          fieldset: {
+            legend: {
+              text: "Date",
+              isPageHeading: false,
+              classes: "govuk-label--m"
+            }
+          },
+          hint: {
+            text: "For example, 13 7 2026"
+          }
+        }) }}
+
+        {{ govukInput({
+          id: "time-substantiated",
+          name: "time-substantiated",
+          label: {
+            text: "Time",
+            isPageHeading: false,
+            classes: "govuk-label--m govuk-!-margin-bottom-1"
+          },
+          classes: "govuk-input--width-5 govuk-!-margin-bottom-0",
+          hint: {
+            text: "For example, 11:35am or 2:35pm"
+          },
+          value: data["recent-time"]
+        }) }}
+    
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+        </form>
+
+    </div>
+  </div>
+
+{% endblock %}
