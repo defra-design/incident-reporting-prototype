@@ -18,10 +18,20 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="/iws-method-substantiation" method="post">
+      <form class="form" action="iws-success" method="post">
 
-        <p>
-         
+        {% set other2Html %}
+        {{ govukInput({
+          id: "other2",
+          name: "other2",
+          type: "textarea",
+          value: data.other2,
+          label: {
+            text: "Describe the reason"
+          }
+        }) }}
+        {% endset -%}
+
           {{ govukCheckboxes({
             name: "iws-method-substantiation",
             fieldset: {
@@ -63,6 +73,16 @@
               {
                 value: "reporter-video",
                 text: "Reporter video"
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "other",
+                text: "Something else",
+                conditional: {
+                  html: otherHtml
+                }
               }
             ]
           }) }}

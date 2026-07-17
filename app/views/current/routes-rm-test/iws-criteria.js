@@ -1,11 +1,7 @@
 module.exports = router => {
 
   router.post('/current/report-manager-testing/viewer/iws/iws-criteria', (req, res) => {
-    res.render('/current/report-manager-testing/viewer/iws/iws-criteria')
-  })
-
-  router.post('/current/report-manager-testing/viewer/iws/iws-why', (req, res) => {
-    var criteria = req.session.data['iws-criteria']
+    var criteria = req.session.data['illwaste-criteria']
 
     if (criteria === 'yes') {
       res.redirect('/current/report-manager-testing/viewer/iws/iws-why')

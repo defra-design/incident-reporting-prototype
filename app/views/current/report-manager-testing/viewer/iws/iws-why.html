@@ -18,10 +18,20 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="/iws-date-determined" method="post">
+      <form class="form" action="iws-date-determined" method="post">
 
-        <p>
-         
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other",
+            name: "other",
+            type: "textarea",
+            value: data.other,
+            label: {
+              text: "Describe the reason"
+            }
+          }) }}
+          {% endset -%}
+
           {{ govukCheckboxes({
             name: "iws-reason",
             fieldset: {
@@ -91,6 +101,16 @@
               {
                 value: "sensitive-location",
                 text: "Sensitive location"
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "other",
+                text: "Something else",
+                conditional: {
+                  html: otherHtml
+                }
               }
             ]
           }) }}

@@ -1,0 +1,62 @@
+{% extends "../../../layouts/report-viewer.html" %}
+
+{% set pageName = "Confirmation success" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% set panelHtml %}
+      <p class="govuk-body-l govuk-!-margin-bottom-0" style="color: white;">We have received your report.
+        {% if data.email %}Check <span class="govuk-!-font-weight-bold govuk-!-word-break-break-word">{{data["email"]}}</span> for your confirmation and reference number{% endif %}
+      </p>
+      {% endset %}
+
+      {{ govukPanel({
+        titleText: pageName,
+        classes: "",
+        html: panelHtml
+      }) }}
+
+      {% if data.media %}
+        {% if data.media.includes("No") %}
+        {% else %}
+          <h2 class="govuk-heading-m">
+            Photos and video
+          </h2>
+          {% if data.media.includes("Photos") %}
+            <p>You can now <a href='/current/media-upload/start'>upload any photos</a> you want to include with your report.</p>
+            {{ govukButton({
+              text: "Upload photos",
+              href: "/current/media-upload/start",
+              isStartButton: false
+            }) }}
+            <p>We have also sent you this link by email.</p>
+          {% endif %}
+          {% if data.media.includes("Video") %}
+            <p>Someone will contact you separately if we need to see any videos.</p>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+      {% if data['incidentType'] %}
+      <div class="govuk-inset-text">
+      <a href="../index-regulated-v2">Report another problem</a> with the same site.
+      </div>
+      {% endif %}
+      <h2 class="govuk-heading-m">
+        What happens next
+      </h2>
+
+      <p>Meaningful content will appear here</p>
+      
+      <p><a href="/notices/feedback">Give feedback</a> on the service to help improve it.</p>
+
+
+    </div>
+  </div>
+
+{% endblock %}

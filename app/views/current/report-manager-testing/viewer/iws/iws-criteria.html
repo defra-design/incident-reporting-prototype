@@ -1,6 +1,6 @@
 {% extends "../../../layouts/report-viewer.html" %}
 
-{% set pageName = "Does this report meet the definition of a Significant Illegal Waste Site or Illegal Dumping incident?" %}
+{% set pageName = "Does report 0234561 meet the definition of a Significant Illegal Waste Site or Illegal Dumping incident?" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
@@ -18,8 +18,19 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../../../routes-rm-test/iws-criteria.js" method="post">
+      <form class="form" action="/current/report-manager-testing/viewer/iws/iws-criteria" method="post">
 
+        {% set noreasonHtml %}
+        {{ govukInput({
+          id: "no-reason",
+          name: "noReason",
+          type: "textarea",
+          value: data.noReason,
+          label: {
+            text: "Reason for not meeting the criteria"
+          }
+        }) }}
+        {% endset -%}
           
         {{ govukRadios({
           name: "illwaste-criteria",
@@ -37,7 +48,10 @@
             },
             {
               value: "no",
-              text: "No"
+              text: "No",
+              conditional: {
+                html: noreasonHtml
+              }
             }
           ]
         }) }}
