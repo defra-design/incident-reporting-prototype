@@ -11,7 +11,7 @@
     "@x-govuk/govuk-prototype-filters": "2.0.0",
     "connect-flash": "^0.1.1",
     "govuk-frontend": "^5.10.2",
-    "govuk-prototype-kit": "13.16.2",
+    "govuk-prototype-kit": "13.20.2",
     "lodash": "^4.17.21",
     "multer": "^1.4.5-lts.2"
   },
