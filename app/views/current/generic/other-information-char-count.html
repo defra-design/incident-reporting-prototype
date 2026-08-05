@@ -1,0 +1,60 @@
+{% extends "../../current/layouts/rars-main.html" %}
+
+{% set pageName = "Is there anything else you'd like to add? (optional)" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if data.incidentType == "water-pollution" %}
+        <form class="form" action="check-answers/water-pollution" method="post">
+      <!-- Send odour users straight to the success screen, bypassing CYA to reflect the current live journey -->
+      {% elseif data.incidentType == "smell" %}
+        <!--<form class="form" action="check-answers/odour-v1" method="post">-->
+        <form class="form" action="success" method="post">
+      {% elseif data.incidentType == "fishing" %}
+        <form class="form" action="check-answers/fishing" method="post">
+      {% elseif data.incidentType == "fishing-test" %}
+        <form class="form" action="fishing-test/CYA" method="post">
+      {% elseif data.incidentType == "blockage" %}
+        <form class="form" action="blockage/CYA" method="post">
+      {% elseif data.incidentType == "regulated" %}
+        <!--<form class="form" action="regulated-sites/CYA" method="post">-->
+        <form class="form" action="outcomes/success-regulated" method="post">
+      {% elseif data.incidentType == "other" %}
+        <form class="form" action="allincidents/CYA" method="post">
+      {% else %}
+        <form class="form" action="success" method="post">
+      {% endif %}
+
+      {{ govukCharacterCount({
+        name: "otherInfo",
+        id: "otherInfo",
+        value: data["otherInfo"],
+        maxlength: 2000,
+        rows: "8",
+        label: {
+          text: pageName,
+          classes: "govuk-label--l",
+          isPageHeading: true
+        },
+        hint: {
+          text: "Do not include personal or financial information like your National Insurance number or credit card details"
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
