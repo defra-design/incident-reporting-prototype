@@ -1,0 +1,92 @@
+{% extends "../layouts/rars-main.html" %}
+
+{% if (data['incidentType']=='smell') %}
+  {% set pageName = "How do you want to tell us where the smell is causing a problem?" %}
+{% elseif (data['incidentType']=='noise') %}
+  {% set pageName = "How do you want to tell us where the noise is causing a problem?" %}
+{% elseif (data['incidentType']=='vermin') %}
+  {% set pageName = "How do you want to tell us where the vermin or pests are causing a problem?" %}
+{% elseif (data['incidentType']=='dust') %}
+  {% set pageName = "How do you want to tell us where the dust is causing a problem?" %}
+{% elseif (data['incidentType']=='mud') %}
+  {% set pageName = "How do you want to tell us where the mud is causing a problem?" %}
+{% elseif (data['incidentType']=='litter') %}
+  {% set pageName = "How do you want to tell us where the litter is causing a problem?" %}.
+{% elseif (data['incidentType']=='water-pollution') %}
+  {% set pageName = "How do you want to tell us where the pollution is?" %}
+{% elseif (data['incidentType']=='blockage') %}
+    {% set pageName = "How do you want to tell us where the blockage is?" %}
+{% elseif (data['incidentType']=='flood') %}
+    {% set pageName = "How do you want to tell us where the flooding is?" %}
+{% elseif (data['incidentType']=='floodrisk') %}
+    {% if (data['flood-cause']=='blockage') %}
+        {% set pageName = "How do you want to tell us where the blockage is?" %}
+    {% elseif (data['flood-cause']=='high-water') %}
+        {% set pageName = "How do you want to tell us where the water level is high?" %}
+    {% else %}
+        {% set pageName="How do you want to tell us where the problem is?" %}
+    {% endif %}
+{% else %}
+  {% set pageName="How do you want to tell us where the problem is?" %}
+{% endif %}
+
+{% block pageTitle %}
+  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="location-description" method="post">
+
+        {# Temp removed address option for testing map #}
+
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "location-method",
+          value: data["location-method"],
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "GPS",
+              text: "Use your current location",
+              hint: {
+                text: "This will show you your current location on a map, use this if you're at the location now"
+              }
+            },
+            {
+              value: "map",
+              text: "Mark the location on an online map"
+            },
+            {
+              value: "address",
+              text: "Give an address"
+            } if data.incidentType == "other",
+            {
+              value: "desc",
+              text: "Describe the location",
+              hint: {
+                text: "Only choose this option if you cannot provide an exact location"
+              }
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+
+  </div>
+
+{% endblock %}
