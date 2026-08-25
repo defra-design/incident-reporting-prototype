@@ -1,0 +1,105 @@
+{% extends "layouts/main.html" %}
+{% if (data['incidentType']=='floodrisk') %}
+  {% set pageName = "What do you think may flood?" %}
+{% else %}
+    {% set pageName = "Where is the floodwater coming from?" %}
+{% endif %}
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        {{pageName}}
+      </h1>
+
+      <form class="form" action="../flood-source-answer" method="post">
+
+        {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+        {% from "govuk/components/input/macro.njk" import govukInput %}
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-source",
+            name: "other-source",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details about the type of water"
+            }
+          }) }}
+          {% endset -%}
+
+          {% set rivernameHtml %}
+          {{ govukInput({
+            id: "river-name",
+            name: "river-name",
+            spellcheck: false,
+            classes: "govuk-!-width-one-third",
+            label: {
+              text: "Name of river (if known)"
+            }
+          }) }}
+          {% endset -%}
+
+          {{ govukCheckboxes({
+          name: "flood-source",
+
+          items: [
+          {
+            value: "major-river",
+            text: "A river",
+            conditional: {
+                html: rivernameHtml
+                }
+          },
+          {
+            value: "sea",
+            text: "The sea"
+          },
+          {
+            value: "minor-river",
+            text: "A small watercourse, such as a stream or culvert"
+          },
+          {
+            value: "utilities",
+            text: "Water pipes or mains"
+          },
+            {
+              value: "surface",
+              text: "Surface water, for example heavy rainfall that has not drained away"
+            },
+            {
+              value: "drains",
+              text: "Drains or sewers"
+            },
+            {
+              value: "other",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "do-not-know",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

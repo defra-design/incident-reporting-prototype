@@ -1,0 +1,67 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "How high is the flood water?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="flood-appearance" method="post">
+      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+      {% set otherHtml %}
+      {{ govukInput({
+        id: "other-imminence",
+        name: "other-imminence",
+        spellcheck: false,
+        classes: "govuk-!-width-two-third",
+        label: {
+          text: "Give details about the depth of floodwater"
+        }
+      }) }}
+      {% endset -%}
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "flood-check",
+        fieldset: {
+          legend: {
+            text: pageName,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "Less than a metre",
+            text: "Under 50cm"
+          },
+          {
+            value: "50cm to a metre",
+            text: "50cm to a metre"
+          },
+          {
+            value: "More than a metre ",
+            text: "Over a metre"
+          },
+          {
+            value: "dunno",
+            text: "You do not know"
+          }
+        ]
+      }) }}
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

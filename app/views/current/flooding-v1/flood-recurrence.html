@@ -1,0 +1,66 @@
+{% extends "layouts/main.html" %}
+  {% set pageName = "Has it flooded here before?" %}
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="flood-danger" method="post">
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "recurrence-details",
+            name: "recurrence-details",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details about any previous flooding"
+            }
+          }) }}
+          {% endset -%}
+
+
+        {{ govukRadios ({
+          name: "flood-possibility",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "Yes",
+              text: "Yes",
+              conditional: {
+                html: otherHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No"
+            },
+            {
+              value: "dunno",
+              text: "You do not know"
+            }
+          ]
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

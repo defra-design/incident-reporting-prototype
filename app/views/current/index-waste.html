@@ -1,0 +1,50 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report illegal waste - work in progress
+    </h1>
+    <p>Use this service to report...</p>
+
+      <p>Things that may cause problems include:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>bullet 1</li>
+        <li>bullet 2</li>
+        <li>bullet 3</li>
+      </ul>
+      {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+      {{ govukWarningText({
+        text: "Dial 999 if you or anyone else is in danger.",
+        iconFallbackText: "Warning"
+      }) }}
+
+      <h2 class="govuk-heading-m">Before you start</h2>
+
+      <p>You'll need to know the location of the...</p>
+
+      {% include "./includes/index-personal-details.html" %}
+
+      <p>You can <a href="#">search recent reports</a> to see if we already know about the...</p>
+
+      {{ govukButton({
+        text: "Start now",
+        href: "/",
+        isStartButton: true
+      }) }}
+
+      {% include "./includes/index-other-ways-to-report.html" %}
+
+      {% include "./includes/index-other-flooding.html" %}
+
+      {% include "./includes/index-other-incidents.html" %}
+
+  </div>
+</div>
+
+{% endblock %}
