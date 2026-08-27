@@ -1,0 +1,56 @@
+{% extends "../layouts/waste-main.html" %}
+
+{% if (data['incidentType']=='noise') %}
+  {% set pageName = "Do you notice the noise is worse on certain days or at a particular time?" %}
+{% elseif (data['incidentType']=='dust') %}
+  {% set pageName = "Do you notice the dust is worse on certain days or at a particular time?" %}
+{% elseif (data['incidentType']=='mud') %}
+  {% set pageName = "Do you notice the mud is worse on certain days or at a particular time?" %}
+{% elseif (data['incidentType']=='litter') %}
+  {% set pageName = "Do you notice the litter is worse on certain days or at a particular time?" %}
+{% else %}
+  {% set pageName = "Do you notice the problem is worse on certain days or at a particular time?" %}
+{% endif %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Kit
+{% endblock %}
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../regulated-recurring-answer-v2" method="post">
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "recurringPattern",
+        fieldset: {
+          legend: {
+            text: pageName,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

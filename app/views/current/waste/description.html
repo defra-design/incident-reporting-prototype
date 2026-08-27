@@ -1,0 +1,77 @@
+{% extends "../layouts/waste-main.html" %}
+
+{% if (data['incidentType']=='dust') %}
+  {% set pageName = "How would you describe the dust?" %}
+  {% set entryLabel = "Describe the dust" %}
+{% elseif (data['incidentType']=='litter') %}
+  {% set pageName = "How would you describe the litter?" %}
+  {% set entryLabel = "Describe the litter" %}
+{% elseif (data['incidentType']=='mud') %}
+  {% set pageName = "How would you describe the mud?" %}
+  {% set entryLabel = "Describe the mud" %}
+{% elseif (data['incidentType']=='noise') %}
+  {% set pageName = "How would you describe the noise?" %}
+  {% set entryLabel = "Describe the noise" %}
+{% else %}
+  {% set pageName = "How would you describe the problem?" %}
+  {% set entryLabel = "Describe the problem" %}
+{% endif %}
+
+{% block pageTitle %}
+  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+    <p>Enter as much detail as you can.</p>
+    <p>You might want to include:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      {% if (data['incidentType']=='dust') %}
+        <li>the colour and texture of the dust</li>
+        <li>what substance the dust seems to be, for example it is like soot or metallic</li>
+        <li>what activity you think is causing the dust</li>
+        <li>the spread of the dust, for example it has covered a car</li>
+      {% elseif (data['incidentType']=='litter') %}
+        <li>what type of material the litter is, for example household waste or packaging</li>
+        <li>any distinctive or recognisable objects</li>
+        <li>what activity you think is causing the litter, for example it is being dropped by vehicles</li>
+      {% elseif (data['incidentType']=='mud') %}
+        <li>the colour</li>
+        <li>how deep it is</li>
+        <li>if there is any smell</li>
+        <li>what activity you think is causing the mud, for example large vehicles driving on verges</li>
+      {% elseif (data['incidentType']=='noise') %}
+        <li>what type of sound it is, for example a buzzing or banging</li>
+        <li>what it sounds similar to, for example a car engine or a hammer</li>
+        <li>what activity you think is causing the noise, for example car breaking, or digging</li>
+      {% else %}
+        <li>how you know the problem is connected to the site you have named</li>
+        <li>what activity you think is causing the problem</li>
+      {% endif %}
+    </ul>
+    <form class="form" action="recurring" method="post">
+
+      {{ govukTextarea({
+        name: "problem-description",
+        id: "problem-description",
+        rows: "6",
+        label: {
+          text: entryLabel,
+          classes: "govuk-label--m",
+          isPageHeading: false
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+  </div>
+</div>
+
+
+{% endblock %}

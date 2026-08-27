@@ -1,0 +1,55 @@
+{% extends "../layouts/waste-main.html" %}
+
+{% set pageName = "What type of smoke is being produced?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <!--<form class="form" action="../regulated-source-answer-v2" method="post">-->
+        <form class="form" action="source-details" method="post">
+        
+          {{ govukRadios({
+          name: "on-fire",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "slight",
+            text: "Slight"
+          },
+          {
+            value: "thick",
+            text: "Thick"
+          },
+          {
+            value: "black",
+            text: "Black"
+          },
+          {
+            value: "grey",
+            text: "Grey"
+          }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

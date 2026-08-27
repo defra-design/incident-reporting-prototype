@@ -1,0 +1,87 @@
+{% extends "../layouts/waste-main.html" %}
+
+{% set pageName = "Are you reporting a problem with any of these sites?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../regulated-hotsite-answer" method="post">
+        {% from "govuk/components/radios/macro.njk" import govukRadios %}
+        {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+          {{ xGovukAutocomplete({
+          id: "create-reporter-watercompanyname",
+          name: "create-reporter-watercompanyname",
+          allowEmpty: false,
+          minLength: 2,
+          value: data['create-reporter-watercompanyname'],
+          hint: {
+            text: "Start typing an officer, role or team to pass to",
+            classes: "govuk-!-padding-bottom-0"
+          },
+          items: [
+            { text: "Ben Waters, Area Manager" },
+            { text: "Jolene Benjamin, Regional Manager" },
+            { text: "Benjamin, Duty Manager" }
+          ]
+          }) }}
+
+        {{ govukRadios({
+          name: "hotsites",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "Transwaste landfill, Fleetwood",
+            text: "Transwaste landfill, Jameson Road, Fleetwood"
+          },
+          {
+            value: "Granville Woodhouse landfill, Telford",
+            text: "Granville Woodhouse landfill, Telford"
+          },
+          {
+            value: "Biowise, Hull",
+            text: "Biowise, Hull"
+          },
+          {
+            value: "Peckfield landfill",
+            text: "Peckfield landfill, near Leeds"
+          },
+          {
+            value: "Pilsworth South landfill",
+            text: "Pilsworth South landfill, Bury"
+          },
+          {
+            value: "Staffordshire waste recycling",
+            text: "Staffordshire waste recycling, Hull"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "no",
+            text: "None of these"
+          }
+
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

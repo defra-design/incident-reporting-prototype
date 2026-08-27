@@ -1,0 +1,55 @@
+{% extends "../layouts/waste-main.html" %}
+
+{% set pageName = "What do you want to report?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <!--<form class="form" action="../regulated-source-answer-v2" method="post">-->
+        <form class="form" action="on-fire" method="post">
+        
+          {{ govukRadios({
+          name: "waste-activity",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "wastesite",
+            text: "An illegal waste site"
+          },
+          {
+            value: "burning",
+            text: "The burning of waste"
+          },
+          {
+            value: "flytipping",
+            text: "Flytipping"
+          },
+          {
+            value: "unknown",
+            text: "Something else or you do not know"
+          }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "../layouts/waste-main.html" %}
+
+{% set pageName = "Has this happened before?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Kit
+{% endblock %}
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <!--<form class="form" action="../date-and-time/when" method="post">-->
+        <form class="form" action="" method="post">
+
+      {{ govukRadios({
+        classes: "govuk-radios",
+        name: "recurring",
+        fieldset: {
+          legend: {
+            text: pageName,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, it happens often"
+          },
+          {
+            value: "yes",
+            text: "Yes, now and then"
+          },
+          {
+            value: "no",
+            text: "No, this is the first time"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue",
+        href: "hazardous-substances"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

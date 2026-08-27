@@ -1,0 +1,68 @@
+{% extends "../layouts/waste-main.html" %}
+
+{% block pageTitle %}
+How would you describe the smell? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="type-of-smoke" method="post">
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-smell-description",
+            name: "other-smell-description",
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Give details"
+            }
+          }) }}
+          {% endset -%}
+
+        {{ govukCheckboxes({
+          name: "smell-description",
+          fieldset: {
+            legend: {
+              text:  "How would you describe the smell?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "sewage",
+              text: "Something"
+            },
+            {
+              value: "rubbish",
+              text: "Something else"
+            },
+            {
+              value: "burning",
+              text: "Something worse"
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "do-not-know",
+              text: "You cannot describe it",
+              behaviour: "exclusive"
+            }
+          ]
+        }) }}
+
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

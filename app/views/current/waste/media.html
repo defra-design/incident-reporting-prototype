@@ -1,0 +1,64 @@
+{% extends "../layouts/waste-main.html" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set pageName = "Do you have any photos or video to include?" %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="contact-details" method="post">
+
+
+        {{ govukCheckboxes({
+          name: "media",
+          id: "media",
+          values: data["media"],
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "We will let you know how to include these when you complete your report, you will need an email address."
+          },
+          items: [
+            {
+              value: "Photos",
+              text: "Yes, you have photos"
+            },
+            {
+              value: "Video",
+              text: "Yes, you have video",
+              conditional: {
+                html: contactHtml
+              }
+            },
+
+            {
+              divider: "or"
+            },
+            {
+              value: "No",
+              text: "No",
+              behaviour: "exclusive"
+            }
+          ]
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "../layouts/waste-main.html" %}
+
+{% set pageName = "What type of vermin or pest is causing a problem?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if data.verminError > [] %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: data.equipmentError
+        }) }}
+      {% endif %}
+
+      <!--<form class="form" action="../date-and-time/when" method="post">-->
+        <form class="form" action="source-activity" method="post">
+
+          {% set otherHtml %}
+          {{ govukInput({
+            id: "other-vermin",
+            name: "other-vermin",
+            value: data["other-vermin"],
+            spellcheck: false,
+            classes: "govuk-!-width-two-third",
+            label: {
+              text: "Type of vermin or pest"
+            }
+          }) }}
+          {% endset -%}
+
+        {{ govukRadios({
+          name: "vermin-type",
+          id: "vermin-type",
+          values: data["vermin-type"],
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          errorMessage: {
+              text: "Select the type of vermin or pests"
+            } if data.equipmentError > [],
+          items: [
+            {
+              value: "flies",
+              text: "Flies"
+            },  
+            {
+                value: "rats",
+              text: "Rats"
+            },
+            {
+              value: "seagulls",
+              text: "Seagulls"
+            },            
+            {
+              value: "vermin/pests",
+              text: "Something else",
+              conditional: {
+                  html: otherHtml
+                  }
+            }
+          ]
+        }) }}
+
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+    </div>
+  </div>
+
+{% endblock %}

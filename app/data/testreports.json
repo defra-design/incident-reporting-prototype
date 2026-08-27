@@ -174,7 +174,7 @@
   {
     "id": "test4",
     "incidentType": "Odour",
-    "action": "Check category",
+    "action": "Request more information",
     "reportStatus": "queued",
     "passTo": "",
     "passInstructions": "",

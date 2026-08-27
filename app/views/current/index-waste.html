@@ -8,9 +8,9 @@
   <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-xl">
-      Report illegal waste - work in progress
+      Report illegal waste sites or the burning of waste
     </h1>
-    <p>Use this service to report...</p>
+    <p>Use this service to report illegal waste sites or the burning of waste.</p>
 
       <p>Things that may cause problems include:</p>
       <ul class="govuk-list govuk-list--bullet">
@@ -26,21 +26,23 @@
 
       <h2 class="govuk-heading-m">Before you start</h2>
 
-      <p>You'll need to know the location of the...</p>
+      <p>You'll need to know the location of the waste.</p>
 
       {% include "./includes/index-personal-details.html" %}
 
-      <p>You can <a href="#">search recent reports</a> to see if we already know about the...</p>
+      <p>You can <a href="#">search recent reports</a> to see if we already know about the waste.</p>
 
-      {{ govukButton({
-        text: "Start now",
-        href: "/",
-        isStartButton: true
-      }) }}
+      <form class="form" action="waste/source-activity" method="post">
+        <input type="hidden" id="incidentType" name="incidentType" value="waste">
+        {{ govukButton({
+          text: "Start now",
+          isStartButton: true
+        }) }}
+        </form>
 
       {% include "./includes/index-other-ways-to-report.html" %}
 
-      {% include "./includes/index-other-flooding.html" %}
+      <!--<{% include "./includes/index-other-flooding.html" %}-->
 
       {% include "./includes/index-other-incidents.html" %}
 

@@ -1,0 +1,66 @@
+{% extends "../layouts/waste-main.html" %}
+
+{% set pageName = "Enter the site or business address" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../regulated-sites/incident-type" method="post">
+
+<h1 class="govuk-heading-l">{{pageName}}</h1>
+
+        <div class="govuk-form-group">
+
+        {{ govukInput({
+          id: "regulated-source-details-sitename",
+          name: "regulated-source-details",
+          label: {
+            text: "Name of site or business"
+          },
+          value: data[regulated-source-details-sitename]
+        }) }}
+
+        {{ govukInput({
+          id: "regulated-source-details-street",
+          name: "regulated-source-details",
+          label: {
+            text: "Street name and number (optional)"
+          },
+          value: data[regulated-source-details-street]
+        }) }}
+
+        {{ govukInput({
+          id: "regulated-source-details-street",
+          name: "regulated-source-details",
+          label: {
+            text: "Town or city"
+          },
+          value: data[regulated-source-details-town]
+        }) }}
+
+        {{ govukInput({
+          id: "regulated-source-details-street",
+          name: "regulated-source-details",
+          classes: "govuk-input--width-10",
+          label: {
+            text: "Postcode (optional)"
+          },
+          value: data[regulated-source-details-postcode]
+        }) }}
+
+        </div>
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

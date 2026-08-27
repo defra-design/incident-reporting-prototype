@@ -1,0 +1,56 @@
+{% extends "../layouts/waste-main.html" %}
+
+{% set pageName = "Are there any hazardous materials being burned or near to flames?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <!--<form class="form" action="../regulated-source-answer-v2" method="post">-->
+        <form class="form" action="" method="post">
+        
+          {{ govukRadios({
+          name: "on-fire",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "Such as chemicals, plastic, rubber"
+          },
+          items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+          ,
+          {
+            value: "unknown",
+            text: "I don't know"
+          }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue",
+          href: "smell-description"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
