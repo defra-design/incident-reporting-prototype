@@ -204,7 +204,65 @@
 
       </fieldset>
 
-    {% elif report.action == "Add category" %}
+      {% elif report.action == "Request more information" %}
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        <form method="post" action="/current/report-manager-testing/reports/{{report.id}}/addcat">
+
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
+          <h1 class="govuk-fieldset__heading">
+            Does this report have enough information to be passed?
+          </h1>
+        </legend>
+
+        {% set informationHtml %}
+          {{ govukTextarea({
+            id: "addCat[newCatReason]",
+            name: "addCat[newCatReason]",
+            value: data.addCat.newCatReason,
+            rows: "3",
+            label: {
+              text: "Summarise the missing information"
+            },
+            hint: {
+              text: "This will be sent to the reporter via email"
+            }
+          }) }}
+        {% endset -%}
+        
+        {{ govukRadios({
+          name: "addCat[newCat]",
+          value: data.addCat.newCat,
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No",
+              conditional: {
+                html: informationHtml
+              }
+            }
+          ]
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          {{ govukButton({
+            text: "Reject report",
+            href: "/current/report-manager-testing/reports/" + report.id + "/reject",
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+        </form>
+      </fieldset>
+
+      {% elif report.action == "Add category" %}
 
       <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
         <form method="post" action="/current/report-manager-testing/reports/{{report.id}}/addcat">
