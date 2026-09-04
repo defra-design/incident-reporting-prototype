@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "What type of {% incidentType %} do you want to report?" %}
+{% set pageName = "What type of " + data['incidentType'] + " do you want to report?" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
@@ -16,8 +16,8 @@
         
         {{ govukRadios({
           classes: "govuk-radios",
-          name: "incidentType",
-          id: "incidentType",
+          name: "floodType",
+          id: "floodType",
           fieldset: {
             legend: {
               text: pageName,

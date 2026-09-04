@@ -9,7 +9,7 @@ module.exports = (router) => {
 
 router.post('/flood-risk-answer', function (req, res) {
 
-  var risk = req.session.data['incidentType']
+  var risk = req.session.data['floodType']
   if (risk == "past"){
     res.redirect('outcomes/historic-flooding')
   }
