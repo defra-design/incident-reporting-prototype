@@ -19,7 +19,7 @@
         <li>problems with water management systems (such as sluice gates, dams or weirs)</li>
         <li>unusual changes in river levels or flow</li>
       </ul>
-      {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+   
       {{ govukWarningText({
         text: "Dial 999 if you or anyone else is in danger.",
         iconFallbackText: "Warning"
@@ -33,11 +33,14 @@
 
       <p>You can <a href="#">search recent reports</a> to see if we already know about the flooding.</p>
 
-      {{ govukButton({
+      <form class="form" action="flooding/flood-risk" method="post">
+        <!-- default incidentType in case skips the first page -->
+        <input type="hidden" id="incidentType" name="incidentType" value="flood">
+        {{ govukButton({
         text: "Start now",
-        href: "flooding/flood-risk.html",
         isStartButton: true
-      }) }}
+        }) }}
+      </form>
 
       {% include "./includes/index-other-ways-to-report.html" %}
 

@@ -12,9 +12,12 @@
   {% set pageName = "What time on 1 January 2025" %}
 {% endif %}
 
-{% if (data['incidentType']=='smell') %}
-  {% set pageNameEnd = " did you first notice the smell?" %}
-{% elseif (data['incidentType']=='water-pollution') %}
+ <!-- if (data['incidentType']=='smell') 
+   set pageNameEnd = " did you first notice the smell?" 
+    elseif (data['incidentType']=='water-pollution') -->
+
+
+{% if (data['incidentType']=='water-pollution') %}
   {% set pageNameEnd = " did you see the pollution?" %} 
 {% else %}
   {% set pageNameEnd = "?" %}
