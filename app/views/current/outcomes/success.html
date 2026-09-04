@@ -14,11 +14,29 @@
       </p>
       {% endset %}
 
-      {{ govukPanel({
-        titleText: "Thank you",
-        classes: "blueCard",
-        html: panelHtml
-      }) }}
+      {% if data.media.includes("No") %}      
+        {{ govukPanel({
+          titleText: "Thank you",
+          html: panelHtml
+        }) }}
+      {% elif data.media.includes("Video") and data.media.includes("Photos") %}
+        {{ govukPanel({
+          titleText: "Thank you",
+          classes: "blueCard",
+          html: panelHtml
+        }) }}
+      {% elif data.media.includes("Video") %}
+        {{ govukPanel({
+          titleText: "Thank you",
+          html: panelHtml
+        }) }}      
+      {% else %}
+        {{ govukPanel({
+          titleText: "Thank you",
+          classes: "blueCard",
+          html: panelHtml
+        }) }}
+      {% endif %}
 
       {% if data.media %}
         {% if data.media.includes("No") %}
@@ -42,7 +60,8 @@
       {% endif %}
       {% if data['incidentType'] %}
       <div class="govuk-inset-text">
-      <a href="../index-regulated-v2">Report another problem</a> with the same site.
+      <!-- intended to direct users to the Report an environmental problem parent page -->  
+      <a href="/">Report another problem</a> with the same site.
       </div>
       {% endif %}
       <h2 class="govuk-heading-m">
@@ -68,7 +87,7 @@
       {% elif data.phone %}
         <p>We will only contact you if we need more information about the problem - you do not need to call us.</p>
       {% endif %}
-      {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
             {{ govukInsetText({
               text: "The Environment Agency incident hotline cannot give updates on your report."
             }) }}
