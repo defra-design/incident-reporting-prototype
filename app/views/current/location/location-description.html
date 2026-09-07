@@ -24,10 +24,12 @@
     </ul>
     <form class="form" action="../location-exit" method="post">
 
-      {{ govukTextarea({
+      {{ govukCharacterCount({
         name: "location-description",
         id: "location-description",
-        rows: "10",
+        value: data["location-description"],
+        maxlength: 300,
+        rows: "8",
         label: {
           text: "Describe the location",
           classes: "govuk-label--m",
