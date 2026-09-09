@@ -11,10 +11,13 @@ router.post('/flood-risk-answer', function (req, res) {
 
   var risk = req.session.data['floodType']
   if (risk == "past"){
-    res.redirect('outcomes/historic-flooding')
+    res.redirect('flooding/flood-source')
+  }
+  else if (risk == "current"){
+  res.redirect("flooding/danger")
   }
   else {
-  res.redirect("flooding/source")
+    res.redirect("flooding/reservoir")
   }
 })
 
@@ -32,6 +35,20 @@ router.post('/flood-check-answer', function (req, res) {
   }
 })
 
+// optional - exit loop to check for immediate risk to life before reporting
+
+router.post('/flood-check-danger', function (req, res) {
+
+  var danger = req.session.data['flood-danger']
+
+  if (danger == "yes"){
+    res.redirect('flooding/danger-message')
+  }
+  else {
+    res.redirect('flooding/flood-source')
+  }
+})
+
 // optional - exit loop to whether in EA remit
 
 router.post('/flood-source-answer', function (req, res) {
@@ -43,7 +60,7 @@ router.post('/flood-source-answer', function (req, res) {
     }
     else
     {
-    res.redirect("flooding/cause")
+    res.redirect("flooding/home")
     }
   })
 

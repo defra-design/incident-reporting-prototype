@@ -1,6 +1,6 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/flood-main.html" %}
 
-{% set pageName = "What type of " + data['incidentType'] + " do you want to report?" %}
+{% set pageName = "What do you want to report?" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
@@ -11,8 +11,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <form class="form" action= "../flood-risk-answer" method="post">
-
-        
+        <input type="hidden" id="incidentType" name="incidentType" value="flooding"> 
         
         {{ govukRadios({
           classes: "govuk-radios",
@@ -27,16 +26,16 @@
           },
           items: [
             {
-              value: "flood",
-              text: "A flood happening now"
+              value: "past",
+              text: "Past flood"
+            },
+            {
+              value: "current",
+              text: "Current flood"
             },
             {
               value: "floodrisk",
-              text: "Something you think may cause a flood"
-            },
-            {
-              value: "past",
-              text: "Past flooding"
+              text: "Flood risk"
             }
           ]
         }) }}

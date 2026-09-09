@@ -138,7 +138,7 @@ router.post('/location-exit', function (req, res) {
   var incidenttype = req.session.data['incidentType']
 
     if (req.session.data['incidentType']){
-      if (req.session.data['flood-danger']){
+      if (incidenttype == "flood" && req.session.data['flood-danger']){
         res.redirect('media')
       }
       else if (incidenttype == "regulated"){
@@ -163,7 +163,7 @@ router.post('/location-exit-v2', function (req, res) {
   var incidenttype = req.session.data['incidentType']
 
     if (req.session.data['incidentType']){
-      if (req.session.data['flood-danger']){
+      if (incidenttype == "flood" && req.session.data['flood-danger']){
         res.redirect('media')
       }
       else if (incidenttype == 'smell'){
