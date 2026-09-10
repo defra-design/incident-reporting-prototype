@@ -109,6 +109,7 @@ router.post('/time-next-v2', function (req, res) {
   else {
       var incidentype = req.session.data['incidentType']
       var regulatedincidenttype = req.session.data['regulated-incident-type']
+      var floodtype = req.session.data['floodType']
       //if (incidentype == "regulated")
         //{
         //res.redirect("regulated-sites-v2/pattern")
@@ -133,10 +134,21 @@ router.post('/time-next-v2', function (req, res) {
         {
         res.redirect("blockage/history")
       }
-      else if (incidentype == "other" || incidentype == "flooding")
+      else if (incidentype == "other")
         {
         res.redirect("allincidents/report")
-      }        
+      }  
+      else if (incidentype == "flooding")
+        {
+        if (floodtype == "past")
+          {
+          res.redirect("flooding/flood-impact")
+        }
+        else
+          {
+          res.redirect("flooding/flood-vulnerability")
+        }
+      }      
       else
         {
         res.redirect("date-and-time/next-question")
@@ -156,6 +168,7 @@ router.post('/date-and-time-next-v2', function (req, res) {
   else {
     var regulatedincidenttype = req.session.data['regulated-incident-type']
     var incidentype = req.session.data['incidentType']
+    var floodtype = req.session.data['floodType']
     //if (incidentype == "regulated")
       //{
       //res.redirect("regulated-sites-v2/pattern")
@@ -184,9 +197,16 @@ router.post('/date-and-time-next-v2', function (req, res) {
         {
         res.redirect("flooding/flood-possibility")
       }
-      else if (incidentype == "flood")
+      else if (incidentype == "flooding")
         {
-        res.redirect("flooding/flood-depth")
+        if (floodtype == "past")
+          {
+          res.redirect("flooding/flood-impact")
+        }
+        else
+          {
+          res.redirect("flooding/flood-vulnerability")
+        }
       }
       else if (incidentype == "other")
         {

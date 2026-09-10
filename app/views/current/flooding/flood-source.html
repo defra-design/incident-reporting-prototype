@@ -19,8 +19,20 @@
         {{pageName}}
       </h1>
 
-      <form class="form" action="../flood-source-answer" method="post">
-          {% set otherHtml %}
+      <form class="form" action="../location/location-option" method="post">
+        {% set reservoirHtml %}
+          {{ govukInput({
+            id: "reservoir-name",
+            name: "reservoir-name",
+            spellcheck: false,
+            classes: "govuk-!-width-two-thirds",
+            label: {
+              text: "Reservoir name (if known)"
+            }
+          }) }}
+          {% endset -%}  
+        
+        {% set otherHtml %}
           {{ govukInput({
             id: "other-source",
             name: "other-source",
@@ -42,7 +54,10 @@
             },
             {
               value: "reservoir",
-              text: "Flooding at a reservoir"
+              text: "Flooding at a reservoir",
+              conditional: {
+                  html: reservoirHtml
+                  }
             },
             {
               value: "watercourse",

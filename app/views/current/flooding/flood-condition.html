@@ -1,0 +1,52 @@
+{% extends "../layouts/flood-main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../date-and-time/when" method="post">
+        
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "flood-reservoir",
+          fieldset: {
+            legend: {
+              text: "Is the flood getting worse?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                  html: reservoirHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No"
+            },
+            {
+              value: "dont-know",
+              text: "I don't know"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

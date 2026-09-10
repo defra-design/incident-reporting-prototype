@@ -137,33 +137,43 @@ router.post('/location-option-answer', function (req, res) {
 router.post('/location-exit', function (req, res) {
   var incidenttype = req.session.data['incidentType']
 
-    if (req.session.data['incidentType']){
-      if (incidenttype == "flood" && req.session.data['flood-danger']){
-        res.redirect('media')
-      }
-      else if (incidenttype == "regulated"){
-        var response = req.session.data['regulated-incident-type']
-        if (response == 'vermin'){
-          res.redirect('regulated-sites/vermin-type')
-        }
-        else {
-        res.redirect('regulated-sites/description')
-        }
+  if (req.session.data['incidentType']){
+    if (req.session.data['flood-danger']){
+      res.redirect('media')
+    }
+    else if (incidenttype == "flooding"){
+      var response = req.session.data['floodType']
+      if (response == 'past'){
+        res.redirect('date-and-time/when')
       }
       else {
-      res.redirect('date-and-time/when')
+        res.redirect('flooding/flood-description')
+      }      
+    }
+    else if (incidenttype == "regulated"){
+      var response = req.session.data['regulated-incident-type']
+      if (response == 'vermin'){
+        res.redirect('regulated-sites/vermin-type')
+      }
+      else {
+      res.redirect('regulated-sites/description')
       }
     }
     else {
-      res.redirect('location/next-question')
+    res.redirect('date-and-time/when')
     }
+  }
+  else {
+    res.redirect('location/next-question')
+  }
+    
 })
 
 router.post('/location-exit-v2', function (req, res) {
   var incidenttype = req.session.data['incidentType']
 
     if (req.session.data['incidentType']){
-      if (incidenttype == "flood" && req.session.data['flood-danger']){
+      if (req.session.data['flood-danger']){
         res.redirect('media')
       }
       else if (incidenttype == 'smell'){

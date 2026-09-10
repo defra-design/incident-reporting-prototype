@@ -1,0 +1,44 @@
+{% extends "../layouts/flood-main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="flood-condition" method="post">
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "flood-risk-description",
+          fieldset: {
+            legend: {
+              text: "What's the issue?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "leaking",
+              text: "Actively leaking"
+            },
+            {
+              value: "damaged",
+              text: "Damaged"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
