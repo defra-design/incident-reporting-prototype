@@ -76,6 +76,30 @@ router.post('/flood-source-answer', function (req, res) {
       }
     })
 
+  router.post('/flooding-type-answer', function (req, res) {
+
+      var type = req.session.data['floodType']
+
+      if (type == "current"){
+        res.redirect('flooding/flood-report')
+      }
+      else {
+        res.redirect('media')
+      }
+    })
+
+    router.post('/flooding-condition-answer', function (req, res) {
+
+      var type = req.session.data['floodType']
+
+      if (type == "current"){
+        res.redirect('flooding/flood-vulnerability')
+      }
+      else {
+        res.redirect('date-and-time/when')
+      }
+    })
+
 router.post('/flood-danger-answer', function (req, res) {
 
   var property = req.session.data['flood-danger']

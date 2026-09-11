@@ -138,18 +138,18 @@ router.post('/location-exit', function (req, res) {
   var incidenttype = req.session.data['incidentType']
 
   if (req.session.data['incidentType']){
-    if (req.session.data['flood-danger']){
-      res.redirect('media')
-    }
-    else if (incidenttype == "flooding"){
+    
+    if (incidenttype == "flooding"){
       var response = req.session.data['floodType']
-      if (response == 'past'){
+      if (response == 'past' || response == 'current'){
         res.redirect('date-and-time/when')
-      }
-      else {
+      }else {
         res.redirect('flooding/flood-description')
-      }      
+      }  
     }
+    else if (req.session.data['flood-danger']){
+      res.redirect('media')
+    }    
     else if (incidenttype == "regulated"){
       var response = req.session.data['regulated-incident-type']
       if (response == 'vermin'){

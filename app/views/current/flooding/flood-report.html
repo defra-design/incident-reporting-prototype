@@ -1,0 +1,39 @@
+{% extends "../layouts/flood-main.html" %}
+
+{% block pageTitle %}
+Question page template – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">What is currently flooded?</h1>
+
+      <p>Provide details of the flood, for example:</p>      
+      <ul class="govuk-list govuk-list--bullet">
+        <li>What is currently flooded?</li>
+        <li>What do you think the cause of the flood is?</li>
+        <li>How deep is the floodwater?</li>
+      </ul>
+
+      <form class="form" action="flood-condition" method="post">
+
+        {{ govukTextarea({
+          name: "report-description",
+          id: "report-description",
+          rows: "10"
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}

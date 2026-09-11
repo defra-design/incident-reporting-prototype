@@ -1,5 +1,11 @@
 {% extends "../layouts/flood-main.html" %}
 
+{% if data["floodType"] == "past" %}
+{% set pageName = "Did it impact any buildings?" %}
+{% else %}
+{% set pageName = "Are buildings at risk?" %}
+{% endif %}
+
 {% block pageTitle %}
   Question page template – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
@@ -9,13 +15,13 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" action="../media" method="post">
+      <form class="form" action="../flooding-type-answer" method="post">
         {{ govukRadios({
           classes: "govuk-radios",
           name: "flood-impact",
           fieldset: {
             legend: {
-              text: "Did it impact any buildings?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }

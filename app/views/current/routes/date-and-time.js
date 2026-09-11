@@ -199,13 +199,13 @@ router.post('/date-and-time-next-v2', function (req, res) {
       }
       else if (incidentype == "flooding")
         {
-        if (floodtype == "past")
+        if (floodtype == "floodrisk")
           {
-          res.redirect("flooding/flood-impact")
+          res.redirect("flooding/flood-vulnerability")
         }
         else
           {
-          res.redirect("flooding/flood-vulnerability")
+          res.redirect("flooding/flood-impact")
         }
       }
       else if (incidentype == "other")
