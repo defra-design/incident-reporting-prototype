@@ -64,41 +64,43 @@ router.post('/flood-source-answer', function (req, res) {
     }
   })
 
-  router.post('/flooding-possibility-answer', function (req, res) {
+router.post('/flooding-possibility-answer', function (req, res) {
 
-      var possibility = req.session.data['flood-possibility']
+    var possibility = req.session.data['flood-possibility']
 
-      if (possibility == "Yes"){
-        res.redirect('flooding/flood-imminence')
-      }
-      else {
-        res.redirect('flooding/flood-recurrence')
-      }
-    })
+    if (possibility == "Yes"){
+      res.redirect('flooding/flood-imminence')
+    }
+    else {
+      res.redirect('flooding/flood-recurrence')
+    }
+  })
 
-  router.post('/flooding-type-answer', function (req, res) {
+// Flood type routing depending on whether it's a current or past flood 
+router.post('/flooding-type-answer', function (req, res) {
 
-      var type = req.session.data['floodType']
+    var type = req.session.data['floodType']
 
-      if (type == "current"){
-        res.redirect('flooding/flood-report')
-      }
-      else {
-        res.redirect('media')
-      }
-    })
+    if (type == "current"){
+      res.redirect('flooding/flood-report')
+    }
+    else {
+      res.redirect('media')
+    }
+  })
 
-    router.post('/flooding-condition-answer', function (req, res) {
+  // Flood condition routing depending on whether it's a current or past flood
+  router.post('/flooding-condition-answer', function (req, res) {
 
-      var type = req.session.data['floodType']
+    var type = req.session.data['floodType']
 
-      if (type == "current"){
-        res.redirect('flooding/flood-vulnerability')
-      }
-      else {
-        res.redirect('date-and-time/when')
-      }
-    })
+    if (type == "current"){
+      res.redirect('flooding/flood-vulnerability')
+    }
+    else {
+      res.redirect('date-and-time/when')
+    }
+  })
 
 router.post('/flood-danger-answer', function (req, res) {
 
@@ -113,4 +115,5 @@ router.post('/flood-danger-answer', function (req, res) {
   res.redirect("media")
   }
 })
+
 };
