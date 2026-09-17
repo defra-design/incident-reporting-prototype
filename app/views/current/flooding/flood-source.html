@@ -1,9 +1,9 @@
 {% extends "../layouts/flood-main.html" %}
 
 {% if (data['floodType']=='past') %}
-    {% set pageName = "Was the flood from...?" %}
+    {% set pageName = "Where was the flood from?" %}
 {% else %}
-    {% set pageName = "Where is the floodwater coming from?" %}
+    {% set pageName = "Where is the flood from?" %}
 {% endif %}
 
 {% block pageTitle %}
@@ -27,7 +27,7 @@
             spellcheck: false,
             classes: "govuk-!-width-two-thirds",
             label: {
-              text: "Reservoir name (if known)"
+              text: "Enter name"
             }
           }) }}
           {% endset -%}  
@@ -39,7 +39,7 @@
             spellcheck: false,
             classes: "govuk-!-width-full-width",
             label: {
-              text: "Give details about the type of watercourse"
+              text: "Enter name"
             }
           }) }}
           {% endset -%}
@@ -49,22 +49,26 @@
             name: "flood-source",
             items: [          
             {
-              value: "surface",
-              text: "Surface water"
-            },
-            {
               value: "reservoir",
-              text: "Flooding at a reservoir",
+              text: "A reservoir",
               conditional: {
                   html: reservoirHtml
                   }
             },
             {
               value: "watercourse",
-              text: "Watercourse, for example a river, stream, canal or the sea",
+              text: "A watercourse (for example a river, stream, canal or the sea)",
               conditional: {
                   html: otherHtml
                   }
+            },
+            {
+              value: "surface",
+              text: "Surface water"
+            },
+            {
+              value: "dont-know",
+              text: "I don't know"
             }
             ]
           }) }}

@@ -1,6 +1,6 @@
 {% extends "../layouts/flood-main.html" %}
 
-{% set pageName = "What do you want to report?" %}
+{% set pageName = "What type of flooding do you want to report?" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
@@ -26,16 +26,16 @@
           },
           items: [
             {
-              value: "past",
-              text: "Past flood"
-            },
-            {
               value: "current",
-              text: "Current flood"
+              text: "A flood happening now"
             },
             {
               value: "floodrisk",
-              text: "Flood risk"
+              text: "Something you think may cause a flood"
+            },
+            {
+              value: "past",
+              text: "A past flood"
             }
           ]
         }) }}
