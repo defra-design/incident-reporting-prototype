@@ -29,10 +29,12 @@
       {% endif %}
       <form class="form" action="../location-exit-v2" method="post">
 
-        {{ govukTextarea({
+        {{ govukCharacterCount({
           name: "location-description",
           id: "location-description",
-          rows: "6",
+          value: data["location-description"],
+          maxlength: 300,
+          rows: "8",
           label: {
             text: "Enter location information",
             classes: "govuk-label--m",
