@@ -128,6 +128,9 @@ router.post('/contact-details-answer', function (req, res) {
     // Send user to next page
     res.redirect('fishing-test/angling-trust')
   }
+  else if (incidenttype == "flooding"){
+    res.redirect('flooding/CYA')
+  }
   else {
     res.redirect('other-information')
   }

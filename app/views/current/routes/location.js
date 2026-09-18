@@ -140,12 +140,12 @@ router.post('/location-exit', function (req, res) {
   if (req.session.data['incidentType']){
     
     if (incidenttype == "flooding"){
-      var response = req.session.data['floodType']
-      if (response == 'past' || response == 'current'){
+      //var response = req.session.data['floodType']
+      //if (response == 'past' || response == 'current'){
         res.redirect('date-and-time/when')
-      }else {
-        res.redirect('flooding/flood-description')
-      }  
+      //}else {
+      //  res.redirect('flooding/flood-description')
+      //}  
     }
     else if (req.session.data['flood-danger']){
       res.redirect('media')

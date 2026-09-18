@@ -14,6 +14,12 @@
   {% set pageName = "When did you most recently notice the " + data['vermin-type'] + "?" %}
 {% elseif (data['incidentType']=='water-pollution') %}
   {% set pageName = "When did you see the pollution?" %}
+{% elseif (data['incidentType']=='flooding') %}
+  {% if (data['floodType']=='floodrisk') %}
+    {% set pageName = "When did you notice the flood risk?" %}
+  {% else %}
+    {% set pageName = "When did you notice the flood?" %}
+  {% endif %}
 {% else %}
   {% set pageName = "When did you notice this?" %}
 {% endif %}
@@ -57,6 +63,57 @@
       <!--update routes.js if including new time and date in testing-->
       <form class="form" action="../date-and-time-next-v2" method="post">
 
+      {% if (data['incidentType']=='flooding') %}
+        {% if (data['floodType']=='past') %}
+          {{ govukRadios({
+          classes: "govuk-radios",
+          name: "when",
+          fieldset: {
+            legend: {
+            }
+          },
+          value: data["when"],
+          items: [
+            {
+              value: "Earlier today",
+              text: "Earlier today"
+            },
+            {
+              value: "Yesterday",
+              text: "Yesterday"
+            },
+            {
+              value: "Another day",
+              text: "Another day"
+            }
+          ]
+        }) }}
+      {% else %}
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "when",
+          fieldset: {
+            legend: {
+            }
+          },
+          value: data["when"],
+          items: [
+            {
+              value: "Now",
+              text: "Now"
+            },
+            {
+              value: "Earlier today",
+              text: "Earlier today"
+            },
+            {
+              value: "Another day",
+              text: "Another day"
+            }
+          ]
+        }) }}
+      {% endif %}
+    {% else %}
       {{ govukRadios({
         classes: "govuk-radios",
         name: "when",
@@ -84,6 +141,7 @@
           }
         ]
       }) }}
+    {% endif %}
 
       {{ govukButton({
         text: "Continue"

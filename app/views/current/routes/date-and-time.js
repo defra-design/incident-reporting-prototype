@@ -201,7 +201,7 @@ router.post('/date-and-time-next-v2', function (req, res) {
         {
         if (floodtype == "floodrisk")
           {
-          res.redirect("flooding/flood-vulnerability")
+          res.redirect("flooding/flood-report")
         }
         else
           {
@@ -217,5 +217,7 @@ router.post('/date-and-time-next-v2', function (req, res) {
       }
   }
 })
+
+
 
 };

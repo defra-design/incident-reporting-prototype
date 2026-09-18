@@ -1,7 +1,13 @@
 {% extends "../layouts/flood-main.html" %}
 
+{% if (data['floodType']=='floodrisk') %}
+  {% set pageName = "Is the risk of flood getting worse?" %}
+{% else %}
+  {% set pageName = "Is the flood getting worse?" %}
+{% endif %}
+
 {% block pageTitle %}
-  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+  {{pageName}} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
@@ -16,7 +22,7 @@
           name: "flood-reservoir",
           fieldset: {
             legend: {
-              text: "Is the flood getting worse?",
+              text: pageName,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -24,10 +30,7 @@
           items: [
             {
               value: "yes",
-              text: "Yes",
-              conditional: {
-                  html: reservoirHtml
-              }
+              text: "Yes"
             },
             {
               value: "no",

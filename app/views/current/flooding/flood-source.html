@@ -2,6 +2,8 @@
 
 {% if (data['floodType']=='past') %}
     {% set pageName = "Where was the flood from?" %}
+{% elseif (data['floodType']=='floodrisk') %}
+    {% set pageName = "Where is the flood risk from?" %}
 {% else %}
     {% set pageName = "Where is the flood from?" %}
 {% endif %}

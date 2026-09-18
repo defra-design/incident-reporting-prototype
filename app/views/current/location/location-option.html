@@ -16,8 +16,14 @@
   {% set pageName = "How do you want to tell us where the pollution is?" %}
 {% elseif (data['incidentType']=='blockage') %}
     {% set pageName = "How do you want to tell us where the blockage is?" %}
-{% elseif (data['incidentType']=='flooding') %}
+{% elseif (data['incidentType']=='flooding') %} 
+  {% if (data['floodType']=='floodrisk') %}
+      {% set pageName = "How do you want to tell us where the flood risk is?" %}
+  {% elseif (data['floodType']=='current') %}
     {% set pageName = "How do you want to tell us where the flood is?" %}
+  {% else %}
+    {% set pageName = "How do you want to tell us where the flood was?" %}
+  {% endif %}
 {% elseif (data['incidentType']=='flood-risk') %}
     {% if (data['flood-cause']=='blockage') %}
         {% set pageName = "How do you want to tell us where the blockage is?" %}

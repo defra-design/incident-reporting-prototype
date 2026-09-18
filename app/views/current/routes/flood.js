@@ -10,14 +10,12 @@ module.exports = (router) => {
 router.post('/flood-risk-answer', function (req, res) {
 
   var risk = req.session.data['floodType']
-  if (risk == "past"){
-    res.redirect('flooding/flood-source')
-  }
-  else if (risk == "current"){
+  
+  if (risk == "current"){
   res.redirect("flooding/danger")
   }
   else {
-    res.redirect("flooding/reservoir")
+    res.redirect("flooding/flood-source")
   }
 })
 
@@ -81,12 +79,12 @@ router.post('/flooding-type-answer', function (req, res) {
 
     var type = req.session.data['floodType']
 
-    if (type == "current"){
+    //if (type == "current"){
       res.redirect('flooding/flood-report')
-    }
-    else {
-      res.redirect('media')
-    }
+   // }
+   // else {
+   //   res.redirect('media')
+   // }
   })
 
   // Flood condition routing depending on whether it's a current or past flood
@@ -94,7 +92,7 @@ router.post('/flooding-type-answer', function (req, res) {
 
     var type = req.session.data['floodType']
 
-    if (type == "current"){
+    if (type == "current" || type == "floodrisk"){
       res.redirect('flooding/flood-vulnerability')
     }
     else {
@@ -113,6 +111,19 @@ router.post('/flood-danger-answer', function (req, res) {
   else
   {
   res.redirect("media")
+  }
+})
+
+// Flood type routing depending on whether it's a past flood or not 
+router.post('/flooding-report-answer', function (req, res) {
+
+  var type = req.session.data['floodType']
+
+  if (type == "past"){
+    res.redirect('media')
+  }
+  else {
+    res.redirect('flooding/flooding-condition')
   }
 })
 
