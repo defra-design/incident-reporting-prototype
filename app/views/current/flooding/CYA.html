@@ -1,5 +1,16 @@
 {% extends "../layouts/flood-main.html" %}
 
+{% set floodType = data['floodType'] %}
+
+{% if floodType == "current" %}
+  {% set floodTypeText = "A flood happening now" %}
+{% elif floodType == "floodrisk" %}
+  {% set floodTypeText = "Something you think may cause a flood" %}
+{% elif floodType == "past" %}
+  {% set floodTypeText = "A past flood" %}
+{% endif %}
+
+
 {% set pageName = "Check your answers" %}
 
 {% block pageTitle %}
@@ -50,57 +61,6 @@
           },
           {
             key: {
-              text: "Date of birth"
-            },
-            value: {
-              text: "5 January 1978"
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "date of birth"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "Customer reference"
-            },
-            value: {
-              text: "Not provided"
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "customer reference"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "Address"
-            },
-            value: {
-              html: "72 Guild Street<br>London<br>SE23 6FH"
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "address"
-                }
-              ]
-            }
-          },
-          {
-            key: {
               text: "Contact details"
             },
             value: {
@@ -119,17 +79,17 @@
         ]
       }) }}
 
-      <h2 class="govuk-heading-m">Application details</h2>
+      <h2 class="govuk-heading-m">Incident details</h2>
 
       {{ govukSummaryList({
         classes: "govuk-!-margin-bottom-9",
         rows: [
           {
             key: {
-              text: "Previous application number"
+              text: "Type of flood"
             },
             value: {
-              text: "502135326"
+              text: "A flood happening now"
             },
             actions: {
               items: [
@@ -143,10 +103,10 @@
           },
           {
             key: {
-              text: "Licence type"
+              text: "Flood location"
             },
             value: {
-              text: "For personal use"
+              text: "A reservoir: Sutton Bingham"
             },
             actions: {
               items: [
@@ -160,10 +120,10 @@
           },
           {
             key: {
-              text: "Home address"
+              text: "Address"
             },
             value: {
-              html: "72 Guild Street<br>London<br>SE23 6FH"
+              html: "Sutton Bingham<br>Somerset<br>BA21 5NF"
             },
             actions: {
               items: [
@@ -171,23 +131,6 @@
                   href: "#",
                   text: "Change",
                   visuallyHiddenText: "home address"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "Licence period"
-            },
-            value: {
-              text: "Valid for 6 months"
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "licence period"
                 }
               ]
             }

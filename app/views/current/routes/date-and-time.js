@@ -140,13 +140,13 @@ router.post('/time-next-v2', function (req, res) {
       }  
       else if (incidentype == "flooding")
         {
-        if (floodtype == "past")
+        if (floodtype == "floodrisk")
           {
-          res.redirect("flooding/flood-impact")
+          res.redirect("flooding/flood-report")
         }
         else
           {
-          res.redirect("flooding/flood-vulnerability")
+          res.redirect("flooding/flood-impact")
         }
       }      
       else
@@ -165,6 +165,9 @@ router.post('/date-and-time-next-v2', function (req, res) {
   else if (when == "Before yesterday") {
       res.redirect("date-and-time/date")
   }
+  else if (when == "Another day") {
+    res.redirect("date-and-time/date")
+}
   else {
     var regulatedincidenttype = req.session.data['regulated-incident-type']
     var incidentype = req.session.data['incidentType']

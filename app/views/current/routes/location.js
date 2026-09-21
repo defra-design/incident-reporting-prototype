@@ -173,7 +173,10 @@ router.post('/location-exit-v2', function (req, res) {
   var incidenttype = req.session.data['incidentType']
 
     if (req.session.data['incidentType']){
-      if (req.session.data['flood-danger']){
+      if (req.session.data['flooding']){
+        res.redirect('date-and-time/when')
+      }
+      else if (incidenttype == "flood-danger"){
         res.redirect('media')
       }
       else if (incidenttype == 'smell'){

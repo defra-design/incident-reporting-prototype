@@ -123,7 +123,7 @@ router.post('/flooding-report-answer', function (req, res) {
     res.redirect('media')
   }
   else {
-    res.redirect('flooding/flooding-condition')
+    res.redirect('flooding/flood-condition')
   }
 })
 
