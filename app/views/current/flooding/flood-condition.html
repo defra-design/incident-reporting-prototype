@@ -19,7 +19,7 @@
         
         {{ govukRadios({
           classes: "govuk-radios",
-          name: "flood-reservoir",
+          name: "flood-condition",
           fieldset: {
             legend: {
               text: pageName,
@@ -29,15 +29,15 @@
           },
           items: [
             {
-              value: "yes",
+              value: "Yes",
               text: "Yes"
             },
             {
-              value: "no",
+              value: "No",
               text: "No"
             },
             {
-              value: "dont-know",
+              value: "I don't know",
               text: "I don't know"
             }
           ]

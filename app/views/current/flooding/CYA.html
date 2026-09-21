@@ -151,13 +151,13 @@
                 }
               ]
             }
-          } if data['building-damage'],
+          } if data['flood-impact'],
           {
             key: {
               text: "Building damage"
             },
             value: {
-              html: data['building-damage']
+              html: data['flood-impact']
             },
             actions: {
               items: [
@@ -168,8 +168,58 @@
                 }
               ]
             }
+          } if data['report-description'],
+          {
+            key: {
+              text: "Flood details"
+            },
+            value: {
+              html: data['report-description']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "flood details"
+                }
+              ]
+            }
+          } if data['flood-condition'],
+          {
+            key: {
+              text: "Is the flood getting worse?"
+            },
+            value: {
+              html: data['flood-condition']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "is the flood getting worse?"
+                }
+              ]
+            }
+          } if data['flood-vulnerability'],
+          {
+            key: {
+              text: "Is the flood near vulnerable people?"
+            },
+            value: {
+              html: data['flood-vulnerability']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "is the flood near vulnerable people?"
+                }
+              ]
+            }
           }
-          
         ]
       }) }}
 
