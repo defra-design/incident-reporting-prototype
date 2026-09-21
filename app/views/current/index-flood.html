@@ -8,17 +8,17 @@
   <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-xl">
-      Report flooding - version 2
+      Report flooding
     </h1>
     <p>Use this service to report flooding or something that may cause flooding from rivers or the sea.</p>
 
-      <p>Things that may cause flooding include:</p>
+      <!--<p>Things that may cause flooding include:</p>
       <ul class="govuk-list govuk-list--bullet">
         <li>blockages in the water, such as fallen trees or vehicles</li>
         <li>damage to river banks or flood defences</li>
         <li>problems with water management systems (such as sluice gates, dams or weirs)</li>
         <li>unusual changes in river levels or flow</li>
-      </ul>
+      </ul>-->
    
       {{ govukWarningText({
         text: "Dial 999 if you or anyone else is in danger.",
@@ -29,9 +29,7 @@
 
       <p>You'll need to know the location of the flooding.</p>
 
-      {% include "./includes/index-personal-details.html" %}
-
-      <p>You can <a href="#">search recent reports</a> to see if we already know about the flooding.</p>
+      <p>You can <a href="#" class="govuk-link govuk-link--no-visited-state" target="_blank">search recent reports</a> to see if we already know about the flooding.</p>
 
       <form class="form" action="flooding/flood-risk" method="post">
         <!-- default incidentType in case skips the first page -->
@@ -44,9 +42,6 @@
 
       {% include "./includes/index-other-ways-to-report.html" %}
 
-      {% include "./includes/index-other-flooding.html" %}
-
-      {% include "./includes/index-other-incidents.html" %}
 
   </div>
 </div>

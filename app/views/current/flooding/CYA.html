@@ -86,17 +86,17 @@
         rows: [
           {
             key: {
-              text: "Type of flood"
+              text: "What are you reporting?"
             },
             value: {
-              text: "A flood happening now"
+              text:  floodTypeText
             },
             actions: {
               items: [
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "previous application number"
+                  visuallyHiddenText: "type of flood"
                 }
               ]
             }
@@ -113,7 +113,7 @@
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "licence type"
+                  visuallyHiddenText: "flood location"
                 }
               ]
             }
@@ -130,11 +130,46 @@
                 {
                   href: "#",
                   text: "Change",
-                  visuallyHiddenText: "home address"
+                  visuallyHiddenText: "address"
+                }
+              ]
+            }
+          },          
+          {
+            key: {
+              text: "Date and time"
+            },
+            value: {
+              html: "21 September 2026<br>10:00am"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "date and time"
+                }
+              ]
+            }
+          } if data['building-damage'],
+          {
+            key: {
+              text: "Building damage"
+            },
+            value: {
+              html: data['building-damage']
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "building damage"
                 }
               ]
             }
           }
+          
         ]
       }) }}
 
