@@ -16,7 +16,7 @@
 <h1 class="govuk-heading-l">Confirm address</h1>
 
 {{ govukInsetText({
-html: data['address-selection']
+html: data['address-selection'] | default("ACME Waste Site Ltd, Liverpool, L1 1LZ")
 }) }}
 
 <form class="form" action="../location-exit-v2" method="post">
