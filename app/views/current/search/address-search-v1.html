@@ -1,0 +1,39 @@
+{% extends "../layouts/rars-main.html" %}
+
+{% set pageName = "Enter the site or business, town or postcode" %}
+
+{% block pageTitle %}
+  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{pageName}}</h1>
+    <form class="form" action="address-result" method="post">
+    {% call govukFieldset({
+    }) %}
+
+    {{ govukInput({
+    label: {
+    text: "Search using the name of a site or business, by town or by postcode "
+    },
+    classes: "govuk-!-width-full-width",
+    hint: {
+    text: "For example, ACME Waste Management, Liverpool or L1 1AA"
+    },
+    id: "searchString",
+    name: "searchString"
+    }) }}
+
+    {{ govukButton({
+    text: "Continue"
+    }) }}
+    {% endcall %}
+    </form>
+    <!--<p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link">Enter address manually</a></p>-->
+  </div>
+</div>
+
+{% endblock %}

@@ -38,7 +38,7 @@
   <div class="govuk-grid-row">
 
     <div class="govuk-grid-column-two-thirds">
-      <form class="form" action="location-description" method="post">
+      <form class="form" action="/site-finder" method="post">
 
         {# Temp removed address option for testing map #}
 
@@ -48,33 +48,22 @@
           value: data["location-method"],
           fieldset: {
             legend: {
-              text: pageName,
+              text: "Select one option to tell us about the problem",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           items: [
             {
-              value: "GPS",
-              text: "Use your current location",
+              value: "postcode",
+              text: "Tell us where you are",
               hint: {
-                text: "This will show you your current location on a map, use this if you're at the location now"
+                text: "Enter a postcode, this could be your home or current location"
               }
-            },
+            },  
             {
               value: "map",
-              text: "Mark the location on an online map"
-            },
-            {
-              value: "address",
-              text: "Give an address"
-            } if data.incidentType == "other",
-            {
-              value: "desc",
-              text: "Describe the location",
-              hint: {
-                text: "Only choose this option if you cannot provide an exact location"
-              }
+              text: "Find the location using a map"
             }
           ]
         }) }}

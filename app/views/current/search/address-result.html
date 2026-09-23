@@ -21,13 +21,13 @@
     classes: "govuk-radios--medium",
     formGroup: {
       beforeInputs: {
-        html: "<p>4 addresses found for <b>" + data['searchString'] + "</b><!-- and <b>" + data['searchPostcode'] + "</b>-->.<br />
-        <a href='address-search'>Change search</a></p>"
+        html: "<p>4 addresses found near <b>" + data['searchPostcode'] + "</b>.<br />
+        <a href='address-search' class='govuk-link govuk-link--no-visited-state'>Change search</a></p>"
       }
     },
     items: [
       {
-        value: "1",
+        value: "ACME Waste Management, Liverpool, L1 1AA",
         text: "ACME Waste Management, Liverpool, L1 1AA",
         attributes: {
           "data-ga-question": "Select an address, "+ data['searchPostcode'],
@@ -35,24 +35,24 @@
         }
       },
       {
-        value: "2",
-        text: "ACME Waste Management Ltd, Southport, L10 1ZL",
+        value: "ACME Waste Site Ltd, Liverpool, L1 1LZ",
+        text: "ACME Waste Site Ltd, Liverpool, L1 1LZ",
         attributes: {
           "data-ga-question": "Select an address",
           "data-ga-answer": "Answer 2"
         }
       },
       {
-        value: "3",
-        text: "Academy Waste Ltd, Liverpool, L5 5ZZ",
+        value: "Academy Waste Ltd, Liverpool, L1 5ZZ",
+        text: "Academy Waste Ltd, Liverpool, L1 5ZZ",
         attributes: {
           "data-ga-question": "Select an address",
           "data-ga-answer": "Answer 3"
         }
       },
       {
-        value: "4",
-        text: "ABC Waste Management Ltd, Lytham, L15 3GH",
+        value: "ABC Waste Management Ltd, Liverpool, L1 3GH",
+        text: "ABC Waste Management Ltd, Liverpool, L1 3GH",
         attributes: {
           "data-ga-question": "Select an address",
           "data-ga-answer": "Answer 4"
