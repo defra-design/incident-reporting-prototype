@@ -1,0 +1,52 @@
+{% extends "../layouts/rars-main.html" %}
+
+{% set pageName = "Is the problem at home" %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        {% if (data['incidentType']=='vermin') %}
+          {% if (data['vermin-type']=='other') %}
+          Where are the vermin/pests causing a problem?
+          {% else %}
+          Where are the {{ data['vermin-type']}} causing a problem?
+          {% endif %}
+        {% else %}
+          Where is the {{ data['incidentType']}} causing a problem?
+        {% endif %}
+      </h1>
+      <form class="form" action="address-search" method="post">
+        <!-- set incidentType in case skips the first page before sending to a shared feature
+        <input type="hidden" id="incidentType" name="incidentType" value="regulated"> -->
+        
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "at-home",
+          items: [
+            {
+              value: "Yes",
+              text: "At your home"
+            },
+            {
+              value: "no",
+              text: "Somewhere else"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+
+
+
+
+    </div>
+  </div>
+
+{% endblock %}
