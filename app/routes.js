@@ -40,11 +40,11 @@ router.post('/site-finder', function (req, res) {
   const answer = req.session.data['location-method']
 
   if (answer == 'map') {
-    res.redirect('/current/search/map')
-  } else if (answer == 'postcode') {
-    res.redirect('/current/search/address-search')
+    res.redirect('/current/search/site-finder-map')
+  } else if (answer == 'list') {
+    res.redirect('/current/search/site-finder-list')
   } else {
-    res.redirect('/current/search/location-option')
+    res.redirect('/current/search/site-address')
   }
 })
 

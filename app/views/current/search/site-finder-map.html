@@ -1,0 +1,26 @@
+{% extends "../layouts/rars-main.html" %}
+
+{% set pageName = "Select the site" %}
+
+{% block pageTitle %}
+  {{pageName}} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">{{pageName}}</h1>
+      <p class="govuk-body">Click or tap a location marker to select the site</p>
+      <img src="/public/images/map-with-location.png" alt="" width="100%" class="govuk-!-margin-bottom-6">
+
+    </div>
+  </div>
+
+  <form class="form" action="site-confirm" method="post">
+    {{ govukButton({
+      text: "Continue"
+    }) }}
+  </form>
+
+{% endblock %}
