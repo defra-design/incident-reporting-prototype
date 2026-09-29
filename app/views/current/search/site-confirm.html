@@ -11,30 +11,20 @@
 <div class="govuk-width-container">
 <h1 class="govuk-heading-l">Confirm site</h1>
 
-{{ govukInsetText({
-html: data['address-selection']
-}) }}
-
-<form class="form" action="../location-exit-v2" method="post">
-
-  {{ govukCheckboxes({
-    classes: "govuk-checkboxes--small",
-    name: "home",
-    values: data["home-yes"],
-    items: [
-      {
-        value: "home-yes",
-        text: "This is my home address",
-        conditional: {
-        html: emailInput
-      }
-      } if data.incidentType == "other"
-    ]
+{% if data['address-selection'] %}
+  {{ govukInsetText({
+  html: data['address-selection']
   }) }}
+{% else %}
+  {{ govukInsetText({
+  html: "ACME Waste Site Ltd, Liverpool, L1 1LZ"
+  }) }}
+{% endif %}
+
+
 {{ govukButton({
 text: "Use this address"
 }) }}
-</form>
 
 <p class="govuk-body"><a href="site-finder-list" class="govuk-link">Choose a different address</a></p>
 <p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link">Enter address manually</a></p>
