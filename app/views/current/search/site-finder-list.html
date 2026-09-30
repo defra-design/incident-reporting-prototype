@@ -12,13 +12,14 @@
   <div class="govuk-grid-column-two-thirds">
     <h1 class="govuk-heading-l">{{pageName}}</h1>
     <form class="form" action="site-confirm" method="post">
+    <input type="hidden" name="site-confirm-source" value="site-finder-list">
     {{ govukRadios({
     name: "address-selection",
     classes: "govuk-radios--medium",
     formGroup: {
       beforeInputs: {
         html: "<p>4 addresses found near <b>" + data['searchPostcode'] + "</b>.<br />
-        <a href='site-finder' class='govuk-link govuk-link--no-visited-state'>Change search</a></p>"
+        <a href='home' class='govuk-link govuk-link--no-visited-state'>Change search</a></p>"
       }
     },
     items: [

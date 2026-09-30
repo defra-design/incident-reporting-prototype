@@ -11,16 +11,15 @@
 <div class="govuk-width-container">
 <h1 class="govuk-heading-l">Confirm site</h1>
 
-{% if data['address-selection'] %}
+{% if data['site-confirm-source'] == 'site-finder-list' %}
   {{ govukInsetText({
-  html: data['address-selection']
+    html: data['address-selection']
   }) }}
 {% else %}
   {{ govukInsetText({
-  html: "ACME Waste Site Ltd, Liverpool, L1 1LZ"
+    html: "ACME Waste Site Ltd, Liverpool, L1 1LZ"
   }) }}
 {% endif %}
-
 
 {{ govukButton({
 text: "Use this address"

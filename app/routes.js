@@ -36,18 +36,6 @@ router.use('/mvp-design', require('./views/mvp-design/_routes'));
 
 router.use('/current', require('./views/current/_routes'));
 
-router.post('/site-finder', function (req, res) {
-  const answer = req.session.data['location-method']
-
-  if (answer == 'map') {
-    res.redirect('/current/search/site-finder-map')
-  } else if (answer == 'list') {
-    res.redirect('/current/search/site-finder-list')
-  } else {
-    res.redirect('/current/search/site-address')
-  }
-})
-
 // Report manager MVP
 require("./views/current/routes-rm-mvp/report--reports")(router);
 require("./views/current/routes-rm-mvp/report--addcat")(router);

@@ -1,0 +1,50 @@
+{% extends "../layouts/rars-main.html" %}
+
+{% set pageName = "Location description" %}
+
+{% block pageTitle %}
+  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ pageName }}
+    </h1>
+    <p>Enter as detailed a description of the location as you can.</p>
+    <p>You could include:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>the nearest town or village</li>
+      <li>landmarks, such as bridges</li>
+      {% if data.incidentType == "fishing-test" %}
+      <li>what side of the river or lake the fishing is taking place on</li>
+      {% endif %}
+      <li>a postcode or address</li>
+      <li><a href="https://https://what3words.com/"">what3words</a> or map references, if you have them</li>
+    </ul>
+    <form class="form" action="site-finder-options" method="post">
+
+      {{ govukCharacterCount({
+        name: "location-description",
+        id: "location-description",
+        value: data["location-description"],
+        maxlength: 300,
+        rows: "8",
+        label: {
+          text: "Describe the location",
+          classes: "govuk-label--m",
+          isPageHeading: false
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+  </div>
+</div>
+
+
+{% endblock %}
