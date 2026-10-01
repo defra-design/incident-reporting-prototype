@@ -1,0 +1,103 @@
+{% extends "../../../layouts/report-manager-testing.html" %}
+
+{% set pageName = "Reject report" %}
+
+{% set reportUrl = "/current/report-manager-testing/reports/" + report.id %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to list of reports",
+    href: "/current/report-manager-testing/reports/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-7">
+        <form method="post">
+
+        {% set moreInfoHtml %}
+          {{ govukCharacterCount({
+            name: "more-info-details",
+            id: "more-info-details",
+            value: data["more-info-details"],
+            maxlength: 250,
+            rows: "5",
+            label: {
+              text: "Enter details (optional)",
+              classes: "govuk-label--s",
+              isPageHeading: false
+            }
+        }) }}
+        {% endset -%}
+       
+        {{ govukRadios({
+          id: "rejectradios",
+          name: "rejectradios",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--xl"
+            }
+          },
+          hint: {
+            html: "<span class='govuk-body'>This will not create a report in NIRS.</span>"
+          },
+          value: data.rejectradios,
+          items: [
+            {
+              value: "Not a permitted site",
+              text: "Not a permitted site"
+            },
+            {
+              value: "Not a main river",
+              text: "Not a main river"
+            },
+            {
+              value: "Wrong report form",
+              text: "Wrong report form used"
+            },
+            {
+              value: "Location not clear",
+              text: "Location not clear"
+            },
+            {
+              value: "More information needed",
+              text: "More information needed",
+              conditional: {
+                  html: moreInfoHtml
+                  }
+            },
+            {
+              value: "Other non-remit reason",
+              text: "Other non-remit reason",
+              conditional: {
+                  html: moreInfoHtml
+                  }
+            },
+            {
+              value: "Technical or internal reason",
+              text: "Technical or internal reason (no email will be sent)"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Reject report"
+        }) }}
+
+        <p><a href="{{reportUrl}}">Cancel</a></p>
+
+        </form>
+      </fieldset>
+
+    </div>
+  </div>
+
+  {% include "../../_includes/incident-details.html" %}
+
+{% endblock %}

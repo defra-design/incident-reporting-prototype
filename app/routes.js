@@ -55,6 +55,7 @@ require("./views/current/routes-rm-test/report--checkcat")(router);
 require("./views/current/routes-rm-test/report--manualadd")(router);
 require("./views/current/routes-rm-test/report--reject")(router);
 require("./views/current/routes-rm-test/report--reject-auto-email")(router);
+require("./views/current/routes-rm-test/report--reject-reasons")(router);
 require("./views/current/routes-rm-test/report--sendtoNIRS")(router);
 require("./views/current/routes-rm-test/report--completeInNIRS")(router);
 require("./views/current/routes-rm-test/iws")(router);
