@@ -1,10 +1,6 @@
 {% extends "../layouts/rars-main.html" %}
 
-{% if data['incidentType'] == "vermin" %}
-  {% set pageName = "Where are the " + data["vermin-type"] + " coming from?" %}
-{% else %}
-  {% set pageName = "Where is the problem coming from?" %}
-{% endif %}
+{% set pageName = "Where is the problem coming from?" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
@@ -15,8 +11,8 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <!-- <form class="form" action="../regulated-source-answer-v2" method="post"> -->
-        <form class="form" action="home" method="post">
+      <form class="form" action="home" method="post">
+
         {{ govukRadios({
           name: "ea-regulated",
           fieldset: {
@@ -29,10 +25,19 @@
           items: [
           {
             value: "wastesite",
-            text: "A waste or industrial site, treatment works or a farming activity",
-            hint: {
-              text: "For example, a rubbish tip, factory, treatment works or farm."
-            }
+            text: "A waste site, for example a rubbish tip, recycling centre or scrapyard"
+          },
+          {
+            value: "industry",
+            text: "An industrial site, factory or business, for example a food processing or chemical plant"
+          },
+          {
+            value: "sewage",
+            text: "A sewage or water treatment works"
+          },
+          {
+            value: "wastespreading",
+            text: "A farm or farming activity"
           },
           {
             value: "local",

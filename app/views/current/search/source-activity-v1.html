@@ -1,0 +1,61 @@
+{% extends "../layouts/rars-main.html" %}
+
+{% if data['incidentType'] == "vermin" %}
+  {% set pageName = "Where are the " + data["vermin-type"] + " coming from?" %}
+{% else %}
+  {% set pageName = "Where is the problem coming from?" %}
+{% endif %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <!-- <form class="form" action="../regulated-source-answer-v2" method="post"> -->
+        <form class="form" action="home" method="post">
+        {{ govukRadios({
+          name: "ea-regulated",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+          {
+            value: "wastesite",
+            text: "A waste or industrial site, treatment works or a farming activity",
+            hint: {
+              text: "For example, a rubbish tip, factory, treatment works or farm."
+            }
+          },
+          {
+            value: "local",
+            text: "A small local business, for example a restaurant"
+          },
+          {
+            value: "neighbour",
+            text: "A neighbour's property, including from their household rubbish"
+          },
+          {
+            value: "unknown",
+            text: "Something else or you do not know"
+          }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
