@@ -30,6 +30,15 @@ addFilter("tagStyle", (cat) => {
   }
 });
 
+addFilter("filled", (value) => {
+  const parts = Array.isArray(value) ? value : [value]
+  return parts
+    .filter(item => item != null)
+    .map(item => String(item).trim())
+    .filter(Boolean)
+    .join("")
+});
+
 addFilter("dateToday", () => {
   const today = new Date();
   return {

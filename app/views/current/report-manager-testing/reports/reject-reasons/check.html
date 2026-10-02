@@ -48,7 +48,7 @@
                 text: "Additional information"
               },
               value: {
-                html: data["more-info-details"]
+                html: data["more-info-details"] | filled
               },
               actions: {
                 items: [
@@ -59,7 +59,7 @@
                   }
                 ]
               }
-            } if data["more-info-details"] != ""
+            } if data["more-info-details"] | filled
           ]
         }) }}
 
