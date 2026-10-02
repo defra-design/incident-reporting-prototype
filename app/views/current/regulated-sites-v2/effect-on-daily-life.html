@@ -1,7 +1,13 @@
 {% extends "../layouts/rars-main.html" %}
 
+{% if (data['incidentType']=='vermin') %}
+  {% set pageName = "Did you do any of the following because of the " + data['vermin-type'] + ", on this occasion?" %}    
+{% else %}          
+  {% set pageName = "Did you do any of the following because of the " + data['incidentType'] + ", on this occasion?" %}
+{% endif %}
+
 {% block pageTitle %}
-Did you do any of the following because of the {{ data['incidentType']}}{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?  – {{ serviceName }} – GOV.UK
+  {{ pageName }} – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block content %}
@@ -15,14 +21,6 @@ Did you do any of the following because of the {{ data['incidentType']}}{% if (d
         errorList: data.dailylifeError
       }) }}
     {% endif %}
-
-    <h1 class="govuk-heading-l">
-      {% if (data['incidentType']=='vermin') %}
-          Did you have to do any of the following because of the {{ data['vermin-type']}}{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
-      {% else %}          
-          Did you do any of the following because of the {{ data['incidentType']}}{% if (data['recurring']=='yes') %}, on this occasion{% endif %}?
-      {% endif %}
-    </h1>
 
     <form class="form" action="effect-on-health" method="post">
 
