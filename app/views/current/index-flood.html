@@ -10,34 +10,58 @@
     <h1 class="govuk-heading-xl">
       Report a flood or possible cause of flooding
     </h1>
-    <p>Use this service to report flooding or something that may cause flooding from rivers or the sea.</p>
+    <!--<p>Use this service to report flooding or something that may cause flooding from rivers or the sea.</p>-->
 
-      <p>Things that may cause flooding include:</p>
+      <p>Use this service to report:</p>
       <ul class="govuk-list govuk-list--bullet">
-        <li>blockages in the water, such as fallen trees or vehicles</li>
-        <li>damage to river banks or flood defences</li>
-        <li>problems with water management systems (such as sluice gates, dams or weirs)</li>
-        <li>unusual changes in river levels or flow</li>
+        <li>flooding from <a href="" class="govuk-link govuk-link--no-visited-state">main rivers</a> or the sea</li>
+        <li>possible causes of flooding from main rivers and the sea</li>
+        <li>unusual changes in river flow</li>
+        <li>concerns or incidents at a reservoir or dam which may cause a failure or flood</li>
+        <li>collapsed or badly damaged river banks</li>        
       </ul>
-      {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
-      {{ govukWarningText({
-        text: "Dial 999 if you or anyone else is in danger.",
-        iconFallbackText: "Warning"
-      }) }}
+
+      <p>Do not use this service to report a flood or poossible cause of flooding from:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>sewers or burst water mains</li>
+        <li>public drains or flooded roads</li>
+        <li>private drains</li>
+        <li>brooks, small rivers, streams or springs</li>        
+      </ul>
+
+      <p>Find out <a href="" class="govuk-link govuk-link--no-visited-state">how to report other types of flooding or possible causes of flooding</a>.</p>
+
+      <p>There's a different way to:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a href="" class="govuk-link govuk-link--no-visited-state">report flooding in Scotland</a></li>
+        <li><a href="" class="govuk-link govuk-link--no-visited-state">report flooding in Wales</a></li>
+        <li><a href="" class="govuk-link govuk-link--no-visited-state">report flooding in Northern Ireland</a></li>
+      </ul>
 
       <h2 class="govuk-heading-m">Before you start</h2>
 
-      <p>You'll need to know the location of the flooding.</p>
+      <p>You'll need to know:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>where the flood or possible cause of flood is</li>
+        <li>when you noticed it</li>
+      </ul>
 
       {% include "./includes/index-personal-details.html" %}
 
-      <p>You can <a href="#">search recent reports</a> to see if we already know about the flooding.</p>
+      <!--<p>You can <a href="#">search recent reports</a> to see if we already know about the flooding.</p>-->
+
+      {{ govukWarningText({
+        text: "Call 999 if you or someone else is in immediate danger.",
+        iconFallbackText: "Warning"
+      }) }}
 
       {{ govukButton({
         text: "Start now",
-        href: "flooding-v1/flood-risk.html",
+        href: "flooding/flood-risk",
         isStartButton: true
       }) }}
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">Report flooding or possible cause of flooding by phone</h2>
 
       {% include "./includes/index-other-ways-to-report.html" %}
 
