@@ -46,8 +46,15 @@
         <li>when you noticed it</li>
       </ul>
 
-      {% include "./includes/index-personal-details.html" %}
+      <p>You’ll need to give the location of the flood or possible cause of flooding, either by describing where it is or using the map in the service.</p>
 
+      <p>You only need to give your personal details if you're happy to be contacted for more information.</p>
+      <p>You'll need to give an email address if you want to either:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>send videos</li>
+        <li>get a reference number</li>
+      </ul>
+      
       <!--<p>You can <a href="#">search recent reports</a> to see if we already know about the flooding.</p>-->
 
       {{ govukWarningText({
@@ -62,12 +69,22 @@
       }) }}
 
       <h2 class="govuk-heading-m govuk-!-margin-top-6">Report flooding or possible cause of flooding by phone</h2>
+ 
+      <p>If you cannot use the online service, you can call the Environment Agency.</p>
+      <div class="contact">
+        <p>Environment Agency incident hotline<br />
+        Telephone: 0800 80 70 60<br />
+        Open every day, 24 hours a day<br />
+        <a href="https://www.gov.uk/call-charges">Find out about call charges</a></p>
+      </div>
 
-      {% include "./includes/index-other-ways-to-report.html" %}
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">After you've reported the problem</h2>
 
+      <p>The Environment Agency will review your report and decide if any action is needed.</p>
+
+      <p>You will not get updates on your report.</p>
+        
       {% include "./includes/index-other-flooding.html" %}
-
-      {% include "./includes/index-other-incidents.html" %}
 
   </div>
 </div>
