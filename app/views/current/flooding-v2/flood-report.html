@@ -1,0 +1,44 @@
+{% extends "../layouts/flood-main.html" %}
+
+{% if (data['floodType']=='floodrisk') %}
+  {% set pageName = "Provide details of the flood risk" %}
+{% else %}
+  {% set pageName = "Provide details of the flood" %}
+{% endif %}
+
+{% block pageTitle %}
+{{pageName}} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../flooding-report-answer" method="post">
+
+        {{ govukCharacterCount({
+          name: "report-description",
+          id: "report-description",
+          value: data["report-description"],
+          maxlength: 500,
+          rows: "10",
+          label: {
+            text: pageName,
+            classes: "govuk-label--l",
+            isPageHeading: true
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+{% endblock %}

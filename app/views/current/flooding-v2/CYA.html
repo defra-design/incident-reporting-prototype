@@ -1,0 +1,271 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName="Check your answers" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% set locationMap %}
+<img src="/public/images/map-CYA.png" alt="" width="100%">
+{% endset %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds-from-desktop">
+
+      <h1 class="govuk-heading-l">
+        {{ pageName }}
+      </h1>
+
+      {% set dateYesterday %}
+      {{ "today" | duration(-1, "days") | govukDate }}
+      {% endset -%}
+
+      {% set dateToday %}
+      {{ "today" | govukDateTime }}
+      {% endset -%}
+
+      {# Your details #}
+      {% include "../check-answers/personal-details.html" %}
+
+      {# Location of incident #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Location</h2>
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-0",
+        rows: [
+
+          {
+            key: {
+              text: "Name of flood source"
+            },
+            value: {
+              text: data["flood-source"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "flood-source",
+                  text: "Change",
+                  visuallyHiddenText: "Name of flood source"
+                }
+              ]
+            }
+          } if (data["flood-source"]),
+          {
+            key: {
+              text: "Name of flood source"
+            },
+            value: {
+              text: "Not known"
+            },
+            actions: {
+              items: [
+                {
+                  href: "flood-source",
+                  text: "Change",
+                  visuallyHiddenText: "Name of flood source"
+                }
+              ]
+            }
+          } if (data["know-name"]=="No"),
+          {
+            key: {
+              text: "Map location",
+              classes: "vertical-align-top"
+            },
+            value: {
+              html: locationMap
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "../location/location-option",
+                  text: "Change",
+                  visuallyHiddenText: "Location"
+                }
+              ]
+            }
+          } if data['location-method'] == "map",
+          {
+            key: {
+              text: "Location",
+              classes: "vertical-align-top"
+            },
+            value: {
+              text: data["location-description"]
+            },
+            actions: {
+              classes: "vertical-align-top",
+              items: [
+                {
+                  href: "location-description",
+                  text: "Change",
+                  visuallyHiddenText: "Location"
+                }
+              ]
+            }
+          } if data["location-description"]
+        ]
+      }) }}
+
+
+      {# About the incident #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">About the incident</h2>
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-6",
+        rows: [
+        {
+          key: {
+            text: "When did you see this?"
+          },
+          value: {
+            text: dateToday
+          },
+          actions: {
+            items: [
+              {
+                href: "../date-and-time/when",
+                text: "Change",
+                visuallyHiddenText: "When did you see this happen"
+              }
+            ]
+          }
+        } if data["when"] == "Now",
+        {
+          key: {
+            text: "When did you see this?"
+          },
+          value: {
+            text: "Yesterday at " + data["yesterday-time"]
+          },
+          actions: {
+            items: [
+              {
+                href: "../date-and-time/when",
+                text: "Change",
+                visuallyHiddenText: "When did you see this happen"
+              }
+            ]
+          }
+        } if data["when"] == "Yesterday",
+
+        {
+          key: {
+            text: "When did you see this happen?"
+          },
+          value: {
+            text: "Before " + dateYesterday
+          },
+          actions: {
+            items: [
+              {
+                href: "../date-and-time/when",
+                text: "Change",
+                visuallyHiddenText: "date and time"
+              }
+            ]
+          }
+        } if data["when"] == "Before then",
+
+        {
+          key: {
+            text: "When did you see this happen?"
+          },
+          value: {
+            text: "Not known"
+          },
+          actions: {
+            items: [
+              {
+                href: "../date-and-time/when",
+                text: "Change",
+                visuallyHiddenText: "date and time"
+              }
+            ]
+          }
+        } if data["when"] == "Not known",
+        {
+          key: {
+            text: "Building damage?"
+          },
+          value: {
+            html: data['flood-impact']
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-impact",
+                text: "Change",
+                visuallyHiddenText: "building damage"
+              }
+            ]
+          }
+        }  if data['flood-impact'],
+        {
+          key: {
+            text: "Flood details"
+          },
+          value: {
+            html: data['report-description']
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-report",
+                text: "Change",
+                visuallyHiddenText: "flood details"
+              }
+            ]
+          }
+        } if data['report-description'],
+        {
+          key: {
+            text: "Is the flood getting worse?"
+          },
+          value: {
+            html: data['flood-condition']
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-condition",
+                text: "Change",
+                visuallyHiddenText: "is the flood getting worse?"
+              }
+            ]
+          }
+        } if data['flood-condition'],
+        {
+          key: {
+            text: "Is the flood near vulnerable people?"
+          },
+          value: {
+            html: data['flood-vulnerability']
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-vulnerability",
+                text: "Change",
+                visuallyHiddenText: "is the flood near vulnerable people?"
+              }
+            ]
+          }
+        } if data['flood-vulnerability']
+        ]
+      }) }}
+
+
+      <form action="/current/outcomes/success" method="post" novalidate>
+
+      {{ govukButton({
+        text: "Finish and send report"
+      }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

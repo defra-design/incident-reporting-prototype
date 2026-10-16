@@ -1,0 +1,54 @@
+{% extends "../layouts/flood-main.html" %}
+
+{% if data["floodType"] == "past" %}
+{% set pageName = "Did any buildings get damaged?" %}
+{% else %}
+{% set pageName = "Are any buildings at risk?" %}
+{% endif %}
+
+{% block pageTitle %}
+  {{pageName}} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../flooding-type-answer" method="post">
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "flood-impact",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "Yes",
+              text: "Yes"
+            },
+            {
+              value: "No",
+              text: "No"
+            },
+            {
+              value: "I don't know",
+              text: "I don't know"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

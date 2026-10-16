@@ -1,0 +1,84 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Can you see any of these in the water?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+
+      <form class="form" action="flood-danger" method="post">
+
+            {% set otherHtml %}
+            {{ govukInput({
+              id: "substance",
+              name: "substance",
+              spellcheck: false,
+              classes: "govuk-!-width-two-third",
+              label: {
+                text: "Give details about what you can see in the water"
+              }
+            }) }}
+            {% endset -%}
+
+          {{ govukCheckboxes({
+            name: "waterquality-substance",
+            fieldset: {
+              legend: {
+                text:  pageName,
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            hint: {
+              html: "This can help us locate where the flooding may be coming from and decide how to deal with it."
+            },
+            items: [
+            {
+              value: "sewage",
+              text: "Sewage"
+            },
+              {
+                value: "chemical",
+                text: "Oil or petrol"
+              },
+              {
+                value: "rural",
+                text: "Agricultural waste"
+              },
+              {
+                value: "refuse",
+                text: "Rubbish or refuse"
+              },
+              {
+                value: "other",
+                text: "Something else",
+                conditional: {
+                    html: otherHtml
+                    }
+              },
+              {
+                divider: "or"
+              },
+              {
+                value: "do-not-know",
+                text: "You're not sure"
+              }
+            ]
+          }) }}
+
+            {{ govukButton({
+              text: "Continue"
+            }) }}
+
+        </form>
+
+    </div>
+  </div>
+
+{% endblock %}

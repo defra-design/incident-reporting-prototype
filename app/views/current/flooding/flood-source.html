@@ -1,11 +1,9 @@
 {% extends "../layouts/flood-main.html" %}
 
-{% if (data['floodType']=='past') %}
-    {% set pageName = "Where was the flood from?" %}
-{% elseif (data['floodType']=='floodrisk') %}
-    {% set pageName = "Where is the flood risk from?" %}
+{% if (data['floodRisk'] == 'Yes') %}
+    {% set pageName = "Is the flooding from:" %}
 {% else %}
-    {% set pageName = "Where is the flood from?" %}
+    {% set pageName = "Is the flooding or possible cause of flooding from:" %}
 {% endif %}
 
 {% block pageTitle %}
@@ -17,60 +15,78 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">
-        {{pageName}}
-      </h1>
-
-      <form class="form" action="../location/location-option" method="post">
-        {% set reservoirHtml %}
-          {{ govukInput({
-            id: "reservoir-name",
-            name: "reservoir-name",
-            spellcheck: false,
-            classes: "govuk-!-width-two-thirds",
-            label: {
-              text: "Enter name"
-            }
-          }) }}
+      <!--<form class="form" action="../location/location-option" method="post">-->
+        <form class="form" action="../flood-origin-answer" method="post">
+          {% set reservoirHtml %}
+            {{ govukInput({
+              id: "reservoir-name",
+              name: "reservoir-name",
+              spellcheck: false,
+              classes: "govuk-!-width-two-thirds",
+              label: {
+                text: "Enter name"
+              }
+            }) }}
           {% endset -%}  
         
-        {% set otherHtml %}
-          {{ govukInput({
-            id: "other-source",
-            name: "other-source",
-            spellcheck: false,
-            classes: "govuk-!-width-full-width",
-            label: {
-              text: "Enter name"
-            }
-          }) }}
+          {% set otherHtml %}
+            {{ govukInput({
+              id: "other-source",
+              name: "other-source",
+              spellcheck: false,
+              classes: "govuk-!-width-full-width",
+              label: {
+                text: "Enter name"
+              }
+            }) }}
           {% endset -%}
 
           {{ govukRadios({
             classes: "govuk-radios",
             name: "flood-source",
-            items: [          
+            id: "flood-source",
+            fieldset: {
+              legend: {
+                text: pageName,
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [                      
             {
-              value: "A reservoir",
-              text: "A reservoir",
-              conditional: {
-                  html: reservoirHtml
-                  }
+              value: "A brook, small river, stream or spring",
+              text: "a brook, small river, stream or spring"
             },
             {
-              value: "A watercourse",
-              text: "A watercourse (for example a river, stream, canal or the sea)",
-              conditional: {
-                  html: otherHtml
-                  }
+              value: "A canal",
+              text: "a canal"
             },
             {
-              value: "Surface water",
-              text: "Surface water"
+              value: "A main river",
+              text: "a main river"
             },
             {
-              value: "I don't know",
-              text: "I don't know"
+              value: "A private drain",
+              text: "a private drain"
+            },{
+              value: "A public drain or flooded road",
+              text: "a public drain or flooded road"
+            },
+            {
+              value: "A reservoir or dam",
+              text: "a reservoir or dam"
+            },
+            {
+              value: "A sewer or burst water main",
+              text: "a sewer or burst water main"
+            },
+            {
+              value: "The sea",
+              text: "the sea"
+            },            
+            {
+              value: "Something else or I don't know",
+              text: "something else or I don't know"
             }
             ]
           }) }}

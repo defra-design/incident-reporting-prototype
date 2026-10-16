@@ -165,8 +165,9 @@ router.post('/date-and-time-next-v2', function (req, res) {
   else if (when == "Before yesterday") {
       res.redirect("date-and-time/date")
   }
+  // for the flooding journey only 
   else if (when == "Another day") {
-    res.redirect("date-and-time/date")
+    res.redirect("date-and-time/date-and-time")
 }
   else {
     var regulatedincidenttype = req.session.data['regulated-incident-type']

@@ -1,0 +1,66 @@
+{% extends "../layouts/flood-main.html" %}
+
+{% set pageName = "Date and time" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      {{pageName}}
+    </h1>
+
+    <p class="govuk-body govuk-!-margin-bottom-6">
+      You can only report a flood within the last month
+    </p>
+
+    {% if (data['incidentType']=='flooding') %}
+    <form action="../flooding/flood-impact" method="post" novalidate>
+    {% else %}
+    <form action="time" method="post" novalidate>
+    {% endif %}
+
+    {{ govukDateInput({
+      id: "date-of-incident",
+      namePrefix: "date-of-incident",
+      fieldset: {
+        legend: {
+          text: "Date",
+          isPageHeading: false,
+          classes: "govuk-fieldset__legend--m"
+        }
+      },
+      hint: {
+        text: "For example, 13 10 2026"
+      }
+    }) }}
+
+    {{ govukInput({
+      id: "recent-time",
+      name: "recent-time",
+      label: {
+        text: "Time",
+        isPageHeading: false,
+        classes: "govuk-label--m govuk-!-margin-bottom-1"
+      },
+      classes: "govuk-input--width-5",
+      hint: {
+        text: "For example, 11:35am or 2:35pm"
+      },
+      value: data["recent-time"]
+    }) }}
+
+    {{ govukButton({
+      text: "Continue"
+    }) }}
+    </form>
+
+    </div>
+  </div>
+
+{% endblock %}

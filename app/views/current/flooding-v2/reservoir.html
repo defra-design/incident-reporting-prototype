@@ -1,0 +1,59 @@
+{% extends "../layouts/flood-main.html" %}
+
+{% block pageTitle %}
+  Question page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../location/location-option" method="post">
+        {% set reservoirHtml %}
+          {{ govukInput({
+            id: "reservoir-name",
+            name: "reservoir-name",
+            spellcheck: false,
+            classes: "govuk-!-width-two-thirds",
+            label: {
+              text: "Reservoir name (if known)"
+            }
+          }) }}
+          {% endset -%}
+        
+        {{ govukRadios({
+          classes: "govuk-radios",
+          name: "flood-reservoir",
+          fieldset: {
+            legend: {
+              text: "Is it a flood risk at a reservoir?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              conditional: {
+                  html: reservoirHtml
+              }
+            },
+            {
+              value: "no",
+              text: "No, or I don't know"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

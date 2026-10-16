@@ -18,6 +18,10 @@
         {{ pageName }}
       </h1>
 
+      {% set dateBeforeYesterday %}
+      {{ "today" | duration(-2, "days") | govukDate }}
+      {% endset -%}
+
       {% set dateYesterday %}
       {{ "today" | duration(-1, "days") | govukDate }}
       {% endset -%}
@@ -37,7 +41,7 @@
 
           {
             key: {
-              text: "Name of flood source"
+              text: "Type of flood source"
             },
             value: {
               text: data["flood-source"]
@@ -150,7 +154,6 @@
             ]
           }
         } if data["when"] == "Yesterday",
-
         {
           key: {
             text: "When did you see this happen?"
@@ -168,7 +171,23 @@
             ]
           }
         } if data["when"] == "Before then",
-
+        {
+          key: {
+            text: "When did you see this happen?"
+          },
+          value: {
+            text: dateBeforeYesterday + " at " + data["recent-time"]
+          },
+          actions: {
+            items: [
+              {
+                href: "../date-and-time/when",
+                text: "Change",
+                visuallyHiddenText: "date and time"
+              }
+            ]
+          }
+        } if data["when"] == "Another day", 
         {
           key: {
             text: "When did you see this happen?"
@@ -188,7 +207,58 @@
         } if data["when"] == "Not known",
         {
           key: {
-            text: "Building damage?"
+            text: "Is the flood happening now?"
+          },
+          value: {
+            html: data['flood-risk']
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-risk",
+                text: "Change",
+                visuallyHiddenText: "when the flood is happening"
+              }
+            ]
+          }
+        } if data['flood-risk'],
+        {
+          key: {
+            text: "Where the flooding or possible cause of flooding is from"
+          },
+          value: {
+            html: data['flood-source'] | nl2br
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-source",
+                text: "Change",
+                visuallyHiddenText: "where the flooding or possible cause of flooding is from"
+              }
+            ]
+          }
+        } if data['flood-source'],
+        {
+          key: {
+            text: "The flooding or possible cause of flooding is a result of"
+          },
+          value: {
+            html: data['flood-cause']
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-cause",
+                text: "Change",
+                visuallyHiddenText: "what the flooding or possible cause of flooding is a result of"
+              }
+            ]
+          }
+        } if data['flood-cause'], 
+        {
+          key: {
+            text: "What is at risk from flooding?"
           },
           value: {
             html: data['flood-impact']
@@ -198,7 +268,7 @@
               {
                 href: "flood-impact",
                 text: "Change",
-                visuallyHiddenText: "building damage"
+                visuallyHiddenText: "what is at risk from flooding"
               }
             ]
           }
@@ -219,42 +289,8 @@
               }
             ]
           }
-        } if data['report-description'],
-        {
-          key: {
-            text: "Is the flood getting worse?"
-          },
-          value: {
-            html: data['flood-condition']
-          },
-          actions: {
-            items: [
-              {
-                href: "flood-condition",
-                text: "Change",
-                visuallyHiddenText: "is the flood getting worse?"
-              }
-            ]
-          }
-        } if data['flood-condition'],
-        {
-          key: {
-            text: "Is the flood near vulnerable people?"
-          },
-          value: {
-            html: data['flood-vulnerability']
-          },
-          actions: {
-            items: [
-              {
-                href: "flood-vulnerability",
-                text: "Change",
-                visuallyHiddenText: "is the flood near vulnerable people?"
-              }
-            ]
-          }
-        } if data['flood-vulnerability']
-        ]
+        } if data['report-description']
+      ]
       }) }}
 
 

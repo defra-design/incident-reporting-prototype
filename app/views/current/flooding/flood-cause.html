@@ -1,0 +1,61 @@
+{% extends "../layouts/flood-main.html" %}
+
+{% set pageName = "Is the flooding or possible cause of flooding a result of:" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form class="form" action="../location/location-option" method="post">          
+          {{ govukRadios({
+            classes: "govuk-radios",
+            name: "flood-cause",
+            id: "flood-cause",
+            fieldset: {
+              legend: {
+                text: pageName,
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--l"
+              }
+            },
+            items: [                      
+            {
+              value: "Alteration to a watercourse",
+              text: "alteration to a watercourse",
+              hint: {
+                text: "such as purposefully blocking a river or unauthorised work on or near a river"
+              }
+            },
+            {
+              value: "Landslide or coastal erosion",
+              text: "a landslide or coastal erosion"
+            },
+            {
+              value: "Damage to a raised flood defence",
+              text: "damage to a raised flood defence",
+              hint: {
+                text: "such as a flood wall, natural or man-made coastal defence or temporary flood barrier"
+              }
+            },
+            {
+              value: "Something else or I don't know",
+              text: "something else or I don't know"
+            }
+            ]
+          }) }}
+         
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

@@ -1,6 +1,6 @@
 {% extends "../layouts/rars-main.html" %}
 
-{% set pageName = "Confirm site address" %}
+{% set pageName = "Confirm site details" %}
 
 {% block pageTitle %}
   {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
@@ -9,7 +9,7 @@
 {% block content %}
 
 <div class="govuk-width-container">
-<h1 class="govuk-heading-l">Confirm site</h1>
+<h1 class="govuk-heading-l">{{pageName}}</h1>
 
 {% if data['site-confirm-source'] == 'site-finder-list' %}
   {{ govukInsetText({

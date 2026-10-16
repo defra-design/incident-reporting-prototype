@@ -18,22 +18,22 @@
     classes: "govuk-radios--medium",
     formGroup: {
       beforeInputs: {
-        html: "<p>4 addresses found near <b>" + data['searchPostcode'] + "</b>.<br />
+        html: "<p>4 addresses found within <b>2 kilometres</b> of <b>" + data['searchPostcode'] + "</b>.<br />
         <a href='home' class='govuk-link govuk-link--no-visited-state'>Change search</a></p>"
       }
     },
     items: [
       {
-        value: "ACME Waste Management, Liverpool, L1 1AA",
-        text: "ACME Waste Management, Liverpool, L1 1AA",
+        value: "ACME Waste Site Ltd, Liverpool, L1 1LZ", 
+        html: "ACME Waste Site Ltd, Liverpool, L1 1LZ - <b>750 metres</b>",
         attributes: {
           "data-ga-question": "Select an address, "+ data['searchPostcode'],
           "data-ga-answer": "Answer 1"
         }
       },
       {
-        value: "ACME Waste Site Ltd, Liverpool, L1 1LZ",
-        text: "ACME Waste Site Ltd, Liverpool, L1 1LZ",
+        value: "ACME Waste Management, Liverpool, L1 1AA",
+        html: "ACME Waste Management, Liverpool, L1 1AA - <b>1.25km</b>",
         attributes: {
           "data-ga-question": "Select an address",
           "data-ga-answer": "Answer 2"
@@ -41,7 +41,7 @@
       },
       {
         value: "Academy Waste Ltd, Liverpool, L1 5ZZ",
-        text: "Academy Waste Ltd, Liverpool, L1 5ZZ",
+        html: "Academy Waste Ltd, Liverpool, L1 5ZZ - <b>1.4km</b>",
         attributes: {
           "data-ga-question": "Select an address",
           "data-ga-answer": "Answer 3"
@@ -49,7 +49,7 @@
       },
       {
         value: "ABC Waste Management Ltd, Liverpool, L1 3GH",
-        text: "ABC Waste Management Ltd, Liverpool, L1 3GH",
+        html: "ABC Waste Management Ltd, Liverpool, L1 3GH - <b>2km</b>",
         attributes: {
           "data-ga-question": "Select an address",
           "data-ga-answer": "Answer 4"
@@ -62,7 +62,7 @@
     text: "Continue"
     }) }}
     </form>
-    <!--<p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link">Enter address manually</a></p>-->
+    <p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link govuk-link--no-visited-state">Enter address manually</a></p>
   </div>
 </div>
 

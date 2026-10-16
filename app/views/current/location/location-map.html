@@ -69,9 +69,15 @@
       text: "Back",
       href: "javascript:window.history.back()"
       }) }}
-      <form action="location-description-optional" method="POST">
-        {% include "../includes/map-location.html" %}
-      </form>
+      {% if (data['incidentType']=='flooding') %}
+        <form action="../date-and-time/when" method="POST">
+          {% include "../includes/map-location.html" %}
+        </form>
+      {% else %}
+        <form action="location-description-optional" method="POST">
+          {% include "../includes/map-location.html" %}
+        </form>
+      {% endif %}
     </div>
   </main>
 </div>
