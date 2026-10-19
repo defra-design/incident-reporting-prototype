@@ -1,65 +1,126 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName="Home" %}
+{% set pageName = "Report vermin at a waste facility, industrial site or farm in England" %}
+
+{% block pageTitle %}
+  {{pageName}}
+{% endblock %}
+
+{% block header %}
+  <!-- Blank header with no service name for this page -->
+  {{ govukHeader() }}
+{% endblock %}
+
 {% block beforeContent %}
 
+{{ govukBreadcrumbs({
+  items: [
+    {
+      text: "Home",
+      href: "#"
+    },
+    {
+      text: "Environment and countryside",
+      href: "#"
+    },
+    {
+      text: "Waste management",
+      href: "#"
+    }
+  ]
+}) }}
+
 {% endblock %}
+
 {% block content %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl govuk-!-padding-top-6">
+        {{pageName}}
+      </h1>
+    </div>
+  </div>
 
-    <h1 class="govuk-heading-xl">
-      Report vermin or pests from a waste facility, industrial site or farm in England
-    </h1>
-
-    {{ govukWarningText({
-      text: "This start page is in progress. Content is not complete and will change.",
-      iconFallbackText: "Fallback text"
-    }) }}
-
-   <p>Use this service to report vermin or pests from waste processing, large industrial sites and farming activities.</p>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds govuk-prototype-kit-common-templates-mainstream-guide-body">
       
-   <!-- <p>This includes smells from:</p>
-      <ul class="govuk-list govuk-list--bullet">
-       <li>rubbish tips</li>
-       <li>recycling centres</li>
-       <li>industrial food processing</li>
-       <li>livestock management, such as pig or poultry farming</li>
-      </ul>
+    <p>Use this service to report vermin such as flies, rats and seagulls at waste facilities, industrial sites and farms.</p>
+      
+    <p>This includes vermin at:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>rubbish tips</li>
+      <li>recycling centres</li>
+      <li>large industrial sites, factories or businesses (such as food processing plants)</li>
+      <li>farming activity, such as poultry or pig farming</li>
+    </ul>
 
-      {% include "./includes/index-devolved-admin-smell.html" %}
-    <h2 class="govuk-heading-m">Report other types of smells</h2>
+    {% include "./includes/index-devolved-admin-vermin.html" %}
+
+    <h2 class="govuk-heading-m">Report vermin in other places</h2>
+    
     <p>You cannot use this service to report smells from:</p>
     <ul class="govuk-list govuk-list--bullet">
-     <li>neighbours</li>
-     <li>domestic rubbish</li>
-     <li>small or local businesses such as restaurants.</li>
+     <li>neighbours' homes</li>
+     <li>local businesses like restaurants and cafés</li>
     </ul>
-    <p>You'll need to <a href="https://www.gov.uk/find-local-council">contact your local council</a> and ask for their environmental health department.</p>
+
+    <p><a href="https://www.gov.uk/find-local-council" class="govuk-link govuk-link--no-visited-state">Contact your local council</a> to report vermin from neighbours or local businesses.</p>
+    
     <h2 class="govuk-heading-m">Before you start</h2>
 
     <p>You'll need to know:</p>
     <ul class="govuk-list govuk-list--bullet">
-      <li>where the smell is coming from</li>
-      <li>where you noticed it</li>
-      <li>when you noticed it</li>
-    </ul>-->
+      <li>where you think the vermin are coming from</li>
+      <li>where you noticed them</li>
+      <li>when you noticed them</li>
+    </ul>
+    
     {% include "./includes/index-personal-details.html" %}
 
-    <form class="form" action="regulated-sites-v2/vermin-type" method="post">
-    <input type="hidden" id="incidentType" name="incidentType" value="vermin">
-    {{ govukButton({
-      text: "Start now",
-      isStartButton: true
-    }) }}
-    </form>
-    <h2 class="govuk-heading-m">Report vermin or pests by phone</h2>
-    {% include "./includes/index-other-ways-to-report.html" %}
-    {% include "./includes/index-what-happens.html" %}
-    {% include "./includes/index-other-incidents.html" %}
+    <h2 class="govuk-heading-m govuk-!-padding-top-6">Report vermin online</h2>
 
-  </div>
+    <form class="form" action="regulated-sites-v2/vermin-type" method="post">
+      <input type="hidden" id="incidentType" name="incidentType" value="vermin">
+      {{ govukButton({
+        text: "Start now",
+        isStartButton: true
+      }) }}
+    </form>
+    
+    <h2 class="govuk-heading-m govuk-!-padding-top-9">Report vermin by phone</h2>
+
+    <p>Contact the Environment Agency to report vermin by phone.</p>
+    
+    {% include "./includes/index-rars-other-ways-to-report.html" %}
+
+    {% include "./includes/index-rars-what-happens.html" %}
+
+    </div>
+
+    <div class="govuk-grid-column-one-third">
+
+      <aside class="govuk-prototype-kit-common-templates-related-items" role="complementary">
+        <h2 class="govuk-heading-s" id="subsection-title">
+          Related content
+        </h2>
+        <nav role="navigation" aria-labelledby="subsection-title">
+          <ul class="govuk-list govuk-!-font-size-16">
+            <li>
+              <a href="https://www.gov.uk/report-environmental-problem" class="govuk-link govuk-link--no-visited-state">
+                Report an environmental problem
+              </a>
+            </li>            
+          </ul>
+        </nav>
+      </aside>
+
+    </div>
+
+  </main>
 </div>
+
+    </div>
+  </div>
 
 {% endblock %}
