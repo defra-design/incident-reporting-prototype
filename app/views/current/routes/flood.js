@@ -47,6 +47,42 @@ router.post('/flood-check-danger', function (req, res) {
   }
 })
 
+router.post('/flood-origin-answer', function (req, res) {
+
+  var type = req.session.data['incidentType']
+  var risk = req.session.data['floodRisk']
+  var source = req.session.data['flood-source']
+  
+  if (risk == "Yes")
+  {
+    if (source.includes("brook") || source.includes("drain") || source.includes("sewer")){
+      res.redirect('flooding/flood-off-ramp')
+    }
+    else if (source.includes("something"))
+    {
+      res.redirect("flooding/contact-ea-or-local-council")
+    }
+    else {
+      res.redirect("location/location-option")
+    }  
+  }
+  else 
+  {
+   if (source.includes("brook") || source.includes("drain") || source.includes("sewer"))
+    {
+      res.redirect('flooding/flood-off-ramp')
+    }
+    else if (source.includes("something"))
+    {
+      res.redirect("flooding/contact-ea-or-local-council")
+    }
+    else
+    {
+      res.redirect("flooding/flood-cause")
+    }
+  }
+})
+
 // optional - exit loop to whether in EA remit
 
 router.post('/flood-source-answer', function (req, res) {

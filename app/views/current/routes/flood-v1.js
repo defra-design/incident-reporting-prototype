@@ -73,23 +73,5 @@ router.post('/flood-danger-answer', function (req, res) {
   }
 })
 
-router.post('/flood-origin-answer', function (req, res) {
 
-  var source = req.session.data['flood-source']
-  var type = req.session.data['incidentType']
-  
-  if (source.includes("brook") || source.includes("drain") || source.includes("sewer")){
-
-      res.redirect('flooding/flood-off-ramp')
-  }
-  else if (source.includes("something"))
-  {
-    res.redirect("flooding/contact-ea-or-local-council")
-  }
-  else
-  {
-    //res.redirect("location/location-option")
-    res.redirect("flooding/flood-cause")
-  }
-})
 };
