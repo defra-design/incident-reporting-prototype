@@ -8,7 +8,7 @@
   "dependencies": {
     "@govuk-prototype-kit/common-templates": "2.0.1",
     "@x-govuk/govuk-prototype-components": "4.0.0",
-    "@x-govuk/govuk-prototype-filters": "2.0.0",
+    "@x-govuk/govuk-prototype-filters": "2.2.1",
     "connect-flash": "^0.1.1",
     "express": "^4.18.2",
     "govuk-frontend": "^5.10.2",
