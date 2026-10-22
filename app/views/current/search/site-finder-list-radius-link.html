@@ -1,0 +1,77 @@
+{% extends "../layouts/rars-main.html" %}
+
+{% set pageName = "Choose the site you want to report" %}
+
+{% block pageTitle %}
+  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{pageName}}</h1>
+    <form class="form" action="site-confirm" method="post">
+    <input type="hidden" name="site-confirm-source" value="site-finder-list">
+    {{ govukRadios({
+    name: "address-selection",
+    classes: "govuk-radios--medium",
+    formGroup: {
+      beforeInputs: {
+        html: "<p class='govuk-body'><b>5</b> addresses found within <b>3 kilometres</b> of <b>" + data['searchPostcode'] + "</b>.</p>
+                <p class='govuk-body govuk-!-margin-bottom-6'>Change search radius: <b>3km</b> | <a href='' class='govuk-link govuk-link--no-visited-state'>5km</a></p>"
+      }
+    },
+    items: [
+      {
+        value: "ACME Waste Site Ltd, Liverpool, L1 1LZ", 
+        html: "ACME Waste Site Ltd, Liverpool, L1 1LZ - <b>750 metres</b>",
+        attributes: {
+          "data-ga-question": "Select an address, "+ data['searchPostcode'],
+          "data-ga-answer": "Answer 1"
+        }
+      },
+      {
+        value: "123 Waste Management Ltd, Anfield Road, Liverpool, L1 1AA",
+        html: "123 Waste Management Ltd, Anfield Road, Liverpool, L1 1AA - <b>875m</b>",
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 2"
+        }
+      },
+      {
+        value: "ACME Waste Management, Liverpool, L1 1YY",
+        html: "ACME Waste Management, Liverpool, L1 1YY - <b>1.25km</b>",
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 3"
+        }
+      },
+      {
+        value: "Academy Waste Ltd, Liverpool, L1 5ZZ",
+        html: "Academy Waste Ltd, Liverpool, L1 5ZZ - <b>1.4km</b>",
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 4"
+        }
+      },
+      {
+        value: "ABC Waste Management Ltd, Liverpool, L1 3GH",
+        html: "ABC Waste Management Ltd, Liverpool, L1 3GH - <b>2.6km</b>",
+        attributes: {
+          "data-ga-question": "Select an address",
+          "data-ga-answer": "Answer 5"
+        }
+      }
+    ]
+    }) }}
+
+    {{ govukButton({
+    text: "Continue"
+    }) }}
+    </form>
+    <p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link govuk-link--no-visited-state">Enter address manually</a></p>
+  </div>
+</div>
+
+{% endblock %}
