@@ -55,10 +55,10 @@ router.post('/flood-origin-answer', function (req, res) {
   
   if (risk == "Yes")
   {
-    if (source.includes("brook") || source.includes("drain") || source.includes("sewer")){
+    if (source.includes("canal") || source.includes("drain") || source.includes("sewer")){
       res.redirect('flooding/flood-off-ramp')
     }
-    else if (source.includes("something"))
+    else if (source.includes("Something"))
     {
       res.redirect("flooding/contact-ea-or-local-council")
     }
@@ -68,11 +68,11 @@ router.post('/flood-origin-answer', function (req, res) {
   }
   else 
   {
-   if (source.includes("brook") || source.includes("drain") || source.includes("sewer"))
+   if (source.includes("canal") || source.includes("drain") || source.includes("sewer"))
     {
       res.redirect('flooding/flood-off-ramp')
     }
-    else if (source.includes("something"))
+    else if (source.includes("Something"))
     {
       res.redirect("flooding/contact-ea-or-local-council")
     }

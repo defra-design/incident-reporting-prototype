@@ -1,6 +1,16 @@
 {% extends "../layouts/flood-main.html" %}
 
-{% set pageName = "Not in remit" %}
+{% if data['flood-source'] == "A canal" %}
+  {% set pageName = "Contact the Canal & River Trust" %}
+{% elif data['flood-source'] == "A public drain or flooded road" %}
+  {% set pageName = "Contact your local council" %}
+{% elif data['flood-source'] == "A private drain" %}
+  {% set pageName = "Contact the land owner" %}
+{% elif data['flood-source'] == "A sewer or burst water main" %}
+  {% set pageName = "Contact your water company" %}
+{% else %}
+{% set pageName = "Contact your local council or the Environment Agency" %}
+{% endif %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
@@ -13,23 +23,17 @@
 
       <h1 class="govuk-heading-l">{{ pageName }}</h1>
 
-      <h3 class="govuk-heading-s">Sewers and burst water mains</h3>
-      <p>Contact your <a href="/" class="govuk-link govuk-link--no-visited-state">local water company</a> to fix:</p>
-      <ul class="govuk-list govuk-list--bullet">
-          <li>blocked sewers</li>
-          <li>burst water mains</li>
-      </ul>
-      <h3 class="govuk-heading-s">Public drains and flooded roads</h3>
-      <p>Contact your local council to:</p>
-      <ul class="govuk-list govuk-list--bullet">
-          <li>clear <a href="/" class="govuk-link govuk-link--no-visited-state">public drains</a></li>
-          <li><a href="https://www.gov.uk/report-flood-cause" class="govuk-link govuk-link--no-visited-state">report a flooded road</a></li>
-      </ul>
-      <h3 class="govuk-heading-s">Groundwater flooding</h3>
-      <p>Report groundwater flooding to your <a href="https://www.gov.uk/find-local-council" class="govuk-link govuk-link--no-visited-state">local council</a>. Groundwater flooding is caused by water rising up through the ground.</p>
-      <h3 class="govuk-heading-s">Private drains</h3>
-      <p>Floods caused by private drains are the responsibility of the property owner.</p>
-
+     {% if data['flood-source'] == "A canal" %}
+      {% include "../includes/index-flood-canal.html" %}
+    {% elif data['flood-source'] == "A public drain or flooded road" %}
+      {% include "../includes/index-flood-road.html" %}
+    {% elif data['flood-source'] == "A private drain" %}
+      {% include "../includes/index-flood-private-drain.html" %}
+    {% elif data['flood-source'] == "A sewer or burst water main" %}
+      {% include "../includes/index-flood-sewer.html" %}
+    {% else %}
+      <p>Generic "not in remit" page. Clear data and begin from the journey's start page.</p>           
+    {% endif %}
     </div>
   </div>
 
