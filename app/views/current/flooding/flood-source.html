@@ -24,19 +24,19 @@
               spellcheck: false,
               classes: "govuk-!-width-two-thirds",
               label: {
-                text: "Enter name"
+                text: "Name of reservoir or dam (if known)"
               }
             }) }}
           {% endset -%}  
         
-          {% set otherHtml %}
+          {% set riverHtml %}
             {{ govukInput({
-              id: "other-source",
-              name: "other-source",
+              id: "river-name",
+              name: "river-name",
               spellcheck: false,
-              classes: "govuk-!-width-full-width",
+              classes: "govuk-!-width-two-thirds",
               label: {
-                text: "Enter name"
+                text: "Name of river (if known)"
               }
             }) }}
           {% endset -%}
@@ -54,16 +54,19 @@
             },
             items: [                      
             {
-              value: "A brook, small river, stream or spring",
-              text: "a brook, small river, stream or spring"
+              value: "A brook, stream or spring",
+              text: "a brook, stream or spring"
             },
             {
               value: "A canal",
               text: "a canal"
             },
             {
-              value: "A main river",
-              text: "a main river"
+              value: "A river",
+              text: "a river",
+              conditional: {
+                  html: riverHtml
+                  }
             },
             {
               value: "A private drain",
