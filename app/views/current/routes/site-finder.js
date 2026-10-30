@@ -26,6 +26,18 @@ router.post('/problem', function (req, res) {
   }
 })
 
+router.post('/search-source-details-answer', function (req, res) {
+
+  var response = req.session.data['regulated-source-details']
+
+  if (response == 'no'){
+    res.redirect('outcomes/call-us')
+  }
+  else {
+    res.redirect('searchhome')
+  }
+})
+
 router.post('/search-location-option', function (req, res) {
     let answer = req.session.data['location-method'];
     if (answer == "map"){
