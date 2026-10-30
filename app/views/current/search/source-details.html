@@ -3,6 +3,9 @@
 
 {% if data['incidentType'] == "vermin" %}
 {% set pageName = "Do you know the site or business responsible for the " + data['vermin-type'] + "?" %}
+{% elif data['incidentType'] == undefinednull %}
+{% set pageName = "Do you know the site or business responsible for the problem?" %}
+
 {% else %}
 {% set pageName = "Do you know the site or business responsible for the " + data['incidentType'] + "?" %}
 {% endif %}

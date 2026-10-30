@@ -34,8 +34,9 @@ router.post('/search-source-details-answer', function (req, res) {
     res.redirect('outcomes/call-us')
   }
   else {
-    res.redirect('searchhome')
+    res.redirect(req.get('Referrer') || '/current/search/source-details')
   }
+  
 })
 
 router.post('/search-location-option', function (req, res) {
