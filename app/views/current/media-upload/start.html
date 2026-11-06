@@ -9,11 +9,11 @@
 
 {% if incidentType %}
   {% if incidentType == "smell" %}
-    {% set incidentTypeText = " a smell" %}
+    {% set incidentTypeText = "of a smell" %}
   {% elif incidentType == "flood" %}
-    {% set incidentTypeText = " a flood" %}
+    {% set incidentTypeText = "of a flood" %}
   {% elif incidentType == "vermin" %}
-    {% set incidentTypeText = " vermin or pests" %}
+    {% set incidentTypeText = "of vermin or pests" %}
   {% else %}
     {% set incidentTypeText = incidentType %}
   {% endif %}
@@ -43,7 +43,7 @@
     <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-xl">Upload photos</h1>
-    <p class="govuk-body">Use this service to add photos to your report of <b>{{ incidentTypeText }}</b>, made on <b>{{ timeToday }}</b></p>
+    <p class="govuk-body">Use this service to add photos to your report <b>{{ incidentTypeText }}</b>, made on <b>{{ timeToday }}</b></p>
     <p>You must:</p>
     <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
       <li>select up to five photos</li>
