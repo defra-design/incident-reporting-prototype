@@ -1,0 +1,76 @@
+{% extends "../layouts/main.html" %}
+
+{% set pageName = "Does the site cause any other problems?" %}
+
+{% block pageTitle %}
+  {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form class="form" action="../other-incident-answer" method="post">
+        {{ govukCheckboxes({
+          name: "otherIncident",
+          fieldset: {
+            legend: {
+              text: pageName,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "Select as many types of problem as you want"
+          },
+          items: [
+          {
+            value: "smell",
+            text: "Smell"
+          } if not(data['regulated-incident-type']=='smell'),
+          {
+            value: "noise",
+            text: "Noise"
+          } if not(data['regulated-incident-type']=='noise'),
+          {
+            value: "vermin",
+            text: "Vermin or pests, for example rats or flies"
+          } if not(data['regulated-incident-type']=='vermin'),
+          {
+            value: "dust",
+            text: "Dust"
+          } if not(data['regulated-incident-type']=='dust'),
+          {
+            value: "mud",
+            text: "Mud"
+          } if not(data['regulated-incident-type']=='mud'),
+          {
+            value: "litter or debris",
+            text: "Litter"
+          } if not(data['regulated-incident-type']=='litter'),
+          {
+            value: "other",
+            text: "Something else"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "None",
+            text: "No",
+            behaviour: "exclusive"
+          }
+          ]
+        }) }}
+
+                {{ govukButton({
+                  text: "Continue"
+                }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

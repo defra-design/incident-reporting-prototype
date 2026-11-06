@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Report a smell from a waste facility, industrial site or farm in England" %}
+{% set pageName = "Report litter at a waste facility, industrial site or farm in England" %}
 
 {% block pageTitle %}
   {{pageName}}
@@ -45,9 +45,9 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds govuk-prototype-kit-common-templates-mainstream-guide-body">
       
-    <p>Use this service to report unpleasant smells from waste facilities, industrial sites and farms.</p>
+    <p>Use this service to report litter at waste facilities, industrial sites and farms.</p>
       
-    <p>This includes smells from:</p>
+    <p>This includes litter at, or from:</p>
     <ul class="govuk-list govuk-list--bullet">
       <li>rubbish tips</li>
       <li>recycling centres</li>
@@ -55,42 +55,42 @@
       <li>farming activity, such as poultry or pig farming</li>
     </ul>
 
-    {% include "./includes/index-devolved-admin-smell.html" %}
+    {% include "./includes/index-devolved-admin-litter.html" %}
 
-    <h2 class="govuk-heading-m">Report other types of smells</h2>
+    <h2 class="govuk-heading-m">Report other types of litter</h2>
     
-    <p>You cannot use this service to report smells from:</p>
+    <p>You cannot use this service to report litter from:</p>
     <ul class="govuk-list govuk-list--bullet">
      <li>neighbours</li>
      <li>local businesses like restaurants and cafés</li>
     </ul>
 
-    <p>You'll need to <a href="https://www.gov.uk/find-local-council" class="govuk-link govuk-link--no-visited-state">contact your local council</a> and ask for their environmental health department.</p>
+    <p><a href="https://www.gov.uk/find-local-council" class="govuk-link govuk-link--no-visited-state">Contact your local council</a> to report litter from neighbours or local businesses.</p>
     
     <h2 class="govuk-heading-m">Before you start</h2>
 
     <p>You'll need to know:</p>
     <ul class="govuk-list govuk-list--bullet">
-      <li>where the smell is coming from</li>
+      <li>where the litter is coming from</li>
       <li>where you noticed it</li>
       <li>when you noticed it</li>
     </ul>
     
     {% include "./includes/index-personal-details.html" %}
 
-    <h2 class="govuk-heading-m govuk-!-padding-top-6">Report a smell online</h2>
+    <h2 class="govuk-heading-m govuk-!-padding-top-6">Report litter online</h2>
 
-    <form class="form" action="regulated-sites-v2/source-activity" method="post">
-      <input type="hidden" id="incidentType" name="incidentType" value="smell">
+    <form class="form" action="regulated-sites-v1/source-activity" method="post">
+      <input type="hidden" id="incidentType" name="incidentType" value="litter">
       {{ govukButton({
         text: "Start now",
         isStartButton: true
       }) }}
     </form>
     
-    <h2 class="govuk-heading-m govuk-!-padding-top-9">Report a smell by phone</h2>
+    <h2 class="govuk-heading-m govuk-!-padding-top-9">Report litter by phone</h2>
 
-    <p>Contact the Environment Agency to report a smell by phone.</p>
+    <p>Contact the Environment Agency to report litter by phone.</p>
     
     {% include "./includes/index-rars-other-ways-to-report.html" %}
 

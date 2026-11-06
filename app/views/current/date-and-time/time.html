@@ -42,7 +42,11 @@
     If you do not know the exact time, enter a rough or estimated time.
     </p>
 
-    <form action="../time-next-v2" method="post" novalidate>
+    {% if data['rarsVersion']=='v2' %}
+      <form action="../time-next-v2" method="post" novalidate>
+    {% else %}
+      <form action="../time-next-v1" method="post" novalidate>
+    {% endif %}
 
     {{ govukInput({
         id: "recent-time",

@@ -83,7 +83,7 @@ router.post('/location-home-or-away', function (req, res) {
   }
 })
 
-router.post('/location-home-or-away-v2', function (req, res) {
+router.post('/location-home-or-away-v1', function (req, res) {
 
   var incidenttype = req.session.data['incidentType']
   var risk = req.session.data['flood-or-risk']
@@ -116,6 +116,39 @@ router.post('/location-home-or-away-v2', function (req, res) {
   }
 })
 
+router.post('/location-home-or-away-v2', function (req, res) {
+
+  var incidenttype = req.session.data['incidentType']
+  var risk = req.session.data['flood-or-risk']
+  var check = req.session.data['at-home']
+  if (incidenttype == "flooding"){
+    if (check == "no"){
+      res.redirect(incidenttype+'/'+risk+'/location-option')
+    }
+    else {
+      res.redirect(incidenttype+'/'+risk+'/location-address')
+    }
+  }
+  else if (incidenttype == "smell"){
+    if (check == "no"){
+      res.redirect('location/location-option')
+    }
+    else {
+      // not sure why this different address search is used for smell
+      //res.redirect('address-lookup/address-search')
+      res.redirect('location/address-search')
+    }
+  }
+  else {
+    if (check == "no"){
+      res.redirect('location/location-option')
+    }
+    else {      
+      res.redirect('location/address-search')
+    }
+  }
+})
+
 router.post('/location-option-answer', function (req, res) {
 
   var incidenttype = req.session.data['incidentType']
@@ -136,6 +169,8 @@ router.post('/location-option-answer', function (req, res) {
 
 router.post('/location-exit', function (req, res) {
   var incidenttype = req.session.data['incidentType']
+  // added for the site finder version
+  var rarsVersion = req.session.data['rarsVersion']
 
   if (req.session.data['incidentType']){
     
@@ -160,7 +195,12 @@ router.post('/location-exit', function (req, res) {
       }
     }
     else {
-    res.redirect('date-and-time/when')
+      if (rarsVersion == "v2"){
+        res.redirect('regulated-sites-v2/source-details')
+      }
+      else {
+        res.redirect('date-and-time/when')
+      }
     }
   }
   else {
@@ -169,8 +209,108 @@ router.post('/location-exit', function (req, res) {
     
 })
 
+router.post('/location-exit-v1', function (req, res) {
+  var incidenttype = req.session.data['incidentType']
+
+    if (req.session.data['incidentType']){
+      if (req.session.data['flooding']){
+        res.redirect('date-and-time/when')
+      }
+      else if (incidenttype == "flood-danger"){
+        res.redirect('media')
+      }
+      else if (incidenttype == 'smell'){
+        res.redirect('regulated-sites-v1/smell-description')
+      }
+      else if (incidenttype == 'noise'){
+        res.redirect('regulated-sites-v1/description')
+      }
+      else if (incidenttype == 'vermin'){
+        res.redirect('regulated-sites-v1/recurring')
+      }
+      else if (incidenttype == 'dust'){
+        res.redirect('regulated-sites-v1/description')
+      }
+      else if (incidenttype == 'mud'){
+        res.redirect('regulated-sites-v1/description')
+      }
+      else if (incidenttype == 'litter'){
+        res.redirect('regulated-sites-v1/description')
+      }
+      else if (incidenttype == "regulated"){
+        var response = req.session.data['regulated-incident-type']
+        if (response == 'vermin'){
+          res.redirect('regulated-sites-v1/vermin-type')
+        }        
+        else {
+        res.redirect('regulated-sites-v1/description')
+        }
+      }
+      else {
+      res.redirect('date-and-time/when')
+      }
+    }
+    else {
+      res.redirect('location/next-question')
+    }
+})
+
 router.post('/location-exit-v2', function (req, res) {
   var incidenttype = req.session.data['incidentType']
+  var rarsVersion = req.session.data['rarsVersion']
+
+  if (rarsVersion == "v2"){
+    res.redirect('regulated-sites-v2/site-finder-list')
+  }
+  else {  
+    if (req.session.data['incidentType']){
+      if (req.session.data['flooding']){
+        res.redirect('date-and-time/when')
+      }
+      else if (incidenttype == "flood-danger"){
+        res.redirect('media')
+      }
+      else if (incidenttype == 'smell'){
+        res.redirect('regulated-sites-v2/smell-description')
+      }
+      else if (incidenttype == 'noise'){
+        res.redirect('regulated-sites-v2/description')
+      }
+      else if (incidenttype == 'vermin'){
+        res.redirect('regulated-sites-v2/recurring')
+      }
+      else if (incidenttype == 'dust'){
+        res.redirect('regulated-sites-v2/description')
+      }
+      else if (incidenttype == 'mud'){
+        res.redirect('regulated-sites-v2/description')
+      }
+      else if (incidenttype == 'litter'){
+        res.redirect('regulated-sites-v2/description')
+      }
+      else if (incidenttype == "regulated"){
+        var response = req.session.data['regulated-incident-type']
+        if (response == 'vermin'){
+          res.redirect('regulated-sites-v2/vermin-type')
+        }        
+        else {
+        res.redirect('regulated-sites-v2/description')
+        }
+      }
+      else {
+      res.redirect('date-and-time/when')
+      }
+    }
+    else {
+      res.redirect('location/next-question')
+    }
+  }
+})
+
+router.post('/site-finder-exit', function (req, res) {
+  var incidenttype = req.session.data['incidentType']
+  // added for the site finder version
+  var rarsVersion = req.session.data['rarsVersion']
 
     if (req.session.data['incidentType']){
       if (req.session.data['flooding']){

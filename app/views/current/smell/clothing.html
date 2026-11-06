@@ -15,7 +15,13 @@
         Did the smell stick to your clothing or hair?
         {% endif %}
       </h1>
-      <form class="form" action="../regulated-sites-v2/effect-on-daily-life" method="post">
+      
+      {% if (data['rarsVersion']=='v2') %}
+        <form class="form" action="../regulated-sites-v2/effect-on-daily-life" method="post">
+      {% else %}
+        <form class="form" action="../regulated-sites-v1/effect-on-daily-life" method="post">
+      {% endif %}
+
         {{ govukRadios({
           classes: "govuk-radios",
           name: "clothing",

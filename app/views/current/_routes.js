@@ -15,7 +15,8 @@ require("./routes/media-upload")(router);
 require("./routes/location")(router);
 require("./routes/car")(router);
 require("./routes/waste")(router);
-require("./routes/site-finder")(router);
+//require("./routes/site-finder")(router);
+require("./routes/regulated-sites")(router);
 
 // ALL INCIDENTS - one service for all incidents
 

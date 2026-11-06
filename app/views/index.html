@@ -15,6 +15,18 @@
 
 {% block content %}
 
+<!-- Prototype progress states
+
+Design in progress - green tag
+In design queue - light blue tag
+In development - yellow tag
+In production - blue tag
+On hold - grey tag
+Ready for research - pink tag
+Ready for review - orange tag
+
+-->
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -32,8 +44,20 @@
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-              text: "Ready for UR",
-              classes: "govuk-tag--pink"
+              text: "Ready for review",
+              classes: "govuk-tag--orange"
+            }) }}
+          </td>
+        </tr>
+
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <a href="/current/index-regulated-v2" class="govuk-link govuk-link--no-visited-state">Report a problem with a regulated site - v2 (Site finder)</a>
+          </td>
+          <td class="govuk-table__cell">
+            {{ govukTag({
+            text: "In development",
+            classes: "govuk-tag--yellow"
             }) }}
           </td>
         </tr>
@@ -51,40 +75,16 @@
         </tr>
 
         <tr class="govuk-table__row">
-          <td class="govuk-table__cell govuk-!-width-one-half">
-            <a href="/current/index-waterquality" class="govuk-link govuk-link--no-visited-state">Report water pollution - v2</a>
+          <td class="govuk-table__cell">
+            <a href="/current/index-allincidents" class="govuk-link govuk-link--no-visited-state">Report any environmental problem</a>
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "On hold",
-            classes: "govuk-tag--grey"
+            text: "In design queue",
+            classes: "govuk-tag--light-blue"
             }) }}
           </td>
-        </tr>
-
-        <!--<tr class="govuk-table__row">
-          <td class="govuk-table__cell">
-            <a href="/current/index-smell" class="govuk-link govuk-link--no-visited-state">Report a smell - ver 2</a>
-          </td>
-          <td class="govuk-table__cell">
-            {{ govukTag({
-            text: "Partial production",
-            classes: "govuk-tag--blue"
-            }) }}
-          </td>
-        </tr>-->
-
-        <tr class="govuk-table__row">
-          <td class="govuk-table__cell">
-            <a href="/current/index-fishing-test" class="govuk-link govuk-link--no-visited-state">Report illegal fishing</a>
-          </td>
-          <td class="govuk-table__cell">
-            {{ govukTag({
-            text: "In production",
-            classes: "govuk-tag--blue"
-            }) }}
-          </td>
-        </tr>
+        </tr>        
 
         <tr class="govuk-table__row">
           <td class="govuk-table__cell">
@@ -100,7 +100,7 @@
 
         <tr class="govuk-table__row">
           <td class="govuk-table__cell">
-            <a href="/current/index-regulated-v2" class="govuk-link govuk-link--no-visited-state">Report a problem with a regulated site</a>
+            <a href="/current/index-regulated-v1" class="govuk-link govuk-link--no-visited-state">Report a problem with a regulated site</a>
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
@@ -112,27 +112,28 @@
 
         <tr class="govuk-table__row">
           <td class="govuk-table__cell">
-            <a href="/current/index-allincidents" class="govuk-link govuk-link--no-visited-state">Report any environmental problem</a>
+            <a href="/current/index-fishing-test" class="govuk-link govuk-link--no-visited-state">Report illegal fishing</a>
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "In design queue",
-            classes: "govuk-tag--light-blue"
+            text: "In production",
+            classes: "govuk-tag--blue"
             }) }}
           </td>
         </tr>
 
-        <!--<tr class="govuk-table__row">
-          <td class="govuk-table__cell">
-            <a href="/current/index-flood-v1" class="govuk-link govuk-link--no-visited-state">Report a flood or possible cause of flooding - v1</a>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell govuk-!-width-one-half">
+            <a href="/current/index-waterquality" class="govuk-link govuk-link--no-visited-state">Report water pollution - v2</a>
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Archived",
+            text: "On hold",
             classes: "govuk-tag--grey"
             }) }}
           </td>
-        </tr>-->
+        </tr>
+
         </table>
 
         <table class="govuk-table">
@@ -201,7 +202,7 @@
 
             <tr class="govuk-table__row">
               <td class="govuk-table__cell">
-                <a href="/current/service-end-media-upload/media" class="govuk-link govuk-link--no-visited-state">Service end media uploads</a>
+                <a href="/current/service-end-media-upload/media" class="govuk-link govuk-link--no-visited-state">Media uploads - confirmation screen variants</a>
               </td>
               <td class="govuk-table__cell">
                 {{ govukTag({
@@ -211,17 +212,17 @@
               </td>
             </tr>
 
-            <tr class="govuk-table__row">
+            <!--<tr class="govuk-table__row">
               <td class="govuk-table__cell">
                 <a href="/current/search/source-activity" class="govuk-link govuk-link--no-visited-state">Site finder</a>
               </td>
               <td class="govuk-table__cell">
                 {{ govukTag({
-                  text: "Ready for review",
-                  classes: "govuk-tag--orange"
+                  text: "In development",
+                  classes: "govuk-tag--yellow"
                 }) }}
               </td>
-            </tr>
+            </tr>-->
             
             <tr class="govuk-table__row">
               <td class="govuk-table__cell">
@@ -259,7 +260,7 @@
           </td>
           <td class="govuk-table__cell">
             {{ govukTag({
-              text: "Ready for UR",
+              text: "Ready for research",
               classes: "govuk-tag--pink"
             }) }}
           </td>
@@ -278,7 +279,7 @@
           <td class="govuk-table__cell"><a href="/current/report-manager-testing/index" class="govuk-link govuk-link--no-visited-state">Report manager testing</a></td>
           <td class="govuk-table__cell">
             {{ govukTag({
-            text: "Ready for UR",
+            text: "Ready for research",
             classes: "govuk-tag--pink"
             }) }}
           </td>

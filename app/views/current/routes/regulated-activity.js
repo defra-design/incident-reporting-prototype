@@ -114,22 +114,22 @@ module.exports = (router) => {
 };
 
 
-// For v2
+// For v1
 module.exports = (router) => {
 
-  router.post('/regulated-hotsite-answer-v2', function (req, res) {
+  router.post('/regulated-hotsite-answer-v1', function (req, res) {
 
     var source = req.session.data['hotsites']
 
     if (source == 'no'){
-      res.redirect('regulated-sites-v2/source-activity')
+      res.redirect('regulated-sites-v1/source-activity')
     }
     else {
-      res.redirect('regulated-sites-v2/incident-type')
+      res.redirect('regulated-sites-v1/incident-type')
     }
   })
 
-  router.post('/regulated-source-answer-v2', function (req, res) {
+  router.post('/regulated-source-answer-v1', function (req, res) {
 
     var amenity = req.session.data['ea-regulated']
 
@@ -142,13 +142,13 @@ module.exports = (router) => {
       res.redirect('outcomes/call-us')
     }
     else {
-      //res.redirect('regulated-sites-v2/site-known')
-      res.redirect('regulated-sites-v2/source-details')
+      //res.redirect('regulated-sites-v1/site-known')
+      res.redirect('regulated-sites-v1/source-details')
     }
   })
 
 
-  router.post('/regulated-source-details-answer-v2', function (req, res) {
+  router.post('/regulated-source-details-answer-v1', function (req, res) {
 
     var response = req.session.data['regulated-source-details']
 
@@ -156,11 +156,11 @@ module.exports = (router) => {
       res.redirect('outcomes/call-us')
     }
     else {
-      res.redirect('regulated-sites-v2/home')
+      res.redirect('regulated-sites-v1/home')
     }
   })
 
-  router.post('/regulated-incident-answer-v2', function (req, res) {
+  router.post('/regulated-incident-answer-v1', function (req, res) {
 
     var response = req.session.data['regulated-incident-type']
 
@@ -171,24 +171,24 @@ module.exports = (router) => {
       res.redirect('smell/location')
     }
     else {
-      res.redirect('regulated-sites-v2/home')
+      res.redirect('regulated-sites-v1/home')
     }
   })
 
-  router.post('/regulated-recurring-answer-v2', function (req, res) {
+  router.post('/regulated-recurring-answer-v1', function (req, res) {
 
     var recurrence = req.session.data['recurringPattern']
 
     if (recurrence == 'no')
     {
-      res.redirect('regulated-sites-v2/effect-on-daily-life')
+      res.redirect('regulated-sites-v1/effect-on-daily-life')
     }
     else {
-      res.redirect('regulated-sites-v2/days-of-week')
+      res.redirect('regulated-sites-v1/days-of-week')
     }
   })
 
-  router.post('/regulated-effect-on-health-answer-v2', function (req, res) {
+  router.post('/regulated-effect-on-health-answer-v1', function (req, res) {
 
     var check = req.session.data['health-issues']
     if (!(check)){
@@ -198,11 +198,11 @@ module.exports = (router) => {
       res.redirect('media')
     }
     else {
-      res.redirect('regulated-sites-v2/medical-help')
+      res.redirect('regulated-sites-v1/medical-help')
     }
   })
 
-  router.post('/regulated-site-known-answer-v2', function (req, res) {
+  router.post('/regulated-site-known-answer-v1', function (req, res) {
 
     var siteknown = req.session.data['siteknown']
 
@@ -210,11 +210,11 @@ module.exports = (router) => {
       res.redirect('outcomes/call-us')
     }
     else {
-      res.redirect('regulated-sites-v2/site-finder')
+      res.redirect('regulated-sites-v1/site-finder')
     }
   })
 
-  router.post('/other-incident-answer-v2', function (req, res) {
+  router.post('/other-incident-answer-v1', function (req, res) {
 
     var otherincident = req.session.data['otherIncident']
     if (!(otherincident)){
@@ -224,7 +224,7 @@ module.exports = (router) => {
       res.redirect('media')
     }
     else {
-      res.redirect('regulated-sites-v2/secondary-report')
+      res.redirect('regulated-sites-v1/secondary-report')
     }
   })
 

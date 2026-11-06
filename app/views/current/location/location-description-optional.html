@@ -6,8 +6,6 @@
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-
-
 {% block content %}
 
 
@@ -27,7 +25,11 @@
         <li>nearby road names or paths</li>
       </ul>
       {% endif %}
-      <form class="form" action="../location-exit-v2" method="post">
+      {% if data['rarsVersion']=='v2' %}
+        <form class="form" action="../location-exit-v2" method="post">
+      {% else %}
+        <form class="form" action="../location-exit-v1" method="post">
+      {% endif %}
 
         {{ govukCharacterCount({
           name: "location-description",

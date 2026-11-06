@@ -19,7 +19,11 @@
 html: data['address-selection']+" Washington Street<br>Worcester<br>"+data['searchPostcode']
 }) }}
 
-<form class="form" action="../location-exit-v2" method="post">
+{% if (data['rarsVersion']=='v2') %}
+  <form class="form" action="../regulated-sites-v2/site-finder-list" method="post">
+{% else %}
+  <form class="form" action="../location-exit-v1" method="post">
+{% endif %}
 
   {{ govukCheckboxes({
     classes: "govuk-checkboxes--small",
