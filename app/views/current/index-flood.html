@@ -62,12 +62,14 @@
         iconFallbackText: "Warning"
       }) }}
 
-      {{ govukButton({
-        text: "Start now",
-        href: "flooding/flood-risk",
-        isStartButton: true
-      }) }}
-
+      <form class="form" action="flooding/flood-risk" method="post">
+        <input type="hidden" id="incidentType" name="incidentType" value="flooding">
+        {{ govukButton({
+          text: "Start now",
+          isStartButton: true
+        }) }}
+      </form>
+      
       <h2 class="govuk-heading-m govuk-!-margin-top-6">Report flooding or possible cause of flooding by phone</h2>
  
       <p>If you cannot use the online service, you can call the Environment Agency.</p>

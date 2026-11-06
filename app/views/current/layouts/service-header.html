@@ -1,0 +1,92 @@
+{#
+For guidance on how to use layouts see:
+https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
+#}
+
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{% if (data['incidentType']=='smell') %}
+  {% set incidentServiceName = "Report a smell from a waste facility, industrial site or farm in England" %}
+  {% set serviceURL = "../index-regulated-v2" %}
+{% elseif (data['incidentType']=='noise') %}
+  {% set incidentServiceName = "Report noise from a waste facility, industrial site or farm in England" %}
+{% elseif (data['incidentType']=='vermin') %}
+  {% set incidentServiceName = "Report vermin at a waste facility, industrial site or farm in England" %}
+  {% set serviceURL = "../index-regulated-v2" %}
+{% elseif (data['incidentType']=='dust') %}
+  {% set incidentServiceName = "Report dust from a waste facility, industrial site or farm in England" %}
+  {% set serviceURL = "../index-regulated-v2" %}
+{% elseif (data['incidentType']=='mud') %}
+  {% set incidentServiceName = "Report mud from a waste facility, industrial site or farm in England" %}
+  {% set serviceURL = "../index-regulated-v2" %}
+{% elseif (data['incidentType']=='litter') %}
+  {% set incidentServiceName = "Report litter at a waste facility, industrial site or farm in England" %}
+  {% set serviceURL = "../index-regulated-v2" %}
+{% elseif (data['incidentType']=='flooding') %}
+  {% set incidentServiceName = "Report a flood or possible cause of flooding" %}
+  {% set serviceURL = "../index-flood" %}
+{% elseif (data['incidentType']=='waste') %}
+  {% set incidentServiceName = "Report illegal waste" %}
+  {% set serviceURL = "../index-waste" %}
+{% else %}
+  {% set incidentServiceName = "Report a problem from a waste facility, industrial site or farm in England" %}
+  {% set serviceURL = "../index-regulated-v2" %}
+{% endif %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "../../index"
+  }) }}  
+  {{ govukServiceNavigation({
+    serviceName: incidentServiceName,
+    serviceUrl: serviceURL
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+{{ govukPhaseBanner({
+    tag: {
+      text: "Beta"
+    },
+    html: 'This is a new service – <a class="govuk-link" href="/notices/feedback">leave feedback</a> to help us improve it.'
+  }) }}
+  
+  {{ govukBackLink({
+    href: "javascript:window.history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block footer %}
+ {{ govukFooter({
+   meta: {
+     visuallyHiddenTitle: "Footer links",
+     items: [
+       {
+         href: "/notices/privacy",
+         text: "Privacy"
+       },
+       {
+         href: "/notices/cookies",
+         text: "Cookies"
+       },
+       {
+         href: "/notices/accessibility",
+         text: "Accessibility statement"
+       },
+       {
+         href: "/notices/feedback",
+         text: "Feedback"
+       },
+       {
+         href: "/manage-prototype",
+         text: "Manage your prototype"
+       },
+       {
+         href: "/manage-prototype/clear-data",
+         text: "Clears data"
+       }
+     ]
+   }
+ }) }}
+{% endblock %}

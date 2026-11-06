@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "../layouts/service-header.html" %}
 
 {% set pageName = "Upload photos" %}
 {% set incidentType = data['incidentType'] %}
@@ -29,14 +29,6 @@
   {{ "now" | govukDateTime }}
 {% endset -%}
 
-{% block beforeContent %}
-  {{ govukPhaseBanner({
-    tag: {
-      text: "Beta"
-    },
-    html: 'This is a new service – <a class="govuk-link" href="/notices/feedback">give feedback</a> to help us improve it.'
-  }) }}
-{% endblock %}
 {% block content %}
 
   <div class="govuk-grid-row">
