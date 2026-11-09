@@ -1,0 +1,21 @@
+{% extends "../layouts/service-header.html" %}
+
+{% set pageName = "Choose the site you want to report" %}
+{% set searchPostcode = data['searchPostcode'] if data['searchPostcode'] and data['searchPostcode'] != 'undefined' else 'L1 1LZ' %}
+
+{% block pageTitle %}
+  {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{pageName}}</h1>
+    
+    <!--<p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link govuk-link--no-visited-state">Enter site address manually</a></p>-->
+    <p class="govuk-body govuk-!-margin-bottom-0">No addresses found, <a href="source-details" class="govuk-link govuk-link--no-visited-state">enter site address manually</a>.</p>
+  </div>
+</div>
+
+{% endblock %}
