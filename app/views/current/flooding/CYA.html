@@ -115,6 +115,16 @@
       }) }}
 
 
+      {% set floodImpactList %}
+        {% if data['flood-impact'] and data['flood-impact'] is not string %}
+          <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+            {% for impact in data['flood-impact'] %}
+              <li>{{ impact }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endset %}
+
       {# About the incident #}
       <h2 class="govuk-heading-m govuk-!-margin-top-8">About the incident</h2>
       {{ govukSummaryList({
@@ -261,7 +271,7 @@
             text: "What is at risk from flooding?"
           },
           value: {
-            html: data['flood-impact']
+            text: data['flood-impact']
           },
           actions: {
             items: [
@@ -272,7 +282,24 @@
               }
             ]
           }
-        }  if data['flood-impact'],
+        } if data['flood-impact'] and (data['flood-impact'] is string or data['flood-impact'].length == 1),
+        {
+          key: {
+            text: "What is at risk from flooding?"
+          },
+          value: {
+            html: floodImpactList
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-impact",
+                text: "Change",
+                visuallyHiddenText: "what is at risk from flooding"
+              }
+            ]
+          }
+        } if data['flood-impact'] and data['flood-impact'] is not string and data['flood-impact'].length > 1,
         {
           key: {
             text: "Flood details"
