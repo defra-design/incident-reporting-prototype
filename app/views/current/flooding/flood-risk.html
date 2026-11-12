@@ -1,6 +1,6 @@
 {% extends "../layouts/service-header.html" %}
 
-{% set pageName = "Is flooding happening now?" %}
+{% set pageName = "What would you like to report?" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
@@ -26,12 +26,20 @@
           id: "floodRisk",
           items: [
             {
-              value: "Yes",
-              text: "Yes"
+              value: "Flooding happening now",
+              text: "Flooding happening now"
             },
             {
-              value: "No",
-              text: "No"
+              value: "Flooding that may happen soon",
+              text: "Flooding that may happen soon"
+            },
+            {
+              value: "A flood that has happened recently",
+              text: "A flood that has happened recently"
+            },            
+            {
+              value: "Something that may cause a flood",
+              text: "Something that may cause a flood"
             },
             {
               value: "I don't know",

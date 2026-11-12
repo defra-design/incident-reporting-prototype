@@ -12,6 +12,11 @@
     </h1>
     <!--<p>Use this service to report flooding or something that may cause flooding from rivers or the sea.</p>-->
 
+    {{ govukWarningText({
+      text: "This content is under review with GDS, it is not final",
+      iconFallbackText: "Fallback text"
+    }) }}
+
       <p>Use this service to report:</p>
       <ul class="govuk-list govuk-list--bullet">
         <li>flooding from <a href="" class="govuk-link govuk-link--no-visited-state">main rivers</a> or the sea</li>

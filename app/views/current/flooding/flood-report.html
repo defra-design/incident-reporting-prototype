@@ -1,11 +1,12 @@
 {% extends "../layouts/service-header.html" %}
 
-{% if (data['floodRisk']=='Yes') %}
-  {% set pageName = "Can you provide more details of the flooding?" %}
-  {% set reportDescription = "Describe the flooding" %}
+{% set pageName = "Can you provide more detail about the flooding?" %}
+{% set reportDescription = "Describe the flooding" %}
+
+{% if (data['floodRisk']=="A flood that has happened recently") %}
+  {% set tense = "was" %}
 {% else %}
-  {% set pageName = "Can you provide more detail about the problem?" %}
-  {% set reportDescription = "Describe the possible cause of flooding" %}
+  {% set tense = "is" %}
 {% endif %}
 
 {% block pageTitle %}
@@ -14,41 +15,38 @@
 
 {% block content %}
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">{{pageName}}</h1>
-      <p>You might want to include:</p>
-      <ul class="govuk-list govuk-list--bullet">
-        <li>if the flood water is inside your home</li>
-        <li>where you think the water is coming from, for example your garden or the road</li>
-        <li>the direction the water is flowing</li>
-      </ul>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{pageName}}</h1>
+    <p>You might want to include:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>if the flood water {{tense}} inside your home</li>
+      <li>where you think the water {{tense}} coming from, for example your garden or the road</li>
+      <li>the direction the water {{tense}} flowing</li>
+      <li>any other information you think is important</li>
+    </ul>
 
+    <!--<form class="form" action="../flooding-report-answer" method="post">-->
+    <form class="form" action="../media" method="post">
+      {{ govukCharacterCount({
+        name: "report-description",
+        id: "report-description",
+        value: data["report-description"],
+        maxlength: 500,
+        rows: "10",
+        label: {
+          text: reportDescription,
+          classes: "govuk-label--m",
+          isPageHeading: false
+        }
+      }) }}
 
-      <!--<form class="form" action="../flooding-report-answer" method="post">-->
-      <form class="form" action="../media" method="post">
-        {{ govukCharacterCount({
-          name: "report-description",
-          id: "report-description",
-          value: data["report-description"],
-          maxlength: 500,
-          rows: "10",
-          label: {
-            text: reportDescription,
-            classes: "govuk-label--m",
-            isPageHeading: false
-          }
-        }) }}
+      {{ govukButton({
+        text: "Continue"
+      }) }}
 
-        {{ govukButton({
-          text: "Continue"
-        }) }}
-
-      </form>
-
-    </div>
-
+    </form>
   </div>
-
+</div>
 
 {% endblock %}

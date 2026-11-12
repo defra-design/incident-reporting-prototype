@@ -1,6 +1,10 @@
 {% extends "../layouts/service-header.html" %}
 
-{% set pageName = "What is at risk from flooding?" %}
+{% if (data['floodRisk']=="A flood that has happened recently") %}
+  {% set pageName = "What flooded?" %}
+{% else %}
+  {% set pageName = "What is at risk from flooding?" %}
+{% endif %}
 
 {% block pageTitle %}
   {{pageName}} – {{ serviceName }} – GOV.UK Prototype Kit
@@ -53,10 +57,6 @@
             {
               value: "Roads, railways, powerlines or similar",
               text: "Roads, railways, powerlines or similar"
-            },
-            {
-              value: "Animals",
-              text: "Animals, for example cattle or horses"
             },
             {
               value: "Something else",

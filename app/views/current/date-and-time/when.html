@@ -15,11 +15,10 @@
 {% elseif (data['incidentType']=='water-pollution') %}
   {% set pageName = "When did you see the pollution?" %}
 {% elseif (data['incidentType']=='flooding') %}
-  {% set subHeading = "You can only report a flood within the last month" %}
-  {% if (data['floodRisk']=='Yes') %}
-    {% set pageName = "When did you notice the flood?" %}
+  {% if (data['floodRisk']=="Something that may cause a flood" or data['floodRisk']=="I don't know") %}
+    {% set pageName = "When did you notice the flood or possible cause of flooding?" %}
   {% else %}
-    {% set pageName = "When did you notice the problem?" %}
+    {% set pageName = "When did you notice the flood?" %}
   {% endif %}
 {% else %}
   {% set pageName = "When did you notice this?" %}
@@ -60,9 +59,6 @@
           {{pageName}}
         {% endif %}
       </h1>
-      {% if (data['incidentType']=='flooding') %}
-        <p class="govuk-body-m">{{subHeading}}</p>
-      {% endif %}
 
       <!--update routes.js if including new time and date in testing-->
       <form class="form" action="../date-and-time-next-v2" method="post">

@@ -1,15 +1,16 @@
 {% extends "../layouts/service-header.html" %}
 
-{% if (data['floodRisk'] == 'Yes') %}
-    {% set pageName = "Is the flooding from:" %}
+{% if (data['floodRisk'] == "Flooding happening now" or data['floodRisk'] == "Flooding that may happen soon") %}
+  {% set pageName = "Is the flooding from:" %}
+{% elif (data['floodRisk'] == "Something that may cause a flood" or data['floodRisk'] == "I don't know") %}
+  {% set pageName = "Is the flooding or possible cause of flooding from:" %}
 {% else %}
-    {% set pageName = "Is the flooding or possible cause of flooding from:" %}
+  {% set pageName = "Was the flooding from:" %}
 {% endif %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
 {% endblock %}
-
 
 {% block content %}
 
