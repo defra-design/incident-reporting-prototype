@@ -44,7 +44,7 @@
               text: "Type of flood source"
             },
             value: {
-              text: data["flood-source"]
+              text: data["flood-source"] + (" - " + data["river-name"] if data["river-name"] else "")
             },
             actions: {
               items: [
@@ -56,23 +56,6 @@
               ]
             }
           } if (data["flood-source"]),
-          {
-            key: {
-              text: "Name of flood source"
-            },
-            value: {
-              text: "Not known"
-            },
-            actions: {
-              items: [
-                {
-                  href: "flood-source",
-                  text: "Change",
-                  visuallyHiddenText: "Name of flood source"
-                }
-              ]
-            }
-          } if (data["know-name"]=="No"),
           {
             key: {
               text: "Map location",
@@ -132,6 +115,40 @@
         rows: [
         {
           key: {
+            text: "What you're reporting"
+          },
+          value: {
+            text: data['floodRisk']
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-risk",
+                text: "Change",
+                visuallyHiddenText: "what you're reporting"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "The flooding or possible cause of flooding is a result of"
+          },
+          value: {
+            text: data['flood-cause']
+          },
+          actions: {
+            items: [
+              {
+                href: "flood-cause",
+                text: "Change",
+                visuallyHiddenText: "what the flooding or possible cause of flooding is a result of"
+              }
+            ]
+          }
+        } if data['flood-cause'],
+        {
+          key: {
             text: "When did you see this?"
           },
           value: {
@@ -152,7 +169,7 @@
             text: "When did you see this?"
           },
           value: {
-            text: "Yesterday at " + data["yesterday-time"]
+            text: "Yesterday at " + data["recent-time"]
           },
           actions: {
             items: [
@@ -232,40 +249,6 @@
             ]
           }
         } if data['flood-risk'],
-        {
-          key: {
-            text: "Where the flooding or possible cause of flooding is from"
-          },
-          value: {
-            html: data['flood-source'] | nl2br
-          },
-          actions: {
-            items: [
-              {
-                href: "flood-source",
-                text: "Change",
-                visuallyHiddenText: "where the flooding or possible cause of flooding is from"
-              }
-            ]
-          }
-        } if data['flood-source'],
-        {
-          key: {
-            text: "The flooding or possible cause of flooding is a result of"
-          },
-          value: {
-            html: data['flood-cause']
-          },
-          actions: {
-            items: [
-              {
-                href: "flood-cause",
-                text: "Change",
-                visuallyHiddenText: "what the flooding or possible cause of flooding is a result of"
-              }
-            ]
-          }
-        } if data['flood-cause'], 
         {
           key: {
             text: "What is at risk from flooding?"
