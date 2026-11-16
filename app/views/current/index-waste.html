@@ -1,52 +1,137 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName="Home" %}
+{% set pageName = "Report an illegal waste site or the burning of waste" %}
+
+{% block pageTitle %}
+  {{pageName}}
+{% endblock %}
+
+{% block header %}
+  <!-- Blank header with no service name for this page -->
+  {{ govukHeader() }}
+{% endblock %}
+
+{% block beforeContent %}
+
+{{ govukBreadcrumbs({
+  items: [
+    {
+      text: "Home",
+      href: "#"
+    },
+    {
+      text: "Environment and countryside",
+      href: "#"
+    },
+    {
+      text: "Waste management",
+      href: "#"
+    }
+  ]
+}) }}
+
+{% endblock %}
 
 {% block content %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl govuk-!-padding-top-6">
+        {{pageName}}
+      </h1>
 
-    <h1 class="govuk-heading-xl">
-      Report illegal waste sites or the burning of waste
-    </h1>
-    <p>Use this service to report illegal waste sites or the burning of waste.</p>
-
-      <p>Things that may cause problems include:</p>
-      <ul class="govuk-list govuk-list--bullet">
-        <li>bullet 1</li>
-        <li>bullet 2</li>
-        <li>bullet 3</li>
-      </ul>
-      {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
       {{ govukWarningText({
-        text: "Dial 999 if you or anyone else is in danger.",
-        iconFallbackText: "Warning"
+        text: "This start page is a work in progress, we'll be working on the content with GDS",
+        iconFallbackText: "Fallback text"
       }) }}
-
-      <h2 class="govuk-heading-m">Before you start</h2>
-
-      <p>You'll need to know the location of the waste.</p>
-
-      {% include "./includes/index-personal-details.html" %}
-
-      <p>You can <a href="#">search recent reports</a> to see if we already know about the waste.</p>
-
-      <form class="form" action="waste/source-activity" method="post">
-        <input type="hidden" id="incidentType" name="incidentType" value="waste">
-        {{ govukButton({
-          text: "Start now",
-          isStartButton: true
-        }) }}
-        </form>
-
-      {% include "./includes/index-other-ways-to-report.html" %}
-
-      <!--<{% include "./includes/index-other-flooding.html" %}-->
-
-      {% include "./includes/index-other-incidents.html" %}
-
+      
+    </div>
   </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds govuk-prototype-kit-common-templates-mainstream-guide-body">
+      
+    <p>Use this service to report an illegal waste site or the illegal burning of waste.</p>
+      
+    <h2 class="govuk-heading-m">Report other types of illegal waste</h2>
+    
+    <p>You cannot use this service to report illegal waste from:</p>
+    <ul class="govuk-list govuk-list--bullet">
+     <li>a registered waste carrier or dealer</li>
+     <li>a registered waste processor</li>
+    </ul>
+
+    <p><a href="https://www.gov.uk/find-local-council" class="govuk-link govuk-link--no-visited-state">Contact your local council</a> to report illegal waste from a registered waste carrier or dealer or a registered waste processor.</p>
+    
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p>You'll need to know:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>where the illegal waste is coming from</li>
+      <li>where you noticed it</li>
+      <li>when you noticed it</li>
+    </ul>
+    
+    {% include "./includes/index-personal-details.html" %}
+
+    <h2 class="govuk-heading-m govuk-!-padding-top-6">Report illegal waste online</h2>
+
+    <form class="form" action="waste/source-activity" method="post">
+      <input type="hidden" id="incidentType" name="incidentType" value="waste">
+      {{ govukButton({
+        text: "Start now",
+        isStartButton: true
+      }) }}
+    </form>
+    
+    <h2 class="govuk-heading-m govuk-!-padding-top-9">Report illegal waste by phone</h2>
+
+    <p>Contact the Environment Agency to report illegal waste by phone.</p>
+    
+    {% include "./includes/index-rars-other-ways-to-report.html" %}
+
+    {% include "./includes/index-rars-what-happens.html" %}
+
+    <aside class="govuk-prototype-kit-common-templates-related-items" role="complementary">
+      <h2 class="govuk-heading-s" id="subsection-title">
+        Explore the topic
+      </h2>
+      <nav role="navigation" aria-labelledby="subsection-title">
+        <ul class="govuk-list govuk-!-font-size-16">
+          <li>
+            <a href="https://www.gov.uk/browse/environment-countryside/recycling-waste-management" class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold">
+              Waste management
+            </a>
+          </li>            
+        </ul>
+      </nav>
+    </aside>
+
+    </div>
+
+    <div class="govuk-grid-column-one-third">
+
+      <aside class="govuk-prototype-kit-common-templates-related-items" role="complementary">
+        <h2 class="govuk-heading-s" id="subsection-title">
+          Related content
+        </h2>
+        <nav role="navigation" aria-labelledby="subsection-title">
+          <ul class="govuk-list govuk-!-font-size-16">
+            <li>
+              <a href="https://www.gov.uk/report-environmental-problem" class="govuk-link govuk-link--no-visited-state">
+                Report an environmental problem
+              </a>
+            </li>            
+          </ul>
+        </nav>
+      </aside>
+
+    </div>
+
+  </main>
 </div>
+
+    </div>
+  </div>
 
 {% endblock %}
