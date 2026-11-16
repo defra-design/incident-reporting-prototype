@@ -13,30 +13,35 @@
       </p>
       {% endset %}
 
+      <!-- if the user has not provided any media, show the green panel -->
       {% if data.media.includes("No") %}      
         {{ govukPanel({
           titleText: "Report sent",
           html: panelHtml
         }) }}
+      <!-- if the user has provided both video and photos, show the blue panel -->
       {% elif data.media.includes("Video") and data.media.includes("Photos") %}
         {{ govukPanel({
-          titleText: "Thank you",
+          titleText: "Report sent",
           classes: "blueCard",
           html: panelHtml
         }) }}
+      <!-- if the user has provided only video, show the green panel -->
       {% elif data.media.includes("Video") %}
         {{ govukPanel({
-          titleText: "Thank you",
+          titleText: "Report sent",
           html: panelHtml
-        }) }}      
-      {% else %}
+        }) }}   
+      <!-- if the user has provided only photos, show the blue panel -->   
+      {% else %}      
         {{ govukPanel({
-          titleText: "Thank you",
+          titleText: "Report sent",
           classes: "blueCard",
           html: panelHtml
         }) }}
       {% endif %}
 
+      <!-- conditional if the user has provided any media -->
       {% if data.media %}
         {% if data.media.includes("No") %}        
         {% else %}
@@ -57,68 +62,12 @@
           {% endif %}
         {% endif %}    
       {% endif %}
-     
-      {% if data['incidentType'] != "flooding" or data['incidentType'] != "blockage" or data['incidentType'] != "fishing" %}
-        {% if data['incidentType'] == "dust" %}
-          <div class="govuk-inset-text">
-            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>            
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Litter</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Mud</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Noise</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Smell</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Vermin or pests</a>
-          </div>
-        {% elif data['incidentType'] == "litter" %}
-          <div class="govuk-inset-text">
-            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Dust</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Noise</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Mud</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Smell</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Vermin or pests</a>
-          </div>
-        {% elif data['incidentType'] == "mud" %}
-          <div class="govuk-inset-text">
-            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Dust</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Litter</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Noise</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Smell</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Vermin or pests</a>
-          </div>
-        {% elif data['incidentType'] == "noise" %}
-          <div class="govuk-inset-text">
-            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Dust</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Litter</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Mud</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Smell</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Vermin or pests</a>
-          </div>
-        {% elif data['incidentType'] == "smell" %}
-          <div class="govuk-inset-text">
-            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Dust</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Litter</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Mud</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Noise</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Vermin or pests</a>
-          </div>
-        {% elif data['incidentType'] == "vermin" %}
-          <div class="govuk-inset-text">
-            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Dust</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Litter</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Mud</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Noise</a><br>
-            <a href="/" class="govuk-link govuk-link--no-visited-state">Smell</a>            
-          </div>
-        {% endif %}
-      {% endif %}
+           
       <h2 class="govuk-heading-m">
         What happens next
       </h2>
 
+      <!-- conditional if the user has provided an email address -->
       {% if data["email"] %}
         <p>We'll send confirmation of your report and a reference number to the email address you provided.</p>
       {% endif %}
@@ -136,8 +85,8 @@
         <li>use your report to improve future flood alerts and warnings</li>
         <li>pass details of the problem to local teams or other organisations</li>
       </ul>
+      
       <!-- conditional if the user has given some contact details - no longer needs to include images, taken care of above -->
-
       {% if data.email %}
         <p>We will only contact you if we need more information about the problem - you do not need to call us.</p>
       {% elif data.phone %}
@@ -148,12 +97,19 @@
         text: "The Environment Agency incident hotline cannot give updates on your report."
       }) }}
 
+      <!-- conditional if 'Something else' or 'I don't know' chosen as the flood risk -->
+      {% if data['floodRisk'].includes("Something" ) or data['floodRisk'].includes("I don't know") %}
       <h2 class="govuk-heading-m">
-        What to do during and after a flood
+        What to do before a flood
       </h2>
-      <p>You should <a href="https://check-for-flooding.service.gov.uk/" class="govuk-link govuk-link--no-visited-state">regularly check if there’s a severe flood warning</a> for your area and follow the official advice</a>.</p>
-      <p>If you have experienced flooding, find out <a href="https://www.gov.uk/after-flood" class="govuk-link govuk-link--no-visited-state">what to do after a flood</a>.</p>      
-
+      <p>Find out <a href="https://www.gov.uk/help-during-flood" class="govuk-link govuk-link--no-visited-state">what to do if you’re about to be flooded and during a flood</a>.</p>
+      {% else %}
+        <h2 class="govuk-heading-m">
+          What to do during and after a flood
+        </h2>
+        <p>You should <a href="https://check-for-flooding.service.gov.uk/" class="govuk-link govuk-link--no-visited-state">regularly check if there’s a severe flood warning for your area and follow the official advice</a>.</p>
+        <p>If you have experienced flooding, find out <a href="https://www.gov.uk/after-flood" class="govuk-link govuk-link--no-visited-state">what to do after a flood</a>.</p>      
+      {% endif %}
 
       <h2 class="govuk-heading-m">Get help and support</h2>
       <p>If you need information and advice, contact Floodline.</p>
