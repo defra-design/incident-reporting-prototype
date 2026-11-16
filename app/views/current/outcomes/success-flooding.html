@@ -1,0 +1,180 @@
+{% extends "../layouts/service-header.html" %}
+
+{% block pageTitle %}
+  Report sent – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% set panelHtml %}
+      <p class="govuk-body-l govuk-!-margin-bottom-0" style="color: white;">Thank you, we have received your report        
+      </p>
+      {% endset %}
+
+      {% if data.media.includes("No") %}      
+        {{ govukPanel({
+          titleText: "Report sent",
+          html: panelHtml
+        }) }}
+      {% elif data.media.includes("Video") and data.media.includes("Photos") %}
+        {{ govukPanel({
+          titleText: "Thank you",
+          classes: "blueCard",
+          html: panelHtml
+        }) }}
+      {% elif data.media.includes("Video") %}
+        {{ govukPanel({
+          titleText: "Thank you",
+          html: panelHtml
+        }) }}      
+      {% else %}
+        {{ govukPanel({
+          titleText: "Thank you",
+          classes: "blueCard",
+          html: panelHtml
+        }) }}
+      {% endif %}
+
+      {% if data.media %}
+        {% if data.media.includes("No") %}        
+        {% else %}
+          <h2 class="govuk-heading-m">
+            Photos and video
+          </h2>
+          {% if data.media.includes("Photos") %}
+            <p>You can now <a href='/current/media-upload/start'>upload any photos</a> you want to include with your report.</p>
+            {{ govukButton({
+              text: "Upload photos",
+              href: "/current/media-upload/start",
+              isStartButton: false
+            }) }}
+            <p>We have also sent you this link by email.</p>
+          {% endif %}
+          {% if data.media.includes("Video") %}
+            <p>Someone will contact you separately if we need to see any videos.</p>
+          {% endif %}
+        {% endif %}    
+      {% endif %}
+     
+      {% if data['incidentType'] != "flooding" or data['incidentType'] != "blockage" or data['incidentType'] != "fishing" %}
+        {% if data['incidentType'] == "dust" %}
+          <div class="govuk-inset-text">
+            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>            
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Litter</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Mud</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Noise</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Smell</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Vermin or pests</a>
+          </div>
+        {% elif data['incidentType'] == "litter" %}
+          <div class="govuk-inset-text">
+            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Dust</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Noise</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Mud</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Smell</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Vermin or pests</a>
+          </div>
+        {% elif data['incidentType'] == "mud" %}
+          <div class="govuk-inset-text">
+            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Dust</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Litter</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Noise</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Smell</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Vermin or pests</a>
+          </div>
+        {% elif data['incidentType'] == "noise" %}
+          <div class="govuk-inset-text">
+            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Dust</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Litter</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Mud</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Smell</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Vermin or pests</a>
+          </div>
+        {% elif data['incidentType'] == "smell" %}
+          <div class="govuk-inset-text">
+            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Dust</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Litter</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Mud</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Noise</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Vermin or pests</a>
+          </div>
+        {% elif data['incidentType'] == "vermin" %}
+          <div class="govuk-inset-text">
+            <p>You can report other issues from a waste facility, industrial site or farm in England, such as:</p>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Dust</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Litter</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Mud</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Noise</a><br>
+            <a href="/" class="govuk-link govuk-link--no-visited-state">Smell</a>            
+          </div>
+        {% endif %}
+      {% endif %}
+      <h2 class="govuk-heading-m">
+        What happens next
+      </h2>
+
+      {% if data["email"] %}
+        <p>We'll send confirmation of your report and a reference number to the email address you provided.</p>
+      {% endif %}
+
+      <p>The Environment Agency will look into the problem. This involves:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>checking for similar reports in the area</li>
+        <li>deciding how much danger to the environment there is</li>
+        <li>deciding how best to deal with the problem</li>
+      </ul>
+      <p>We may:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>send people to investigate</li>
+        <li>contact any people or organisations involved</li>
+        <li>use your report to improve future flood alerts and warnings</li>
+        <li>pass details of the problem to local teams or other organisations</li>
+      </ul>
+      <!-- conditional if the user has given some contact details - no longer needs to include images, taken care of above -->
+
+      {% if data.email %}
+        <p>We will only contact you if we need more information about the problem - you do not need to call us.</p>
+      {% elif data.phone %}
+        <p>We will only contact you if we need more information about the problem - you do not need to call us.</p>
+      {% endif %}
+
+      {{ govukInsetText({
+        text: "The Environment Agency incident hotline cannot give updates on your report."
+      }) }}
+
+      <h2 class="govuk-heading-m">
+        What to do during and after a flood
+      </h2>
+      <p>You should <a href="https://check-for-flooding.service.gov.uk/" class="govuk-link govuk-link--no-visited-state">regularly check if there’s a severe flood warning</a> for your area and follow the official advice</a>.</p>
+      <p>If you have experienced flooding, find out <a href="https://www.gov.uk/after-flood" class="govuk-link govuk-link--no-visited-state">what to do after a flood</a>.</p>      
+
+
+      <h2 class="govuk-heading-m">Get help and support</h2>
+      <p>If you need information and advice, contact Floodline.</p>
+      <div class="contact">
+        <p>Floodline<br />
+        Telephone: 0345 988 1188<br />
+        Textphone: 0345 602 6340<br />
+        24 hour service<br />
+        <a href="https://www.gov.uk/call-charges" class="govuk-link govuk-link--no-visited-state">Find out about call charges</a></p>
+      </div>
+
+      <!--
+      <p><a href="public-report-{{ data['incidentType']}}">See your report and track the response status online</a></p>
+      <p><a style="text-decoration:none" href='./emails/GOVemail.html'><font color="#d4d2d2">See email confirmation</font></a></p>
+      <p>
+        <a href="#">What did you think of this service?</a> (takes 30 seconds)
+      </p> -->
+      <p><a href="/notices/feedback" class="govuk-link govuk-link--no-visited-state">Give feedback</a> on the service to help improve it.</p>
+
+
+    </div>
+  </div>
+
+{% endblock %}
