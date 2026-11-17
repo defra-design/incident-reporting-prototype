@@ -2,10 +2,8 @@
 
 {% if data['flood-source'] == "A canal" %}
   {% set pageName = "Contact the Canal & River Trust" %}
-{% elif data['flood-source'] == "A public drain or flooded road" %}
+{% elif data['flood-source'] == "A blocked drain or flooded road" %}
   {% set pageName = "Contact your local council" %}
-{% elif data['flood-source'] == "A private drain" %}
-  {% set pageName = "Contact the land owner" %}
 {% elif data['flood-source'] == "A sewer or burst water main" %}
   {% set pageName = "Contact your water company" %}
 {% else %}
@@ -25,10 +23,8 @@
 
      {% if data['flood-source'] == "A canal" %}
       {% include "../includes/index-flood-canal.html" %}
-    {% elif data['flood-source'] == "A public drain or flooded road" %}
+    {% elif data['flood-source'] == "A blocked drain or flooded road" %}
       {% include "../includes/index-flood-road.html" %}
-    {% elif data['flood-source'] == "A private drain" %}
-      {% include "../includes/index-flood-private-drain.html" %}
     {% elif data['flood-source'] == "A sewer or burst water main" %}
       {% include "../includes/index-flood-sewer.html" %}
     {% else %}

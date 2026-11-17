@@ -4,13 +4,14 @@
   {{pageName }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% set pageName = "Thank you" %}
+{% set pageName = "Upload complete" %}
+{% set floodRisk = data['floodRisk'] %}
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       {% set panelHtml %}
-        <p class="govuk-body-l govuk-!-margin-bottom-0" style="color: white;">We have received your photos</p>
+        <p class="govuk-body-l govuk-!-margin-bottom-0" style="color: white;">Thank you, we have received your photos</p>
       {% endset %}
 
       {{ govukPanel({
@@ -29,7 +30,31 @@
         text: "The Environment Agency incident hotline cannot give updates on your report."
       }) }}
 
-      <p><a href="/notices/feedback">Give feedback</a> on the service to help improve it.</p>
+      <!-- conditional if 'Something else' or 'Flooding that may happen soon' chosen as the flood risk -->
+      {% if floodRisk.includes("Something") or floodRisk.includes("soon") %}
+      <h2 class="govuk-heading-m">
+        What to do before a flood
+      </h2>
+      <p>Find out <a href="https://www.gov.uk/help-during-flood" class="govuk-link govuk-link--no-visited-state">what to do if you’re about to be flooded and during a flood</a>.</p>
+      {% else %}
+        <h2 class="govuk-heading-m">
+          What to do during and after a flood
+        </h2>
+        <p>You should <a href="https://check-for-flooding.service.gov.uk/" class="govuk-link govuk-link--no-visited-state">regularly check if there’s a severe flood warning for your area and follow the official advice</a>.</p>
+        <p>If you have experienced flooding, find out <a href="https://www.gov.uk/after-flood" class="govuk-link govuk-link--no-visited-state">what to do after a flood</a>.</p>      
+      {% endif %}
+
+      <h2 class="govuk-heading-m">Get help and support</h2>
+      <p>If you need information and advice, contact Floodline.</p>
+      <div class="contact">
+        <p>Floodline<br />
+        Telephone: 0345 988 1188<br />
+        Textphone: 0345 602 6340<br />
+        24 hour service<br />
+        <a href="https://www.gov.uk/call-charges" class="govuk-link govuk-link--no-visited-state">Find out about call charges</a></p>
+      </div>
+
+      <p><a href="/notices/feedback" class="govuk-link govuk-link--no-visited-state">Give feedback</a> on the service to help improve it.</p>
 
 
     </div>
