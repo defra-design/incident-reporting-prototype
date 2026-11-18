@@ -391,14 +391,57 @@
   height: 500px;
   position: relative;
   width: 100%;
-  &:focus {
-    outline: 0 !important;
+
+  &:focus-visible {
+    box-shadow: 0px 0px 0px 0px #fff, inset 0px 0px 0px 1px #0b0c0c, 0px 0px 0px 2px #0b0c0c, 0px 0px 0px 5px #fd0;
+    outline: 3px solid rgba(0, 0, 0, 0);
   }
 }
 
 .map-and-search-group {
   border: 1px solid #b1b4b6;
   margin-bottom: 20px;
+  position: relative;
+}
+
+.ol-attribution {
+  display: none !important;
+}
+
+.os-attribution-container {
+  display: none;
+}
+
+@media (min-width: 40.0625em) {
+  .os-attribution-container {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+  }
+}
+
+.os-attribution-text {
+  font-family: "GDS Transport", arial, sans-serif;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: inherit;
+  -webkit-font-smoothing: antialiased;
+  color: #0b0c0c;
+  padding: 3px 5px;
+  background-color: rgba(255, 255, 255, 0.75);
+
+  a {
+    outline: 3px transparent;
+    color: #0b0c0c;
+    opacity: 0.75;
+
+    &:hover {
+      text-decoration-thickness: max(2px, 0.1rem, 0.1em);
+      opacity: 1;
+    }
+  }
 }
 
 .search-group {
@@ -462,6 +505,12 @@
 
 .ol-zoom .ol-zoom-in {
   border-radius: 2px 2px 0 0;
+}
+
+.ol-control.ol-zoom button:focus-visible {
+  outline: 3px solid #fd0;
+  box-shadow: inset 0 0 0 2px #0b0c0c;
+  border-color: #0b0c0c;
 }
 
 .ol-full-screen {

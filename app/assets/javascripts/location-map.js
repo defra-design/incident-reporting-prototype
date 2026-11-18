@@ -120,11 +120,6 @@
    const response = await fetch(url)
    const text = await response.text()
    const parseCapabilities = parser.read(text)
-   // Delete premium OS data layers
-   delete parseCapabilities.Contents.TileMatrixSet[0].TileMatrix[13]
-   delete parseCapabilities.Contents.TileMatrixSet[0].TileMatrix[12]
-   delete parseCapabilities.Contents.TileMatrixSet[0].TileMatrix[11]
-   delete parseCapabilities.Contents.TileMatrixSet[0].TileMatrix[10]
    return ol.source.WMTS.optionsFromCapabilities(parseCapabilities, {
      layer: 'Road_27700'
    })
@@ -315,9 +310,11 @@ const panToOSValueMobile = (value) => {
   accessibleAutocomplete({
     element: document.querySelector('#location-container'),
     id: 'location',
+    placeholder: 'Search for a place in England',
     minLength: 3,
     autoselect: false,
     showNoOptionsFound: true,
+    displayMenu: 'overlay',
     templates: {
       suggestion: getLocationName,
       inputValue: (value) => {
@@ -407,6 +404,7 @@ const panToOSValueMobile = (value) => {
     placeholder: 'Search for a place in England',
     autoselect: false,
     showNoOptionsFound: true,
+    displayMenu: 'overlay',
     templates: {
       suggestion: getLocationName,
       inputValue: (value) => {
