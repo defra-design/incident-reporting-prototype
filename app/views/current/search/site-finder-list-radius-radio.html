@@ -12,14 +12,15 @@
   <div class="govuk-grid-column-two-thirds">
     <h1 class="govuk-heading-l">{{pageName}}</h1>
     <form class="form" action="site-confirm" method="post">
-    <input type="hidden" name="site-confirm-source" value="site-finder-list">
+    <input type="hidden" name="site-confirm-source" value="site-finder-list"> 
+    
     {{ govukRadios({
     name: "address-selection",
     classes: "govuk-radios--medium",
     formGroup: {
       beforeInputs: {
         html: "<p><b>5</b> addresses found within <b>1 kilometre</b> of <b>" + data['searchPostcode'] + "</b>.</p>
-                <details class='govuk-details'>
+                <details class='govuk-details' style='border: 1px solid #000; padding: 10px;'>
                   <summary class='govuk-details__summary'>
                     <span class='govuk-details__summary-text'>
                       Change search radius
