@@ -97,8 +97,8 @@
         text: "The Environment Agency incident hotline cannot give updates on your report."
       }) }}
 
-      <!-- conditional if 'Something else' or 'I don't know' chosen as the flood risk -->
-      {% if data['floodRisk'].includes("Something" ) or data['floodRisk'].includes("I don't know") %}
+      <!-- conditional if 'I don't know' chosen as the flood risk -->
+      {% if data['floodRisk'].includes("I don't know") %}
       <h2 class="govuk-heading-m">
         What to do before a flood
       </h2>

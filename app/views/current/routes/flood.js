@@ -54,21 +54,21 @@ router.post('/flood-origin-answer', function (req, res) {
   var source = req.session.data['flood-source']
   
   // if Something that may cause a flood or I don't know
-  if (risk.includes("Something") || risk.includes("I don't know"))
-  {
-    if (source.includes("canal") || source.includes("drain") || source.includes("sewer")){
-      res.redirect('flooding/flood-off-ramp')
-    }
-    else if (source.includes("Something"))
-    {
-      res.redirect("flooding/contact-ea-or-local-council")
-    }
-    else {
-      res.redirect("flooding/flood-cause")
-    }  
-  }
-  else 
-  {
+  //if (risk.includes("Something") || risk.includes("I don't know"))
+  //{
+  //  if (source.includes("canal") || source.includes("drain") || source.includes("sewer")){
+  //    res.redirect('flooding/flood-off-ramp')
+  //  }
+  //  else if (source.includes("Something"))
+  //  {
+  //    res.redirect("flooding/contact-ea-or-local-council")
+  //  }
+  //  else {
+  //    res.redirect("flooding/flood-cause")
+  //  }  
+  //}
+  //else 
+  //{
    if (source.includes("canal") || source.includes("drain") || source.includes("sewer"))
     {
       res.redirect('flooding/flood-off-ramp')
@@ -81,8 +81,8 @@ router.post('/flood-origin-answer', function (req, res) {
     {
       res.redirect("location/location-option")
     }
-  }
-})
+  //}
+  })
 
 // optional - exit loop to whether in EA remit
 

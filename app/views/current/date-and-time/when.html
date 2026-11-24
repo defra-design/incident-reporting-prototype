@@ -15,11 +15,7 @@
 {% elseif (data['incidentType']=='water-pollution') %}
   {% set pageName = "When did you see the pollution?" %}
 {% elseif (data['incidentType']=='flooding') %}
-  {% if (data['floodRisk']=="Something that may cause a flood" or data['floodRisk']=="I don't know") %}
-    {% set pageName = "When did you notice the flood or possible cause of flooding?" %}
-  {% else %}
-    {% set pageName = "When did you notice the flood?" %}
-  {% endif %}
+  {% set pageName = "When did you notice the flood?" %}
 {% else %}
   {% set pageName = "When did you notice this?" %}
 {% endif %}
