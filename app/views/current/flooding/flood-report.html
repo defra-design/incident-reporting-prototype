@@ -22,7 +22,9 @@
     <ul class="govuk-list govuk-list--bullet">
       <li>if the flood water {{tense}} inside your home</li>
       <li>where you think the water {{tense}} coming from, for example your garden or the road</li>
-      <li>the direction the water {{tense}} flowing</li>
+      {% if (data['floodRisk'] != "A flood that has happened recently") %}
+        <li>the direction the water {{tense}} flowing</li>
+      {% endif %}
       <li>any other information you think is important</li>
     </ul>
 
