@@ -3,6 +3,10 @@
 {% set pageName = "Choose the site you want to report" %}
 {% set searchPostcode = data['searchPostcode'] if data['searchPostcode'] and data['searchPostcode'] != 'undefined' else 'L1 1LZ' %}
 
+{% if (data['searchPostcode']!='location provided') %}
+  {% set searchPostcode = "<b>" + searchPostcode + "</b>" %}
+{% endif %}
+
 {% block pageTitle %}
   {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
@@ -19,7 +23,7 @@
     classes: "govuk-radios--medium",
     formGroup: {
       beforeInputs: {
-        html: "<p class='govuk-body govuk-!-margin-bottom-6'><b>5</b> addresses found within <b>1 kilometre</b> of <b>" + searchPostcode + "</b>.</p>"
+        html: "<p class='govuk-body govuk-!-margin-bottom-6'><b>5</b> addresses found within <b>1 kilometre</b> of " + searchPostcode + ".</p>"
       }
     },
     items: [

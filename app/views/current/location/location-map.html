@@ -75,6 +75,7 @@
         </form>
       {% else %}
         <form action="location-description-optional" method="POST">
+          <input type="hidden" name="searchPostcode" value="location provided">
           {% include "../includes/map-location.html" %}
         </form>
       {% endif %}
