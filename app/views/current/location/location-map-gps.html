@@ -46,16 +46,29 @@
           <div class="mobile-map-footer">
             <div class="sticky-button-container">
               <div class="govuk-!-padding-bottom-0"></div>
-              {{ govukButton({
-              text: "Confirm location",
-              classes: "govuk-!-margin-bottom-2",
-              href: "location-description-optional.html",
-              attributes: {
-              id: "continue",
-              classes: "govuk-!-margin-bottom-9",
-              "data-testid": "continue"
-              }
-              }) }}
+              {% if (data['incidentType']=='flooding') %}
+                {{ govukButton({
+                text: "Confirm location",
+                classes: "govuk-!-margin-bottom-2",
+                href: "../date-and-time/when",
+                attributes: {
+                id: "continue",
+                classes: "govuk-!-margin-bottom-9",
+                "data-testid": "continue"
+                }
+                }) }}
+              {% else %}
+                {{ govukButton({
+                text: "Confirm location",
+                classes: "govuk-!-margin-bottom-2",
+                href: "location-description-optional.html",
+                attributes: {
+                id: "continue",
+                classes: "govuk-!-margin-bottom-9",
+                "data-testid": "continue"
+                }
+                }) }}
+              {% endif %}
             </div>
           </div>
         </div>

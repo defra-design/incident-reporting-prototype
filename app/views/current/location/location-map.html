@@ -44,15 +44,29 @@
 
           {# Map footer - text #}
           <div class="sticky-button-container govuk-grid-column-full">
+          {% if (data['incidentType']=='flooding') %}
+            {{ govukButton({
+            text: "Confirm location",
+            classes: "govuk-!-margin-bottom-2",
+            href: "../date-and-time/when",
+            attributes: {
+            id: "continue",
+            classes: "govuk-!-margin-bottom-9",
+            "data-testid": "continue"
+            }
+            }) }}
+          {% else %}
             {{ govukButton({
             text: "Confirm location",
             classes: "govuk-!-margin-bottom-2",
             href: "location-description-optional.html",
             attributes: {
             id: "continue",
+            classes: "govuk-!-margin-bottom-9",
             "data-testid": "continue"
             }
             }) }}
+          {% endif %}
           </div>
 
         </div>
