@@ -1,6 +1,6 @@
 {% extends "../layouts/service-header.html" %}
 
-{% set pageName = "Confirm site details" %}
+{% set pageName = "Confirm site" %}
 
 {% block pageTitle %}
   {{pageName}} - {{ serviceName }} – GOV.UK Prototype Kit
@@ -11,22 +11,25 @@
 <div class="govuk-width-container">
 <h1 class="govuk-heading-l">{{pageName}}</h1>
 
-{% if data['site-confirm-source'] == 'site-finder-list' %}
-  {{ govukInsetText({
-    html: data['address-selection']
-  }) }}
-{% else %}
-  {{ govukInsetText({
-    html: "ACME Waste Site Ltd, Liverpool, L1 1LZ"
-  }) }}
-{% endif %}
+<form class="form" action="../site-finder-exit" method="post">  
+  <input type="hidden" name="site-confirm-source" value="site-finder-list">
+    {% if data['site-confirm-source'] == 'site-finder-list' %}
+      {{ govukInsetText({
+        html: data['address-selection']
+      }) }}
+    {% else %}
+      {{ govukInsetText({
+        html: "ACME Waste Site Ltd, Liverpool, L1 1LZ"
+      }) }}
+    {% endif %}
 
-{{ govukButton({
-text: "Use this address"
-}) }}
+    {{ govukButton({
+    text: "Confirm site"
+    }) }}
+  </form>
 
-<p class="govuk-body"><a href="site-finder-list" class="govuk-link">Choose a different address</a></p>
-<p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link">Enter address manually</a></p>
+<p class="govuk-body"><a href="site-finder-list" class="govuk-link">Choose a different site address</a></p>
+<p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link">Enter site address manually</a></p>
 </div>
 
 {% endblock %}

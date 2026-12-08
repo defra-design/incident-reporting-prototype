@@ -16,7 +16,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <h1 class="govuk-heading-l">{{pageName}}</h1>
-    <form class="form" action="../site-finder-exit" method="post">  
+    <form class="form" action="site-confirm" method="post">  
     <input type="hidden" name="site-confirm-source" value="site-finder-list">
     {{ govukRadios({
     name: "address-selection",
@@ -71,7 +71,7 @@
     }) }}
 
     {{ govukButton({
-    text: "Confirm site"
+    text: "Continue"
     }) }}
     </form>
     <!--<p class="govuk-body govuk-!-margin-bottom-0"><a href="address-enter" class="govuk-link govuk-link--no-visited-state">Enter site address manually</a></p>-->
