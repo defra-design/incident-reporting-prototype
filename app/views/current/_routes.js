@@ -18,6 +18,12 @@ require("./routes/waste")(router);
 //require("./routes/site-finder")(router);
 require("./routes/regulated-sites")(router);
 
+// agent-view-v4-1 - clear session data and start a new report
+router.post('/agent-view-v4-1/start-new-report', function (req, res) {
+  req.session.data = {}
+  res.redirect('/current/agent-view-v4-1/incidentType')
+})
+
 // ALL INCIDENTS - one service for all incidents
 
 router.post('/incident-type-answer', function (req, res) {
