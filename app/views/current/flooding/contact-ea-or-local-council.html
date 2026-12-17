@@ -1,6 +1,6 @@
 {% extends "../layouts/service-header.html" %}
 
-{% set pageName = "Contact the Environment Agency or your local council" %}
+{% set pageName = "Contact your local council or the Environment Agency" %}
 
 {% block pageTitle %}
   {{pageName }} – {{ serviceName }} – GOV.UK
@@ -24,6 +24,14 @@
         <li><a href="https://www.gov.uk/call-charges">Find out about call charges</a></li>
       </ul>
       </div>
+
+      {% if data['incidentType'] == "flooding" %}
+        {{ govukWarningText({
+          text: "Call 999 if you or someone else is in immediate danger.",
+          iconFallbackText: "Warning"
+        }) }}
+      {% endif %}
+
     </div>
   </div>
 
